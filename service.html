@@ -1,12 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#050914">
-<meta name="description" content="Espace client DIGITAL INOV">
-<title>Dashboard — DIGITAL INOV</title>
+<meta name="description" content="Découvrez les services professionnels de DIGITAL INOV : développement web, applications Android, intelligence artificielle, Panel SMM et solutions numériques.">
+<title>Nos services — DIGITAL INOV</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -21,380 +20,832 @@
  --muted:#91a2bb;
  --border:rgba(255,255,255,.08);
 }
-body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;min-height:100vh}
-button,input{font-family:inherit}
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+}
+button,input,textarea,select{font-family:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
-.app{min-height:100vh;display:flex}
-
-.sidebar{
- width:245px;position:fixed;top:0;bottom:0;left:0;
- background:#081323;border-right:1px solid var(--border);
- padding:25px 16px;display:flex;flex-direction:column;z-index:20;
+svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.app{min-height:100vh}
+.main{
+ max-width:1250px;
+ margin:auto;
+ padding:22px 25px 100px;
 }
-.brand{display:flex;align-items:center;gap:11px;padding:0 8px 25px;border-bottom:1px solid var(--border)}
-.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-size:22px;font-weight:900}
-.brand-name{font-size:16px;font-weight:bold}
+.header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:28px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{
+ width:47px;height:47px;border-radius:14px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,var(--blue),var(--cyan));
+ color:white;font-size:24px;font-weight:900;
+ box-shadow:0 5px 25px #00d4ff25;
+}
+.brand-name{font-size:17px;font-weight:900;letter-spacing:.5px}
 .brand-name span{color:var(--cyan)}
-.brand small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
-.nav-title{color:#65758d;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin:25px 10px 12px}
-.nav-item{display:flex;align-items:center;gap:12px;width:100%;padding:13px 12px;border-radius:11px;margin-bottom:5px;color:#a7b8ce;font-size:13px;background:transparent;border:0;text-align:left}
-.nav-item:hover,.nav-item.active{background:#00d4ff12;color:var(--cyan)}
-.nav-icon{width:20px;text-align:center;font-size:17px}
-.sidebar-bottom{margin-top:auto}
-.sidebar-profile{display:flex;align-items:center;gap:10px;padding:14px 8px;border-top:1px solid var(--border)}
-.avatar{width:39px;height:39px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;overflow:hidden;font-weight:bold;flex-shrink:0}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.profile-info{min-width:0;flex:1}
-.profile-info strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.profile-info small{font-size:10px;color:var(--muted)}
-
-.main{width:calc(100% - 245px);margin-left:245px;padding:25px 30px 45px;max-width:1600px}
-.page-head{display:flex;justify-content:flex-end;align-items:center;margin-bottom:20px}
-.head-actions{display:flex;align-items:center;gap:12px}
-.head-icon{width:44px;height:44px;object-fit:contain;border-radius:14px;background:var(--surface);border:1px solid var(--border);padding:5px}
-.head-profile{width:43px;height:43px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));overflow:hidden;display:grid;place-items:center;font-weight:bold}
-.head-profile img{width:100%;height:100%;object-fit:cover}
-
-.welcome{
- position:relative;overflow:hidden;padding:28px;
- border:1px solid #00d4ff30;border-radius:20px;
- background:radial-gradient(circle at 90% 20%,#00d4ff30,transparent 35%),linear-gradient(110deg,#0b1b32,#0b2842);
- margin-bottom:24px;
+.brand small{
+ display:block;color:var(--muted);
+ font-size:9px;letter-spacing:1.5px;margin-top:4px
 }
-.welcome:after{content:"D";position:absolute;right:35px;top:50%;transform:translateY(-50%);font-size:140px;font-weight:900;color:#00d4ff0c;pointer-events:none}
-.welcome-content{position:relative;z-index:1}
-.welcome-tag{display:inline-block;color:var(--cyan);font-size:10px;letter-spacing:1px;margin-bottom:13px}
-.welcome h1{font-size:27px;margin-bottom:10px}
-.welcome h1 span{color:var(--cyan)}
-.welcome p{max-width:560px;color:#b4c6dc;font-size:13px;line-height:1.8}
-.welcome-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 17px;font-size:11px;font-weight:bold}
-.btn-primary{background:linear-gradient(100deg,var(--blue),var(--cyan));color:white}
-.btn-outline{background:#ffffff0d;color:white;border:1px solid #ffffff25}
-
-.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 15px}
-.section-heading h2{font-size:17px}
-.section-heading a{font-size:11px;color:var(--cyan)}
-
-.wallet{
+.header-actions{display:flex;gap:10px;align-items:center}
+.header-btn{
+ display:flex;align-items:center;justify-content:center;
+ gap:8px;padding:12px 15px;border-radius:11px;
+ background:var(--surface);border:1px solid var(--border);
+ color:white;font-size:11px;font-weight:bold
+}
+.header-btn svg{width:18px;height:18px}
+.header-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.hero{
  position:relative;overflow:hidden;
- background:linear-gradient(125deg,#0b2340,#102e4b 65%,#0a3a51);
- border:1px solid #00d4ff40;border-radius:19px;padding:23px;margin-bottom:20px;
+ padding:35px 30px;border-radius:22px;
+ border:1px solid #00d4ff35;
+ background:
+ radial-gradient(circle at 90% 15%,#00d4ff28,transparent 35%),
+ linear-gradient(115deg,#0b1b32,#0b2842);
+ margin-bottom:28px;
 }
-.wallet:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;border:1px solid #00d4ff22;right:-50px;top:-80px;box-shadow:0 0 0 22px #00d4ff08,0 0 0 45px #00d4ff05}
-.wallet-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
-.wallet-label{font-size:12px;color:#c1d5e9}
-.wallet-icon{width:43px;height:43px;border-radius:13px;background:#00d4ff19;display:grid;place-items:center;font-size:22px}
-.balance{font-size:33px;font-weight:bold;margin:17px 0 5px;position:relative;z-index:1}
-.balance small{font-size:15px;color:var(--cyan)}
-.balance-caption{font-size:11px;color:#9eb4ca;position:relative;z-index:1}
-.wallet-actions{display:flex;gap:10px;margin-top:21px;position:relative;z-index:1;flex-wrap:wrap}
-.wallet-btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:13px 19px;font-size:12px;font-weight:bold;min-width:130px}
-.deposit-btn{background:linear-gradient(100deg,var(--blue),var(--cyan));color:white}
-.withdraw-btn{background:#ffffff12;color:white;border:1px solid #ffffff25}
-.wallet-info{display:flex;gap:25px;flex-wrap:wrap;margin-top:18px;padding-top:15px;border-top:1px solid #ffffff19;position:relative;z-index:1}
-.wallet-info div{font-size:10px;color:#a8bed2}
-.wallet-info strong{display:block;color:white;font-size:13px;margin-top:5px}
-
-.quick-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.quick-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:17px;min-width:0}
-.quick-icon{font-size:21px;margin-bottom:12px}
-.quick-label{font-size:10px;color:var(--muted)}
-.quick-value{font-size:22px;font-weight:bold;margin-top:7px}
-.quick-note{font-size:9px;color:#71859e;margin-top:5px}
-
-.portfolio-intro{color:var(--muted);font-size:11px;line-height:1.7;margin-top:-7px;margin-bottom:15px}
-.portfolio-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
-.search-box{flex:1;min-width:180px;position:relative}
-.search-box input{width:100%;padding:12px 14px 12px 38px;background:var(--surface);border:1px solid var(--border);border-radius:10px;color:white;outline:none;font-size:12px}
-.search-box input:focus{border-color:var(--cyan)}
-.search-box span{position:absolute;left:13px;top:11px;color:var(--muted)}
-.filters{display:flex;gap:7px;overflow-x:auto;padding-bottom:7px;scrollbar-width:none}
+.hero:after{
+ content:"D";position:absolute;right:35px;top:50%;
+ transform:translateY(-50%);
+ font-size:190px;font-weight:900;color:#00d4ff0b;
+ pointer-events:none;
+}
+.hero-content{position:relative;z-index:1}
+.hero-tag{
+ color:var(--cyan);font-size:10px;
+ letter-spacing:2px;font-weight:bold;
+ display:flex;align-items:center;gap:8px;
+ margin-bottom:15px
+}
+.hero h1{font-size:34px;line-height:1.25;margin-bottom:12px}
+.hero h1 span{color:var(--cyan)}
+.hero p{
+ max-width:650px;color:#b4c6dc;
+ font-size:13px;line-height:1.9
+}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ gap:8px;border:0;border-radius:10px;
+ padding:13px 17px;font-size:11px;font-weight:bold;
+ transition:.2s;
+}
+.btn svg{width:17px;height:17px}
+.btn-primary{
+ background:linear-gradient(100deg,var(--blue),var(--cyan));
+ color:white
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 22px #00d4ff25}
+.btn-outline{
+ background:#ffffff0d;color:white;
+ border:1px solid #ffffff25
+}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}
+.section-head{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;margin:30px 0 9px
+}
+.section-head h2{font-size:19px}
+.section-head p{font-size:10px;color:var(--muted)}
+.intro{
+ font-size:12px;line-height:1.8;
+ color:var(--muted);margin-bottom:18px
+}
+.tools{display:flex;gap:10px;margin-bottom:17px;flex-wrap:wrap}
+.search{
+ flex:1;min-width:200px;position:relative
+}
+.search svg{
+ position:absolute;left:13px;top:12px;
+ width:18px;height:18px;color:var(--muted)
+}
+.search input{
+ width:100%;padding:13px 13px 13px 42px;
+ background:var(--surface);border:1px solid var(--border);
+ color:white;border-radius:11px;outline:none;font-size:12px
+}
+.search input:focus{border-color:var(--cyan)}
+.filters{
+ display:flex;gap:8px;overflow-x:auto;
+ padding-bottom:9px;margin-bottom:18px;
+ scrollbar-width:none
+}
 .filters::-webkit-scrollbar{display:none}
-.filter-btn{flex-shrink:0;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:9px 13px;color:#a8b8cc;font-size:10px}
-.filter-btn.active{background:#00d4ff16;color:var(--cyan);border-color:#00d4ff60}
-
-.portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.work-card{background:var(--surface);border:1px solid var(--border);border-radius:15px;overflow:hidden;transition:.2s;min-width:0}
-.work-card:hover{transform:translateY(-3px);border-color:#00d4ff60}
-.work-image{height:155px;background:#101e33;position:relative;overflow:hidden}
-.work-image img{width:100%;height:100%;object-fit:cover;display:block}
-.work-category{position:absolute;top:10px;left:10px;background:#050914dd;border:1px solid #ffffff25;border-radius:20px;padding:6px 9px;font-size:9px;color:var(--cyan)}
-.work-body{padding:15px}
-.work-body h3{font-size:13px;margin-bottom:7px}
-.work-body p{font-size:10px;color:var(--muted);line-height:1.7;min-height:34px}
-.work-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}
-.work-footer a{color:var(--cyan);font-size:10px}
-.work-footer small{color:#7588a0;font-size:9px}
-.no-results{grid-column:1/-1;text-align:center;background:var(--surface);border:1px dashed #29405b;border-radius:15px;padding:30px;color:var(--muted);font-size:12px;line-height:1.8}
-
-.project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.project-card{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:17px;min-width:0}
-.project-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.project-name{font-size:13px;font-weight:bold}
-.project-type{font-size:10px;color:var(--muted);margin-top:6px}
-.project-status{font-size:9px;padding:6px 9px;border-radius:20px;background:#d8ad4c17;color:var(--gold);white-space:nowrap}
-.progress-line{height:6px;border-radius:20px;background:#1a2a40;margin-top:18px;overflow:hidden}
-.progress-line span{height:100%;display:block;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:20px}
-.progress-text{display:flex;justify-content:space-between;margin-top:8px;font-size:10px;color:var(--muted)}
-.project-empty{grid-column:1/-1;background:var(--surface);border:1px dashed #29405b;border-radius:15px;padding:28px 15px;text-align:center}
-.project-empty .empty-icon{font-size:30px;margin-bottom:12px}
-.project-empty h3{font-size:13px;margin-bottom:8px}
-.project-empty p{font-size:11px;color:var(--muted);line-height:1.7}
-.primary-link{display:inline-block;background:linear-gradient(100deg,var(--blue),var(--cyan));padding:11px 16px;border-radius:9px;font-size:11px;font-weight:bold;margin-top:15px}
-
-.bottom-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:23px}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:19px;min-width:0}
-.panel h3{font-size:14px;margin-bottom:15px}
-.empty{text-align:center;padding:20px 10px;color:var(--muted);font-size:11px;line-height:1.8}
-.empty-icon{font-size:25px;margin-bottom:8px}
-.transaction{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--border)}
-.transaction:last-child{border:0}
-.transaction-icon{width:36px;height:36px;border-radius:10px;background:#00d4ff12;display:grid;place-items:center}
-.transaction-info{flex:1;min-width:0}
-.transaction-info strong{font-size:11px;display:block}
-.transaction-info small{font-size:9px;color:var(--muted);display:block;margin-top:5px}
-.transaction-amount{font-size:11px;font-weight:bold;text-align:right}
-.transaction-amount small{display:block;font-size:9px;color:var(--gold);margin-top:4px}
-.account-row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);font-size:11px}
-.account-row:last-child{border:0}
-.account-row span{color:var(--muted)}
-.status-active{color:#69dfb3}
-
+.filter{
+ flex-shrink:0;padding:10px 14px;
+ border-radius:30px;background:var(--surface);
+ border:1px solid var(--border);
+ color:#a8b8cc;font-size:10px
+}
+.filter.active{
+ color:var(--cyan);background:#00d4ff13;
+ border-color:#00d4ff55
+}
+.service-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:15px
+}
+.service-card{
+ position:relative;overflow:hidden;
+ min-width:0;padding:21px;
+ border-radius:17px;
+ background:linear-gradient(145deg,#0e1b30,#0a1424);
+ border:1px solid var(--border);
+ transition:.25s;
+}
+.service-card:hover{
+ transform:translateY(-4px);
+ border-color:#00d4ff55;
+ box-shadow:0 12px 35px #0005
+}
+.service-card:before{
+ content:"";position:absolute;right:-45px;top:-55px;
+ width:130px;height:130px;border-radius:50%;
+ background:#00d4ff08;pointer-events:none
+}
+.card-top{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:18px;
+ position:relative
+}
+.service-icon{
+ width:49px;height:49px;border-radius:14px;
+ display:grid;place-items:center;
+ color:var(--cyan);
+ background:#00d4ff13;
+ border:1px solid #00d4ff20
+}
+.service-icon svg{width:25px;height:25px}
+.service-number{font-size:10px;color:#526780}
+.service-card h3{
+ font-size:15px;margin-bottom:9px;
+ position:relative
+}
+.service-card p{
+ font-size:11px;line-height:1.8;
+ color:var(--muted);min-height:58px;
+ position:relative
+}
+.features{
+ display:flex;flex-wrap:wrap;gap:6px;
+ margin:15px 0 18px
+}
+.feature{
+ font-size:9px;padding:6px 8px;
+ border-radius:6px;background:#ffffff08;
+ color:#b3c4d9;border:1px solid #ffffff0c
+}
+.card-footer{
+ display:flex;align-items:center;
+ justify-content:space-between;gap:10px;
+ padding-top:14px;border-top:1px solid var(--border)
+}
+.card-footer small{font-size:9px;color:var(--muted)}
+.service-select{
+ display:inline-flex;align-items:center;
+ justify-content:center;gap:6px;
+ padding:10px 13px;border-radius:9px;
+ background:#00d4ff13;color:var(--cyan);
+ border:1px solid #00d4ff30;
+ font-size:10px;font-weight:bold
+}
+.service-select:hover{
+ background:var(--cyan);color:#04101c
+}
+.service-select svg{width:14px;height:14px}
+.server-card{
+ grid-column:1/-1;
+ display:flex;align-items:center;
+ justify-content:space-between;gap:20px;
+ padding:23px 25px;
+ background:
+ radial-gradient(circle at 90% 50%,#d8ad4c15,transparent 35%),
+ linear-gradient(110deg,#172238,#111c2d);
+ border:1px solid #d8ad4c35;
+ border-radius:17px
+}
+.server-left{display:flex;align-items:center;gap:17px}
+.server-icon{
+ width:55px;height:55px;flex-shrink:0;
+ display:grid;place-items:center;
+ border-radius:15px;background:#d8ad4c15;
+ border:1px solid #d8ad4c35;color:var(--gold)
+}
+.server-icon svg{width:28px;height:28px}
+.server-card h3{font-size:15px;margin-bottom:7px}
+.server-card p{
+ color:var(--muted);font-size:11px;line-height:1.7;
+ max-width:600px
+}
+.coming{
+ display:inline-block;margin-top:9px;
+ color:var(--gold);font-size:9px;
+ font-weight:bold;letter-spacing:1px
+}
+.server-button{
+ flex-shrink:0;padding:12px 16px;
+ border-radius:10px;background:#d8ad4c12;
+ border:1px solid #d8ad4c45;
+ color:var(--gold);font-size:10px;font-weight:bold;
+ cursor:not-allowed;opacity:.9
+}
+.process{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:12px;margin-top:18px
+}
+.process-card{
+ padding:17px;background:var(--surface);
+ border:1px solid var(--border);border-radius:13px
+}
+.process-icon{
+ width:35px;height:35px;border-radius:10px;
+ background:#00d4ff12;color:var(--cyan);
+ display:grid;place-items:center;margin-bottom:13px
+}
+.process-icon svg{width:19px;height:19px}
+.process-card h3{font-size:12px;margin-bottom:7px}
+.process-card p{font-size:10px;color:var(--muted);line-height:1.7}
+.notice{
+ display:flex;gap:12px;align-items:flex-start;
+ background:#087bff0d;border:1px solid #087bff35;
+ padding:16px;border-radius:13px;margin-top:22px
+}
+.notice svg{color:var(--cyan);flex-shrink:0}
+.notice p{font-size:10px;color:#b0c1d6;line-height:1.8}
 .support{
- margin-top:22px;padding:21px;border-radius:16px;
+ margin-top:28px;padding:22px;
+ border-radius:16px;
  background:linear-gradient(110deg,#10233c,#0b3145);
  border:1px solid #00d4ff25;
- display:flex;align-items:center;justify-content:space-between;gap:15px;
+ display:flex;align-items:center;
+ justify-content:space-between;gap:15px
 }
 .support h3{font-size:15px;margin-bottom:7px}
-.support p{font-size:11px;color:#a8bfd4;line-height:1.6}
-.support a{flex-shrink:0;background:#00d4ff;color:#06111e;padding:12px 15px;border-radius:9px;font-size:11px;font-weight:bold}
-
-.footer{text-align:center;color:#65758d;font-size:10px;margin-top:30px;line-height:1.8}
-.mobile-nav{display:none}
-.overlay{display:none;position:fixed;inset:0;background:#000a;z-index:15}
-.overlay.show{display:block}
-.loading{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px}
-.loading-logo{width:55px;height:55px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--cyan));font-size:25px;font-weight:bold}
-.spinner{width:24px;height:24px;border-radius:50%;border:2px solid #26364d;border-top-color:var(--cyan);animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.toast{position:fixed;bottom:85px;right:20px;max-width:calc(100% - 40px);background:#12243b;border:1px solid var(--border);border-radius:12px;padding:14px 18px;color:white;font-size:12px;display:none;z-index:200}
-
-@media(max-width:1150px){.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:750px){
- .sidebar{display:none}
- .main{width:100%;margin-left:0;padding:15px 15px 100px}
- .page-head{margin-bottom:15px}
- .welcome{padding:22px 17px}
- .welcome h1{font-size:23px}
- .welcome:after{right:5px;font-size:90px}
- .quick-stats{gap:8px}
- .quick-card{padding:12px 9px}
- .quick-value{font-size:18px}
- .portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .work-image{height:120px}
- .work-body{padding:11px}
- .work-body p{font-size:10px}
- .project-list{grid-template-columns:1fr}
- .bottom-grid{grid-template-columns:1fr}
+.support p{font-size:11px;color:#a8bfd4;line-height:1.7}
+.support a{
+ flex-shrink:0;background:#00d4ff;color:#06111e;
+ padding:12px 15px;border-radius:9px;
+ font-size:11px;font-weight:bold
+}
+.footer{
+ text-align:center;color:#65758d;
+ font-size:10px;margin-top:30px;line-height:1.9
+}
+.empty{
+ grid-column:1/-1;text-align:center;
+ padding:35px;background:var(--surface);
+ border:1px dashed #29405b;border-radius:15px;
+ color:var(--muted);font-size:12px
+}
+.modal{
+ display:none;position:fixed;inset:0;z-index:100;
+ background:#020611dc;backdrop-filter:blur(8px);
+ align-items:center;justify-content:center;
+ padding:15px;overflow-y:auto
+}
+.modal.show{display:flex}
+.modal-box{
+ width:100%;max-width:540px;
+ background:#0c1729;border:1px solid #00d4ff35;
+ border-radius:19px;padding:23px;
+ max-height:92vh;overflow-y:auto
+}
+.modal-head{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:20px
+}
+.modal-head h2{font-size:17px}
+.close{
+ width:34px;height:34px;border-radius:9px;
+ background:#ffffff0b;border:1px solid var(--border);
+ color:white;font-size:19px
+}
+.form-group{margin-bottom:14px}
+.form-group label{
+ display:block;font-size:10px;color:#b5c6da;
+ margin-bottom:8px
+}
+.form-group input,.form-group textarea,
+.form-group select{
+ width:100%;padding:13px;
+ background:#071222;border:1px solid #ffffff17;
+ color:white;border-radius:10px;outline:none;font-size:12px
+}
+.form-group input:focus,.form-group textarea:focus,
+.form-group select:focus{border-color:var(--cyan)}
+.form-group textarea{min-height:100px;resize:vertical;line-height:1.6}
+.form-group select option{background:#0c1729}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-note{
+ color:var(--muted);font-size:10px;
+ line-height:1.7;margin:8px 0 15px
+}
+.submit-btn{
+ width:100%;padding:14px;border:0;border-radius:10px;
+ background:linear-gradient(100deg,var(--blue),var(--cyan));
+ color:white;font-size:12px;font-weight:bold
+}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed}
+.toast{
+ position:fixed;bottom:25px;left:50%;
+ transform:translateX(-50%);
+ max-width:calc(100% - 30px);
+ padding:14px 18px;border-radius:11px;
+ background:#12243b;border:1px solid #00d4ff45;
+ color:white;font-size:11px;z-index:200;
+ display:none;text-align:center
+}
+.mobile-bottom{
+ display:none
+}
+@media(max-width:950px){
+ .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .main{padding:15px 14px 95px}
+ .hero{padding:25px 19px}
+ .hero h1{font-size:26px}
+ .hero:after{right:0;font-size:110px}
+ .service-grid{grid-template-columns:1fr}
+ .service-card p{min-height:auto}
+ .server-card{align-items:flex-start;flex-direction:column}
+ .server-left{align-items:flex-start}
+ .process{grid-template-columns:repeat(2,1fr)}
  .support{align-items:flex-start;flex-direction:column}
- .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:68px;background:#081323;border-top:1px solid var(--border);justify-content:space-around;align-items:center;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
- .mobile-nav button{border:0;background:none;color:#8ea1ba;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
- .mobile-nav button.active{color:var(--cyan)}
- .mobile-nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
- .footer{margin-bottom:15px}
+ .header-btn span{display:none}
+ .header-btn{width:43px;height:43px;padding:10px}
+ .mobile-bottom{
+  display:flex;position:fixed;bottom:0;left:0;right:0;
+  height:68px;background:#081323;
+  border-top:1px solid var(--border);
+  justify-content:space-around;align-items:center;
+  z-index:50;padding-bottom:env(safe-area-inset-bottom)
+ }
+ .mobile-bottom a{
+  display:flex;flex-direction:column;
+  align-items:center;gap:5px;
+  color:#8ea1ba;font-size:10px
+ }
+ .mobile-bottom a.active{color:var(--cyan)}
+ .mobile-bottom svg{width:23px;height:23px}
 }
 @media(max-width:380px){
- .portfolio-grid{grid-template-columns:1fr}
- .work-image{height:170px}
- .balance{font-size:28px}
- .wallet{padding:18px}
- .wallet-btn{flex:1;min-width:0;padding:12px 8px}
+ .form-row{grid-template-columns:1fr}
+ .process{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
 
 <body>
 
-<div class="loading" id="loading">
- <div class="loading-logo">D</div>
- <div class="spinner"></div>
- <p style="font-size:12px;color:#91a2bb">Chargement de votre espace...</p>
-</div>
-
-<div class="overlay" id="overlay"></div>
-
-<div class="app">
-
-<aside class="sidebar">
- <div class="brand">
-  <div class="logo">D</div>
-  <div>
-   <div class="brand-name">DIGITAL <span>INOV</span></div>
-   <small>ESPACE CLIENT</small>
-  </div>
- </div>
-
- <div class="nav-title">Menu principal</div>
- <button class="nav-item active" data-action="home"><span class="nav-icon">⌂</span>Tableau de bord</button>
- <a href="service.html" class="nav-item"><span class="nav-icon">▦</span>Nos services</a>
- <button class="nav-item" data-action="orders"><span class="nav-icon">▤</span>Mes commandes</button>
- <button class="nav-item" data-action="projects"><span class="nav-icon">◈</span>Mes projets</button>
-
- <div class="nav-title">Mon compte</div>
- <button class="nav-item" data-action="profile"><span class="nav-icon">♙</span>Mon profil</button>
- <button class="nav-item" data-action="notifications"><span class="nav-icon">♧</span>Notifications</button>
- <button class="nav-item" data-action="settings"><span class="nav-icon">⚙</span>Paramètres</button>
-
- <div class="sidebar-bottom">
-  <button class="nav-item" id="logoutBtn"><span class="nav-icon">⇥</span>Déconnexion</button>
-  <div class="sidebar-profile">
-   <div class="avatar" id="sideAvatar">D</div>
-   <div class="profile-info">
-    <strong id="sideName">Chargement...</strong>
-    <small>Compte client</small>
-   </div>
-  </div>
- </div>
-</aside>
+<!-- Bibliothèque d'icônes SVG -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-globe" viewBox="0 0 24 24">
+ <circle cx="12" cy="12" r="9"/>
+ <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+</symbol>
+<symbol id="i-phone" viewBox="0 0 24 24">
+ <rect x="5" y="2" width="14" height="20" rx="2"/>
+ <path d="M10 18h4"/>
+</symbol>
+<symbol id="i-bot" viewBox="0 0 24 24">
+ <rect x="3" y="7" width="18" height="13" rx="3"/>
+ <path d="M12 3v4M8 13h.01M16 13h.01M9 17h6"/>
+ <path d="M8 3h8"/>
+</symbol>
+<symbol id="i-share" viewBox="0 0 24 24">
+ <path d="M12 16V3m-5 5 5-5 5 5"/>
+ <path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/>
+</symbol>
+<symbol id="i-code" viewBox="0 0 24 24">
+ <path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>
+</symbol>
+<symbol id="i-palette" viewBox="0 0 24 24">
+ <path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 1.4-3.4 1.8 1.8 0 0 1 1.3-3.1H19a2 2 0 0 0 2-2A9 9 0 0 0 12 3z"/>
+ <path d="M7.5 10h.01M10 7h.01M15 7h.01M17 10h.01"/>
+</symbol>
+<symbol id="i-cart" viewBox="0 0 24 24">
+ <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 8H6"/>
+ <circle cx="10" cy="21" r="1"/>
+ <circle cx="18" cy="21" r="1"/>
+</symbol>
+<symbol id="i-chart" viewBox="0 0 24 24">
+ <path d="M3 3v18h18"/>
+ <path d="m7 14 4-4 4 3 6-7"/>
+</symbol>
+<symbol id="i-settings" viewBox="0 0 24 24">
+ <circle cx="12" cy="12" r="3"/>
+ <path d="m19.4 15 .1.1 1.1.9-1.5 2.6-1.4-.5a8 8 0 0 1-1.5.9l-.2 1.5h-3l-.3-1.5a8 8 0 0 1-1.5-.9l-1.4.5-1.5-2.6 1.1-.9a8 8 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a8 8 0 0 1 1.5-.9l.3-1.5h3l.2 1.5a8 8 0 0 1 1.5.9l1.4-.5 1.5 2.6-1.1.9a8 8 0 0 1-.1 1.7z"/>
+</symbol>
+<symbol id="i-server" viewBox="0 0 24 24">
+ <rect x="3" y="3" width="18" height="7" rx="2"/>
+ <rect x="3" y="14" width="18" height="7" rx="2"/>
+ <path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/>
+</symbol>
+<symbol id="i-shield" viewBox="0 0 24 24">
+ <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+ <path d="m9 12 2 2 4-4"/>
+</symbol>
+<symbol id="i-check" viewBox="0 0 24 24">
+ <path d="m5 12 4 4L19 6"/>
+</symbol>
+<symbol id="i-search" viewBox="0 0 24 24">
+ <circle cx="11" cy="11" r="7"/>
+ <path d="m20 20-4-4"/>
+</symbol>
+<symbol id="i-home" viewBox="0 0 24 24">
+ <path d="m3 10 9-7 9 7v11h-6v-6H9v6H3z"/>
+</symbol>
+<symbol id="i-grid" viewBox="0 0 24 24">
+ <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+ <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+ <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+ <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+</symbol>
+<symbol id="i-folder" viewBox="0 0 24 24">
+ <path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+</symbol>
+<symbol id="i-bag" viewBox="0 0 24 24">
+ <path d="M6 7h12l1 14H5z"/>
+ <path d="M9 10V6a3 3 0 0 1 6 0v4"/>
+</symbol>
+<symbol id="i-user" viewBox="0 0 24 24">
+ <circle cx="12" cy="8" r="4"/>
+ <path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>
+</symbol>
+<symbol id="i-message" viewBox="0 0 24 24">
+ <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+</symbol>
+</svg>
 
 <main class="main">
 
-<!-- EN-TÊTE SIMPLIFIÉ : PLUS DE BARRE ROUGE -->
-<div class="page-head">
- <div class="head-actions">
-  <img class="head-icon" src="assets/images/icon.png" alt="DIGITAL INOV" onerror="this.style.display='none'">
-  <div class="head-profile" id="topAvatar">D</div>
+<header class="header">
+ <a href="dashboard.html" class="brand">
+  <div class="brand-logo">D</div>
+  <div>
+   <div class="brand-name">DIGITAL <span>INOV</span></div>
+   <small>INNOVATION • TECHNOLOGIE</small>
+  </div>
+ </a>
+ <div class="header-actions">
+  <a class="header-btn" href="dashboard.html" aria-label="Tableau de bord">
+   <svg><use href="#i-home"/></svg><span>Dashboard</span>
+  </a>
+  <a class="header-btn" href="plus.html" aria-label="Menu Plus">
+   <svg><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </a>
  </div>
-</div>
+</header>
 
-<section class="welcome" id="homeSection">
- <div class="welcome-content">
-  <span class="welcome-tag">✦ DIGITAL INOV · ESPACE CLIENT</span>
-  <h1>Bonjour, <span id="welcomeName">...</span> !</h1>
-  <p>Bienvenue dans votre espace personnel. Découvrez nos réalisations, gérez votre portefeuille et suivez l'évolution de vos projets avec DIGITAL INOV.</p>
-  <div class="welcome-actions">
-   <a href="service.html" class="btn btn-primary">Découvrir nos services →</a>
-   <a href="#portfolioSection" class="btn btn-outline">Voir nos réalisations</a>
+<section class="hero">
+ <div class="hero-content">
+  <div class="hero-tag">
+   <svg style="width:15px;height:15px"><use href="#i-globe"/></svg>
+   NOS SOLUTIONS NUMÉRIQUES
+  </div>
+  <h1>Nos services <span>professionnels.</span></h1>
+  <p>
+   DIGITAL INOV accompagne les particuliers, entrepreneurs et entreprises
+   dans leur transformation numérique. Découvrez nos solutions et
+   construisons ensemble votre prochain projet.
+  </p>
+  <div class="hero-actions">
+   <a href="#services" class="btn btn-primary">
+    Découvrir nos services
+    <svg><use href="#i-check"/></svg>
+   </a>
+   <a href="https://wa.me/243847500590" target="_blank" rel="noopener" class="btn btn-outline">
+    Nous contacter
+    <svg><use href="#i-message"/></svg>
+   </a>
   </div>
  </div>
 </section>
 
-<div class="section-heading"><h2>Mon portefeuille</h2></div>
+<section id="services">
+ <div class="section-head">
+  <h2>Nos domaines d'expertise</h2>
+ </div>
+ <p class="intro">
+  Sélectionnez un service pour envoyer une demande à notre équipe.
+  Décrivez votre besoin afin que nous puissions étudier votre projet.
+ </p>
 
-<section class="wallet">
- <div class="wallet-top">
-  <div class="wallet-label">SOLDE DISPONIBLE</div>
-  <div class="wallet-icon">💳</div>
- </div>
- <div class="balance"><span id="balance">0</span> <small>FC</small></div>
- <div class="balance-caption">Votre argent disponible pour payer les services DIGITAL INOV.</div>
- <div class="wallet-actions">
-  <a href="depot.html" class="wallet-btn deposit-btn">＋ Faire un dépôt</a>
-  <a href="retrait.html" class="wallet-btn withdraw-btn">↗ Faire un retrait</a>
- </div>
- <div class="wallet-info">
-  <div>Dépôts en attente<strong id="pendingDeposits">0 FC</strong></div>
-  <div>Retraits en attente<strong id="pendingWithdrawals">0 FC</strong></div>
- </div>
-</section>
-
-<section class="quick-stats">
- <div class="quick-card">
-  <div class="quick-icon">📁</div>
-  <div class="quick-label">Mes projets</div>
-  <div class="quick-value" id="projectCount">0</div>
-  <div class="quick-note">Projets enregistrés</div>
- </div>
- <div class="quick-card">
-  <div class="quick-icon">⚙️</div>
-  <div class="quick-label">En cours</div>
-  <div class="quick-value" id="activeProjects">0</div>
-  <div class="quick-note">En réalisation</div>
- </div>
- <div class="quick-card">
-  <div class="quick-icon">✓</div>
-  <div class="quick-label">Terminés</div>
-  <div class="quick-value" id="completedProjects">0</div>
-  <div class="quick-note">Projets livrés</div>
- </div>
-</section>
-
-<!-- PORTFOLIO -->
-<section id="portfolioSection">
- <div class="section-heading">
-  <h2>Nos réalisations</h2>
-  <a href="projects.html">Voir tout →</a>
- </div>
- <p class="portfolio-intro">Découvrez quelques réalisations, créations numériques et solutions développées par DIGITAL INOV.</p>
-
- <div class="portfolio-tools">
-  <div class="search-box">
-   <span>⌕</span>
-   <input type="search" id="projectSearch" placeholder="Rechercher une réalisation...">
+ <div class="tools">
+  <div class="search">
+   <svg><use href="#i-search"/></svg>
+   <input type="search" id="serviceSearch" placeholder="Rechercher un service...">
   </div>
  </div>
 
- <div class="filters" id="portfolioFilters">
-  <button class="filter-btn active" data-category="all">Tout</button>
-  <button class="filter-btn" data-category="site">Sites web</button>
-  <button class="filter-btn" data-category="chatbot">Chatbots</button>
-  <button class="filter-btn" data-category="api">API</button>
-  <button class="filter-btn" data-category="application">Applications</button>
-  <button class="filter-btn" data-category="studio">Studio</button>
-  <button class="filter-btn" data-category="chanson">Chansons</button>
-  <button class="filter-btn" data-category="design">Design</button>
-  <button class="filter-btn" data-category="autre">Autres</button>
+ <div class="filters" id="filters">
+  <button class="filter active" data-filter="all">Tous les services</button>
+  <button class="filter" data-filter="web">Web & logiciels</button>
+  <button class="filter" data-filter="mobile">Applications</button>
+  <button class="filter" data-filter="ia">Intelligence artificielle</button>
+  <button class="filter" data-filter="marketing">Marketing</button>
+  <button class="filter" data-filter="design">Design</button>
+  <button class="filter" data-filter="business">Entreprise</button>
  </div>
 
- <div class="portfolio-grid" id="portfolioGrid">
-  <div class="no-results">Chargement des réalisations...</div>
+ <div class="service-grid" id="serviceGrid">
+
+  <article class="service-card" data-category="marketing" data-search="panel smm réseaux sociaux followers abonnés likes vues">
+   <div class="card-top">
+    <div class="service-icon"><svg><use href="#i-share"/></svg></div>
+    <span class="service-number">01</span>
+   </div>
+   <h3>Panel SMM</h3>
+   <p>Solutions de gestion et de marketing sur les réseaux sociaux pour développer votre présence numérique.</p>
+   <div class="features">
+    <span class="feature">Réseaux sociaux</span>
+    <span class="feature">Gestion</span>
+    <span class="feature">Marketing</span>
+   </div>
+   <div class="card-footer">
+    <small>Marketing digital</small>
+    <button class="service-select" data-service="Panel SMM">Choisir <svg><use href="#i-check"/></svg></button>
+   </div>
+  </article>
+
+  <article class="service-card" data-category="web" data-search="création site web vitrine professionnel portfolio entreprise">
+   <div class="card-top">
+    <div class="service-icon"><svg><use href="#i-globe"/></svg></div>
+    <span class="service-number">02</span>
+   </div>
+   <h3>Création de sites web</h3>
+   <p>Création de sites modernes, rapides et adaptés aux téléphones pour présenter votre activité sur Internet.</p>
+   <div class="features">
+    <span class="feature">Site vitrine</span>
+    <span class="feature">Portfolio</span>
+    <span class="feature">Site entreprise</span>
+   </div>
+   <div class="card-footer">
+    <small>Développement web</small>
+    <button class="service-select" data-service="Création de sites web">Choisir <svg><use href="#i-check"/></svg></button>
+   </div>
+  </article>
+
+  <article class="service-card" data-category="mobile" data-search="application android mobile apk développement téléphone">
+   <div class="card-top">
+    <div class="service-icon"><svg><use href="#i-phone"/></svg></div>
+    <span class="service-number">03</span>
+   </div>
+   <h3>Applications Android</h3>
+   <p>Conception d'applications mobiles pour vos clients, vos activités commerciales et vos projets personnels.</p>
+   <div class="features">
+    <span class="feature">Android</span>
+    <span class="feature">Interface mobile</span>
+    <span class="feature">APK</span>
+   </div>
+   <div class="card-footer">
+    <small>Développement mobile</small>
+    <button class="service-select" data-service="Création d'applications Android">Choisir <svg><use href="#i-check"/></svg></button>
+   </div>
+  </article>
+
+  <article class="service-card" data-category="ia" data-search="chatbot intelligence artificielle assistant automatique bot">
+   <div class="card-top">
+    <div class="service-icon"><svg><use href="#i-bot"/></svg></div>
+    <span class="service-number">04</span>
+   </div>
+   <h3>Création de chatbots IA</h3>
+   <p>Assistants intelligents pour répondre aux clients, automatiser les conversations et faciliter le support.</p>
+   <div class="features">
+    <span class="feature">Assistant IA</span>
+    <span class="feature">Automatisation</span>
+    <span class="feature">Support client</span>
+   </div>
+   <div class="card-footer">
+    <small>Intelligence artificielle</small>
+    <button class="service-select" data-service="Création de chatbots IA">Choisir <svg><use href="#i-check"/></svg></button>
+   </div>
+  </article>
+
+  <article class="service-card" data-category="web" data-search="api logiciel système programmation backend">
+   <div class="card-top">
+    <div class="service-icon"><svg><use href="#i-code"/></svg></div>
+    <span class="service-number">05</span>
+   </div>
+   <h3>Développement API & logiciels</h3>
+   <p>Développement de systèmes, API et outils numériques pour connecter et améliorer vos services.</p>
+   <div class="features">
+    <span class="feature">API</span>
+    <span class="feature">Backend</span>
+    <span class="feature">Logiciels</span>
+   </div>
+   <div class="card-footer">
+    <small>Ingénierie logicielle</small>
+    <button class="service-select" data-service="Développement API et logiciels">Choisir <svg><use href="#i-check"/></svg></button>
+   </div>
+  </article>
+
+  <article class="service-card" data-category="design" data-search="design graphique logo affiche identité visuelle branding">
+   <div class="card-top">
+    <div class="service-icon"><svg><use href="#i-palette"/></svg></div>
+    <span class="service-number">06</span>
+   </div>
+   <h3>Design graphique</h3>
+   <p>Création de logos, affiches, visuels publicitaires et identités visuelles pour votre marque.</p>
+   <div class="features">
+    <span class="feature">Logo</span>
+    <span class="feature">Affiches</span>
+    <span class="feature">Branding</span>
+   </div>
+   <div class="card-footer">
+    <small>Création graphique</small>
+    <button class="service-select" data-service="Design graphique">Choisir <svg><use href="#i-check"/></svg></button>
+   </div>
+  </article>
+
+  <article class="service-card" data-category="business" data-search="ecommerce boutique en ligne vente produits paiement">
+   <div class="card-top">
+    <div class="service-icon"><svg><use href="#i-cart"/></svg></div>
+    <span class="service-number">07</span>
+   </div>
+   <h3>E-commerce & boutiques</h3>
+   <p>Création de boutiques en ligne pour présenter vos produits, recevoir des commandes et développer vos ventes.</p>
+   <div class="features">
+    <span class="feature">Boutique</span>
+    <span class="feature">Catalogue</span>
+    <span class="feature">Commandes</span>
+   </div>
+   <div class="card-footer">
+    <small>Commerce numérique</small>
+    <button class="service-select" data-service="E-commerce et boutiques en ligne">Choisir <svg><use href="#i-check"/></svg></button>
+   </div>
+  </article>
+
+  <article class="service-card" data-category="marketing" data-search="marketing digital référencement seo publicité stratégie">
+   <div class="card-top">
+    <div class="service-icon"><svg><use href="#i-chart"/></svg></div>
+    <span class="service-number">08</span>
+   </div>
+   <h3>Marketing digital & SEO</h3>
+   <p>Accompagnement numérique pour améliorer votre visibilité, votre communication et votre présence en ligne.</p>
+   <div class="features">
+    <span class="feature">SEO</span>
+    <span class="feature">Publicité</span>
+    <span class="feature">Stratégie</span>
+   </div>
+   <div class="card-footer">
+    <small>Communication digitale</small>
+    <button class="service-select" data-service="Marketing digital et SEO">Choisir <svg><use href="#i-check"/></svg></button>
+   </div>
+  </article>
+
+  <article class="service-card" data-category="web" data-search="maintenance assistance technique sécurité mise à jour site">
+   <div class="card-top">
+    <div class="service-icon"><svg><use href="#i-settings"/></svg></div>
+    <span class="service-number">09</span>
+   </div>
+   <h3>Maintenance & assistance</h3>
+   <p>Suivi technique, corrections, mises à jour et accompagnement pour vos plateformes numériques.</p>
+   <div class="features">
+    <span class="feature">Maintenance</span>
+    <span class="feature">Sécurité</span>
+    <span class="feature">Assistance</span>
+   </div>
+   <div class="card-footer">
+    <small>Support technique</small>
+    <button class="service-select" data-service="Maintenance et assistance technique">Choisir <svg><use href="#i-check"/></svg></button>
+   </div>
+  </article>
+
+  <article class="service-card" data-category="business" data-search="automatisation entreprise gestion système organisation">
+   <div class="card-top">
+    <div class="service-icon"><svg><use href="#i-settings"/></svg></div>
+    <span class="service-number">10</span>
+   </div>
+   <h3>Automatisation des entreprises</h3>
+   <p>Optimisation de certaines tâches et création d'outils pour faciliter la gestion de votre activité.</p>
+   <div class="features">
+    <span class="feature">Automatisation</span>
+    <span class="feature">Gestion</span>
+    <span class="feature">Productivité</span>
+   </div>
+   <div class="card-footer">
+    <small>Solutions professionnelles</small>
+    <button class="service-select" data-service="Automatisation des entreprises">Choisir <svg><use href="#i-check"/></svg></button>
+   </div>
+  </article>
+
+  <article class="service-card" data-category="business" data-search="formation numérique informatique apprentissage accompagnement">
+   <div class="card-top">
+    <div class="service-icon"><svg><use href="#i-globe"/></svg></div>
+    <span class="service-number">11</span>
+   </div>
+   <h3>Formation numérique</h3>
+   <p>Accompagnement et apprentissage autour des outils numériques, du web et des technologies.</p>
+   <div class="features">
+    <span class="feature">Formation</span>
+    <span class="feature">Conseils</span>
+    <span class="feature">Accompagnement</span>
+   </div>
+   <div class="card-footer">
+    <small>Apprentissage</small>
+    <button class="service-select" data-service="Formation numérique">Choisir <svg><use href="#i-check"/></svg></button>
+   </div>
+  </article>
+
+  <article class="service-card" data-category="ia" data-search="intégration intelligence artificielle outils ia">
+   <div class="card-top">
+    <div class="service-icon"><svg><use href="#i-bot"/></svg></div>
+    <span class="service-number">12</span>
+   </div>
+   <h3>Intégration de solutions IA</h3>
+   <p>Intégration de fonctionnalités intelligentes dans vos applications et plateformes selon vos besoins.</p>
+   <div class="features">
+    <span class="feature">Intelligence artificielle</span>
+    <span class="feature">Intégration</span>
+    <span class="feature">Innovation</span>
+   </div>
+   <div class="card-footer">
+    <small>Technologie IA</small>
+    <button class="service-select" data-service="Intégration de solutions IA">Choisir <svg><use href="#i-check"/></svg></button>
+   </div>
+  </article>
+
+  <!-- Serveur futur : aucune commande réelle n'est activée -->
+  <div class="server-card">
+   <div class="server-left">
+    <div class="server-icon"><svg><use href="#i-server"/></svg></div>
+    <div>
+     <h3>Les futurs serveurs DIGITAL INOV</h3>
+     <p>
+      Notre ambition est de développer notre propre infrastructure serveur
+      pour proposer progressivement des solutions d'hébergement,
+      de stockage et de déploiement à nos clients.
+     </p>
+     <span class="coming">● DISPONIBLE PROCHAINEMENT</span>
+    </div>
+   </div>
+   <button class="server-button" type="button" disabled>
+    Bientôt disponible
+   </button>
+  </div>
+
  </div>
 </section>
 
-<!-- SUIVI PROJETS -->
-<section id="projectsSection">
- <div class="section-heading">
-  <h2>Mes projets</h2>
-  <a href="service.html">Nouvelle demande →</a>
- </div>
- <div class="project-list" id="projectList">
-  <div class="project-empty">
-   <div class="empty-icon">📂</div>
-   <h3>Vos projets apparaîtront ici</h3>
-   <p>Suivez ici les projets créés et acceptés par DIGITAL INOV.</p>
-   <a href="service.html" class="primary-link">Découvrir nos services →</a>
+<section>
+ <div class="section-head"><h2>Comment ça fonctionne ?</h2></div>
+ <p class="intro">Un processus simple pour démarrer votre projet avec notre équipe.</p>
+
+ <div class="process">
+  <div class="process-card">
+   <div class="process-icon"><svg><use href="#i-grid"/></svg></div>
+   <h3>01. Choisissez</h3>
+   <p>Sélectionnez le service qui correspond à votre besoin.</p>
+  </div>
+  <div class="process-card">
+   <div class="process-icon"><svg><use href="#i-message"/></svg></div>
+   <h3>02. Décrivez</h3>
+   <p>Expliquez votre projet, votre budget et vos attentes.</p>
+  </div>
+  <div class="process-card">
+   <div class="process-icon"><svg><use href="#i-shield"/></svg></div>
+   <h3>03. Étude</h3>
+   <p>Notre équipe examine votre demande et vous contacte.</p>
+  </div>
+  <div class="process-card">
+   <div class="process-icon"><svg><use href="#i-check"/></svg></div>
+   <h3>04. Réalisation</h3>
+   <p>Le travail commence après accord sur les conditions du projet.</p>
   </div>
  </div>
-</section>
 
-<!-- ACTIVITÉ ET COMPTE -->
-<section class="bottom-grid">
- <div class="panel">
-  <h3>Dernières transactions</h3>
-  <div id="transactionList">
-   <div class="empty"><div class="empty-icon">💳</div>Aucune transaction pour le moment.</div>
-  </div>
- </div>
-
- <div class="panel">
-  <h3>Informations du compte</h3>
-  <div class="account-row"><span>Nom complet</span><strong id="accountName">Chargement...</strong></div>
-  <div class="account-row"><span>E-mail</span><strong id="accountEmail">Non renseigné</strong></div>
-  <div class="account-row"><span>Pays</span><strong id="accountCountry">Non renseigné</strong></div>
-  <div class="account-row"><span>Statut</span><strong class="status-active">● Actif</strong></div>
+ <div class="notice">
+  <svg><use href="#i-shield"/></svg>
+  <p>
+   <strong>Information importante :</strong>
+   envoyer une demande ne signifie pas que le service est déjà commandé
+   ou payé. DIGITAL INOV étudie votre besoin, puis vous communique
+   les conditions, le prix et les prochaines étapes.
+  </p>
  </div>
 </section>
 
-<!-- ASSISTANCE -->
 <section class="support">
  <div>
-  <h3>Besoin d'aide pour votre projet ?</h3>
-  <p>Notre équipe peut vous accompagner dans vos demandes et vos réalisations numériques.</p>
+  <h3>Vous avez un projet particulier ?</h3>
+  <p>Notre équipe peut vous aider à trouver une solution adaptée à vos besoins.</p>
  </div>
- <a href="https://wa.me/243847500590" target="_blank" rel="noopener">Contacter l'équipe ↗</a>
+ <a href="https://wa.me/243847500590" target="_blank" rel="noopener">
+  Parler à l'équipe ↗
+ </a>
 </section>
 
 <footer class="footer">
@@ -404,480 +855,256 @@ a{text-decoration:none;color:inherit}
 </footer>
 
 </main>
-</div>
 
-<!-- NAVIGATION MOBILE : CINQ ICÔNES CONSERVÉES -->
-<nav class="mobile-nav">
- <button type="button" class="active" data-mobile="home">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Accueil
- </button>
- <button type="button" data-mobile="services">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Services
- </button>
- <button type="button" data-mobile="projects">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Projets
- </button>
- <button type="button" data-mobile="orders">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 14H5z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>Commandes
- </button>
- <button type="button" data-mobile="profile">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Profil
- </button>
+<nav class="mobile-bottom">
+ <a href="dashboard.html">
+  <svg><use href="#i-home"/></svg>
+  Accueil
+ </a>
+ <a href="service.html" class="active">
+  <svg><use href="#i-grid"/></svg>
+  Services
+ </a>
+ <a href="projects.html">
+  <svg><use href="#i-folder"/></svg>
+  Projets
+ </a>
+ <a href="commandes.html">
+  <svg><use href="#i-bag"/></svg>
+  Commandes
+ </a>
+ <a href="profile.html">
+  <svg><use href="#i-user"/></svg>
+  Profil
+ </a>
 </nav>
 
-<div class="toast" id="toast"></div>
+<!-- Fenêtre de demande -->
+<div class="modal" id="requestModal">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h2>Demande de service</h2>
+   <button class="close" type="button" id="closeModal" aria-label="Fermer">×</button>
+  </div>
+
+  <form id="serviceForm">
+   <div class="form-group">
+    <label for="serviceName">Service sélectionné</label>
+    <input id="serviceName" name="serviceName" readonly required>
+   </div>
+
+   <div class="form-group">
+    <label for="projectTitle">Nom de votre projet *</label>
+    <input id="projectTitle" name="projectTitle" maxlength="100"
+     placeholder="Exemple : Site web pour mon entreprise" required>
+   </div>
+
+   <div class="form-group">
+    <label for="description">Décrivez votre besoin *</label>
+    <textarea id="description" name="description" maxlength="3000"
+     placeholder="Expliquez ce que vous souhaitez réaliser..." required></textarea>
+   </div>
+
+   <div class="form-row">
+    <div class="form-group">
+     <label for="budget">Budget estimé</label>
+     <input id="budget" name="budget" type="number" min="0"
+      max="1000000000" placeholder="Ex : 50000">
+    </div>
+    <div class="form-group">
+     <label for="currency">Devise</label>
+     <select id="currency" name="currency">
+      <option value="FC">Franc congolais (FC)</option>
+      <option value="USD">Dollar américain (USD)</option>
+      <option value="A discuter">À discuter</option>
+     </select>
+    </div>
+   </div>
+
+   <div class="form-row">
+    <div class="form-group">
+     <label for="deadline">Délai souhaité</label>
+     <select id="deadline" name="deadline">
+      <option value="Flexible">Flexible</option>
+      <option value="Urgent">Urgent</option>
+      <option value="1 semaine">1 semaine</option>
+      <option value="2 semaines">2 semaines</option>
+      <option value="1 mois">1 mois</option>
+      <option value="À discuter">À discuter</option>
+     </select>
+    </div>
+    <div class="form-group">
+     <label for="phone">Téléphone de contact</label>
+     <input id="phone" name="phone" type="tel" maxlength="25"
+      placeholder="+243...">
+    </div>
+   </div>
+
+   <p class="form-note">
+    Votre demande sera envoyée à DIGITAL INOV pour étude.
+    Aucun paiement ne sera effectué lors de cet envoi.
+   </p>
+
+   <button class="submit-btn" id="submitBtn" type="submit">
+    Envoyer ma demande
+   </button>
+  </form>
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
 import {firebaseConfig} from "./js/firebase-config.js";
-
-import {initializeApp,getApps}
-from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
-import {
- getAuth,onAuthStateChanged,signOut
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-import {
- getFirestore,doc,getDoc,collection,query,
- where,getDocs,limit
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {initializeApp,getApps} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,collection,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-const $=id=>document.getElementById(id);
 
+const $=id=>document.getElementById(id);
 let currentUser=null;
-let portfolioItems=[];
-let selectedCategory="all";
-let toastTimer;
+let selectedFilter="all";
+let toastTimer=null;
 
 function toast(message){
  const el=$("toast");
  el.textContent=message;
  el.style.display="block";
  clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>el.style.display="none",3000);
+ toastTimer=setTimeout(()=>el.style.display="none",3500);
 }
 
-function hideLoading(){$("loading").style.display="none"}
-
-function money(value){
- const amount=Number(value||0);
- return Number.isFinite(amount)
-  ?new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(amount)
-  :"0";
-}
-
-function initials(first,last){
- return ((first||"D").charAt(0)+(last||"").charAt(0)).toUpperCase();
-}
-
-function setAvatar(el,user,profile){
- const photo=profile.photoURL||user.photoURL;
- if(photo){
-  const img=document.createElement("img");
-  img.src=photo;
-  img.alt="Photo de profil";
-  el.replaceChildren(img);
- }else{
-  el.textContent=initials(profile.prenom,profile.nom);
- }
-}
-
-const countries={
- CD:"République démocratique du Congo",
- CG:"Congo-Brazzaville",FR:"France",BE:"Belgique",
- CA:"Canada",US:"États-Unis",CI:"Côte d'Ivoire",
- SN:"Sénégal",CM:"Cameroun",GA:"Gabon",
- MA:"Maroc",OTHER:"Autre pays"
-};
-
-async function loadProfile(user){
- const snap=await getDoc(doc(db,"inov_users",user.uid));
- const profile=snap.exists()?snap.data():{};
-
- const first=profile.prenom||"Utilisateur";
- const full=profile.displayName||
-  [profile.prenom,profile.nom].filter(Boolean).join(" ")||
-  user.displayName||"Utilisateur";
-
- $("welcomeName").textContent=first;
- $("sideName").textContent=full;
- $("accountName").textContent=full;
- $("accountEmail").textContent=user.email||"Non renseigné";
- $("accountCountry").textContent=countries[profile.pays]||"Non renseigné";
-
- setAvatar($("sideAvatar"),user,profile);
- setAvatar($("topAvatar"),user,profile);
-}
-
-async function loadWallet(user){
- try{
-  const snap=await getDoc(doc(db,"inov_wallets",user.uid));
-  const wallet=snap.exists()?snap.data():{};
-
-  $("balance").textContent=money(wallet.balance||0);
-  $("pendingDeposits").textContent=money(wallet.pendingDeposits||0)+" FC";
-  $("pendingWithdrawals").textContent=money(wallet.pendingWithdrawals||0)+" FC";
- }catch(error){
-  console.error("Portefeuille:",error);
-  $("balance").textContent="0";
-  $("pendingDeposits").textContent="Indisponible";
-  $("pendingWithdrawals").textContent="Indisponible";
- }
-}
-
-async function loadProjects(user){
- try{
-  const q=query(collection(db,"inov_projects"),where("userId","==",user.uid));
-  const snap=await getDocs(q);
-  const projects=snap.docs.map(d=>({id:d.id,...d.data()}));
-
-  $("projectCount").textContent=projects.length;
-
-  const active=projects.filter(p=>
-   ["accepted","in_progress","review","en_cours"].includes(String(p.status||"").toLowerCase())
-  ).length;
-
-  const completed=projects.filter(p=>
-   ["completed","termine","terminé"].includes(String(p.status||"").toLowerCase())
-  ).length;
-
-  $("activeProjects").textContent=active;
-  $("completedProjects").textContent=completed;
-
-  const list=$("projectList");
-  list.replaceChildren();
-
-  if(!projects.length){
-   list.innerHTML=`
-   <div class="project-empty">
-    <div class="empty-icon">📂</div>
-    <h3>Aucun projet pour le moment</h3>
-    <p>Vos projets apparaîtront ici lorsqu'ils seront créés par DIGITAL INOV.</p>
-    <a href="service.html" class="primary-link">Découvrir nos services →</a>
-   </div>`;
-   return;
-  }
-
-  const labels={
-   pending:"En attente",accepted:"Accepté",
-   in_progress:"En cours",en_cours:"En cours",
-   review:"En révision",completed:"Terminé",
-   termine:"Terminé"
-  };
-
-  projects.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-
-  projects.forEach(project=>{
-   const status=String(project.status||"pending").toLowerCase();
-   const progress=Math.max(0,Math.min(100,Number(project.progress)||0));
-
-   const card=document.createElement("article");
-   card.className="project-card";
-
-   const top=document.createElement("div");
-   top.className="project-top";
-
-   const details=document.createElement("div");
-   const name=document.createElement("div");
-   name.className="project-name";
-   name.textContent=project.title||project.projectTitle||"Projet sans titre";
-
-   const type=document.createElement("div");
-   type.className="project-type";
-   type.textContent=project.serviceName||project.category||"Projet DIGITAL INOV";
-   details.append(name,type);
-
-   const badge=document.createElement("span");
-   badge.className="project-status";
-   badge.textContent=labels[status]||"En attente";
-   top.append(details,badge);
-
-   const line=document.createElement("div");
-   line.className="progress-line";
-   const fill=document.createElement("span");
-   fill.style.width=progress+"%";
-   line.append(fill);
-
-   const text=document.createElement("div");
-   text.className="progress-text";
-   text.innerHTML="<span>Progression</span><strong>"+progress+"%</strong>";
-
-   card.append(top,line,text);
-   list.append(card);
-  });
- }catch(error){
-  console.error("Projets:",error);
-  $("projectList").innerHTML='<div class="project-empty">Impossible de charger vos projets actuellement.</div>';
- }
-}
-
-/* PORTFOLIO PUBLICATION ADMINISTRÉE */
-function safeImage(url){
- if(typeof url!=="string")return "";
- try{
-  const parsed=new URL(url,window.location.origin);
-  if(!["https:","http:"].includes(parsed.protocol))return "";
-  return parsed.href;
- }catch{return ""}
-}
-
-function renderPortfolio(){
- const grid=$("portfolioGrid");
- const term=$("projectSearch").value.trim().toLowerCase();
-
- const filtered=portfolioItems.filter(item=>{
-  const category=String(item.category||"autre").toLowerCase();
-  const searchable=[
-   item.title,item.description,item.category,item.type
-  ].join(" ").toLowerCase();
-
-  return (selectedCategory==="all"||category===selectedCategory)
-   &&searchable.includes(term);
- });
-
- grid.replaceChildren();
-
- if(!filtered.length){
-  const empty=document.createElement("div");
-  empty.className="no-results";
-  empty.textContent="Aucune réalisation publiée dans cette catégorie pour le moment.";
-  grid.append(empty);
-  return;
- }
-
- filtered.forEach(item=>{
-  const card=document.createElement("article");
-  card.className="work-card";
-
-  const imageWrap=document.createElement("div");
-  imageWrap.className="work-image";
-
-  const img=document.createElement("img");
-  img.loading="lazy";
-  img.alt=item.title||"Réalisation DIGITAL INOV";
-  img.src=safeImage(item.imageURL||item.imageUrl||item.image)||"assets/images/project-placeholder.png";
-  img.onerror=()=>{img.style.display="none"};
-
-  const category=document.createElement("span");
-  category.className="work-category";
-  category.textContent=item.categoryLabel||item.category||"Projet";
-
-  imageWrap.append(img,category);
-
-  const body=document.createElement("div");
-  body.className="work-body";
-
-  const title=document.createElement("h3");
-  title.textContent=item.title||"Réalisation DIGITAL INOV";
-
-  const description=document.createElement("p");
-  description.textContent=item.description||"Découvrez cette réalisation de DIGITAL INOV.";
-
-  const footer=document.createElement("div");
-  footer.className="work-footer";
-
-  const link=document.createElement("a");
-  link.textContent="Voir le projet →";
-
-  const projectUrl=safeImage(item.projectURL||item.projectUrl||"");
-  if(projectUrl){
-   link.href=projectUrl;
-   link.target="_blank";
-   link.rel="noopener noreferrer";
-  }else{
-   link.href="#";
-   link.addEventListener("click",e=>{
-    e.preventDefault();
-    toast("Les détails de ce projet seront disponibles prochainement.");
-   });
-  }
-
-  const date=document.createElement("small");
-  date.textContent=item.year||"DIGITAL INOV";
-
-  footer.append(link,date);
-  body.append(title,description,footer);
-  card.append(imageWrap,body);
-  grid.append(card);
- });
-}
-
-async function loadPortfolio(){
- const grid=$("portfolioGrid");
-
- try{
-  const q=query(
-   collection(db,"inov_portfolio"),
-   where("published","==",true),
-   limit(60)
-  );
-
-  const snap=await getDocs(q);
-  portfolioItems=snap.docs.map(d=>({id:d.id,...d.data()}));
-  renderPortfolio();
- }catch(error){
-  console.error("Portfolio:",error);
-  grid.innerHTML='<div class="no-results">Les réalisations ne sont pas disponibles actuellement.</div>';
- }
-}
-
-document.querySelectorAll("[data-category]").forEach(button=>{
- button.addEventListener("click",()=>{
-  selectedCategory=button.dataset.category;
-
-  document.querySelectorAll("[data-category]").forEach(item=>
-   item.classList.remove("active")
-  );
-
-  button.classList.add("active");
-  renderPortfolio();
- });
-});
-
-$("projectSearch").addEventListener("input",renderPortfolio);
-
-/* TRANSACTIONS */
-async function loadTransactions(user){
- try{
-  const q=query(
-   collection(db,"inov_transactions"),
-   where("userId","==",user.uid),
-   limit(20)
-  );
-
-  const snap=await getDocs(q);
-  const items=snap.docs.map(d=>({id:d.id,...d.data()}));
-
-  items.sort((a,b)=>
-   (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)
-  );
-
-  const list=$("transactionList");
-  list.replaceChildren();
-
-  if(!items.length){
-   list.innerHTML='<div class="empty"><div class="empty-icon">💳</div>Aucune transaction pour le moment.</div>';
-   return;
-  }
-
-  items.slice(0,5).forEach(item=>{
-   const row=document.createElement("div");
-   row.className="transaction";
-
-   const icon=document.createElement("div");
-   icon.className="transaction-icon";
-   icon.textContent=item.type==="deposit"?"↓":"↑";
-
-   const info=document.createElement("div");
-   info.className="transaction-info";
-
-   const title=document.createElement("strong");
-   title.textContent=item.type==="deposit"?"Dépôt":"Retrait";
-
-   const method=document.createElement("small");
-   method.textContent=item.method||"Transaction";
-   info.append(title,method);
-
-   const amount=document.createElement("div");
-   amount.className="transaction-amount";
-   amount.textContent=money(item.amount)+" FC";
-
-   const status=document.createElement("small");
-   status.textContent={
-    pending:"En attente",
-    approved:"Confirmé",
-    rejected:"Refusé"
-   }[item.status]||"En traitement";
-
-   amount.append(status);
-   row.append(icon,info,amount);
-   list.append(row);
-  });
- }catch(error){
-  console.error("Transactions:",error);
-  $("transactionList").innerHTML='<div class="empty">Historique momentanément indisponible.</div>';
- }
-}
-
-/* AUTHENTIFICATION */
-onAuthStateChanged(auth,async user=>{
- if(!user){
-  window.location.replace("login.html");
-  return;
- }
-
+onAuthStateChanged(auth,user=>{
  currentUser=user;
-
- try{
-  await Promise.all([
-   loadProfile(user),
-   loadWallet(user),
-   loadProjects(user),
-   loadTransactions(user),
-   loadPortfolio()
-  ]);
- }catch(error){
-  console.error(error);
-  toast("Certaines informations ne sont pas disponibles.");
- }finally{
-  hideLoading();
- }
 });
 
-async function logout(){
- if(!confirm("Voulez-vous vraiment vous déconnecter ?"))return;
- try{
-  await signOut(auth);
-  window.location.replace("login.html");
- }catch(error){
-  toast("La déconnexion a échoué.");
- }
-}
+const cards=[...document.querySelectorAll(".service-card")];
 
-$("logoutBtn").addEventListener("click",logout);
+function filterServices(){
+ const term=$("serviceSearch").value.trim().toLowerCase();
+ let count=0;
 
-/* NAVIGATION */
-function handleAction(action){
- switch(action){
-  case "home":
-   window.scrollTo({top:0,behavior:"smooth"});
-   break;
-  case "services":
-   window.location.href="service.html";
-   break;
-  case "projects":
-   $("projectsSection").scrollIntoView({behavior:"smooth"});
-   break;
-  case "orders":
-   toast("Le module des commandes sera connecté prochainement.");
-   break;
-  case "profile":
-   window.location.href="profile.html";
-   break;
-  case "notifications":
-   toast("Aucune nouvelle notification.");
-   break;
-  case "settings":
-   toast("Les paramètres seront disponibles prochainement.");
-   break;
- }
-}
+ cards.forEach(card=>{
+  const category=card.dataset.category;
+  const searchable=(card.dataset.search+" "+card.textContent).toLowerCase();
+  const categoryMatch=selectedFilter==="all"||category===selectedFilter;
+  const textMatch=searchable.includes(term);
+  const visible=categoryMatch&&textMatch;
 
-document.querySelectorAll("[data-action]").forEach(button=>{
- button.addEventListener("click",()=>handleAction(button.dataset.action));
-});
-
-document.querySelectorAll("[data-mobile]").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll("[data-mobile]").forEach(item=>
-   item.classList.remove("active")
-  );
-  button.classList.add("active");
-  handleAction(button.dataset.mobile);
+  card.style.display=visible?"":"none";
+  if(visible)count++;
  });
+
+ let empty=document.getElementById("noServices");
+ if(count===0){
+  if(!empty){
+   empty=document.createElement("div");
+   empty.id="noServices";
+   empty.className="empty";
+   empty.textContent="Aucun service ne correspond à votre recherche.";
+   $("serviceGrid").append(empty);
+  }
+ }else if(empty){
+  empty.remove();
+ }
+}
+
+$("serviceSearch").addEventListener("input",filterServices);
+
+document.querySelectorAll("[data-filter]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  selectedFilter=button.dataset.filter;
+  document.querySelectorAll("[data-filter]").forEach(item=>item.classList.remove("active"));
+  button.classList.add("active");
+  filterServices();
+ });
+});
+
+function openModal(service){
+ $("serviceName").value=service;
+ $("requestModal").classList.add("show");
+ document.body.style.overflow="hidden";
+}
+
+function closeModal(){
+ $("requestModal").classList.remove("show");
+ document.body.style.overflow="";
+}
+
+document.querySelectorAll("[data-service]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  openModal(button.dataset.service);
+ });
+});
+
+$("closeModal").addEventListener("click",closeModal);
+
+$("requestModal").addEventListener("click",event=>{
+ if(event.target===$("requestModal"))closeModal();
+});
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape")closeModal();
+});
+
+$("serviceForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+
+ if(!currentUser){
+  toast("Connectez-vous pour envoyer une demande.");
+  setTimeout(()=>window.location.href="login.html",1000);
+  return;
+ }
+
+ const form=event.currentTarget;
+ if(!form.reportValidity())return;
+
+ const submit=$("submitBtn");
+ const amount=$("budget").value.trim();
+
+ if(amount && (!Number.isFinite(Number(amount))||Number(amount)<0)){
+  toast("Veuillez vérifier votre budget.");
+  return;
+ }
+
+ const data={
+  userId:currentUser.uid,
+  email:currentUser.email||"",
+  serviceName:$("serviceName").value,
+  title:$("projectTitle").value.trim(),
+  projectTitle:$("projectTitle").value.trim(),
+  description:$("description").value.trim(),
+  budget:amount?Number(amount):null,
+  currency:$("currency").value,
+  deadline:$("deadline").value,
+  phone:$("phone").value.trim(),
+  status:"pending",
+  createdAt:serverTimestamp()
+ };
+
+ if(!data.title||!data.description){
+  toast("Veuillez compléter les champs obligatoires.");
+  return;
+ }
+
+ submit.disabled=true;
+ submit.textContent="Envoi en cours...";
+
+ try{
+  await addDoc(collection(db,"serviceRequests"),data);
+  toast("Votre demande a été envoyée avec succès !");
+  form.reset();
+  closeModal();
+ }catch(error){
+  console.error("Erreur demande:",error);
+  toast("Impossible d'envoyer la demande. Réessayez plus tard.");
+ }finally{
+  submit.disabled=false;
+  submit.textContent="Envoyer ma demande";
+ }
 });
 </script>
 
