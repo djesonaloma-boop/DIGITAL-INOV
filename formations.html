@@ -1,6 +1,328 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Formations — DIGITAL INOV</title>
-<style>body{margin:0;background:#050914;color:#f4f8ff;font-family:Arial,sans-serif;padding:24px}main{max-width:600px;margin:auto}svg{color:#00d4ff}a.b{display:inline-block;padding:13px 18px;border-radius:11px;background:#087bff;color:#fff;text-decoration:none}</style></head>
-<body><main><h1>Formations</h1><p>Cette page est en préparation.</p><a class="b" href="service.html">Voir les services</a></main><script src="js/icones.js" defer></script>
-</body></html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<meta name="description" content="Télécharge les cours PDF de DIGITAL INOV ACADEMY.">
+<title>Formations PDF - DIGITAL INOV ACADEMY</title>
+
+<style>
+:root{
+ --bg:#050914;--panel:#0c1729;--panel2:#101e33;
+ --cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;
+ --white:#f4f8ff;--muted:#91a0b6;--border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:var(--bg);color:var(--white);
+ font-family:Arial,Helvetica,sans-serif;
+ min-height:100vh;touch-action:manipulation;
+}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+.header{
+ position:fixed;top:0;left:0;right:0;z-index:100;
+ display:flex;align-items:center;justify-content:flex-start;
+ padding:13px 5%;background:#050914;
+ border-bottom:1px solid var(--border);
+}
+.logo{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:900}
+.logo-icon{
+ width:36px;height:36px;border-radius:11px;
+ display:grid;place-items:center;
+ color:#00101d;background:linear-gradient(135deg,var(--cyan),var(--blue));
+}
+.logo b{color:var(--cyan)}
+.hero{
+ padding:115px 5% 38px;text-align:center;
+ background:radial-gradient(ellipse at top,#123b6570,transparent 70%);
+}
+.tag{
+ display:inline-block;padding:8px 13px;
+ border:1px solid #00d4ff35;
+ background:#00d4ff10;color:var(--cyan);
+ border-radius:30px;font-size:10px;
+ font-weight:900;letter-spacing:1.7px;
+}
+.hero h1{font-size:clamp(29px,6vw,45px);margin:17px 0 12px}
+.hero h1 span{color:var(--cyan)}
+.hero p{
+ max-width:600px;margin:auto;color:var(--muted);
+ font-size:13px;line-height:1.8;
+}
+.container{width:92%;max-width:1050px;margin:auto}
+.section{padding:28px 0}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:11px;margin-top:25px;
+}
+.stat{
+ padding:16px 8px;background:var(--panel);
+ border:1px solid var(--border);border-radius:14px;text-align:center;
+}
+.stat strong{display:block;font-size:22px;color:var(--cyan)}
+.stat span{display:block;font-size:10px;color:var(--muted);margin-top:6px}
+.heading{margin-bottom:19px}
+.heading small{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:1.6px}
+.heading h2{font-size:22px;margin-top:8px}
+.heading p{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.7}
+.notice{
+ padding:16px;border-radius:14px;
+ background:#0b2340;border:1px solid #00d4ff30;
+ margin-bottom:20px;
+}
+.notice strong{font-size:13px;color:var(--cyan)}
+.notice p{font-size:11px;color:var(--muted);line-height:1.7;margin-top:7px}
+.search-box{margin-bottom:17px}
+.search-box input{
+ width:100%;padding:14px 15px;border-radius:11px;
+ border:1px solid var(--border);
+ background:var(--panel);color:white;outline:none;
+}
+.search-box input:focus{border-color:var(--cyan)}
+.filters{
+ display:flex;gap:8px;overflow-x:auto;
+ padding-bottom:12px;margin-bottom:10px;
+}
+.filters button{
+ flex-shrink:0;padding:9px 13px;
+ border:1px solid var(--border);
+ border-radius:30px;background:var(--panel);
+ color:var(--muted);font-size:11px;cursor:pointer;
+}
+.filters button.active{
+ color:var(--cyan);border-color:var(--cyan);
+ background:#00d4ff12;
+}
+.course-list{display:grid;gap:12px}
+.course{
+ display:flex;align-items:center;gap:14px;
+ padding:16px;background:linear-gradient(140deg,var(--panel2),var(--panel));
+ border:1px solid var(--border);border-radius:15px;
+}
+.pdf-icon{
+ width:51px;height:55px;flex-shrink:0;
+ border-radius:12px;background:#ff555516;
+ border:1px solid #ff555530;
+ display:grid;place-items:center;font-size:25px;
+}
+.course-content{flex:1;min-width:0}
+.course-content h3{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.course-content p{
+ font-size:11px;color:var(--muted);
+ line-height:1.6;margin-top:5px;
+}
+.course-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.course-meta span{
+ font-size:9px;color:var(--cyan);
+ background:#00d4ff10;padding:5px 8px;border-radius:20px;
+}
+.download{
+ display:inline-flex;align-items:center;justify-content:center;
+ flex-shrink:0;gap:6px;padding:11px 13px;
+ border-radius:10px;background:linear-gradient(100deg,var(--cyan),var(--blue));
+ color:#00101d;font-size:11px;font-weight:900;
+}
+.empty{
+ padding:35px 15px;text-align:center;
+ border:1px dashed #ffffff20;border-radius:15px;
+ background:var(--panel);
+}
+.empty .icon{font-size:38px;margin-bottom:12px}
+.empty h3{font-size:15px;margin-bottom:8px}
+.empty p{font-size:12px;color:var(--muted);line-height:1.7}
+.loading{text-align:center;padding:30px;color:var(--muted);font-size:12px}
+.error{color:#ff8585}
+.footer{
+ text-align:center;padding:25px 15px 30px;
+ border-top:1px solid var(--border);
+ color:var(--muted);font-size:11px;line-height:1.9;margin-top:35px;
+}
+.footer strong{color:var(--cyan)}
+@media(max-width:600px){
+ .course{align-items:flex-start;flex-wrap:wrap}
+ .course-content{width:calc(100% - 70px)}
+ .download{width:100%;margin-top:2px}
+ .hero{padding-top:105px}
+ .stats{gap:7px}
+ .stat strong{font-size:19px}
+ .stat span{font-size:9px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+ <a href="dashboard.html" class="logo">
+  <span class="logo-icon">D</span>
+  <span>DIGITAL <b>INOV</b></span>
+ </a>
+</header>
+
+<section class="hero">
+ <div class="tag">🎓 DIGITAL INOV ACADEMY</div>
+ <h1>Bibliothèque <span>PDF</span></h1>
+ <p>Apprends chaque jour avec nos cours numériques. Consulte les nouvelles leçons publiées par ton formateur et télécharge les documents directement sur ton téléphone.</p>
+
+ <div class="stats container">
+  <div class="stat"><strong id="totalCourses">0</strong><span>Cours disponibles</span></div>
+  <div class="stat"><strong id="totalCategories">0</strong><span>Domaines</span></div>
+  <div class="stat"><strong>PDF</strong><span>Format des cours</span></div>
+ </div>
+</section>
+
+<main class="container">
+
+<section class="section">
+ <div class="notice">
+  <strong>📚 Apprentissage quotidien</strong>
+  <p>De nouveaux cours peuvent être publiés chaque jour depuis l'espace administrateur. Reviens régulièrement pour découvrir les nouvelles leçons.</p>
+ </div>
+
+ <div class="heading">
+  <small>MES APPRENTISSAGES</small>
+  <h2>Les cours disponibles</h2>
+  <p>Sélectionne une leçon et télécharge son document PDF.</p>
+ </div>
+
+ <div class="search-box">
+  <input id="searchInput" type="search" placeholder="🔎 Rechercher un cours...">
+ </div>
+
+ <div class="filters" id="filters">
+  <button class="active" data-category="all">Tous les cours</button>
+  <button data-category="Développement web">Développement web</button>
+  <button data-category="Android">Android</button>
+  <button data-category="Intelligence artificielle">Intelligence artificielle</button>
+  <button data-category="Design graphique">Design graphique</button>
+  <button data-category="Marketing digital">Marketing digital</button>
+  <button data-category="Cybersécurité">Cybersécurité</button>
+  <button data-category="Informatique générale">Informatique générale</button>
+  <button data-category="Autres">Autres</button>
+ </div>
+
+ <div id="courseList" class="course-list">
+  <div class="loading">Chargement des cours...</div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="heading">
+  <small>INFORMATIONS</small>
+  <h2>Comment télécharger ?</h2>
+ </div>
+ <div class="notice">
+  <strong>1. Choisis ton cours</strong>
+  <p>Parcours la liste des documents publiés dans la bibliothèque.</p>
+  <br>
+  <strong>2. Clique sur Télécharger</strong>
+  <p>Le fichier PDF s'ouvrira ou sera téléchargé sur ton téléphone.</p>
+  <br>
+  <strong>3. Apprends à ton rythme</strong>
+  <p>Tu peux consulter tes documents PDF même hors connexion après les avoir téléchargés.</p>
+ </div>
+</section>
+
+</main>
+
+<footer class="footer">
+ <strong>DIGITAL INOV ACADEMY</strong><br>
+ La connaissance est une force.<br>
+ Kinshasa · RDC<br>
+ © 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩
+</footer>
+
+<script type="module">
+import { firebaseConfig } from "./js/firebase-config.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const courseList=document.getElementById("courseList");
+const searchInput=document.getElementById("searchInput");
+
+let allCourses=[];
+let activeCategory="all";
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ })[c]);
+}
+function getDate(timestamp){
+ if(!timestamp)return "Date non disponible";
+ const date=timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+ if(Number.isNaN(date.getTime()))return "Date non disponible";
+ return date.toLocaleDateString("fr-FR",{ day:"2-digit",month:"long",year:"numeric" });
+}
+function isValidPdfUrl(url){
+ try{ const parsed=new URL(url); return parsed.protocol==="https:"; }catch{ return false; }
+}
+function renderCourses(){
+ const search=searchInput.value.trim().toLowerCase();
+ const filtered=allCourses.filter(course=>{
+  const category=course.category||"Autres";
+  const searchable=[ course.title, course.description, category, course.lesson ].join(" ").toLowerCase();
+  const matchesSearch=searchable.includes(search);
+  const matchesCategory=activeCategory==="all" || category===activeCategory || (activeCategory==="Autres"&&![ "Développement web","Android","Intelligence artificielle","Design graphique","Marketing digital","Cybersécurité","Informatique générale" ].includes(category));
+  return matchesSearch&&matchesCategory;
+ });
+ if(!filtered.length){
+  courseList.innerHTML=`<div class="empty"><div class="icon">📚</div><h3>Aucun cours trouvé</h3><p>Il n'y a pas encore de cours correspondant à ta recherche.<br>Consulte la bibliothèque un peu plus tard.</p></div>`;
+  return;
+ }
+ courseList.innerHTML=filtered.map(course=>{
+  const title=escapeHTML(course.title||"Cours sans titre");
+  const description=escapeHTML(course.description||"Document de formation DIGITAL INOV ACADEMY.");
+  const category=escapeHTML(course.category||"Autres");
+  const lesson=course.lesson?escapeHTML(course.lesson):"Leçon PDF";
+  const date=getDate(course.createdAt);
+  const fileUrl=course.fileUrl||course.downloadURL||course.downloadUrl||"";
+  const downloadButton=isValidPdfUrl(fileUrl)
+   ?`<a class="download" href="${escapeHTML(fileUrl)}" target="_blank" rel="noopener noreferrer">↓ Télécharger PDF</a>`
+   :`<span class="download" style="opacity:.5">Fichier indisponible</span>`;
+  return `<article class="course"><div class="pdf-icon">📕</div><div class="course-content"><h3>${title}</h3><p>${description}</p><div class="course-meta"><span>${category}</span><span>${lesson}</span><span>${escapeHTML(date)}</span></div></div>${downloadButton}</article>`;
+ }).join("");
+}
+
+document.querySelectorAll("#filters button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll("#filters button").forEach(item=> item.classList.remove("active"));
+  button.classList.add("active");
+  activeCategory=button.dataset.category;
+  renderCourses();
+ });
+});
+searchInput.addEventListener("input",renderCourses);
+
+async function loadCourses(){
+ courseList.innerHTML='<div class="loading">Chargement des cours...</div>';
+ try{
+  const coursesQuery=query(collection(db,"inov_training_pdfs"), where("published","==",true));
+  const snapshot=await getDocs(coursesQuery);
+  allCourses=snapshot.docs.map(document=>({ id:document.id, ...document.data() }));
+  allCourses.sort((a,b)=>{ const dateA=a.createdAt?.seconds||0; const dateB=b.createdAt?.seconds||0; return dateB-dateA; });
+  document.getElementById("totalCourses").textContent=allCourses.length;
+  const categories=new Set(allCourses.map(course=>course.category||"Autres"));
+  document.getElementById("totalCategories").textContent=categories.size;
+  renderCourses();
+ }catch(error){
+  console.error("Erreur chargement des cours :",error);
+  courseList.innerHTML=`<div class="empty error"><div class="icon">⚠️</div><h3>Chargement impossible</h3><p>Vérifie ta connexion Internet ou réessaie plus tard.</p></div>`;
+ }
+}
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){ location.replace("login.html"); return; }
+ await loadCourses();
+});
+</script>
+
+</body>
+</html>
