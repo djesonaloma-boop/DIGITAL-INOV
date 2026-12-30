@@ -1,0 +1,559 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>Panel SMM | DIGITAL INOV</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --bg:#050914;
+ --panel:#0c1729;
+ --panel2:#101e33;
+ --border:rgba(255,255,255,.09);
+ --text:#f4f8ff;
+ --muted:#91a3bb;
+ --cyan:#00d4ff;
+ --blue:#087bff;
+ --gold:#d8ad4c;
+ --green:#40dda0;
+}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ min-height:100vh;
+}
+button,input,select{font:inherit}
+.topbar{
+ height:68px;padding:0 17px;
+ display:flex;align-items:center;justify-content:space-between;
+ background:#080f1d;border-bottom:1px solid var(--border);
+ position:sticky;top:0;z-index:10;
+}
+.brand{font-size:17px;font-weight:900}
+.brand span{color:var(--cyan)}
+.back{
+ color:white;text-decoration:none;
+ background:var(--panel2);border:1px solid var(--border);
+ padding:10px 13px;border-radius:10px;font-size:12px;
+}
+.container{width:min(760px,100%);margin:auto;padding:23px 15px 40px}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:800;margin-bottom:10px}
+h1{font-size:26px;margin-bottom:9px}
+.subtitle{font-size:13px;line-height:1.7;color:var(--muted);margin-bottom:22px}
+.hero{
+ padding:22px;border-radius:19px;
+ background:linear-gradient(125deg,#10345a,#0b192d);
+ border:1px solid rgba(0,212,255,.22);
+ margin-bottom:22px;
+}
+.hero-top{display:flex;align-items:center;gap:15px}
+.hero-icon{
+ width:55px;height:55px;display:grid;place-items:center;
+ border-radius:16px;background:rgba(0,212,255,.12);
+ font-size:27px;
+}
+.hero h2{font-size:17px;margin-bottom:6px}
+.hero p{font-size:11px;color:#b5c8df;line-height:1.6}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:19px}
+.price-box{
+ padding:12px 8px;border-radius:12px;
+ background:rgba(0,0,0,.2);border:1px solid var(--border);
+ text-align:center;
+}
+.price-box small{display:block;color:var(--muted);font-size:10px}
+.price-box strong{display:block;color:var(--cyan);font-size:14px;margin-top:7px}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:18px;padding:18px;margin-bottom:17px;
+}
+.card h3{font-size:16px;margin-bottom:8px}
+.description{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:17px}
+.platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.platform{
+ min-height:100px;padding:12px 7px;
+ border-radius:13px;border:1px solid var(--border);
+ background:#091426;color:white;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:9px;
+ cursor:pointer;transition:.2s;
+}
+.platform.active{
+ border-color:var(--cyan);
+ background:rgba(0,212,255,.08);
+ box-shadow:0 0 15px rgba(0,212,255,.07);
+}
+.platform img{width:34px;height:34px;object-fit:contain}
+.platform strong{font-size:11px}
+.platform .check{display:none;color:var(--cyan);font-size:10px}
+.platform.active .check{display:block}
+.field{margin-top:17px}
+label{display:block;font-size:12px;color:#c3d0e1;margin-bottom:8px}
+input,select{
+ width:100%;height:49px;background:#071222;
+ border:1px solid var(--border);border-radius:11px;
+ color:white;padding:0 14px;outline:none;font-size:14px;
+}
+input:focus,select:focus{border-color:var(--cyan)}
+input::placeholder{color:#687b94}
+select option{background:#0c1729;color:white}
+.hint{font-size:10px;color:var(--muted);margin-top:7px;line-height:1.6}
+.service-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.service-option{
+ border:1px solid var(--border);background:#091426;
+ color:white;border-radius:12px;padding:14px 5px;
+ text-align:center;cursor:pointer;
+}
+.service-option.active{border-color:var(--cyan);background:rgba(0,212,255,.08)}
+.service-option strong{display:block;font-size:12px}
+.service-option small{display:block;font-size:10px;color:var(--muted);margin-top:6px}
+.calculation{
+ margin-top:18px;padding:17px;border-radius:15px;
+ background:linear-gradient(140deg,#14253b,#0a1729);
+ border:1px solid rgba(0,212,255,.2);
+}
+.calc-line{display:flex;justify-content:space-between;gap:10px;margin:9px 0;font-size:12px;color:#b5c8df}
+.calc-line strong{color:white}
+.calc-total{
+ border-top:1px solid var(--border);
+ margin-top:13px;padding-top:14px;
+ display:flex;justify-content:space-between;align-items:center;
+}
+.calc-total span{font-size:12px;color:#c3d0e1}
+.calc-total strong{font-size:23px;color:var(--cyan)}
+.primary{
+ width:100%;padding:16px;margin-top:18px;
+ border:0;border-radius:12px;
+ background:linear-gradient(100deg,var(--blue),var(--cyan));
+ color:#00111c;font-weight:900;font-size:13px;
+}
+.primary:disabled{opacity:.5}
+.notice{
+ padding:13px;border-radius:11px;margin-top:15px;
+ background:rgba(216,173,76,.07);
+ border:1px solid rgba(216,173,76,.2);
+ color:#e0c991;font-size:11px;line-height:1.7;
+}
+.message{font-size:12px;line-height:1.6;margin-top:12px}
+.success{color:var(--green)}.error{color:#ff8795}
+.history-item{padding:14px 0;border-bottom:1px solid var(--border)}
+.history-item:last-child{border:0}
+.history-top{display:flex;justify-content:space-between;gap:10px}
+.history-top strong{font-size:13px}
+.history-item small{display:block;color:var(--muted);font-size:10px;margin-top:7px;overflow-wrap:anywhere}
+.status{font-size:9px;padding:6px 9px;border-radius:20px;background:rgba(216,173,76,.12);color:var(--gold);height:max-content}
+.status.approved{background:rgba(64,221,160,.12);color:var(--green)}
+.status.rejected{background:rgba(255,99,119,.12);color:#ff8795}
+.empty{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:430px){
+ .container{padding:19px 12px 35px}
+ .platforms{grid-template-columns:repeat(3,1fr);gap:7px}
+ .platform{min-height:88px}
+ .price-grid{gap:6px}
+ .price-box strong{font-size:12px}
+ .card{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <div class="brand">DIGITAL <span>INOV</span></div>
+ <a href="dashboard.html" class="back">← Dashboard</a>
+</header>
+
+<main class="container">
+
+ <div class="eyebrow">MARKETING DIGITAL</div>
+ <h1>Panel SMM</h1>
+ <p class="subtitle">Développez votre présence sur les réseaux sociaux avec nos services de promotion et de visibilité.</p>
+
+ <section class="hero">
+  <div class="hero-top">
+   <div class="hero-icon">🚀</div>
+   <div>
+    <h2>Boostez votre présence</h2>
+    <p>Choisissez votre réseau, votre objectif et votre quantité. Le prix est calculé automatiquement.</p>
+   </div>
+  </div>
+
+  <div class="price-grid">
+   <div class="price-box">
+    <small>100 abonnés</small>
+    <strong>5 000 FC</strong>
+   </div>
+   <div class="price-box">
+    <small>100 likes</small>
+    <strong>3 500 FC</strong>
+   </div>
+   <div class="price-box">
+    <small>100 vues</small>
+    <strong>2 500 FC</strong>
+   </div>
+  </div>
+ </section>
+
+ <section class="card">
+  <h3>1. Choisir un réseau social</h3>
+  <p class="description">Sélectionnez la plateforme sur laquelle vous souhaitez promouvoir votre contenu.</p>
+
+  <div class="platforms" id="platforms">
+
+   <button type="button" class="platform active" data-platform="Facebook">
+    <img src="https://cdn.simpleicons.org/facebook/1877F2" alt="Facebook">
+    <strong>Facebook</strong><span class="check">✓ Choisi</span>
+   </button>
+
+   <button type="button" class="platform" data-platform="TikTok">
+    <img src="https://cdn.simpleicons.org/tiktok/FFFFFF" alt="TikTok">
+    <strong>TikTok</strong><span class="check">✓ Choisi</span>
+   </button>
+
+   <button type="button" class="platform" data-platform="WhatsApp">
+    <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp">
+    <strong>WhatsApp</strong><span class="check">✓ Choisi</span>
+   </button>
+
+   <button type="button" class="platform" data-platform="Instagram">
+    <img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram">
+    <strong>Instagram</strong><span class="check">✓ Choisi</span>
+   </button>
+
+   <button type="button" class="platform" data-platform="YouTube">
+    <img src="https://cdn.simpleicons.org/youtube/FF0033" alt="YouTube">
+    <strong>YouTube</strong><span class="check">✓ Choisi</span>
+   </button>
+
+   <button type="button" class="platform" data-platform="X (Twitter)">
+    <img src="https://cdn.simpleicons.org/x/FFFFFF" alt="X">
+    <strong>X / Twitter</strong><span class="check">✓ Choisi</span>
+   </button>
+
+   <button type="button" class="platform" data-platform="Pinterest">
+    <img src="https://cdn.simpleicons.org/pinterest/E60023" alt="Pinterest">
+    <strong>Pinterest</strong><span class="check">✓ Choisi</span>
+   </button>
+
+   <button type="button" class="platform" data-platform="Telegram">
+    <img src="https://cdn.simpleicons.org/telegram/26A5E4" alt="Telegram">
+    <strong>Telegram</strong><span class="check">✓ Choisi</span>
+   </button>
+
+   <button type="button" class="platform" data-platform="Snapchat">
+    <img src="https://cdn.simpleicons.org/snapchat/FFFC00" alt="Snapchat">
+    <strong>Snapchat</strong><span class="check">✓ Choisi</span>
+   </button>
+
+   <button type="button" class="platform" data-platform="LinkedIn">
+    <img src="https://cdn.simpleicons.org/linkedin/0A66C2" alt="LinkedIn">
+    <strong>LinkedIn</strong><span class="check">✓ Choisi</span>
+   </button>
+
+   <button type="button" class="platform" data-platform="Twitch">
+    <img src="https://cdn.simpleicons.org/twitch/9146FF" alt="Twitch">
+    <strong>Twitch</strong><span class="check">✓ Choisi</span>
+   </button>
+
+   <button type="button" class="platform" data-platform="Discord">
+    <img src="https://cdn.simpleicons.org/discord/5865F2" alt="Discord">
+    <strong>Discord</strong><span class="check">✓ Choisi</span>
+   </button>
+
+   <button type="button" class="platform" data-platform="Threads">
+    <img src="https://cdn.simpleicons.org/threads/FFFFFF" alt="Threads">
+    <strong>Threads</strong><span class="check">✓ Choisi</span>
+   </button>
+
+  </div>
+ </section>
+
+ <section class="card">
+  <h3>2. Choisir le service</h3>
+  <p class="description">Quel résultat souhaitez-vous obtenir ?</p>
+
+  <div class="service-options">
+   <button type="button" class="service-option active" data-service="abonnés">
+    <strong>👥 Abonnés</strong>
+    <small>5 000 FC / 100</small>
+   </button>
+   <button type="button" class="service-option" data-service="likes">
+    <strong>❤️ Likes</strong>
+    <small>3 500 FC / 100</small>
+   </button>
+   <button type="button" class="service-option" data-service="vues">
+    <strong>▶ Vues</strong>
+    <small>2 500 FC / 100</small>
+   </button>
+  </div>
+
+  <div class="field">
+   <label for="targetLink">3. Lien du compte ou de la vidéo</label>
+   <input id="targetLink" type="url" placeholder="https://..." required>
+   <div class="hint">Collez le lien public du compte, de la publication ou de la vidéo à promouvoir.</div>
+  </div>
+
+  <div class="field">
+   <label for="quantity">4. Quantité souhaitée</label>
+   <input id="quantity" type="number" min="100" max="1000000" step="100" value="100">
+   <div class="hint">Minimum : 100 unités. La quantité doit être un multiple de 100.</div>
+  </div>
+
+  <div class="calculation">
+   <div class="calc-line">
+    <span>Réseau social</span>
+    <strong id="calcPlatform">Facebook</strong>
+   </div>
+   <div class="calc-line">
+    <span>Service choisi</span>
+    <strong id="calcService">Abonnés</strong>
+   </div>
+   <div class="calc-line">
+    <span>Quantité</span>
+    <strong id="calcQuantity">100</strong>
+   </div>
+   <div class="calc-line">
+    <span>Prix pour 100</span>
+    <strong id="unitPrice">5 000 FC</strong>
+   </div>
+   <div class="calc-total">
+    <span>Prix total</span>
+    <strong id="totalPrice">5 000 FC</strong>
+   </div>
+  </div>
+
+  <div class="notice">
+   <strong>Information :</strong> les commandes sont soumises à vérification. Utilisez uniquement des liens que vous êtes autorisé à promouvoir. Les services doivent respecter les règles des plateformes concernées.
+  </div>
+
+  <button type="button" class="primary" id="createBtn">Créer ma commande →</button>
+  <div id="message" class="message" aria-live="polite"></div>
+ </section>
+
+ <section class="card">
+  <h3>Mes commandes SMM</h3>
+  <p class="description">Retrouvez vos demandes et leur état de traitement.</p>
+  <div id="history"><div class="empty">Chargement...</div></div>
+ </section>
+
+</main>
+
+<footer>© 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩</footer>
+
+<script type="module">
+import {auth,db} from "./js/firebase-config.js";
+
+import {
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+ collection,addDoc,query,where,orderBy,onSnapshot,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const $=id=>document.getElementById(id);
+
+const PRICES={
+ "abonnés":5000,
+ "likes":3500,
+ "vues":2500
+};
+
+let currentUser=null;
+let selectedPlatform="Facebook";
+let selectedService="abonnés";
+let unsubscribeHistory=null;
+
+function money(value){
+ return Number(value||0).toLocaleString("fr-FR")+" FC";
+}
+
+function calculate(){
+ const quantity=Number($("quantity").value);
+ const unitPrice=PRICES[selectedService];
+
+ $("calcPlatform").textContent=selectedPlatform;
+ $("calcService").textContent=selectedService.charAt(0).toUpperCase()+selectedService.slice(1);
+ $("calcQuantity").textContent=Number.isFinite(quantity)?quantity.toLocaleString("fr-FR"):"0";
+ $("unitPrice").textContent=money(unitPrice);
+
+ const valid=Number.isSafeInteger(quantity)&&quantity>=100&&quantity<=1000000&&quantity%100===0;
+ const total=valid?(quantity/100)*unitPrice:0;
+
+ $("totalPrice").textContent=money(total);
+ return {quantity,unitPrice,total,valid};
+}
+
+function showMessage(text,type){
+ $("message").textContent=text;
+ $("message").className="message "+type;
+}
+
+document.querySelectorAll(".platform").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".platform").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  selectedPlatform=button.dataset.platform;
+  calculate();
+ });
+});
+
+document.querySelectorAll(".service-option").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".service-option").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  selectedService=button.dataset.service;
+  calculate();
+ });
+});
+
+$("quantity").addEventListener("input",calculate);
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function statusInfo(status){
+ const s=String(status||"pending").toLowerCase();
+ if(["approved","accepted","confirmed","completed"].includes(s))return ["Acceptée","approved"];
+ if(["rejected","refused","cancelled"].includes(s))return ["Refusée","rejected"];
+ if(["processing","in_progress"].includes(s))return ["En traitement",""];
+ return ["En attente",""];
+}
+
+function formatDate(value){
+ if(!value)return "Date non disponible";
+ const date=value.toDate?value.toDate():new Date(value);
+ return date.toLocaleString("fr-FR");
+}
+
+function renderHistory(rows){
+ if(!rows.length){
+  $("history").innerHTML='<div class="empty">Aucune commande pour le moment.</div>';
+  return;
+ }
+
+ $("history").innerHTML=rows.map(d=>{
+  const [label,cls]=statusInfo(d.status);
+  return `
+   <div class="history-item">
+    <div class="history-top">
+     <strong>${money(d.totalPrice??d.budget)}</strong>
+     <span class="status ${cls}">${label}</span>
+    </div>
+    <small>${escapeHTML(d.platform)} · ${escapeHTML(d.serviceType)}</small>
+    <small>Quantité : ${Number(d.quantity||0).toLocaleString("fr-FR")}</small>
+    <small>Lien : ${escapeHTML(d.targetLink)}</small>
+    <small>${formatDate(d.createdAt)}</small>
+    ${d.adminMessage?`<small>Message : ${escapeHTML(d.adminMessage)}</small>`:""}
+   </div>
+  `;
+ }).join("");
+}
+
+function listenHistory(uid){
+ if(unsubscribeHistory)unsubscribeHistory();
+
+ const q=query(
+  collection(db,"serviceRequests"),
+  where("userId","==",uid),
+  where("category","==","social_media"),
+  orderBy("createdAt","desc")
+ );
+
+ unsubscribeHistory=onSnapshot(q,snapshot=>{
+  renderHistory(snapshot.docs.map(d=>({id:d.id,...d.data()})));
+ },error=>{
+  console.error(error);
+  $("history").innerHTML='<div class="empty">Impossible de charger vos commandes.</div>';
+ });
+}
+
+onAuthStateChanged(auth,user=>{
+ if(!user){
+  location.replace("login.html");
+  return;
+ }
+ currentUser=user;
+ listenHistory(user.uid);
+});
+
+$("createBtn").addEventListener("click",async()=>{
+ if(!currentUser){
+  showMessage("Connectez-vous pour créer une commande.","error");
+  return;
+ }
+
+ const link=$("targetLink").value.trim();
+ const calc=calculate();
+
+ if(!link){
+  showMessage("Veuillez coller le lien de votre compte ou de votre vidéo.","error");
+  return;
+ }
+
+ let parsed;
+ try{
+  parsed=new URL(link);
+  if(!["http:","https:"].includes(parsed.protocol))throw new Error();
+ }catch{
+  showMessage("Veuillez entrer un lien valide commençant par https:// ou http://.","error");
+  return;
+ }
+
+ if(!calc.valid){
+  showMessage("La quantité doit être un multiple de 100, entre 100 et 1 000 000.","error");
+  return;
+ }
+
+ const btn=$("createBtn");
+ btn.disabled=true;
+ btn.textContent="Création en cours...";
+
+ try{
+  await addDoc(collection(db,"serviceRequests"),{
+   userId:currentUser.uid,
+   email:currentUser.email||"",
+   category:"social_media",
+   service:"Promotion réseaux sociaux",
+   platform:selectedPlatform,
+   serviceType:selectedService,
+   targetLink:link,
+   quantity:calc.quantity,
+   unitPrice:calc.unitPrice,
+   totalPrice:calc.total,
+   budget:calc.total,
+   currency:"FC",
+   status:"pending",
+   adminMessage:"",
+   createdAt:serverTimestamp()
+  });
+
+  $("targetLink").value="";
+  $("quantity").value=100;
+  calculate();
+
+  showMessage("Votre demande a été créée avec succès ! Elle est maintenant en attente de traitement.","success");
+
+ }catch(error){
+  console.error(error);
+  showMessage("Impossible de créer la commande. Vérifiez votre connexion et les règles Firestore.","error");
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Créer ma commande →";
+ }
+});
+
+calculate();
+</script>
+
+</body>
+</html>
