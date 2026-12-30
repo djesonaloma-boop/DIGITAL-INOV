@@ -1,6 +1,283 @@
+
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Contact — DIGITAL INOV</title>
-<style>body{margin:0;background:#050914;color:#f4f8ff;font-family:Arial,sans-serif;padding:24px}main{max-width:600px;margin:auto}svg{color:#00d4ff}a.b{display:inline-block;padding:13px 18px;border-radius:11px;background:#087bff;color:#fff;text-decoration:none}</style></head>
-<body><main><h1>Contact</h1><p>Cette page est en préparation.</p><a class="b" href="service.html">Voir les services</a></main><script src="js/icones.js" defer></script>
-</body></html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<title>Contact | DIGITAL INOV</title>
+
+<style>
+:root{
+--bg:#050914;--surface:#0c1729;--surface2:#101e33;
+--cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;
+--white:#fff;--muted:#9aabc2;--border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;line-height:1.6}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+.container{width:min(1050px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#050914ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900}
+.logo-icon{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#00101b;font-size:22px}
+.nav a:last-child{font-size:13px;padding:9px 14px;border-radius:10px;background:var(--surface2);border:1px solid var(--border)}
+.hero{text-align:center;padding:65px 0 45px;background:radial-gradient(ellipse at 50% 0%,#087bff26,transparent 65%)}
+.eyebrow{display:inline-block;padding:6px 13px;border:1px solid #00d4ff40;background:#00d4ff0d;color:var(--cyan);border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:15px}
+h1{font-size:clamp(34px,7vw,55px);line-height:1.15;margin-bottom:14px}
+.gradient{background:linear-gradient(90deg,var(--cyan),white,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:620px;margin:auto;font-size:14px}
+.section{padding:45px 0 65px}
+.layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:25px}
+.panel h2{font-size:21px;margin-bottom:8px}
+.subtitle{color:var(--muted);font-size:13px;margin-bottom:23px}
+.contact-item{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--border);align-items:center}
+.contact-item:last-child{border:0}
+.contact-icon{width:43px;height:43px;flex-shrink:0;border-radius:13px;background:#00d4ff12;display:grid;place-items:center;font-size:20px}
+.contact-item strong{display:block;font-size:14px}
+.contact-item small{display:block;color:var(--muted);font-size:12px}
+.contact-item a{color:var(--cyan);font-size:13px;overflow-wrap:anywhere}
+.social{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.social a{padding:10px 13px;border-radius:11px;background:var(--surface2);border:1px solid var(--border);font-size:12px}
+.field{margin-bottom:16px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+input,textarea,select{
+width:100%;padding:13px 14px;border-radius:12px;
+border:1px solid var(--border);background:#07101e;color:white;
+outline:none;font-size:14px;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #00d4ff12}
+textarea{min-height:135px;resize:vertical}
+select option{background:#0c1729}
+.btn{width:100%;border:0;border-radius:13px;padding:14px;background:linear-gradient(100deg,var(--cyan),var(--blue));color:#00101b;font-weight:900;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.notice{display:none;padding:12px;border-radius:11px;font-size:13px;margin-bottom:15px}
+.notice.success{display:block;background:#0b3b2b;color:#a6ffd4;border:1px solid #1c7952}
+.notice.error{display:block;background:#481d26;color:#ffc1ca;border:1px solid #8c3445}
+.privacy{font-size:11px;color:var(--muted);margin-top:12px}
+.faq-link{text-align:center;margin-top:20px;font-size:13px;color:var(--muted)}
+.faq-link a{color:var(--cyan)}
+footer{text-align:center;padding:25px 12px;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
+footer strong{color:var(--gold)}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.section{padding-top:25px}.panel{padding:20px}}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="index.html" class="logo">
+   <span class="logo-icon">D</span>
+   <span>DIGITAL <span style="color:var(--cyan)">INOV</span></span>
+  </a>
+  <a href="dashboard.html">Mon espace ↗</a>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="container">
+  <span class="eyebrow">NOUS CONTACTER</span>
+  <h1>Parlons de votre <span class="gradient">projet.</span></h1>
+  <p>Une question, une idée ou besoin d'un service numérique ? Contactez l'équipe DIGITAL INOV. Nous serons heureux de vous répondre.</p>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container layout">
+
+  <div class="panel">
+   <h2>Nos coordonnées</h2>
+   <p class="subtitle">Retrouvez-nous et choisissez votre moyen de contact préféré.</p>
+
+   <div class="contact-item">
+    <div class="contact-icon">📱</div>
+    <div>
+     <strong>WhatsApp</strong>
+     <small>Contact direct</small>
+     <a href="https://wa.me/243847500590" target="_blank">+243 847 500 590</a>
+    </div>
+   </div>
+
+   <div class="contact-item">
+    <div class="contact-icon">📞</div>
+    <div>
+     <strong>Téléphone</strong>
+     <small>Contact mobile</small>
+     <a href="tel:+243847500590">+243 847 500 590</a>
+    </div>
+   </div>
+
+   <div class="contact-item">
+    <div class="contact-icon">📍</div>
+    <div>
+     <strong>Localisation</strong>
+     <small>République démocratique du Congo</small>
+     <span style="font-size:13px;color:var(--cyan)">Kinshasa, RDC</span>
+    </div>
+   </div>
+
+   <div class="contact-item">
+    <div class="contact-icon">🌐</div>
+    <div>
+     <strong>Plateforme officielle</strong>
+     <small>Découvrez nos services numériques</small>
+     <a href="index.html">DIGITAL INOV</a>
+    </div>
+   </div>
+
+   <div class="social">
+    <a href="https://wa.me/243847500590" target="_blank">WhatsApp ↗</a>
+    <a href="aide.html">Centre d'aide</a>
+    <a href="faq.html">FAQ</a>
+   </div>
+  </div>
+
+  <div class="panel">
+   <h2>Envoyer un message</h2>
+   <p class="subtitle">Remplissez les informations ci-dessous pour nous écrire.</p>
+
+   <div id="notice" class="notice"></div>
+
+   <form id="contactForm">
+    <div class="field">
+     <label for="name">Nom complet *</label>
+     <input id="name" type="text" maxlength="100" placeholder="Votre nom complet" required>
+    </div>
+
+    <div class="field">
+     <label for="email">Adresse e-mail *</label>
+     <input id="email" type="email" maxlength="150" placeholder="exemple@gmail.com" required>
+    </div>
+
+    <div class="field">
+     <label for="phone">Numéro WhatsApp</label>
+     <input id="phone" type="tel" maxlength="30" placeholder="+243...">
+    </div>
+
+    <div class="field">
+     <label for="subject">Sujet du message *</label>
+     <select id="subject" required>
+      <option value="">Choisir un sujet</option>
+      <option>Demande d'information</option>
+      <option>Création de site web</option>
+      <option>Application Android</option>
+      <option>Intelligence artificielle</option>
+      <option>API et logiciels</option>
+      <option>Design graphique</option>
+      <option>Marketing digital</option>
+      <option>Problème de commande</option>
+      <option>Dépôt ou retrait</option>
+      <option>Partenariat</option>
+      <option>Autre demande</option>
+     </select>
+    </div>
+
+    <div class="field">
+     <label for="message">Votre message *</label>
+     <textarea id="message" maxlength="4000" placeholder="Expliquez-nous votre demande..." required></textarea>
+    </div>
+
+    <button class="btn" id="sendBtn" type="submit">Envoyer mon message →</button>
+    <p class="privacy">En envoyant ce formulaire, vous acceptez que vos informations soient utilisées pour traiter votre demande. N'envoyez jamais de mot de passe, code OTP ou clé API secrète.</p>
+   </form>
+  </div>
+
+ </div>
+
+ <div class="container faq-link">
+  Vous n'avez pas trouvé votre réponse ?
+  <a href="aide.html">Consultez notre assistant IA</a> ou notre
+  <a href="faq.html">foire aux questions</a>.
+ </div>
+</section>
+
+<footer>
+ <p>© 2026 DIGITAL INOV · Créé par <strong>Jason Aloma 🇨🇩</strong></p>
+ <p>Kinshasa · République démocratique du Congo</p>
+</footer>
+
+<script type="module">
+import { auth, db } from "./js/firebase-config.js";
+import {
+ addDoc, collection, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const form=document.getElementById("contactForm");
+const btn=document.getElementById("sendBtn");
+const notice=document.getElementById("notice");
+
+let currentUser=null;
+
+onAuthStateChanged(auth,user=>{
+ currentUser=user||null;
+ if(user){
+  const email=document.getElementById("email");
+  if(!email.value) email.value=user.email||"";
+ }
+});
+
+function showNotice(message,type){
+ notice.textContent=message;
+ notice.className="notice "+type;
+}
+
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ if(!currentUser){
+  showNotice("Connectez-vous à votre compte pour envoyer un message.","error");
+  setTimeout(()=>location.href="login.html",1500);
+  return;
+ }
+
+ const name=document.getElementById("name").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const subject=document.getElementById("subject").value;
+ const message=document.getElementById("message").value.trim();
+
+ if(!name||!email||!subject||!message){
+  showNotice("Veuillez remplir tous les champs obligatoires.","error");
+  return;
+ }
+
+ if(message.length<10){
+  showNotice("Votre message doit contenir au moins 10 caractères.","error");
+  return;
+ }
+
+ btn.disabled=true;
+ btn.textContent="Envoi en cours...";
+
+ try{
+  await addDoc(collection(db,"inov_contact_messages"),{
+   userId:currentUser.uid,
+   name,
+   email,
+   phone,
+   subject,
+   message,
+   status:"new",
+   adminReply:"",
+   createdAt:serverTimestamp()
+  });
+
+  showNotice("Votre message a bien été envoyé. Notre équipe pourra le consulter et vous répondre.","success");
+  form.reset();
+  document.getElementById("email").value=currentUser.email||"";
+ }catch(error){
+  console.error(error);
+  showNotice("Impossible d'envoyer votre message. Vérifiez votre connexion et réessayez.","error");
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Envoyer mon message →";
+ }
+});
+</script>
+
+</body>
+</html>
