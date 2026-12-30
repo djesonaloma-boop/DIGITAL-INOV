@@ -1,6 +1,336 @@
+
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tarifs — DIGITAL INOV</title>
-<style>body{margin:0;background:#050914;color:#f4f8ff;font-family:Arial,sans-serif;padding:24px}main{max-width:600px;margin:auto}svg{color:#00d4ff}a.b{display:inline-block;padding:13px 18px;border-radius:11px;background:#087bff;color:#fff;text-decoration:none}</style></head>
-<body><main><h1>Tarifs</h1><p>Cette page est en préparation.</p><a class="b" href="service.html">Voir les services</a></main><script src="js/icones.js" defer></script>
-</body></html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>Tarifs | DIGITAL INOV</title>
+
+<style>
+:root{
+--bg:#050914;
+--panel:#0c1729;
+--cyan:#00d4ff;
+--gold:#d8ad4c;
+--white:#f5f8ff;
+--muted:#9aabc2;
+--line:#20344d;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+padding:20px 12px 40px;
+background:radial-gradient(circle at top,#102747,#050914 55%);
+color:var(--white);
+font-family:Arial,sans-serif;
+}
+.container{max-width:850px;margin:auto}
+header{text-align:center;padding:25px 0}
+.logo{
+width:55px;height:55px;margin:auto auto 12px;
+display:grid;place-items:center;border-radius:16px;
+background:linear-gradient(135deg,var(--cyan),#087bff);
+color:#00131c;font-weight:900;font-size:21px;
+}
+.brand{font-size:11px;letter-spacing:4px;color:var(--cyan);font-weight:bold}
+h1{font-size:27px;margin:15px 0 8px}
+.subtitle{font-size:12px;color:var(--muted);line-height:1.6}
+.table-box{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:15px;
+overflow:hidden;
+margin:18px 0;
+}
+.table-title{
+padding:16px;
+font-size:15px;
+font-weight:bold;
+color:var(--cyan);
+border-bottom:1px solid var(--line);
+}
+.table-scroll{overflow-x:auto}
+table{
+width:100%;
+border-collapse:collapse;
+min-width:320px;
+}
+th,td{
+padding:14px 13px;
+text-align:left;
+font-size:12px;
+border-bottom:1px solid var(--line);
+}
+th{
+background:#11243b;
+color:var(--cyan);
+font-size:11px;
+}
+td:last-child{
+text-align:right;
+white-space:nowrap;
+color:var(--gold);
+font-weight:bold;
+}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#112239}
+.category td{
+background:#142b43;
+color:var(--cyan)!important;
+font-weight:bold;
+font-size:12px;
+text-transform:uppercase;
+letter-spacing:1px;
+}
+.note{
+padding:15px;
+border:1px solid #69572d;
+border-radius:12px;
+background:#171d29;
+color:var(--muted);
+font-size:11px;
+line-height:1.8;
+margin-top:20px;
+}
+.note strong{color:var(--gold)}
+footer{
+text-align:center;
+padding:25px 0 5px;
+font-size:11px;
+color:#71849c;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+<div class="logo">DI</div>
+<div class="brand">DIGITAL INOV</div>
+<h1>Tableau des tarifs</h1>
+<p class="subtitle">Tous nos services et leurs prix en francs congolais (FC).</p>
+</header>
+
+<div class="table-box">
+<div class="table-title">🌐 Création de sites web</div>
+<div class="table-scroll">
+<table>
+<tr><th>Service</th><th>Prix</th></tr>
+<tr><td>Site web simple</td><td>100 000 FC</td></tr>
+<tr><td>Site web professionnel</td><td>200 000 FC</td></tr>
+<tr><td>Site web avancé</td><td>Sur devis</td></tr>
+<tr><td>Site personnalisé</td><td>Sur devis</td></tr>
+</table>
+</div>
+</div>
+
+<div class="table-box">
+<div class="table-title">📱 Applications Android</div>
+<div class="table-scroll">
+<table>
+<tr><th>Service</th><th>Prix</th></tr>
+<tr><td>Application simple</td><td>250 000 FC</td></tr>
+<tr><td>Application professionnelle</td><td>450 000 FC</td></tr>
+<tr><td>Application e-commerce</td><td>600 000 FC</td></tr>
+<tr><td>Réseau social</td><td>1 200 000 FC</td></tr>
+<tr><td>Application avancée</td><td>Dès 1 500 000 FC</td></tr>
+</table>
+</div>
+</div>
+
+<div class="table-box">
+<div class="table-title">🤖 Chatbots et intelligence artificielle</div>
+<div class="table-scroll">
+<table>
+<tr><th>Service</th><th>Prix</th></tr>
+<tr><td>Assistant IA comme ChatGPT</td><td>500 000 FC</td></tr>
+<tr><td>Bot WhatsApp</td><td>350 000 FC</td></tr>
+<tr><td>Bot Facebook Messenger</td><td>300 000 FC</td></tr>
+<tr><td>Bot Instagram</td><td>300 000 FC</td></tr>
+<tr><td>Bot Telegram</td><td>300 000 FC</td></tr>
+<tr><td>Chatbot multicanal</td><td>900 000 FC</td></tr>
+<tr><td>Chatbot entreprise</td><td>750 000 FC</td></tr>
+<tr><td>Bot vocal IA</td><td>1 000 000 FC</td></tr>
+</table>
+</div>
+</div>
+
+<div class="table-box">
+<div class="table-title">🧠 Intégration IA</div>
+<div class="table-scroll">
+<table>
+<tr><th>Service</th><th>Prix</th></tr>
+<tr><td>ChatGPT dans un site web</td><td>75 000 FC</td></tr>
+<tr><td>IA dans une application Android</td><td>100 000 FC</td></tr>
+<tr><td>Assistant IA personnalisé</td><td>150 000 FC</td></tr>
+<tr><td>Génération d'images IA</td><td>100 000 FC</td></tr>
+<tr><td>Génération de vidéos IA</td><td>180 000 FC</td></tr>
+<tr><td>Reconnaissance vocale</td><td>100 000 FC</td></tr>
+<tr><td>Analyse de documents PDF</td><td>75 000 FC</td></tr>
+<tr><td>IA pour service client</td><td>120 000 FC</td></tr>
+<tr><td>IA pour entreprise</td><td>200 000 FC</td></tr>
+<tr><td>Automatisation intelligente</td><td>150 000 FC</td></tr>
+<tr><td>Intégration IA complète</td><td>300 000 FC</td></tr>
+</table>
+</div>
+</div>
+
+<div class="table-box">
+<div class="table-title">🎨 Conception graphique</div>
+<div class="table-scroll">
+<table>
+<tr><th>Service</th><th>Prix</th></tr>
+<tr><td>Logo simple</td><td>10 000 FC</td></tr>
+<tr><td>Logo professionnel</td><td>20 000 FC</td></tr>
+<tr><td>Logo premium</td><td>35 000 FC</td></tr>
+<tr><td>Flyer</td><td>8 000 FC</td></tr>
+<tr><td>Affiche</td><td>10 000 FC</td></tr>
+<tr><td>Carte de visite</td><td>5 000 FC</td></tr>
+<tr><td>Bannière</td><td>8 000 FC</td></tr>
+<tr><td>Couverture Facebook / YouTube</td><td>7 000 FC</td></tr>
+<tr><td>Catalogue</td><td>25 000 FC</td></tr>
+<tr><td>Menu restaurant</td><td>10 000 FC</td></tr>
+<tr><td>Publication réseaux sociaux</td><td>5 000 FC</td></tr>
+<tr><td>Pack branding</td><td>60 000 FC</td></tr>
+</table>
+</div>
+</div>
+
+<div class="table-box">
+<div class="table-title">🛒 E-commerce</div>
+<div class="table-scroll">
+<table>
+<tr><th>Service</th><th>Prix</th></tr>
+<tr><td>Boutique simple</td><td>50 000 FC</td></tr>
+<tr><td>Boutique professionnelle</td><td>100 000 FC</td></tr>
+<tr><td>Boutique premium</td><td>180 000 FC</td></tr>
+<tr><td>Marketplace</td><td>300 000 FC</td></tr>
+<tr><td>Projet personnalisé</td><td>Sur devis</td></tr>
+</table>
+</div>
+</div>
+
+<div class="table-box">
+<div class="table-title">📈 Marketing digital et SEO</div>
+<div class="table-scroll">
+<table>
+<tr><th>Service</th><th>Prix</th></tr>
+<tr><td>Audit SEO</td><td>25 000 FC</td></tr>
+<tr><td>SEO basique</td><td>50 000 FC</td></tr>
+<tr><td>SEO professionnel</td><td>100 000 FC</td></tr>
+<tr><td>SEO premium</td><td>180 000 FC</td></tr>
+<tr><td>Google Business</td><td>25 000 FC</td></tr>
+<tr><td>Marketing réseaux sociaux</td><td>40 000 FC</td></tr>
+<tr><td>Contenu SEO par page</td><td>15 000 FC</td></tr>
+<tr><td>Recherche de mots-clés</td><td>20 000 FC</td></tr>
+<tr><td>Campagne publicitaire</td><td>40 000 FC</td></tr>
+<tr><td>Stratégie de liens</td><td>35 000 FC</td></tr>
+<tr><td>Analyse concurrents</td><td>30 000 FC</td></tr>
+<tr><td>Marketing complet</td><td>250 000 FC</td></tr>
+</table>
+</div>
+</div>
+
+<div class="table-box">
+<div class="table-title">⚙️ API et logiciels (abonnements mensuels)</div>
+<div class="table-scroll">
+<table>
+<tr><th>Service</th><th>Prix / mois</th></tr>
+<tr><td>API musicale IA</td><td>15 000 FC</td></tr>
+<tr><td>API génération vidéo</td><td>30 000 FC</td></tr>
+<tr><td>API chatbot</td><td>20 000 FC</td></tr>
+<tr><td>API génération d'images</td><td>20 000 FC</td></tr>
+<tr><td>API voix et audio</td><td>15 000 FC</td></tr>
+<tr><td>API WhatsApp</td><td>25 000 FC</td></tr>
+<tr><td>API Facebook / Instagram</td><td>20 000 FC</td></tr>
+<tr><td>API Telegram</td><td>12 000 FC</td></tr>
+<tr><td>API traduction</td><td>10 000 FC</td></tr>
+<tr><td>API programmation / code</td><td>20 000 FC</td></tr>
+<tr><td>API PDF</td><td>12 000 FC</td></tr>
+<tr><td>API recherche</td><td>25 000 FC</td></tr>
+<tr><td>API multiservices</td><td>50 000 FC</td></tr>
+</table>
+</div>
+</div>
+
+<div class="table-box">
+<div class="table-title">🛠️ Maintenance et assistance</div>
+<div class="table-scroll">
+<table>
+<tr><th>Service</th><th>Prix</th></tr>
+<tr><td>Maintenance site web</td><td>25 000 FC</td></tr>
+<tr><td>Correction de bugs</td><td>20 000 FC</td></tr>
+<tr><td>Sécurité</td><td>40 000 FC</td></tr>
+<tr><td>Optimisation vitesse</td><td>30 000 FC</td></tr>
+<tr><td>Maintenance Android</td><td>35 000 FC</td></tr>
+<tr><td>Mise à jour application</td><td>30 000 FC</td></tr>
+<tr><td>Maintenance e-commerce</td><td>40 000 FC</td></tr>
+<tr><td>Maintenance Firebase</td><td>35 000 FC</td></tr>
+<tr><td>Sauvegarde et restauration</td><td>25 000 FC</td></tr>
+<tr><td>Maintenance API</td><td>30 000 FC</td></tr>
+<tr><td>Assistance technique</td><td>15 000 FC</td></tr>
+<tr><td>Maintenance complète</td><td>100 000 FC</td></tr>
+</table>
+</div>
+</div>
+
+<div class="table-box">
+<div class="table-title">🔄 Automatisation</div>
+<div class="table-scroll">
+<table>
+<tr><th>Service</th><th>Prix</th></tr>
+<tr><td>WhatsApp automatique</td><td>100 000 FC</td></tr>
+<tr><td>Assistant IA automatisé</td><td>150 000 FC</td></tr>
+<tr><td>Automatisation e-mail</td><td>60 000 FC</td></tr>
+<tr><td>Gestion des commandes</td><td>120 000 FC</td></tr>
+<tr><td>Facturation automatique</td><td>80 000 FC</td></tr>
+<tr><td>Rapports automatiques</td><td>90 000 FC</td></tr>
+<tr><td>Intégration API</td><td>75 000 FC</td></tr>
+<tr><td>Automatisation réseaux sociaux</td><td>85 000 FC</td></tr>
+<tr><td>Système CRM</td><td>100 000 FC</td></tr>
+<tr><td>Gestion de stock</td><td>90 000 FC</td></tr>
+<tr><td>Notifications automatiques</td><td>50 000 FC</td></tr>
+<tr><td>Automatisation complète</td><td>Dès 250 000 FC</td></tr>
+</table>
+</div>
+</div>
+
+<div class="table-box">
+<div class="table-title">🎓 DIGITAL INOV ACADEMY</div>
+<div class="table-scroll">
+<table>
+<tr><th>Formation</th><th>Prix</th></tr>
+<tr><td>Développement web</td><td>50 000 FC</td></tr>
+<tr><td>Développement Android</td><td>80 000 FC</td></tr>
+<tr><td>Intelligence artificielle</td><td>40 000 FC</td></tr>
+<tr><td>Design graphique</td><td>35 000 FC</td></tr>
+<tr><td>Marketing digital</td><td>40 000 FC</td></tr>
+<tr><td>Cybersécurité</td><td>60 000 FC</td></tr>
+<tr><td>Base de données</td><td>45 000 FC</td></tr>
+<tr><td>Python</td><td>45 000 FC</td></tr>
+<tr><td>Informatique générale</td><td>25 000 FC</td></tr>
+<tr><td>Bureautique</td><td>30 000 FC</td></tr>
+<tr><td>E-commerce</td><td>45 000 FC</td></tr>
+<tr><td>Entrepreneuriat numérique</td><td>35 000 FC</td></tr>
+<tr><td>API et intégrations</td><td>50 000 FC</td></tr>
+<tr><td>Montage vidéo</td><td>35 000 FC</td></tr>
+<tr><td>Cloud et hébergement</td><td>50 000 FC</td></tr>
+</table>
+</div>
+</div>
+
+<div class="note">
+<strong>Informations :</strong><br>
+Les prix sont exprimés en francs congolais (FC). Les projets personnalisés sont évalués sur devis. Les abonnements API sont mensuels et peuvent entraîner des frais supplémentaires liés aux fournisseurs, crédits et consommations. Les tarifs définitifs sont confirmés avant toute commande.
+</div>
+
+<footer>
+© 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩<br><br>
+Kinshasa · République démocratique du Congo
+</footer>
+
+</div>
+</body>
+</html>
