@@ -1,6 +1,630 @@
+
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Paramètres — DIGITAL INOV</title>
-<style>body{margin:0;background:#050914;color:#f4f8ff;font-family:Arial,sans-serif;padding:24px}main{max-width:600px;margin:auto}svg{color:#00d4ff}a.b{display:inline-block;padding:13px 18px;border-radius:11px;background:#087bff;color:#fff;text-decoration:none}</style></head>
-<body><main><h1>Paramètres</h1><p>Cette page est en préparation.</p><a class="b" href="service.html">Voir les services</a></main><script src="js/icones.js" defer></script>
-</body></html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<title>Paramètres | DIGITAL INOV</title>
+
+<script>
+(function(){
+ try{
+  const s=JSON.parse(localStorage.getItem("digital_inov_settings")||"{}");
+  const t=s.theme||"dark";
+  const themes={
+   dark:{bg:"#050914",surface:"#0c1729",surface2:"#101e33",text:"#f5f8ff",muted:"#91a3bd",border:"rgba(255,255,255,.09)"},
+   light:{bg:"#f2f6fc",surface:"#ffffff",surface2:"#eaf0f8",text:"#152238",muted:"#63738a",border:"rgba(20,40,70,.12)"},
+   black:{bg:"#000000",surface:"#090909",surface2:"#151515",text:"#ffffff",muted:"#aaaaaa",border:"#292929"}
+  };
+  const c=themes[t]||themes.dark;
+  const r=document.documentElement;
+  r.dataset.theme=t;
+  Object.keys(c).forEach(k=>r.style.setProperty("--"+k,c[k]));
+  r.style.fontSize=s.fontSize==="large"?"18px":"16px";
+ }catch(e){}
+})();
+</script>
+
+<style>
+:root{
+ --bg:#050914;
+ --surface:#0c1729;
+ --surface2:#101e33;
+ --text:#f5f8ff;
+ --muted:#91a3bd;
+ --border:rgba(255,255,255,.09);
+ --cyan:#00d4ff;
+ --blue:#087bff;
+ --gold:#d8ad4c;
+ --danger:#ff5d70;
+ --green:#25d69a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;min-height:100vh;
+ transition:background .25s,color .25s;
+}
+button,input,select{font:inherit}
+a{color:inherit;text-decoration:none}
+header{
+ height:66px;position:sticky;top:0;z-index:20;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 17px;background:var(--surface);
+ border-bottom:1px solid var(--border);
+ backdrop-filter:blur(15px);
+}
+.logo{font-weight:900;letter-spacing:1px;font-size:18px}
+.logo span{color:var(--cyan)}
+.header-right{display:flex;align-items:center;gap:13px}
+.header-right a{font-size:13px;color:var(--muted)}
+.menu-btn{
+ border:1px solid var(--border);background:var(--surface2);
+ color:var(--text);padding:9px 12px;border-radius:10px;
+}
+main{max-width:1000px;margin:auto;padding:25px 15px 100px}
+.hero{
+ padding:23px;border:1px solid var(--border);border-radius:20px;
+ background:linear-gradient(120deg,var(--surface),var(--surface2));
+ margin-bottom:25px;position:relative;overflow:hidden;
+}
+.hero:after{
+ content:"⚙";position:absolute;right:20px;top:8px;
+ font-size:85px;opacity:.07;
+}
+.hero h1{font-size:27px;margin:0 0 9px}
+.hero p{color:var(--muted);font-size:13px;line-height:1.7;margin:0;max-width:650px}
+.userline{display:flex;align-items:center;gap:10px;margin-top:17px}
+.avatar{
+ width:42px;height:42px;border-radius:50%;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,var(--blue),var(--cyan));
+ font-weight:900;color:white;
+}
+.userline strong{display:block;font-size:13px}
+.userline small{display:block;color:var(--muted);margin-top:4px;font-size:11px}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start}
+.sidebar{
+ position:sticky;top:85px;background:var(--surface);
+ border:1px solid var(--border);border-radius:16px;padding:10px;
+}
+.sidebar a{
+ display:flex;align-items:center;gap:10px;padding:12px;
+ border-radius:10px;color:var(--muted);font-size:13px;
+}
+.sidebar a:hover,.sidebar a.active{background:var(--surface2);color:var(--cyan)}
+.content{min-width:0}
+.section{margin-bottom:25px;scroll-margin-top:85px}
+.section-heading{
+ font-size:13px;text-transform:uppercase;letter-spacing:1px;
+ color:var(--cyan);font-weight:800;margin:0 0 11px;
+}
+.card{
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:16px;overflow:hidden;
+}
+.item{
+ min-height:70px;padding:14px 16px;display:flex;
+ justify-content:space-between;align-items:center;gap:12px;
+ border-bottom:1px solid var(--border);
+}
+.item:last-child{border-bottom:0}
+.item-left{display:flex;align-items:center;gap:12px;min-width:0}
+.icon{
+ width:39px;height:39px;display:grid;place-items:center;
+ border-radius:12px;background:var(--surface2);
+ font-size:18px;flex-shrink:0;
+}
+.item strong{font-size:13px;display:block;margin-bottom:5px}
+.item small{font-size:11px;color:var(--muted);line-height:1.5;display:block}
+select,input{
+ background:var(--surface2);color:var(--text);
+ border:1px solid var(--border);border-radius:10px;
+ padding:10px 11px;outline:none;max-width:155px;
+}
+select:focus,input:focus{border-color:var(--cyan)}
+.btn{
+ border:0;border-radius:10px;padding:10px 14px;
+ cursor:pointer;font-size:12px;font-weight:800;
+ white-space:nowrap;
+}
+.primary{background:linear-gradient(110deg,var(--blue),var(--cyan));color:white}
+.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.danger{background:rgba(255,93,112,.12);color:var(--danger);border:1px solid rgba(255,93,112,.25)}
+.switch{position:relative;width:45px;height:25px;flex-shrink:0}
+.switch input{display:none}
+.switch span{
+ position:absolute;inset:0;background:#566176;border-radius:30px;cursor:pointer;
+ transition:.2s;
+}
+.switch span:before{
+ content:"";position:absolute;left:3px;top:3px;
+ width:19px;height:19px;background:white;border-radius:50%;transition:.2s;
+}
+.switch input:checked+span{background:var(--blue)}
+.switch input:checked+span:before{transform:translateX(20px)}
+.theme-options{display:flex;gap:7px;flex-wrap:wrap}
+.theme-choice{
+ padding:9px 11px;border:1px solid var(--border);
+ border-radius:10px;background:var(--surface2);
+ color:var(--text);font-size:11px;cursor:pointer;
+}
+.theme-choice.active{border-color:var(--cyan);color:var(--cyan)}
+.quick-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:13px;
+}
+.quick-link{
+ display:flex;align-items:center;gap:10px;padding:12px;
+ border:1px solid var(--border);background:var(--surface2);
+ border-radius:12px;font-size:12px;transition:.2s;
+}
+.quick-link:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.quick-link span:first-child{font-size:19px}
+.account-box{padding:17px}
+.account-email{font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin:7px 0 12px}
+.status{font-size:11px;color:var(--green)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.info{
+ padding:13px;border:1px solid rgba(0,212,255,.2);
+ background:rgba(0,212,255,.045);border-radius:12px;
+ font-size:11px;line-height:1.7;color:var(--muted);margin-top:12px;
+}
+.danger-zone{border-color:rgba(255,93,112,.25)}
+footer{
+ text-align:center;padding:25px 12px;border-top:1px solid var(--border);
+ color:var(--muted);font-size:11px;line-height:1.8;
+}
+.toast{
+ position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+ background:#132943;color:white;padding:12px 17px;border-radius:12px;
+ font-size:12px;display:none;z-index:50;max-width:90%;text-align:center;
+ box-shadow:0 8px 30px #0006;
+}
+.bottom-nav{
+ display:none;position:fixed;bottom:0;left:0;right:0;z-index:30;
+ background:var(--surface);border-top:1px solid var(--border);
+ padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+ justify-content:space-around;
+}
+.bottom-nav a{font-size:10px;color:var(--muted);text-align:center}
+.bottom-nav span{display:block;font-size:19px;margin-bottom:4px}
+@media(max-width:760px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{position:static;display:flex;overflow-x:auto;gap:3px}
+ .sidebar a{white-space:nowrap;padding:10px;font-size:11px}
+ .sidebar a span:first-child{display:none}
+ .bottom-nav{display:flex}
+ main{padding-top:17px}
+}
+@media(max-width:420px){
+ .hero{padding:18px}
+ .hero h1{font-size:23px}
+ .item{padding:12px}
+ .quick-grid{grid-template-columns:1fr}
+ select{max-width:120px}
+ .header-right a{display:none}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <a class="logo" href="dashboard.html">DIGITAL <span>INOV</span></a>
+ <div class="header-right">
+  <a href="dashboard.html">← Dashboard</a>
+  <button class="menu-btn" onclick="location.href='notifications.html'">🔔</button>
+ </div>
+</header>
+
+<main>
+ <div class="hero">
+  <h1>Paramètres ⚙️</h1>
+  <p>Configurez votre expérience DIGITAL INOV. Gérez votre compte, votre apparence, vos notifications, votre sécurité et vos préférences.</p>
+  <div class="userline">
+   <div class="avatar" id="avatar">DI</div>
+   <div>
+    <strong id="displayName">Mon compte DIGITAL INOV</strong>
+    <small id="displayEmail">Chargement du compte...</small>
+   </div>
+  </div>
+ </div>
+
+ <div class="layout">
+  <nav class="sidebar">
+   <a class="active" href="#compte"><span>👤</span> Mon compte</a>
+   <a href="#apparence"><span>🎨</span> Apparence</a>
+   <a href="#notifications"><span>🔔</span> Notifications</a>
+   <a href="#securite"><span>🔐</span> Sécurité</a>
+   <a href="#services"><span>🧩</span> Mes services</a>
+   <a href="#donnees"><span>💾</span> Préférences</a>
+   <a href="#apropos"><span>ℹ️</span> À propos</a>
+  </nav>
+
+  <div class="content">
+
+   <section class="section" id="compte">
+    <h2 class="section-heading">👤 Mon compte</h2>
+    <div class="card">
+     <div class="account-box">
+      <strong>Informations de connexion</strong>
+      <div class="account-email" id="accountEmail">Vérification...</div>
+      <div class="status" id="accountStatus">● Vérification en cours</div>
+      <div class="actions">
+       <a class="btn primary" href="profil.html">Mon profil</a>
+       <a class="btn secondary" href="plus-profil.html">Plus de profil</a>
+      </div>
+     </div>
+     <div class="item">
+      <div class="item-left"><div class="icon">💰</div><div><strong>Mon portefeuille</strong><small>Consulter votre solde et vos opérations.</small></div></div>
+      <a class="btn secondary" href="transactions.html">Ouvrir</a>
+     </div>
+     <div class="item">
+      <div class="item-left"><div class="icon">📦</div><div><strong>Mes commandes</strong><small>Suivre vos commandes et projets.</small></div></div>
+      <a class="btn secondary" href="projets.html">Ouvrir</a>
+     </div>
+    </div>
+   </section>
+
+   <section class="section" id="apparence">
+    <h2 class="section-heading">🎨 Apparence globale</h2>
+    <div class="card">
+     <div class="item">
+      <div class="item-left"><div class="icon">🌈</div><div><strong>Thème de la plateforme</strong><small>Choisissez le thème à utiliser sur DIGITAL INOV.</small></div></div>
+     </div>
+     <div style="padding:0 15px 15px">
+      <div class="theme-options">
+       <button class="theme-choice" data-theme-choice="dark">🌙 Bleu nuit</button>
+       <button class="theme-choice" data-theme-choice="light">☀️ Blanc</button>
+       <button class="theme-choice" data-theme-choice="black">⚫ Noir</button>
+      </div>
+     </div>
+     <div class="item">
+      <div class="item-left"><div class="icon">🔤</div><div><strong>Taille du texte</strong><small>Adapter la lecture sur votre appareil.</small></div></div>
+      <select id="fontSize">
+       <option value="normal">Normale</option>
+       <option value="large">Grande</option>
+      </select>
+     </div>
+     <div class="item">
+      <div class="item-left"><div class="icon">🌍</div><div><strong>Langue</strong><small>Langue préférée de l'interface.</small></div></div>
+      <select id="language">
+       <option value="fr">Français</option>
+       <option value="en">English</option>
+      </select>
+     </div>
+     <div class="info">Le choix du thème est partagé entre les pages du même domaine. Les pages doivent charger le script global de thème pour appliquer toutes les couleurs.</div>
+    </div>
+   </section>
+
+   <section class="section" id="notifications">
+    <h2 class="section-heading">🔔 Notifications</h2>
+    <div class="card">
+     <div class="item">
+      <div class="item-left"><div class="icon">🔔</div><div><strong>Notifications générales</strong><small>Informations importantes de la plateforme.</small></div></div>
+      <label class="switch"><input type="checkbox" id="notifications"><span></span></label>
+     </div>
+     <div class="item">
+      <div class="item-left"><div class="icon">💳</div><div><strong>Transactions</strong><small>Dépôts, retraits et paiements.</small></div></div>
+      <label class="switch"><input type="checkbox" id="transactionAlerts"><span></span></label>
+     </div>
+     <div class="item">
+      <div class="item-left"><div class="icon">📦</div><div><strong>Commandes et projets</strong><small>Changements de statut et progression.</small></div></div>
+      <label class="switch"><input type="checkbox" id="orderAlerts"><span></span></label>
+     </div>
+     <div class="item">
+      <div class="item-left"><div class="icon">🎓</div><div><strong>Formations et nouveautés</strong><small>Nouveaux cours et services.</small></div></div>
+      <label class="switch"><input type="checkbox" id="newsAlerts"><span></span></label>
+     </div>
+     <div class="item">
+      <div class="item-left"><div class="icon">🔐</div><div><strong>Alertes de sécurité</strong><small>Informations importantes liées au compte.</small></div></div>
+      <label class="switch"><input type="checkbox" id="securityAlerts"><span></span></label>
+     </div>
+     <div class="item">
+      <div class="item-left"><div class="icon">📬</div><div><strong>Mes notifications</strong><small>Consulter toutes vos notifications.</small></div></div>
+      <a class="btn secondary" href="notifications.html">Consulter</a>
+     </div>
+    </div>
+    <div class="info">Les interrupteurs enregistrent vos préférences. Leur application aux e-mails, notifications push ou notifications serveur nécessite une intégration backend.</div>
+   </section>
+
+   <section class="section" id="securite">
+    <h2 class="section-heading">🔐 Sécurité et confidentialité</h2>
+    <div class="card">
+     <div class="item">
+      <div class="item-left"><div class="icon">🔑</div><div><strong>Changer mon mot de passe</strong><small>Recevoir un lien de réinitialisation sécurisé.</small></div></div>
+      <button class="btn secondary" id="resetPassword">Modifier</button>
+     </div>
+     <div class="item">
+      <div class="item-left"><div class="icon">🛡️</div><div><strong>Centre de sécurité</strong><small>Conseils pour protéger votre compte.</small></div></div>
+      <a class="btn secondary" href="securite.html">Ouvrir</a>
+     </div>
+     <div class="item">
+      <div class="item-left"><div class="icon">📃</div><div><strong>Confidentialité</strong><small>Consulter la politique de confidentialité.</small></div></div>
+      <a class="btn secondary" href="privacy.html">Lire</a>
+     </div>
+     <div class="item">
+      <div class="item-left"><div class="icon">📜</div><div><strong>Conditions générales</strong><small>Lire les conditions d'utilisation.</small></div></div>
+      <a class="btn secondary" href="terms.html">Lire</a>
+     </div>
+     <div class="item">
+      <div class="item-left"><div class="icon">🆘</div><div><strong>Signaler un problème</strong><small>Contacter l'assistance DIGITAL INOV.</small></div></div>
+      <a class="btn secondary" href="contact.html">Signaler</a>
+     </div>
+    </div>
+   </section>
+
+   <section class="section" id="services">
+    <h2 class="section-heading">🧩 Toutes les sections DIGITAL INOV</h2>
+    <div class="card">
+     <div class="quick-grid">
+      <a class="quick-link" href="dashboard.html"><span>🏠</span> Tableau de bord</a>
+      <a class="quick-link" href="service.html"><span>🧩</span> Tous les services</a>
+      <a class="quick-link" href="site-web.html"><span>🌐</span> Création de sites web</a>
+      <a class="quick-link" href="application-android.html"><span>📱</span> Applications Android</a>
+      <a class="quick-link" href="chatbot-ai.html"><span>🤖</span> Chatbots IA</a>
+      <a class="quick-link" href="integration-ia.html"><span>🧠</span> Intégration IA</a>
+      <a class="quick-link" href="api-logiciel.html"><span>🔌</span> API et logiciels</a>
+      <a class="quick-link" href="conception-grafique.html"><span>🎨</span> Design graphique</a>
+      <a class="quick-link" href="ecommerce.html"><span>🛒</span> E-commerce</a>
+      <a class="quick-link" href="marketing-seo.html"><span>📈</span> Marketing et SEO</a>
+      <a class="quick-link" href="automatisation.html"><span>⚙️</span> Automatisation</a>
+      <a class="quick-link" href="maintenance.html"><span>🔧</span> Maintenance</a>
+      <a class="quick-link" href="formation.html"><span>🎓</span> Formations</a>
+      <a class="quick-link" href="formations.html"><span>📚</span> Bibliothèque PDF</a>
+      <a class="quick-link" href="panel-smm.html"><span>📣</span> Marketing réseaux sociaux</a>
+      <a class="quick-link" href="vip.html"><span>👑</span> Espace VIP</a>
+      <a class="quick-link" href="tarifs.html"><span>💵</span> Tableau des tarifs</a>
+      <a class="quick-link" href="projets.html"><span>🚀</span> Mes projets</a>
+      <a class="quick-link" href="transactions.html"><span>💳</span> Transactions</a>
+      <a class="quick-link" href="depot.html"><span>➕</span> Faire un dépôt</a>
+      <a class="quick-link" href="retrait.html"><span>➖</span> Faire un retrait</a>
+      <a class="quick-link" href="notifications.html"><span>🔔</span> Notifications</a>
+      <a class="quick-link" href="aide.html"><span>💬</span> Assistant IA et aide</a>
+      <a class="quick-link" href="faq.html"><span>❓</span> Questions fréquentes</a>
+     </div>
+    </div>
+   </section>
+
+   <section class="section" id="donnees">
+    <h2 class="section-heading">💾 Préférences et données</h2>
+    <div class="card">
+     <div class="item">
+      <div class="item-left"><div class="icon">💾</div><div><strong>Enregistrer mes paramètres</strong><small>Conserver mes choix sur cet appareil.</small></div></div>
+      <button class="btn primary" id="saveSettings">Enregistrer</button>
+     </div>
+     <div class="item">
+      <div class="item-left"><div class="icon">♻️</div><div><strong>Réinitialiser les préférences</strong><small>Restaurer les réglages par défaut.</small></div></div>
+      <button class="btn secondary" id="resetSettings">Réinitialiser</button>
+     </div>
+    </div>
+   </section>
+
+   <section class="section" id="apropos">
+    <h2 class="section-heading">ℹ️ DIGITAL INOV</h2>
+    <div class="card">
+     <div class="item">
+      <div class="item-left"><div class="icon">🏢</div><div><strong>À propos de nous</strong><small>Découvrez notre entreprise.</small></div></div>
+      <a class="btn secondary" href="about.html">Voir</a>
+     </div>
+     <div class="item">
+      <div class="item-left"><div class="icon">📞</div><div><strong>Nous contacter</strong><small>Échanger avec notre équipe.</small></div></div>
+      <a class="btn secondary" href="contact.html">Contacter</a>
+     </div>
+     <div class="item">
+      <div class="item-left"><div class="icon">🤖</div><div><strong>Assistant INOV AI</strong><small>Obtenir de l'aide avec notre assistant.</small></div></div>
+      <a class="btn secondary" href="aide.html">Discuter</a>
+     </div>
+    </div>
+   </section>
+
+   <section class="section">
+    <h2 class="section-heading">🚪 Gestion de session</h2>
+    <div class="card danger-zone">
+     <div class="item">
+      <div class="item-left"><div class="icon">🚪</div><div><strong>Se déconnecter</strong><small>Fermer votre session sur cet appareil.</small></div></div>
+      <button class="btn danger" id="logout">Déconnexion</button>
+     </div>
+    </div>
+   </section>
+
+   <div class="info">
+    🔒 Ne partagez jamais votre mot de passe, vos codes Mobile Money ou vos clés API. DIGITAL INOV ne vous les demandera jamais par message.
+   </div>
+
+  </div>
+ </div>
+</main>
+
+<nav class="bottom-nav">
+ <a href="dashboard.html"><span>🏠</span>Accueil</a>
+ <a href="service.html"><span>🧩</span>Services</a>
+ <a href="transactions.html"><span>💳</span>Wallet</a>
+ <a href="notifications.html"><span>🔔</span>Alertes</a>
+ <a href="profil.html"><span>👤</span>Profil</a>
+</nav>
+
+<footer>
+ © 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩<br>
+ Kinshasa · République démocratique du Congo
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import {auth} from "./js/firebase-config.js";
+import {
+ onAuthStateChanged,
+ signOut,
+ sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const $=id=>document.getElementById(id);
+const KEY="digital_inov_settings";
+
+const defaults={
+ theme:"dark",
+ fontSize:"normal",
+ language:"fr",
+ notifications:true,
+ transactionAlerts:true,
+ orderAlerts:true,
+ newsAlerts:false,
+ securityAlerts:true
+};
+
+let currentUser=null;
+let toastTimer=null;
+
+function getSettings(){
+ try{
+  return {...defaults,...JSON.parse(localStorage.getItem(KEY)||"{}")};
+ }catch(e){return {...defaults};}
+}
+
+function readSettings(){
+ return {
+  theme:document.documentElement.dataset.theme||"dark",
+  fontSize:$("fontSize").value,
+  language:$("language").value,
+  notifications:$("notifications").checked,
+  transactionAlerts:$("transactionAlerts").checked,
+  orderAlerts:$("orderAlerts").checked,
+  newsAlerts:$("newsAlerts").checked,
+  securityAlerts:$("securityAlerts").checked
+ };
+}
+
+function applyTheme(theme){
+ const themes={
+  dark:{bg:"#050914",surface:"#0c1729",surface2:"#101e33",text:"#f5f8ff",muted:"#91a3bd",border:"rgba(255,255,255,.09)"},
+  light:{bg:"#f2f6fc",surface:"#ffffff",surface2:"#eaf0f8",text:"#152238",muted:"#63738a",border:"rgba(20,40,70,.12)"},
+  black:{bg:"#000000",surface:"#090909",surface2:"#151515",text:"#ffffff",muted:"#aaaaaa",border:"#292929"}
+ };
+ const c=themes[theme]||themes.dark;
+ const root=document.documentElement;
+ root.dataset.theme=theme;
+ Object.entries(c).forEach(([key,value])=>root.style.setProperty("--"+key,value));
+ document.querySelector('meta[name="theme-color"]').content=c.bg;
+ document.querySelectorAll("[data-theme-choice]").forEach(btn=>{
+  btn.classList.toggle("active",btn.dataset.themeChoice===theme);
+ });
+}
+
+function applyFont(size){
+ document.documentElement.style.fontSize=size==="large"?"18px":"16px";
+}
+
+function showToast(message){
+ $("toast").textContent=message;
+ $("toast").style.display="block";
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>$("toast").style.display="none",2800);
+}
+
+function save(){
+ const settings=readSettings();
+ localStorage.setItem(KEY,JSON.stringify(settings));
+ applyTheme(settings.theme);
+ applyFont(settings.fontSize);
+ showToast("Paramètres enregistrés avec succès.");
+}
+
+function load(){
+ const s=getSettings();
+ $("fontSize").value=s.fontSize;
+ $("language").value=s.language;
+ $("notifications").checked=s.notifications;
+ $("transactionAlerts").checked=s.transactionAlerts;
+ $("orderAlerts").checked=s.orderAlerts;
+ $("newsAlerts").checked=s.newsAlerts;
+ $("securityAlerts").checked=s.securityAlerts;
+ applyTheme(s.theme);
+ applyFont(s.fontSize);
+}
+
+document.querySelectorAll("[data-theme-choice]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  const settings=getSettings();
+  settings.theme=btn.dataset.themeChoice;
+  localStorage.setItem(KEY,JSON.stringify(settings));
+  applyTheme(settings.theme);
+  showToast("Thème modifié sur cet appareil.");
+ });
+});
+
+$("fontSize").addEventListener("change",()=>{
+ applyFont($("fontSize").value);
+ save();
+});
+
+$("language").addEventListener("change",()=>{
+ save();
+ if($("language").value==="en"){
+  showToast("La préférence English est enregistrée. La traduction complète nécessite l'intégration des textes anglais.");
+ }
+});
+
+[
+ "notifications","transactionAlerts","orderAlerts",
+ "newsAlerts","securityAlerts"
+].forEach(id=>{
+ $(id).addEventListener("change",save);
+});
+
+$("saveSettings").addEventListener("click",save);
+
+$("resetSettings").addEventListener("click",()=>{
+ if(!confirm("Restaurer tous les paramètres par défaut ?"))return;
+ localStorage.setItem(KEY,JSON.stringify(defaults));
+ load();
+ showToast("Préférences réinitialisées.");
+});
+
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+ if(!user){
+  location.replace("login.html");
+  return;
+ }
+ const email=user.email||"Adresse e-mail non renseignée";
+ $("accountEmail").textContent=email;
+ $("displayEmail").textContent=email;
+ $("displayName").textContent=user.displayName||"Mon compte DIGITAL INOV";
+ $("avatar").textContent=(user.displayName||email||"DI").substring(0,2).toUpperCase();
+ $("accountStatus").textContent="● Compte connecté";
+});
+
+async function passwordReset(){
+ if(!currentUser||!currentUser.email){
+  showToast("Aucune adresse e-mail disponible.");
+  return;
+ }
+ if(!confirm("Envoyer un lien de réinitialisation à "+currentUser.email+" ?"))return;
+ try{
+  await sendPasswordResetEmail(auth,currentUser.email);
+  showToast("Lien envoyé. Vérifiez votre boîte e-mail.");
+ }catch(error){
+  console.error(error);
+  showToast("Erreur : impossible d'envoyer le lien.");
+ }
+}
+
+$("resetPassword").addEventListener("click",passwordReset);
+
+$("logout").addEventListener("click",async()=>{
+ if(!confirm("Voulez-vous vraiment vous déconnecter ?"))return;
+ try{
+  await signOut(auth);
+  location.replace("login.html");
+ }catch(error){
+  console.error(error);
+  showToast("Erreur pendant la déconnexion.");
+ }
+});
+
+load();
+</script>
+</body>
+</html>
