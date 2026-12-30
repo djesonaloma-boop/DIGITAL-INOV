@@ -1,0 +1,608 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>Paramètres du profil | DIGITAL INOV</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --bg:#050914;--panel:#0c1729;--panel2:#101e33;
+ --border:rgba(255,255,255,.09);--text:#f4f8ff;
+ --muted:#91a3bb;--cyan:#00d4ff;--blue:#087bff;
+ --gold:#d8ad4c;--danger:#ff6377;
+}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ min-height:100vh;padding-bottom:35px;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.topbar{
+ position:sticky;top:0;z-index:10;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:15px 18px;background:rgba(5,9,20,.94);
+ border-bottom:1px solid var(--border);backdrop-filter:blur(15px);
+}
+.brand{font-size:17px;font-weight:900;letter-spacing:.5px}
+.brand span{color:var(--cyan)}
+.back{
+ color:white;text-decoration:none;background:var(--panel2);
+ border:1px solid var(--border);padding:10px 13px;
+ border-radius:11px;font-size:13px;
+}
+.container{width:min(850px,100%);margin:auto;padding:22px 16px}
+.heading{margin:12px 0 22px}
+.heading h1{font-size:25px;margin-bottom:8px}
+.heading p{color:var(--muted);font-size:13px;line-height:1.6}
+.profile-card{
+ background:linear-gradient(135deg,#102744,#0b1729);
+ border:1px solid rgba(0,212,255,.17);
+ border-radius:20px;padding:20px;margin-bottom:18px;
+ display:flex;align-items:center;gap:15px;
+}
+.avatar{
+ width:62px;height:62px;flex-shrink:0;border-radius:50%;
+ display:grid;place-items:center;font-size:22px;font-weight:900;
+ color:#00111c;background:linear-gradient(135deg,var(--cyan),var(--blue));
+}
+.profile-info h2{font-size:18px;margin-bottom:5px}
+.profile-info p{font-size:12px;color:var(--muted);word-break:break-word}
+.status{font-size:11px;color:#5ce3a2;margin-top:7px}
+.section{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:17px;padding:18px;margin-bottom:16px;
+}
+.section-head{
+ display:flex;align-items:center;gap:10px;
+ margin-bottom:17px;
+}
+.section-icon{
+ width:36px;height:36px;border-radius:11px;
+ display:grid;place-items:center;background:rgba(0,212,255,.10);
+ color:var(--cyan);font-size:17px;
+}
+.section-head h3{font-size:15px}
+.section-head p{font-size:11px;color:var(--muted);margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+label{display:block;font-size:12px;color:#b8c7da;margin-bottom:8px}
+input,select{
+ width:100%;height:46px;border-radius:11px;
+ border:1px solid var(--border);background:#071222;
+ color:white;padding:0 13px;outline:none;
+}
+input:focus,select:focus{border-color:var(--cyan)}
+input:disabled{opacity:.65;cursor:not-allowed}
+.hint{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5}
+.primary{
+ width:100%;border:0;border-radius:12px;padding:14px;
+ background:linear-gradient(100deg,var(--blue),var(--cyan));
+ color:#00111c;font-weight:900;margin-top:7px;
+}
+.secondary{
+ border:1px solid var(--border);background:var(--panel2);
+ color:white;border-radius:10px;padding:11px 13px;font-size:12px;
+}
+.danger{
+ border:1px solid rgba(255,99,119,.3);
+ color:#ff8795;background:rgba(255,99,119,.08);
+ border-radius:11px;padding:13px;width:100%;font-weight:700;
+}
+.readonly{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;background:#071222;border:1px solid var(--border);
+ border-radius:11px;padding:12px;margin-bottom:10px;
+}
+.readonly small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+.readonly strong{font-size:12px;word-break:break-all}
+.code{color:var(--gold)!important}
+.setting-row{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;padding:13px 0;border-bottom:1px solid var(--border);
+}
+.setting-row:last-child{border-bottom:0}
+.setting-row strong{font-size:13px;display:block}
+.setting-row small{font-size:11px;color:var(--muted);display:block;margin-top:5px;line-height:1.4}
+.switch{position:relative;width:43px;height:24px;flex-shrink:0}
+.switch input{display:none}
+.switch span{
+ position:absolute;inset:0;background:#34445b;border-radius:30px;
+ transition:.2s;
+}
+.switch span:before{
+ content:"";position:absolute;width:18px;height:18px;
+ left:3px;top:3px;border-radius:50%;background:white;transition:.2s;
+}
+.switch input:checked+span{background:var(--blue)}
+.switch input:checked+span:before{transform:translateX(19px)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.notice{
+ color:#d6c18c;background:rgba(216,173,76,.08);
+ border:1px solid rgba(216,173,76,.18);
+ padding:12px;border-radius:11px;font-size:11px;line-height:1.6;
+ margin-top:12px;
+}
+.message{font-size:12px;margin-top:12px;line-height:1.5}
+.success{color:#5ce3a2}
+.error{color:#ff8795}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
+.loading{text-align:center;color:var(--muted);padding:35px}
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr}
+ .container{padding:17px 13px}
+ .section{padding:15px}
+ .heading h1{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <div class="brand">DIGITAL <span>INOV</span></div>
+ <a class="back" href="profil.html">← Mon profil</a>
+</header>
+
+<main class="container">
+
+ <div class="heading">
+  <h1>Paramètres du profil</h1>
+  <p>Gérez vos informations personnelles, votre sécurité et vos préférences de compte.</p>
+ </div>
+
+ <div id="loading" class="loading">Chargement de votre compte...</div>
+
+ <div id="content" hidden>
+
+  <div class="profile-card">
+   <div class="avatar" id="avatar">DI</div>
+   <div class="profile-info">
+    <h2 id="displayName">Mon compte</h2>
+    <p id="displayEmail">Chargement...</p>
+    <div class="status">● Compte connecté</div>
+   </div>
+  </div>
+
+  <!-- INFORMATIONS PERSONNELLES -->
+  <section class="section">
+   <div class="section-head">
+    <div class="section-icon">♙</div>
+    <div>
+     <h3>Informations personnelles</h3>
+     <p>Modifiez les informations de votre profil.</p>
+    </div>
+   </div>
+
+   <form id="profileForm">
+    <div class="grid">
+     <div class="field">
+      <label for="nom">Nom</label>
+      <input id="nom" type="text" maxlength="60" required placeholder="Votre nom">
+     </div>
+     <div class="field">
+      <label for="postnom">Post-nom</label>
+      <input id="postnom" type="text" maxlength="60" required placeholder="Votre post-nom">
+     </div>
+     <div class="field">
+      <label for="telephone">Numéro de téléphone</label>
+      <input id="telephone" type="tel" maxlength="25" placeholder="+243...">
+     </div>
+     <div class="field">
+      <label for="pays">Pays</label>
+      <select id="pays">
+       <option value="">Choisir un pays</option>
+       <option value="République démocratique du Congo">République démocratique du Congo</option>
+       <option value="Congo-Brazzaville">Congo-Brazzaville</option>
+       <option value="Angola">Angola</option>
+       <option value="Rwanda">Rwanda</option>
+       <option value="Burundi">Burundi</option>
+       <option value="Ouganda">Ouganda</option>
+       <option value="Cameroun">Cameroun</option>
+       <option value="Côte d'Ivoire">Côte d'Ivoire</option>
+       <option value="Sénégal">Sénégal</option>
+       <option value="France">France</option>
+       <option value="Belgique">Belgique</option>
+       <option value="Canada">Canada</option>
+       <option value="Autre">Autre</option>
+      </select>
+     </div>
+     <div class="field">
+      <label for="naissance">Date de naissance</label>
+      <input id="naissance" type="date">
+     </div>
+     <div class="field">
+      <label for="email">Adresse Gmail / e-mail</label>
+      <input id="email" type="email" disabled>
+      <div class="hint">L'adresse de connexion ne peut pas être changée depuis ce formulaire.</div>
+     </div>
+    </div>
+    <button class="primary" id="saveProfile" type="submit">Enregistrer les modifications</button>
+    <div id="profileMessage" class="message" aria-live="polite"></div>
+   </form>
+  </section>
+
+  <!-- IDENTIFIANTS -->
+  <section class="section">
+   <div class="section-head">
+    <div class="section-icon">⌑</div>
+    <div>
+     <h3>Identifiants du compte</h3>
+     <p>Informations uniques liées à votre compte.</p>
+    </div>
+   </div>
+
+   <div class="readonly">
+    <div>
+     <small>Identifiant utilisateur (UID)</small>
+     <strong id="uid">...</strong>
+    </div>
+    <button class="secondary" id="copyUid" type="button">Copier</button>
+   </div>
+
+   <div class="readonly">
+    <div>
+     <small>Code de parrainage</small>
+     <strong class="code" id="referral">...</strong>
+    </div>
+    <button class="secondary" id="copyReferral" type="button">Copier</button>
+   </div>
+
+   <div class="notice">
+    Votre code de parrainage est généré à partir de votre identifiant. Les récompenses de parrainage nécessitent un système de validation côté serveur.
+   </div>
+  </section>
+
+  <!-- PREFERENCES -->
+  <section class="section">
+   <div class="section-head">
+    <div class="section-icon">⚙</div>
+    <div>
+     <h3>Préférences</h3>
+     <p>Personnalisez votre expérience DIGITAL INOV.</p>
+    </div>
+   </div>
+
+   <div class="field">
+    <label for="theme">Thème de l'application</label>
+    <select id="theme">
+     <option value="dark">Bleu nuit</option>
+     <option value="black">Noir</option>
+     <option value="light">Clair</option>
+    </select>
+   </div>
+
+   <div class="setting-row">
+    <div>
+     <strong>Notifications générales</strong>
+     <small>Recevoir les informations importantes.</small>
+    </div>
+    <label class="switch">
+     <input type="checkbox" id="notifications">
+     <span></span>
+    </label>
+   </div>
+
+   <div class="setting-row">
+    <div>
+     <strong>Notifications des projets</strong>
+     <small>Recevoir les mises à jour de vos projets.</small>
+    </div>
+    <label class="switch">
+     <input type="checkbox" id="projectNotifications">
+     <span></span>
+    </label>
+   </div>
+
+   <div class="setting-row">
+    <div>
+     <strong>Notifications des commandes</strong>
+     <small>Recevoir les changements de statut.</small>
+    </div>
+    <label class="switch">
+     <input type="checkbox" id="orderNotifications">
+     <span></span>
+    </label>
+   </div>
+
+   <button class="primary" id="savePreferences" type="button">Enregistrer mes préférences</button>
+   <div id="preferencesMessage" class="message" aria-live="polite"></div>
+  </section>
+
+  <!-- SECURITE -->
+  <section class="section">
+   <div class="section-head">
+    <div class="section-icon">♢</div>
+    <div>
+     <h3>Sécurité du compte</h3>
+     <p>Protégez votre accès à DIGITAL INOV.</p>
+    </div>
+   </div>
+
+   <div class="setting-row">
+    <div>
+     <strong>Réinitialiser le mot de passe</strong>
+     <small>Recevoir un lien de réinitialisation par e-mail.</small>
+    </div>
+    <button class="secondary" id="resetPassword" type="button">Réinitialiser</button>
+   </div>
+
+   <div class="setting-row">
+    <div>
+     <strong>Adresse e-mail</strong>
+     <small id="emailSecurity">Adresse utilisée pour la connexion.</small>
+    </div>
+    <span style="color:#5ce3a2;font-size:11px">Connectée</span>
+   </div>
+
+   <div class="notice">
+    Pour modifier votre adresse e-mail, une procédure sécurisée avec nouvelle authentification et vérification de la nouvelle adresse doit être mise en place.
+   </div>
+   <div id="securityMessage" class="message" aria-live="polite"></div>
+  </section>
+
+  <!-- COMPTE -->
+  <section class="section">
+   <div class="section-head">
+    <div class="section-icon">☷</div>
+    <div>
+     <h3>Gestion du compte</h3>
+     <p>Accédez aux autres espaces de votre compte.</p>
+    </div>
+   </div>
+
+   <div class="actions">
+    <button class="secondary" type="button" onclick="location.href='profil.html'">Mon profil</button>
+    <button class="secondary" type="button" onclick="location.href='dashboard.html'">Dashboard</button>
+    <button class="secondary" type="button" onclick="location.href='projet.html'">Mes projets</button>
+    <button class="secondary" type="button" onclick="location.href='commande.html'">Mes commandes</button>
+   </div>
+  </section>
+
+  <section class="section">
+   <div class="section-head">
+    <div class="section-icon" style="color:var(--danger)">!</div>
+    <div>
+     <h3>Déconnexion</h3>
+     <p>Fermer votre session sur cet appareil.</p>
+    </div>
+   </div>
+   <button class="danger" id="logout" type="button">Se déconnecter</button>
+  </section>
+
+ </div>
+</main>
+
+<footer>© 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩</footer>
+
+<script type="module">
+import { auth, db } from "./js/firebase-config.js";
+
+import {
+ onAuthStateChanged,
+ signOut,
+ sendPasswordResetEmail,
+ updateProfile
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+ doc,
+ getDoc,
+ setDoc,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+let profileData = {};
+
+function message(id, text, type="success"){
+ const el = $(id);
+ el.textContent = text;
+ el.className = "message " + type;
+}
+
+function referralCode(uid){
+ return "DINOV-" + uid.replace(/[^a-zA-Z0-9]/g,"").slice(-8).toUpperCase();
+}
+
+function initials(nom, postnom){
+ const a = (nom || "").trim().charAt(0);
+ const b = (postnom || "").trim().charAt(0);
+ return (a + b).toUpperCase() || "DI";
+}
+
+async function copyText(value, label){
+ try{
+  await navigator.clipboard.writeText(value);
+  alert(label + " copié !");
+ }catch(error){
+  const input = document.createElement("textarea");
+  input.value = value;
+  document.body.appendChild(input);
+  input.select();
+  document.execCommand("copy");
+  input.remove();
+  alert(label + " copié !");
+ }
+}
+
+function setProfileDisplay(){
+ const nom = $("nom").value.trim();
+ const postnom = $("postnom").value.trim();
+ const fullName = (nom + " " + postnom).trim() || "Mon compte";
+
+ $("displayName").textContent = fullName;
+ $("avatar").textContent = initials(nom,postnom);
+}
+
+function loadPreferences(){
+ $("theme").value = localStorage.getItem("dinov_theme") || "dark";
+ $("notifications").checked = localStorage.getItem("dinov_notifications") !== "false";
+ $("projectNotifications").checked = localStorage.getItem("dinov_project_notifications") !== "false";
+ $("orderNotifications").checked = localStorage.getItem("dinov_order_notifications") !== "false";
+}
+
+async function loadAccount(user){
+ currentUser = user;
+
+ $("email").value = user.email || "";
+ $("displayEmail").textContent = user.email || "Aucun e-mail";
+ $("emailSecurity").textContent = user.email || "Adresse non disponible";
+ $("uid").textContent = user.uid;
+ $("referral").textContent = referralCode(user.uid);
+
+ const ref = doc(db,"inov_users",user.uid);
+ const snapshot = await getDoc(ref);
+
+ profileData = snapshot.exists() ? snapshot.data() : {};
+
+ $("nom").value = profileData.nom || "";
+ $("postnom").value = profileData.postnom || "";
+ $("telephone").value = profileData.telephone || "";
+ $("pays").value = profileData.pays || "";
+ $("naissance").value = profileData.dateNaissance || "";
+
+ if(!profileData.nom && user.displayName){
+  const parts = user.displayName.trim().split(/\s+/);
+  $("nom").value = parts.shift() || "";
+  $("postnom").value = parts.join(" ");
+ }
+
+ setProfileDisplay();
+ loadPreferences();
+
+ $("loading").hidden = true;
+ $("content").hidden = false;
+}
+
+onAuthStateChanged(auth, async user => {
+ if(!user){
+  location.replace("login.html");
+  return;
+ }
+
+ try{
+  await loadAccount(user);
+ }catch(error){
+  console.error(error);
+  $("loading").textContent = "Impossible de charger votre profil. Vérifiez votre connexion et les règles Firestore.";
+ }
+});
+
+$("nom").addEventListener("input",setProfileDisplay);
+$("postnom").addEventListener("input",setProfileDisplay);
+
+$("profileForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+
+ if(!currentUser) return;
+
+ const button = $("saveProfile");
+ button.disabled = true;
+ button.textContent = "Enregistrement...";
+
+ const nom = $("nom").value.trim();
+ const postnom = $("postnom").value.trim();
+ const telephone = $("telephone").value.trim();
+ const pays = $("pays").value;
+ const dateNaissance = $("naissance").value;
+
+ if(!nom || !postnom){
+  message("profileMessage","Le nom et le post-nom sont obligatoires.","error");
+  button.disabled = false;
+  button.textContent = "Enregistrer les modifications";
+  return;
+ }
+
+ if(dateNaissance && dateNaissance > new Date().toISOString().slice(0,10)){
+  message("profileMessage","La date de naissance ne peut pas être dans le futur.","error");
+  button.disabled = false;
+  button.textContent = "Enregistrer les modifications";
+  return;
+ }
+
+ try{
+  const fullName = nom + " " + postnom;
+
+  await setDoc(doc(db,"inov_users",currentUser.uid),{
+   nom,
+   postnom,
+   telephone,
+   pays,
+   dateNaissance,
+   email:currentUser.email || "",
+   displayName:fullName,
+   updatedAt:serverTimestamp()
+  },{merge:true});
+
+  await updateProfile(currentUser,{displayName:fullName});
+
+  profileData = {...profileData,nom,postnom,telephone,pays,dateNaissance};
+  setProfileDisplay();
+
+  message("profileMessage","Vos informations ont été enregistrées avec succès.");
+ }catch(error){
+  console.error(error);
+  message("profileMessage","Erreur : "+(error.message || "Enregistrement impossible."),"error");
+ }finally{
+  button.disabled = false;
+  button.textContent = "Enregistrer les modifications";
+ }
+});
+
+$("savePreferences").addEventListener("click",()=>{
+ localStorage.setItem("dinov_theme",$("theme").value);
+ localStorage.setItem("dinov_notifications",String($("notifications").checked));
+ localStorage.setItem("dinov_project_notifications",String($("projectNotifications").checked));
+ localStorage.setItem("dinov_order_notifications",String($("orderNotifications").checked));
+
+ message("preferencesMessage","Vos préférences ont été enregistrées sur cet appareil.");
+
+ // Le thème sera appliqué par les autres pages si elles lisent dinov_theme.
+});
+
+$("copyUid").addEventListener("click",()=>{
+ if(currentUser) copyText(currentUser.uid,"Identifiant");
+});
+
+$("copyReferral").addEventListener("click",()=>{
+ if(currentUser) copyText(referralCode(currentUser.uid),"Code de parrainage");
+});
+
+$("resetPassword").addEventListener("click",async()=>{
+ if(!currentUser || !currentUser.email){
+  message("securityMessage","Aucune adresse e-mail disponible.","error");
+  return;
+ }
+
+ try{
+  await sendPasswordResetEmail(auth,currentUser.email);
+  message("securityMessage","Un lien de réinitialisation a été envoyé à "+currentUser.email+".");
+ }catch(error){
+  console.error(error);
+  message("securityMessage","Impossible d'envoyer le lien : "+error.message,"error");
+ }
+});
+
+$("logout").addEventListener("click",async()=>{
+ if(!confirm("Voulez-vous vraiment vous déconnecter ?")) return;
+
+ try{
+  await signOut(auth);
+  location.replace("login.html");
+ }catch(error){
+  alert("Erreur lors de la déconnexion.");
+  console.error(error);
+ }
+});
+</script>
+
+</body>
+</html>
