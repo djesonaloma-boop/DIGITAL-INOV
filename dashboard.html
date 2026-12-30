@@ -1,3 +1,4 @@
+HTML
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -5,6 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#050914">
+<meta name="description" content="Espace client DIGITAL INOV">
 <title>Mon espace — DIGITAL INOV</title>
 
 <style>
@@ -12,227 +14,371 @@
 :root{
 --bg:#050914;
 --surface:#0c1729;
---surface2:#101e33;
+--surface2:#10243b;
 --cyan:#00d4ff;
 --blue:#087bff;
 --gold:#d8ad4c;
 --white:#f4f8ff;
 --muted:#91a2bb;
---border:rgba(255,255,255,.08);
+--border:rgba(255,255,255,.09);
 }
-body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;min-height:100vh}
+body{
+background:var(--bg);color:var(--white);
+font-family:Arial,sans-serif;min-height:100vh;
+}
 button,a{font-family:inherit}
+a{color:inherit;text-decoration:none}
 button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-.app{min-height:100vh;display:flex}
-.sidebar{width:245px;position:fixed;top:0;bottom:0;left:0;background:#081323;border-right:1px solid var(--border);padding:25px 16px;display:flex;flex-direction:column;z-index:20}
-.brand{display:flex;align-items:center;gap:11px;padding:0 8px 25px;border-bottom:1px solid var(--border)}
-.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-size:22px;font-weight:900}
-.brand-name{font-size:16px;font-weight:bold}
+.app{min-height:100vh}
+.main{
+max-width:1250px;margin:auto;
+padding:22px 25px 110px;
+}
+
+/* EN-TÊTE */
+.topbar{
+display:flex;align-items:center;
+justify-content:space-between;
+margin-bottom:25px;gap:15px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{
+width:48px;height:48px;border-radius:15px;
+background:linear-gradient(135deg,var(--blue),var(--cyan));
+display:grid;place-items:center;
+font-size:25px;font-weight:900;color:white;
+box-shadow:0 5px 25px #087bff44;
+overflow:hidden;
+}
+.brand-icon img{width:100%;height:100%;object-fit:cover}
+.brand-name{font-size:17px;font-weight:900}
 .brand-name span{color:var(--cyan)}
-.brand small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
-.nav-title{color:#65758d;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin:25px 10px 12px}
-.nav-item{display:flex;align-items:center;gap:12px;width:100%;padding:13px 12px;border-radius:11px;margin-bottom:5px;color:#a7b8ce;font-size:13px;background:transparent;border:0;text-align:left}
-.nav-item:hover,.nav-item.active{background:rgba(0,212,255,.09);color:var(--cyan)}
-.nav-icon{width:20px;text-align:center;font-size:17px}
-.sidebar-bottom{margin-top:auto}
-.sidebar-profile{display:flex;align-items:center;gap:10px;padding:14px 8px;border-top:1px solid var(--border)}
-.avatar,.top-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:white;font-weight:bold;overflow:hidden;flex-shrink:0}
-.avatar img,.top-avatar img{width:100%;height:100%;object-fit:cover}
-.profile-info{min-width:0;flex:1}
-.profile-info strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.profile-info small{font-size:10px;color:var(--muted)}
-.main{width:calc(100% - 245px);margin-left:245px;padding:25px 30px 45px;max-width:1600px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:27px}
-.top-left{display:flex;align-items:center;gap:12px}
-.menu-button{display:none;width:40px;height:40px;border-radius:11px;background:var(--surface);color:white;border:1px solid var(--border);font-size:19px}
-.page-title{font-size:21px}
-.page-subtitle{font-size:12px;color:var(--muted);margin-top:5px}
-.top-actions{display:flex;align-items:center;gap:10px}
-.icon-button{width:41px;height:41px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:white;font-size:17px;position:relative}
-.dot{width:7px;height:7px;background:#ff647c;border-radius:50%;position:absolute;right:9px;top:8px}
-.top-avatar{width:40px;height:40px}
-.more{position:relative}
-.more-menu{position:absolute;right:0;top:48px;z-index:30;min-width:180px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:6px;box-shadow:0 12px 35px #0008}
-.more-menu[hidden]{display:none}
-.more-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--white);font-size:13px;padding:12px}
-.welcome{position:relative;overflow:hidden;padding:26px;border:1px solid rgba(0,212,255,.17);border-radius:20px;background:radial-gradient(circle at 90% 20%,rgba(0,212,255,.2),transparent 35%),linear-gradient(110deg,#0b1b32,#0b2842);margin-bottom:22px}
-.welcome:after{content:"D";position:absolute;right:35px;top:50%;transform:translateY(-50%);font-size:130px;font-weight:900;color:rgba(0,212,255,.07);pointer-events:none}
+.brand small{
+display:block;color:var(--muted);
+font-size:10px;margin-top:4px;
+}
+.top-right{display:flex;align-items:center;gap:12px}
+.avatar{
+width:43px;height:43px;border-radius:50%;
+background:linear-gradient(135deg,var(--blue),var(--cyan));
+display:grid;place-items:center;
+font-weight:bold;overflow:hidden;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.menu-btn{
+width:45px;height:45px;border-radius:13px;
+border:1px solid var(--border);
+background:var(--surface);color:white;
+font-size:24px;display:grid;place-items:center;
+}
+.menu-btn:active{transform:scale(.95)}
+
+/* BIENVENUE */
+.welcome{
+padding:27px 23px;border-radius:22px;
+border:1px solid rgba(0,212,255,.2);
+background:
+radial-gradient(circle at 90% 10%,#00d4ff22,transparent 40%),
+linear-gradient(120deg,#0b1b32,#0b2842);
+position:relative;overflow:hidden;
+margin-bottom:27px;
+}
+.welcome:after{
+content:"D";position:absolute;right:20px;top:5px;
+font-size:150px;font-weight:900;
+color:#00d4ff0b;
+}
 .welcome-content{position:relative;z-index:1}
-.welcome-tag{display:inline-block;color:var(--cyan);font-size:10px;letter-spacing:1px;margin-bottom:12px}
-.welcome h2{font-size:25px;margin-bottom:9px}
-.welcome h2 span{color:var(--cyan)}
-.welcome p{max-width:510px;color:#b4c6dc;font-size:12px;line-height:1.7}
-.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 14px}
-.section-heading h3{font-size:16px}
-.section-heading a{font-size:11px;color:var(--cyan)}
-.wallet{position:relative;overflow:hidden;background:linear-gradient(125deg,#0b2340,#102e4b 65%,#0a3a51);border:1px solid rgba(0,212,255,.25);border-radius:19px;padding:23px;margin-bottom:22px}
-.wallet:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;border:1px solid #00d4ff22;right:-50px;top:-80px;box-shadow:0 0 0 22px #00d4ff08,0 0 0 45px #00d4ff05}
-.wallet-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
-.wallet-label{font-size:12px;color:#c1d5e9}
-.wallet-icon{width:43px;height:43px;border-radius:13px;background:#00d4ff19;display:grid;place-items:center;font-size:22px}
-.balance{font-size:32px;font-weight:bold;margin:17px 0 5px;position:relative;z-index:1}
-.balance small{font-size:15px;color:var(--cyan)}
-.balance-caption{font-size:10px;color:#9eb4ca;position:relative;z-index:1}
-.wallet-actions{display:flex;gap:10px;margin-top:22px;position:relative;z-index:1;flex-wrap:wrap}
-.wallet-btn{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 19px;font-size:12px;font-weight:bold;min-width:125px}
-.deposit-btn{background:linear-gradient(100deg,var(--blue),var(--cyan));color:white}
-.withdraw-btn{background:#ffffff12;color:white;border:1px solid #ffffff25}
-.wallet-info{display:flex;gap:20px;flex-wrap:wrap;margin-top:19px;padding-top:15px;border-top:1px solid #ffffff19;position:relative;z-index:1}
-.wallet-info div{font-size:10px;color:#a8bed2}
-.wallet-info strong{display:block;color:white;font-size:13px;margin-top:5px}
-.quick-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.quick-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0}
-.quick-icon{font-size:20px;margin-bottom:12px}
-.quick-label{font-size:10px;color:var(--muted)}
-.quick-value{font-size:21px;font-weight:bold;margin-top:7px}
-.quick-note{font-size:9px;color:#71859e;margin-top:5px}
-.project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.project-card{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:17px;min-width:0}
-.project-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.project-name{font-size:13px;font-weight:bold}
-.project-type{font-size:10px;color:var(--muted);margin-top:6px}
-.project-status{font-size:9px;padding:6px 9px;border-radius:20px;background:#d8ad4c17;color:var(--gold);white-space:nowrap}
-.progress-line{height:6px;border-radius:20px;background:#1a2a40;margin-top:18px;overflow:hidden}
-.progress-line span{height:100%;display:block;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:20px}
-.progress-text{display:flex;justify-content:space-between;margin-top:8px;font-size:10px;color:var(--muted)}
-.project-empty{grid-column:1/-1;background:var(--surface);border:1px dashed #29405b;border-radius:15px;padding:28px 15px;text-align:center}
-.project-empty .empty-icon{font-size:30px;margin-bottom:12px}
-.project-empty h4{font-size:13px;margin-bottom:8px}
-.project-empty p{font-size:11px;color:var(--muted);line-height:1.7}
-.primary-link{display:inline-block;background:linear-gradient(100deg,var(--blue),var(--cyan));padding:11px 16px;border-radius:9px;font-size:11px;font-weight:bold;margin-top:15px}
-.bottom-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:22px}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:19px;min-width:0}
-.panel h3{font-size:14px;margin-bottom:15px}
-.empty{text-align:center;padding:20px 10px;color:var(--muted);font-size:11px;line-height:1.8}
-.empty-icon{font-size:25px;margin-bottom:8px}
-.transaction{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--border)}
-.transaction:last-child{border:0}
-.transaction-icon{width:36px;height:36px;border-radius:10px;background:#00d4ff12;display:grid;place-items:center}
-.transaction-info{flex:1;min-width:0}
-.transaction-info strong{font-size:11px;display:block}
-.transaction-info small{font-size:9px;color:var(--muted);display:block;margin-top:5px}
-.transaction-amount{font-size:11px;font-weight:bold;text-align:right}
-.transaction-amount small{display:block;font-size:9px;color:var(--gold);margin-top:4px}
-.account-row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);font-size:11px}
+.welcome-tag{
+color:var(--cyan);font-size:11px;
+letter-spacing:1px;margin-bottom:15px;display:block;
+}
+.welcome h1{font-size:27px;margin-bottom:12px}
+.welcome h1 span{color:var(--cyan)}
+.welcome p{
+font-size:13px;line-height:1.8;
+color:#b5c7dc;max-width:570px;
+}
+.welcome-actions{
+display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;
+}
+.btn{
+display:inline-flex;align-items:center;
+justify-content:center;gap:8px;
+padding:13px 17px;border-radius:11px;
+font-size:12px;font-weight:bold;border:0;
+}
+.primary{
+background:linear-gradient(100deg,var(--blue),var(--cyan));
+color:white;
+}
+.secondary{
+background:#ffffff0b;
+border:1px solid #ffffff22;color:white;
+}
+
+/* TITRES */
+.section-title{
+display:flex;align-items:center;
+justify-content:space-between;
+gap:10px;margin:28px 0 15px;
+}
+.section-title h2{font-size:17px}
+.section-title a{font-size:11px;color:var(--cyan)}
+
+/* PORTEFEUILLE */
+.wallet{
+padding:23px;border-radius:22px;
+border:1px solid #00d4ff44;
+background:
+radial-gradient(circle at 85% 0%,#087bff33,transparent 40%),
+linear-gradient(130deg,#102644,#0d334a);
+position:relative;overflow:hidden;
+}
+.wallet-top{
+display:flex;justify-content:space-between;
+align-items:center;gap:10px;
+}
+.wallet-label{font-size:12px;color:#b6c9dc}
+.wallet-icon{
+width:52px;height:52px;border-radius:15px;
+background:#00d4ff18;display:grid;place-items:center;
+font-size:25px;
+}
+.balance{
+font-size:36px;font-weight:900;
+margin:20px 0 7px;
+}
+.balance span{font-size:19px;color:var(--cyan)}
+.wallet-description{
+font-size:12px;color:#a9bed2;line-height:1.6;
+}
+.wallet-actions{
+display:grid;grid-template-columns:1fr 1fr;
+gap:12px;margin-top:22px;
+}
+.wallet-actions a{
+min-height:52px;padding:12px 8px;
+border-radius:12px;display:flex;
+align-items:center;justify-content:center;
+gap:7px;font-size:12px;font-weight:bold;
+}
+.deposit{
+background:linear-gradient(100deg,var(--blue),var(--cyan));
+color:white;
+}
+.withdraw{
+background:#ffffff0c;border:1px solid #ffffff30;
+}
+.wallet-divider{
+height:1px;background:#ffffff20;margin:22px 0 16px;
+}
+.pending{
+display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.pending small{display:block;color:#a9bed2;font-size:11px}
+.pending strong{display:block;font-size:16px;margin-top:7px}
+
+/* PROJETS */
+.project-grid{
+display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+gap:14px;
+}
+.project-card{
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:16px;overflow:hidden;
+transition:.2s;min-width:0;
+}
+.project-card:active{transform:scale(.98)}
+.project-visual{
+height:135px;display:grid;place-items:center;
+font-size:42px;position:relative;overflow:hidden;
+background:linear-gradient(135deg,#0c3153,#087bff44);
+}
+.project-visual.blue{background:linear-gradient(135deg,#082c51,#087bff66)}
+.project-visual.purple{background:linear-gradient(135deg,#211b4b,#7755d966)}
+.project-visual.gold{background:linear-gradient(135deg,#443316,#d8ad4c66)}
+.project-visual.cyan{background:linear-gradient(135deg,#073747,#00d4ff66)}
+.project-visual.green{background:linear-gradient(135deg,#103d35,#28b98a66)}
+.project-visual img{
+width:100%;height:100%;object-fit:cover;
+}
+.project-info{padding:14px}
+.project-info h3{font-size:13px;margin-bottom:7px}
+.project-info p{
+font-size:10px;color:var(--muted);line-height:1.6;
+}
+.project-type{
+display:inline-block;margin-top:11px;
+font-size:9px;color:var(--cyan);
+background:#00d4ff12;padding:6px 8px;
+border-radius:20px;
+}
+
+/* RACCOURCIS */
+.quick-grid{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:12px;
+}
+.quick-card{
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:14px;padding:17px 10px;
+text-align:center;
+}
+.quick-card .quick-icon{
+width:42px;height:42px;border-radius:12px;
+display:grid;place-items:center;
+margin:0 auto 10px;background:#087bff20;
+font-size:20px;
+}
+.quick-card strong{font-size:11px;display:block}
+.quick-card small{font-size:9px;color:var(--muted);display:block;margin-top:5px}
+
+/* ACTIVITÉ */
+.panel{
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:16px;padding:19px;
+}
+.panel h3{font-size:15px;margin-bottom:13px}
+.empty{
+text-align:center;color:var(--muted);
+font-size:12px;line-height:1.8;padding:22px 5px;
+}
+.empty-icon{font-size:30px;margin-bottom:9px}
+
+/* INFORMATIONS */
+.account-row{
+display:flex;justify-content:space-between;
+gap:10px;padding:13px 0;
+border-bottom:1px solid var(--border);
+font-size:12px;
+}
 .account-row:last-child{border:0}
 .account-row span{color:var(--muted)}
-.status-active{color:#69dfb3}
-.footer{text-align:center;color:#65758d;font-size:10px;margin-top:30px;line-height:1.8}
-.mobile-nav{display:none}
-.overlay{display:none;position:fixed;inset:0;background:#000a;z-index:15}
-.overlay.show{display:block}
-.loading{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px}
-.loading-logo{width:55px;height:55px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--cyan));font-size:25px;font-weight:bold}
-.spinner{width:24px;height:24px;border-radius:50%;border:2px solid #26364d;border-top-color:var(--cyan);animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.toast{position:fixed;bottom:85px;right:20px;max-width:calc(100% - 40px);background:#12243b;border:1px solid var(--border);border-radius:12px;padding:14px 18px;color:white;font-size:12px;display:none;z-index:200}
-@media(max-width:1100px){.quick-stats{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:750px){
-.sidebar{transform:translateX(-100%);transition:.25s;width:260px}
-.sidebar.open{transform:translateX(0)}
-.main{width:100%;margin-left:0;padding:19px 15px 95px}
-.menu-button{display:block}
-.topbar{margin-bottom:20px}
-.page-title{font-size:18px}
-.welcome{padding:22px 17px}
-.welcome h2{font-size:22px}
-.welcome:after{right:5px;font-size:90px}
-.quick-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.quick-card{padding:12px 9px}
-.quick-value{font-size:17px}
-.project-list{grid-template-columns:1fr}
-.bottom-grid{grid-template-columns:1fr}
-.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:68px;background:#081323;border-top:1px solid var(--border);justify-content:space-around;align-items:center;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
-.mobile-nav button{border:0;background:none;color:#8ea1ba;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
-.mobile-nav button span{font-size:19px}
-.mobile-nav button.active{color:var(--cyan)}
-.mobile-nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.footer{margin-bottom:15px}
+.account-row strong{text-align:right;overflow-wrap:anywhere}
+.status{
+color:#69dfb3;background:#00d49616;
+padding:5px 9px;border-radius:20px;font-size:10px;
 }
-@media(max-width:380px){.wallet{padding:18px}.balance{font-size:27px}.wallet-btn{flex:1;min-width:0;padding:12px 9px}.quick-stats{gap:6px}.quick-card{padding:11px 7px}}
+
+/* NAVIGATION BAS */
+.mobile-nav{
+position:fixed;bottom:0;left:0;right:0;
+height:73px;background:#081323;
+border-top:1px solid var(--border);
+display:flex;justify-content:space-around;
+align-items:center;z-index:20;
+padding-bottom:env(safe-area-inset-bottom);
+}
+.mobile-nav a{
+color:#8ea1ba;font-size:10px;
+display:flex;flex-direction:column;
+align-items:center;gap:5px;min-width:55px;
+}
+.mobile-nav a span{font-size:21px}
+.mobile-nav a.active{color:var(--cyan)}
+.footer{
+text-align:center;color:#65758d;
+font-size:10px;line-height:1.8;
+margin-top:30px;
+}
+.loading{
+position:fixed;inset:0;background:var(--bg);
+z-index:100;display:flex;align-items:center;
+justify-content:center;flex-direction:column;gap:14px;
+}
+.spinner{
+width:28px;height:28px;border-radius:50%;
+border:2px solid #26364d;
+border-top-color:var(--cyan);
+animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{
+position:fixed;bottom:90px;left:50%;
+transform:translateX(-50%);
+background:#12243b;border:1px solid var(--border);
+padding:13px 17px;border-radius:12px;
+font-size:12px;z-index:200;display:none;
+max-width:90%;text-align:center;
+}
+
+@media(max-width:750px){
+.main{padding:18px 15px 105px}
+.welcome{padding:23px 18px}
+.welcome h1{font-size:23px}
+.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.project-visual{height:115px}
+.quick-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:751px){
+.main{padding-bottom:45px}
+.mobile-nav{
+position:static;max-width:650px;
+margin:0 auto 20px;border:1px solid var(--border);
+border-radius:16px;
+}
+}
+@media(max-width:360px){
+.project-grid{grid-template-columns:1fr}
+.wallet-actions{grid-template-columns:1fr}
+}
 </style>
 </head>
 
 <body>
 
 <div class="loading" id="loading">
- <div class="loading-logo">D</div>
+ <div class="brand-icon">D</div>
  <div class="spinner"></div>
  <p style="font-size:12px;color:#91a2bb">Chargement de votre espace...</p>
 </div>
 
-<div class="overlay" id="overlay"></div>
+<main class="main">
 
-<div class="app">
-
-<aside class="sidebar" id="sidebar">
+<!-- EN-TÊTE -->
+<header class="topbar">
  <div class="brand">
-  <div class="logo">D</div>
+  <div class="brand-icon" id="brandIcon">
+   <img src="assets/images/icon.png" alt="DIGITAL INOV"
+   onerror="this.parentElement.textContent='D'">
+  </div>
   <div>
    <div class="brand-name">DIGITAL <span>INOV</span></div>
    <small>ESPACE CLIENT</small>
   </div>
  </div>
 
- <div class="nav-title">Menu principal</div>
- <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>Tableau de bord</button>
- <a href="service.html" class="nav-item"><span class="nav-icon">▦</span>Nos services</a>
- <button class="nav-item" data-action="orders"><span class="nav-icon">▤</span>Mes commandes</button>
- <button class="nav-item" data-action="projects"><span class="nav-icon">◈</span>Mes projets</button>
-
- <div class="nav-title">Mon compte</div>
- <button class="nav-item" data-action="profile"><span class="nav-icon">♙</span>Mon profil</button>
- <button class="nav-item" data-action="notifications"><span class="nav-icon">♧</span>Notifications</button>
- <button class="nav-item" data-action="settings"><span class="nav-icon">⚙</span>Paramètres</button>
-
- <div class="sidebar-bottom">
-  <button class="nav-item" id="logoutBtn"><span class="nav-icon">⇥</span>Déconnexion</button>
-  <div class="sidebar-profile">
-   <div class="avatar" id="sideAvatar">D</div>
-   <div class="profile-info">
-    <strong id="sideName">Chargement...</strong>
-    <small>Compte client</small>
-   </div>
-  </div>
- </div>
-</aside>
-
-<main class="main">
-
-<header class="topbar">
- <div class="top-left">
-  <button class="menu-button" id="menuBtn">☰</button>
-  <div>
-   <h1 class="page-title">Mon espace client</h1>
-   <p class="page-subtitle">Gérez votre compte et vos projets</p>
-  </div>
- </div>
- <div class="top-actions">
-  <button class="icon-button" id="notificationBtn" title="Notifications">♧<span class="dot"></span></button>
-  <div class="top-avatar" id="topAvatar">D</div>
-  <div class="more">
-   <button class="icon-button" id="moreBtn" aria-label="Plus d'options" aria-expanded="false">⋮</button>
-   <div class="more-menu" id="moreMenu" hidden>
-    <button data-more="profile">Mon profil</button>
-    <button data-more="notifications">Notifications</button>
-    <button data-more="settings">Paramètres</button>
-    <button data-more="logout">Déconnexion</button>
-   </div>
-  </div>
+ <div class="top-right">
+  <div class="avatar" id="topAvatar">D</div>
+  <button class="menu-btn" onclick="window.location.href='plus.html'"
+  aria-label="Ouvrir le menu">☰</button>
  </div>
 </header>
 
+<!-- BIENVENUE -->
 <section class="welcome">
  <div class="welcome-content">
   <span class="welcome-tag">✦ ESPACE CLIENT DIGITAL INOV</span>
-  <h2>Bonjour, <span id="welcomeName">...</span> !</h2>
-  <p>Bienvenue dans votre espace personnel. Retrouvez votre portefeuille, suivez vos projets et gérez vos demandes en toute simplicité.</p>
+  <h1>Bonjour, <span id="welcomeName">...</span> !</h1>
+  <p>
+   Bienvenue dans votre espace personnel. Retrouvez votre portefeuille,
+   suivez vos projets et gérez vos demandes en toute simplicité.
+  </p>
+  <div class="welcome-actions">
+   <a href="service.html" class="btn primary">Découvrir nos services →</a>
+   <a href="https://wa.me/243847500590" target="_blank"
+   rel="noopener" class="btn secondary">Nous contacter</a>
+  </div>
  </div>
 </section>
 
-<div class="section-heading">
- <h3>Mon portefeuille</h3>
+<!-- PORTEFEUILLE -->
+<div class="section-title">
+ <h2>Mon portefeuille</h2>
 </div>
 
 <section class="wallet">
@@ -240,74 +386,159 @@ a{text-decoration:none;color:inherit}
   <div class="wallet-label">SOLDE DISPONIBLE</div>
   <div class="wallet-icon">💳</div>
  </div>
- <div class="balance"><span id="balance">0</span> <small>FC</small></div>
- <div class="balance-caption">Votre argent disponible pour payer les services DIGITAL INOV.</div>
+
+ <div class="balance"><span id="balance">0</span> <span>FC</span></div>
+
+ <p class="wallet-description">
+  Votre argent disponible pour payer les services DIGITAL INOV.
+ </p>
+
  <div class="wallet-actions">
-  <a href="depot.html" class="wallet-btn deposit-btn">＋ Faire un dépôt</a>
-  <a href="retrait.html" class="wallet-btn withdraw-btn">↗ Faire un retrait</a>
+  <a href="depot.html" class="deposit">＋ Faire un dépôt</a>
+  <a href="retrait.html" class="withdraw">↗ Faire un retrait</a>
  </div>
- <div class="wallet-info">
-  <div>Dépôts en attente<strong id="pendingDeposits">0 FC</strong></div>
-  <div>Retraits en attente<strong id="pendingWithdrawals">0 FC</strong></div>
- </div>
-</section>
 
-<section class="quick-stats">
- <div class="quick-card">
-  <div class="quick-icon">📁</div>
-  <div class="quick-label">Mes projets</div>
-  <div class="quick-value" id="projectCount">0</div>
-  <div class="quick-note">Projets enregistrés</div>
- </div>
- <div class="quick-card">
-  <div class="quick-icon">⚙️</div>
-  <div class="quick-label">En cours</div>
-  <div class="quick-value" id="activeProjects">0</div>
-  <div class="quick-note">En réalisation</div>
- </div>
- <div class="quick-card">
-  <div class="quick-icon">✓</div>
-  <div class="quick-label">Terminés</div>
-  <div class="quick-value" id="completedProjects">0</div>
-  <div class="quick-note">Projets livrés</div>
- </div>
-</section>
+ <div class="wallet-divider"></div>
 
-<div class="section-heading" id="projectsSection">
- <h3>Mes projets</h3>
- <a href="service.html">Créer une demande →</a>
-</div>
-
-<section class="project-list" id="projectList">
- <div class="project-empty">
-  <div class="empty-icon">📂</div>
-  <h4>Vos projets apparaîtront ici</h4>
-  <p>Lorsque DIGITAL INOV acceptera et créera un projet pour vous, vous pourrez suivre son évolution depuis cet espace.</p>
-  <a href="service.html" class="primary-link">Découvrir nos services →</a>
- </div>
-</section>
-
-<section class="bottom-grid">
-
- <div class="panel">
-  <h3>Dernières transactions</h3>
-  <div id="transactionList">
-   <div class="empty">
-    <div class="empty-icon">💳</div>
-    Aucune transaction pour le moment.
-    <br>Vos dépôts et retraits apparaîtront ici.
-   </div>
+ <div class="pending">
+  <div>
+   <small>Dépôts en attente</small>
+   <strong id="pendingDeposits">0 FC</strong>
+  </div>
+  <div>
+   <small>Retraits en attente</small>
+   <strong id="pendingWithdrawals">0 FC</strong>
   </div>
  </div>
+</section>
 
- <div class="panel">
-  <h3>Informations du compte</h3>
-  <div class="account-row"><span>Nom complet</span><strong id="accountName">Chargement...</strong></div>
-  <div class="account-row"><span>Adresse e-mail</span><strong id="accountEmail">Non renseignée</strong></div>
-  <div class="account-row"><span>Pays</span><strong id="accountCountry">Non renseigné</strong></div>
-  <div class="account-row"><span>Compte</span><strong class="status-active">● Actif</strong></div>
+<!-- PROJETS -->
+<div class="section-title">
+ <h2>Nos réalisations</h2>
+ <a href="projets.html">Voir tout →</a>
+</div>
+
+<section class="project-grid">
+
+ <a href="projets.html#sites" class="project-card">
+  <div class="project-visual blue">🌐</div>
+  <div class="project-info">
+   <h3>Sites web</h3>
+   <p>Création de sites modernes et professionnels.</p>
+   <span class="project-type">DÉVELOPPEMENT WEB</span>
+  </div>
+ </a>
+
+ <a href="projets.html#chatbots" class="project-card">
+  <div class="project-visual purple">🤖</div>
+  <div class="project-info">
+   <h3>Chatbots IA</h3>
+   <p>Assistants intelligents et automatisation.</p>
+   <span class="project-type">INTELLIGENCE ARTIFICIELLE</span>
+  </div>
+ </a>
+
+ <a href="projets.html#api" class="project-card">
+  <div class="project-visual cyan">⚡</div>
+  <div class="project-info">
+   <h3>API numériques</h3>
+   <p>Solutions API et intégrations pour vos projets.</p>
+   <span class="project-type">API & TECHNOLOGIE</span>
+  </div>
+ </a>
+
+ <a href="projets.html#studio" class="project-card">
+  <div class="project-visual gold">🎙️</div>
+  <div class="project-info">
+   <h3>Studio numérique</h3>
+   <p>Création audio et production numérique.</p>
+   <span class="project-type">STUDIO</span>
+  </div>
+ </a>
+
+ <a href="projets.html#chansons" class="project-card">
+  <div class="project-visual purple">🎵</div>
+  <div class="project-info">
+   <h3>Chansons</h3>
+   <p>Créations musicales et projets personnalisés.</p>
+   <span class="project-type">CRÉATION MUSICALE</span>
+  </div>
+ </a>
+
+ <a href="projets.html#applications" class="project-card">
+  <div class="project-visual green">📱</div>
+  <div class="project-info">
+   <h3>Applications</h3>
+   <p>Applications et plateformes numériques.</p>
+   <span class="project-type">APPLICATIONS</span>
+  </div>
+ </a>
+
+</section>
+
+<!-- RACCOURCIS -->
+<div class="section-title">
+ <h2>Accès rapide</h2>
+</div>
+
+<section class="quick-grid">
+ <a href="service.html" class="quick-card">
+  <div class="quick-icon">▦</div>
+  <strong>Services</strong>
+  <small>Nos prestations</small>
+ </a>
+ <a href="projets.html" class="quick-card">
+  <div class="quick-icon">◈</div>
+  <strong>Projets</strong>
+  <small>Nos réalisations</small>
+ </a>
+ <a href="depot.html" class="quick-card">
+  <div class="quick-icon">＋</div>
+  <strong>Dépôt</strong>
+  <small>Ajouter des fonds</small>
+ </a>
+ <a href="retrait.html" class="quick-card">
+  <div class="quick-icon">↗</div>
+  <strong>Retrait</strong>
+  <small>Retirer des fonds</small>
+ </a>
+</section>
+
+<!-- ACTIVITÉ -->
+<div class="section-title">
+ <h2>Mon activité récente</h2>
+</div>
+
+<section class="panel">
+ <div class="empty">
+  <div class="empty-icon">📂</div>
+  <strong>Aucune activité pour le moment</strong><br>
+  Vos demandes, transactions et projets apparaîtront ici.
  </div>
+</section>
 
+<!-- COMPTE -->
+<div class="section-title">
+ <h2>Mon compte</h2>
+</div>
+
+<section class="panel">
+ <div class="account-row">
+  <span>Nom complet</span>
+  <strong id="accountName">Chargement...</strong>
+ </div>
+ <div class="account-row">
+  <span>Adresse Gmail</span>
+  <strong id="accountEmail">Non renseignée</strong>
+ </div>
+ <div class="account-row">
+  <span>Pays</span>
+  <strong id="accountCountry">Non renseigné</strong>
+ </div>
+ <div class="account-row">
+  <span>Statut du compte</span>
+  <strong class="status">Actif</strong>
+ </div>
 </section>
 
 <footer class="footer">
@@ -317,306 +548,100 @@ a{text-decoration:none;color:inherit}
 </footer>
 
 </main>
-</div>
 
-<!-- NAVIGATION MOBILE : CONSERVÉE -->
+<!-- NAVIGATION DU BAS : CONSERVÉE -->
 <nav class="mobile-nav">
- <button type="button" class="active" data-mobile="home">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Accueil
- </button>
- <button type="button" data-mobile="services">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Services
- </button>
- <button type="button" data-mobile="projects">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Projets
- </button>
- <button type="button" data-mobile="orders">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 14H5z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>Commandes
- </button>
- <button type="button" data-mobile="profile">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Profil
- </button>
+ <a href="dashboard.html" class="active">
+  <span>⌂</span>Accueil
+ </a>
+ <a href="service.html">
+  <span>▦</span>Services
+ </a>
+ <a href="projets.html">
+  <span>▱</span>Projets
+ </a>
+ <a href="commandes.html">
+  <span>▣</span>Commandes
+ </a>
+ <a href="profil.html">
+  <span>♙</span>Profil
+ </a>
 </nav>
 
 <div class="toast" id="toast"></div>
 
 <script type="module">
-import {firebaseConfig} from "./js/firebase-config.js";
-import {initializeApp,getApps} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,doc,getDoc,collection,query,where,getDocs,orderBy,limit} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { firebaseConfig } from "./js/firebase-config.js";
+import { estAdresseTel } from "./js/phone.js";
+
+import {initializeApp,getApps}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+ getAuth,onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+ getFirestore,doc,getDoc
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 const $=id=>document.getElementById(id);
 
-let currentUser=null;
-let toastTimer=null;
+function hideLoading(){
+ $("loading").style.display="none";
+}
 
-function hideLoading(){$("loading").style.display="none"}
-
-function toast(message){
+function showToast(message){
  const el=$("toast");
  el.textContent=message;
  el.style.display="block";
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>el.style.display="none",3000);
+ setTimeout(()=>el.style.display="none",3000);
 }
 
-function initials(first,last){
- return ((first||"D").charAt(0)+(last||"").charAt(0)).toUpperCase();
-}
+const countries={
+ CD:"République démocratique du Congo",
+ CG:"Congo-Brazzaville",
+ FR:"France",BE:"Belgique",CA:"Canada",
+ US:"États-Unis",CI:"Côte d'Ivoire",
+ SN:"Sénégal",CM:"Cameroun",GA:"Gabon",
+ MA:"Maroc",OTHER:"Autre pays"
+};
 
-function setAvatar(el,user,profile){
+function setAvatar(element,user,profile){
  const photo=profile.photoURL||user.photoURL;
  if(photo){
   const img=document.createElement("img");
   img.src=photo;
   img.alt="Photo de profil";
-  el.replaceChildren(img);
+  element.replaceChildren(img);
  }else{
-  el.textContent=initials(profile.prenom,profile.nom);
+  const first=(profile.prenom||"D").charAt(0);
+  const last=(profile.nom||"").charAt(0);
+  element.textContent=(first+last).toUpperCase();
  }
-}
-
-const countries={
- CD:"République démocratique du Congo",
- CG:"Congo-Brazzaville",FR:"France",BE:"Belgique",
- CA:"Canada",US:"États-Unis",CI:"Côte d'Ivoire",
- SN:"Sénégal",CM:"Cameroun",GA:"Gabon",
- MA:"Maroc",OTHER:"Autre pays"
-};
-
-function money(value){
- const amount=Number(value||0);
- if(!Number.isFinite(amount))return "0";
- return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(amount);
 }
 
 async function loadProfile(user){
- const ref=doc(db,"inov_users",user.uid);
- const snap=await getDoc(ref);
- const profile=snap.exists()?snap.data():{};
+ const profileRef=doc(db,"inov_users",user.uid);
+ const snapshot=await getDoc(profileRef);
+ const profile=snapshot.exists()?snapshot.data():{};
 
- const first=profile.prenom||"Utilisateur";
- const full=profile.displayName||
-  [profile.prenom,profile.nom].filter(Boolean).join(" ")||
+ const prenom=profile.prenom||"Utilisateur";
+ const fullName=profile.displayName||
+  (prenom+" "+(profile.nom||"")).trim()||
   user.displayName||"Utilisateur";
 
- $("welcomeName").textContent=first;
- $("sideName").textContent=full;
- $("accountName").textContent=full;
- $("accountEmail").textContent=user.email||"Non renseignée";
- $("accountCountry").textContent=countries[profile.pays]||"Non renseigné";
+ $("welcomeName").textContent=prenom;
+ $("accountName").textContent=fullName;
+ $("accountEmail").textContent=
+  estAdresseTel(user.email)?"Compte par numéro":(user.email||"Non renseigné");
+ $("accountCountry").textContent=
+  countries[profile.pays]||"Non renseigné";
 
- setAvatar($("sideAvatar"),user,profile);
  setAvatar($("topAvatar"),user,profile);
-}
-
-/*
- PORTEFEUILLE :
- Ces données doivent être écrites par le backend
- après validation administrative. Le client ne
- doit jamais pouvoir modifier son solde lui-même.
-*/
-async function loadWallet(user){
- try{
-  const ref=doc(db,"inov_wallets",user.uid);
-  const snap=await getDoc(ref);
-  const wallet=snap.exists()?snap.data():{};
-
-  $("balance").textContent=money(wallet.balance||0);
-  $("pendingDeposits").textContent=money(wallet.pendingDeposits||0)+" FC";
-  $("pendingWithdrawals").textContent=money(wallet.pendingWithdrawals||0)+" FC";
- }catch(error){
-  console.error("Portefeuille:",error);
-  $("balance").textContent="0";
-  $("pendingDeposits").textContent="Indisponible";
-  $("pendingWithdrawals").textContent="Indisponible";
- }
-}
-
-/*
- PROJETS :
- Les projets sont associés au compte connecté.
- Les documents attendus utilisent userId et status.
-*/
-async function loadProjects(user){
- try{
-  const q=query(
-   collection(db,"inov_projects"),
-   where("userId","==",user.uid)
-  );
-  const snap=await getDocs(q);
-  const projects=snap.docs.map(d=>({id:d.id,...d.data()}));
-
-  $("projectCount").textContent=projects.length;
-
-  const active=projects.filter(p=>
-   ["accepted","in_progress","review","en_cours"].includes(String(p.status||"").toLowerCase())
-  ).length;
-
-  const completed=projects.filter(p=>
-   ["completed","termine","terminé"].includes(String(p.status||"").toLowerCase())
-  ).length;
-
-  $("activeProjects").textContent=active;
-  $("completedProjects").textContent=completed;
-
-  const list=$("projectList");
-  list.replaceChildren();
-
-  if(!projects.length){
-   list.innerHTML=`
-   <div class="project-empty">
-    <div class="empty-icon">📂</div>
-    <h4>Vos projets apparaîtront ici</h4>
-    <p>Lorsque DIGITAL INOV acceptera et créera un projet pour vous, vous pourrez suivre son évolution depuis cet espace.</p>
-    <a href="service.html" class="primary-link">Découvrir nos services →</a>
-   </div>`;
-   return;
-  }
-
-  projects.sort((a,b)=>
-   (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)
-  );
-
-  projects.forEach(project=>{
-   const status=String(project.status||"pending").toLowerCase();
-   const labels={
-    pending:"En attente",
-    accepted:"Accepté",
-    in_progress:"En cours",
-    en_cours:"En cours",
-    review:"En révision",
-    completed:"Terminé",
-    termine:"Terminé"
-   };
-
-   let progress=Number(project.progress||0);
-   if(!Number.isFinite(progress))progress=0;
-   progress=Math.max(0,Math.min(100,progress));
-
-   const card=document.createElement("article");
-   card.className="project-card";
-
-   const top=document.createElement("div");
-   top.className="project-top";
-
-   const details=document.createElement("div");
-   const name=document.createElement("div");
-   name.className="project-name";
-   name.textContent=project.title||project.projectTitle||"Projet sans titre";
-
-   const type=document.createElement("div");
-   type.className="project-type";
-   type.textContent=project.serviceName||project.category||"Projet DIGITAL INOV";
-
-   details.append(name,type);
-
-   const badge=document.createElement("span");
-   badge.className="project-status";
-   badge.textContent=labels[status]||"En attente";
-
-   top.append(details,badge);
-
-   const line=document.createElement("div");
-   line.className="progress-line";
-   const fill=document.createElement("span");
-   fill.style.width=progress+"%";
-   line.append(fill);
-
-   const progressText=document.createElement("div");
-   progressText.className="progress-text";
-
-   const left=document.createElement("span");
-   left.textContent="Progression";
-   const right=document.createElement("strong");
-   right.textContent=progress+"%";
-
-   progressText.append(left,right);
-   card.append(top,line,progressText);
-   list.append(card);
-  });
- }catch(error){
-  console.error("Projets:",error);
-  $("projectList").innerHTML=`
-   <div class="project-empty">
-    <div class="empty-icon">⚠️</div>
-    <h4>Projets momentanément indisponibles</h4>
-    <p>Impossible de charger vos projets. Réessayez plus tard.</p>
-   </div>`;
- }
-}
-
-/*
- HISTORIQUE :
- Seules les transactions visibles pour le client
- doivent être retournées par les règles Firestore.
-*/
-async function loadTransactions(user){
- try{
-  const q=query(
-   collection(db,"inov_transactions"),
-   where("userId","==",user.uid),
-   limit(20)
-  );
-
-  const snap=await getDocs(q);
-  const items=snap.docs.map(d=>({id:d.id,...d.data()}));
-
-  const list=$("transactionList");
-  list.replaceChildren();
-
-  if(!items.length){
-   list.innerHTML='<div class="empty"><div class="empty-icon">💳</div>Aucune transaction pour le moment.<br>Vos dépôts et retraits apparaîtront ici.</div>';
-   return;
-  }
-
-  items.sort((a,b)=>
-   (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)
-  );
-
-  items.slice(0,5).forEach(item=>{
-   const row=document.createElement("div");
-   row.className="transaction";
-
-   const icon=document.createElement("div");
-   icon.className="transaction-icon";
-   icon.textContent=item.type==="deposit"?"↓":"↑";
-
-   const info=document.createElement("div");
-   info.className="transaction-info";
-
-   const title=document.createElement("strong");
-   title.textContent=item.type==="deposit"?"Dépôt":"Retrait";
-
-   const detail=document.createElement("small");
-   detail.textContent=item.method||"Transaction";
-
-   info.append(title,detail);
-
-   const amount=document.createElement("div");
-   amount.className="transaction-amount";
-   amount.textContent=money(item.amount)+" FC";
-
-   const status=document.createElement("small");
-   const statuses={
-    pending:"En attente",
-    approved:"Confirmé",
-    rejected:"Refusé"
-   };
-   status.textContent=statuses[item.status]||"En traitement";
-   amount.append(status);
-
-   row.append(icon,info,amount);
-   list.append(row);
-  });
- }catch(error){
-  console.error("Transactions:",error);
-  $("transactionList").innerHTML='<div class="empty">Historique momentanément indisponible.</div>';
- }
 }
 
 onAuthStateChanged(auth,async user=>{
@@ -624,122 +649,16 @@ onAuthStateChanged(auth,async user=>{
   window.location.replace("login.html");
   return;
  }
-
- currentUser=user;
-
  try{
-  await Promise.all([
-   loadProfile(user),
-   loadWallet(user),
-   loadProjects(user),
-   loadTransactions(user)
-  ]);
+  await loadProfile(user);
  }catch(error){
-  console.error(error);
-  toast("Certaines informations n'ont pas pu être chargées.");
+  console.error("Erreur profil :",error);
+  showToast("Impossible de charger le profil.");
  }finally{
   hideLoading();
  }
 });
-
-async function logout(){
- if(!confirm("Voulez-vous vraiment vous déconnecter ?"))return;
- try{
-  await signOut(auth);
-  window.location.replace("login.html");
- }catch(error){
-  toast("La déconnexion a échoué.");
- }
-}
-
-$("logoutBtn").addEventListener("click",logout);
-
-const sidebar=$("sidebar");
-const overlay=$("overlay");
-
-function closeMenu(){
- sidebar.classList.remove("open");
- overlay.classList.remove("show");
-}
-
-$("menuBtn").addEventListener("click",()=>{
- sidebar.classList.add("open");
- overlay.classList.add("show");
-});
-overlay.addEventListener("click",closeMenu);
-
-function handleAction(action){
- closeMenu();
-
- switch(action){
-  case "home":
-   window.scrollTo({top:0,behavior:"smooth"});
-   break;
-  case "services":
-   window.location.href="service.html";
-   break;
-  case "projects":
-   $("projectsSection").scrollIntoView({behavior:"smooth"});
-   break;
-  case "orders":
-   toast("Le module des commandes sera connecté prochainement.");
-   break;
-  case "profile":
-   window.location.href="profile.html";
-   break;
-  case "notifications":
-   toast("Aucune nouvelle notification.");
-   break;
-  case "settings":
-   toast("Les paramètres seront disponibles prochainement.");
-   break;
- }
-}
-
-document.querySelectorAll("[data-action]").forEach(button=>{
- button.addEventListener("click",()=>handleAction(button.dataset.action));
-});
-
-document.querySelectorAll("[data-page]").forEach(button=>{
- button.addEventListener("click",()=>handleAction(button.dataset.page));
-});
-
-document.querySelectorAll("[data-mobile]").forEach(button=>{
- button.addEventListener("click",()=>{
-  const action=button.dataset.mobile;
-
-  document.querySelectorAll("[data-mobile]").forEach(item=>{
-   item.classList.remove("active");
-  });
-
-  button.classList.add("active");
-  handleAction(action);
- });
-});
-
-$("notificationBtn").addEventListener("click",()=>handleAction("notifications"));
-
-function closeMore(){
- $("moreMenu").hidden=true;
- $("moreBtn").setAttribute("aria-expanded","false");
-}
-
-$("moreBtn").addEventListener("click",event=>{
- event.stopPropagation();
- const menu=$("moreMenu");
- menu.hidden=!menu.hidden;
- $("moreBtn").setAttribute("aria-expanded",String(!menu.hidden));
-});
-
-document.addEventListener("click",closeMore);
-
-document.querySelectorAll("[data-more]").forEach(button=>{
- button.addEventListener("click",()=>{
-  closeMore();
-  if(button.dataset.more==="logout")logout();
-  else handleAction(button.dataset.more);
- });
-});
 </script>
+
 </body>
 </html>
