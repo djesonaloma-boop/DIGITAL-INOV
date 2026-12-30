@@ -1,0 +1,556 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>Plus de paramètres — DIGITAL INOV</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --bg:#050914;
+ --surface:#0c1729;
+ --surface2:#10243b;
+ --cyan:#00d4ff;
+ --blue:#087bff;
+ --gold:#d8ad4c;
+ --white:#f4f8ff;
+ --muted:#91a2bb;
+ --border:rgba(255,255,255,.09);
+}
+body{
+ background:var(--bg);color:var(--white);
+ font-family:Arial,sans-serif;min-height:100vh;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+.container{
+ max-width:950px;margin:auto;
+ padding:22px 18px 45px;
+}
+.header{
+ display:flex;align-items:center;
+ justify-content:space-between;
+ gap:12px;margin-bottom:28px;
+}
+.header-left{display:flex;align-items:center;gap:12px}
+.back{
+ width:43px;height:43px;border-radius:13px;
+ background:var(--surface);border:1px solid var(--border);
+ color:white;font-size:23px;
+}
+.logo{
+ width:45px;height:45px;border-radius:14px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,var(--blue),var(--cyan));
+ font-size:24px;font-weight:900;
+}
+.brand{font-size:15px;font-weight:900}
+.brand span{color:var(--cyan)}
+.brand small{
+ display:block;font-size:9px;
+ color:var(--muted);margin-top:4px;
+}
+.header-title{
+ font-size:23px;margin-bottom:8px;
+}
+.subtitle{
+ font-size:12px;color:var(--muted);
+ line-height:1.7;
+}
+.user-card{
+ display:flex;align-items:center;gap:14px;
+ padding:18px;border-radius:17px;
+ background:linear-gradient(120deg,#0c2844,#0b1b32);
+ border:1px solid #00d4ff30;
+ margin:25px 0;
+}
+.avatar{
+ width:52px;height:52px;border-radius:50%;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,var(--blue),var(--cyan));
+ font-weight:bold;font-size:18px;overflow:hidden;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.user-info{min-width:0;flex:1}
+.user-info strong{
+ display:block;font-size:14px;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.user-info small{
+ display:block;font-size:11px;
+ color:var(--muted);margin-top:5px;
+}
+.user-badge{
+ font-size:9px;padding:7px 9px;
+ border-radius:20px;color:#69dfb3;
+ background:#00d49616;
+}
+.section-title{
+ font-size:14px;margin:27px 0 13px;
+ display:flex;align-items:center;gap:9px;
+}
+.section-title:before{
+ content:"";width:4px;height:17px;
+ border-radius:5px;background:var(--cyan);
+}
+.menu-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.menu-card{
+ display:flex;align-items:center;gap:12px;
+ padding:16px 13px;
+ min-height:83px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:15px;
+ transition:.2s;
+}
+.menu-card:active{transform:scale(.98)}
+.menu-card:hover{border-color:#00d4ff55}
+.menu-icon{
+ width:43px;height:43px;flex-shrink:0;
+ display:grid;place-items:center;
+ border-radius:13px;background:#087bff1c;
+ font-size:21px;
+}
+.menu-text{min-width:0;flex:1}
+.menu-text strong{
+ display:block;font-size:12px;
+ margin-bottom:5px;
+}
+.menu-text small{
+ display:block;font-size:10px;
+ line-height:1.5;color:var(--muted);
+}
+.arrow{color:#7189a4;font-size:17px}
+.vip{
+ background:linear-gradient(120deg,#302516,#172238);
+ border-color:#d8ad4c44;
+}
+.vip .menu-icon{background:#d8ad4c20}
+.vip .menu-text strong{color:var(--gold)}
+.admin{
+ background:linear-gradient(120deg,#0a2940,#0c1729);
+ border-color:#00d4ff35;
+}
+.admin .menu-icon{background:#00d4ff20}
+.danger{
+ width:100%;margin-top:27px;
+ display:flex;align-items:center;
+ justify-content:center;gap:10px;
+ padding:15px;border-radius:13px;
+ background:#ff526b12;
+ border:1px solid #ff526b33;
+ color:#ff8294;font-size:13px;font-weight:bold;
+}
+.footer{
+ text-align:center;color:#65758d;
+ font-size:10px;line-height:1.8;
+ margin-top:30px;
+}
+.toast{
+ display:none;position:fixed;
+ left:50%;bottom:25px;transform:translateX(-50%);
+ padding:13px 17px;border-radius:12px;
+ background:#142941;border:1px solid var(--border);
+ color:white;font-size:12px;z-index:50;
+ width:max-content;max-width:90%;
+}
+@media(max-width:420px){
+ .container{padding:18px 13px 35px}
+ .menu-grid{gap:9px}
+ .menu-card{padding:13px 10px;gap:9px}
+ .menu-icon{width:38px;height:38px;font-size:19px}
+ .menu-text strong{font-size:11px}
+ .menu-text small{font-size:9px}
+ .header-title{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header class="header">
+ <div class="header-left">
+  <button class="back" onclick="history.back()" aria-label="Retour">‹</button>
+  <div class="logo">D</div>
+  <div class="brand">
+   DIGITAL <span>INOV</span>
+   <small>ESPACE CLIENT</small>
+  </div>
+ </div>
+</header>
+
+<h1 class="header-title">Plus de paramètres</h1>
+<p class="subtitle">
+ Retrouvez ici tous les outils et les fonctionnalités
+ de votre compte DIGITAL INOV.
+</p>
+
+<!-- COMPTE -->
+<section class="user-card">
+ <div class="avatar" id="avatar">D</div>
+ <div class="user-info">
+  <strong id="userName">Chargement...</strong>
+  <small id="userEmail">Votre espace personnel</small>
+ </div>
+ <span class="user-badge">CLIENT</span>
+</section>
+
+<!-- ESPACE CLIENT -->
+<h2 class="section-title">Mon espace</h2>
+
+<div class="menu-grid">
+
+ <a class="menu-card" href="dashboard.html">
+  <div class="menu-icon">⌂</div>
+  <div class="menu-text">
+   <strong>Tableau de bord</strong>
+   <small>Accueil et aperçu de votre compte</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="menu-card" href="profil.html">
+  <div class="menu-icon">♙</div>
+  <div class="menu-text">
+   <strong>Mon profil</strong>
+   <small>Informations personnelles et photo</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="menu-card" href="commandes.html">
+  <div class="menu-icon">▣</div>
+  <div class="menu-text">
+   <strong>Mes commandes</strong>
+   <small>Consulter mes commandes</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="menu-card" href="projets.html">
+  <div class="menu-icon">◈</div>
+  <div class="menu-text">
+   <strong>Mes projets</strong>
+   <small>Suivre mes projets numériques</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+</div>
+
+<!-- PORTEFEUILLE -->
+<h2 class="section-title">Mon portefeuille</h2>
+
+<div class="menu-grid">
+
+ <a class="menu-card" href="depot.html">
+  <div class="menu-icon">＋</div>
+  <div class="menu-text">
+   <strong>Faire un dépôt</strong>
+   <small>Ajouter de l'argent à mon solde</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="menu-card" href="retrait.html">
+  <div class="menu-icon">↗</div>
+  <div class="menu-text">
+   <strong>Faire un retrait</strong>
+   <small>Demander un retrait de fonds</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="menu-card" href="transactions.html">
+  <div class="menu-icon">⇄</div>
+  <div class="menu-text">
+   <strong>Transactions</strong>
+   <small>Historique des mouvements</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="menu-card" href="tarifs.html">
+  <div class="menu-icon">💰</div>
+  <div class="menu-text">
+   <strong>Tarifs et forfaits</strong>
+   <small>Voir les prix de nos services</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+</div>
+
+<!-- SERVICES -->
+<h2 class="section-title">Services DIGITAL INOV</h2>
+
+<div class="menu-grid">
+
+ <a class="menu-card" href="service.html">
+  <div class="menu-icon">▦</div>
+  <div class="menu-text">
+   <strong>Nos services</strong>
+   <small>Découvrir nos prestations</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="menu-card" href="projets.html">
+  <div class="menu-icon">🌐</div>
+  <div class="menu-text">
+   <strong>Nos réalisations</strong>
+   <small>Sites, API, IA et applications</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="menu-card" href="vip.html">
+  <div class="menu-icon">👑</div>
+  <div class="menu-text">
+   <strong>Espace VIP</strong>
+   <small>Accès aux offres et avantages VIP</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="menu-card" href="formations.html">
+  <div class="menu-icon">🎓</div>
+  <div class="menu-text">
+   <strong>Formations</strong>
+   <small>Apprendre les compétences numériques</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+</div>
+
+<!-- COMMUNICATION -->
+<h2 class="section-title">Communication et assistance</h2>
+
+<div class="menu-grid">
+
+ <a class="menu-card" href="notifications.html">
+  <div class="menu-icon">♧</div>
+  <div class="menu-text">
+   <strong>Notifications</strong>
+   <small>Actualités et alertes de votre compte</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="menu-card admin"
+ href="https://wa.me/243847500590?text=Bonjour%20DIGITAL%20INOV%2C%20je%20souhaite%20parler%20avec%20un%20administrateur."
+ target="_blank" rel="noopener">
+  <div class="menu-icon">💬</div>
+  <div class="menu-text">
+   <strong>Parler avec l'admin</strong>
+   <small>Contacter notre administrateur sur WhatsApp</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="menu-card" href="aide.html">
+  <div class="menu-icon">❔</div>
+  <div class="menu-text">
+   <strong>Aide et assistance</strong>
+   <small>Obtenir de l'aide sur la plateforme</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="menu-card" href="faq.html">
+  <div class="menu-icon">📖</div>
+  <div class="menu-text">
+   <strong>Questions fréquentes</strong>
+   <small>Consulter les réponses utiles</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+</div>
+
+<!-- ENTREPRISE -->
+<h2 class="section-title">À propos de l'entreprise</h2>
+
+<div class="menu-grid">
+
+ <a class="menu-card" href="about.html">
+  <div class="menu-icon">🏢</div>
+  <div class="menu-text">
+   <strong>Notre entreprise</strong>
+   <small>Découvrir DIGITAL INOV et son histoire</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="menu-card" href="contact.html">
+  <div class="menu-icon">📞</div>
+  <div class="menu-text">
+   <strong>Nous contacter</strong>
+   <small>Nos moyens de contact</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="menu-card" href="terms.html">
+  <div class="menu-icon">📄</div>
+  <div class="menu-text">
+   <strong>Conditions d'utilisation</strong>
+   <small>Lire les règles de la plateforme</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="menu-card" href="privacy.html">
+  <div class="menu-icon">🔒</div>
+  <div class="menu-text">
+   <strong>Confidentialité</strong>
+   <small>Protection de vos informations</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+</div>
+
+<!-- PARAMÈTRES -->
+<h2 class="section-title">Configuration du compte</h2>
+
+<div class="menu-grid">
+
+ <a class="menu-card" href="parametres.html">
+  <div class="menu-icon">⚙️</div>
+  <div class="menu-text">
+   <strong>Paramètres</strong>
+   <small>Gérer les préférences de votre compte</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="menu-card" href="securite.html">
+  <div class="menu-icon">🛡️</div>
+  <div class="menu-text">
+   <strong>Sécurité du compte</strong>
+   <small>Mot de passe et protection</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+ <a class="menu-card" href="langue.html">
+  <div class="menu-icon">🌍</div>
+  <div class="menu-text">
+   <strong>Langue et région</strong>
+   <small>Préférences linguistiques</small>
+  </div>
+  <span class="arrow">›</span>
+ </a>
+
+</div>
+
+<button class="danger" id="logoutBtn">
+ ⇥ Déconnexion de mon compte
+</button>
+
+<footer class="footer">
+ © 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩<br>
+ Innovation • Technologie • Transformation numérique<br>
+ Kinshasa, République démocratique du Congo
+</footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { firebaseConfig } from "./js/firebase-config.js";
+
+import {initializeApp,getApps}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+ getAuth,onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+ getFirestore,doc,getDoc
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const $=id=>document.getElementById(id);
+
+function toast(message){
+ const el=$("toast");
+ el.textContent=message;
+ el.style.display="block";
+ setTimeout(()=>el.style.display="none",3000);
+}
+
+function setAvatar(user,profile){
+ const element=$("avatar");
+ const photo=profile.photoURL||user.photoURL;
+
+ if(photo){
+  const img=document.createElement("img");
+  img.src=photo;
+  img.alt="Photo de profil";
+  element.replaceChildren(img);
+ }else{
+  element.textContent=(
+   (profile.prenom||"D").charAt(0)+
+   (profile.nom||"").charAt(0)
+  ).toUpperCase();
+ }
+}
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  window.location.replace("login.html");
+  return;
+ }
+
+ try{
+  const ref=doc(db,"inov_users",user.uid);
+  const snapshot=await getDoc(ref);
+  const profile=snapshot.exists()?snapshot.data():{};
+
+  $("userName").textContent=
+   profile.displayName||
+   ((profile.prenom||"Utilisateur")+" "+(profile.nom||"")).trim();
+
+  $("userEmail").textContent=user.email||"Compte client";
+  setAvatar(user,profile);
+
+ }catch(error){
+  console.error(error);
+  $("userName").textContent=user.displayName||"Mon compte";
+  $("userEmail").textContent=user.email||"Compte client";
+ }
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+ if(!confirm("Voulez-vous vraiment vous déconnecter ?"))return;
+
+ try{
+  await signOut(auth);
+  window.location.replace("login.html");
+ }catch(error){
+  console.error(error);
+  toast("Impossible de vous déconnecter.");
+ }
+});
+</script>
+
+</body>
+</html>
