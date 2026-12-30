@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>Retrait | DIGITAL INOV</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --bg:#050914;
+ --panel:#0c1729;
+ --panel2:#101e33;
+ --border:rgba(255,255,255,.09);
+ --text:#f4f8ff;
+ --muted:#91a3bb;
+ --cyan:#00d4ff;
+ --blue:#087bff;
+ --gold:#d8ad4c;
+ --green:#40dda0;
+}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ min-height:100vh;
+}
+button,input{font:inherit}
+.topbar{
+ height:68px;padding:0 17px;
+ display:flex;align-items:center;justify-content:space-between;
+ background:#080f1d;border-bottom:1px solid var(--border);
+ position:sticky;top:0;z-index:10;
+}
+.brand{font-size:17px;font-weight:900}
+.brand span{color:var(--cyan)}
+.back{
+ color:white;text-decoration:none;
+ background:var(--panel2);border:1px solid var(--border);
+ padding:10px 13px;border-radius:10px;font-size:12px;
+}
+.container{width:min(700px,100%);margin:auto;padding:23px 15px 40px}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:800;margin-bottom:10px}
+h1{font-size:26px;margin-bottom:9px}
+.subtitle{font-size:13px;line-height:1.7;color:var(--muted);margin-bottom:22px}
+.balance{
+ padding:21px;border-radius:19px;
+ background:linear-gradient(125deg,#10345a,#0b192d);
+ border:1px solid rgba(0,212,255,.22);
+ margin-bottom:22px;
+}
+.balance small{font-size:12px;color:#b5c8df}
+.balance h2{font-size:30px;color:var(--cyan);margin:10px 0}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:18px;padding:18px;margin-bottom:17px;
+}
+.card h3{font-size:16px;margin-bottom:8px}
+.description{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:17px}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.method{
+ position:relative;min-height:83px;
+ display:flex;align-items:center;gap:11px;
+ padding:12px;background:#091426;
+ border:1px solid var(--border);border-radius:13px;
+ color:white;text-align:left;
+}
+.method.active{border-color:var(--cyan);background:rgba(0,212,255,.07)}
+.method.disabled{opacity:.48;cursor:not-allowed}
+.method img{
+ width:45px;height:43px;object-fit:contain;
+ background:white;padding:5px;border-radius:8px;
+}
+.method .bank-logo{
+ width:45px;height:43px;display:grid;place-items:center;
+ background:white;color:#1746a2;border-radius:8px;font-weight:900;
+}
+.method strong{display:block;font-size:12px}
+.method small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.coming{position:absolute;right:8px;bottom:7px;color:var(--gold);font-size:8px;font-weight:900}
+.check{display:none;color:var(--cyan);position:absolute;right:9px;top:7px}
+.method.active .check{display:block}
+label{display:block;font-size:12px;color:#c3d0e1;margin:16px 0 8px}
+input{
+ width:100%;height:49px;background:#071222;
+ border:1px solid var(--border);border-radius:11px;
+ color:white;padding:0 14px;outline:none;font-size:14px;
+}
+input:focus{border-color:var(--cyan)}
+input::placeholder{color:#687b94}
+.hint{font-size:10px;color:var(--muted);margin-top:7px;line-height:1.6}
+.primary{
+ width:100%;padding:16px;margin-top:18px;
+ border:0;border-radius:12px;
+ background:linear-gradient(100deg,var(--blue),var(--cyan));
+ color:#00111c;font-weight:900;font-size:13px;
+}
+.primary:disabled{opacity:.5}
+.notice{
+ padding:13px;border-radius:11px;margin-top:15px;
+ background:rgba(216,173,76,.07);
+ border:1px solid rgba(216,173,76,.2);
+ color:#e0c991;font-size:11px;line-height:1.7;
+}
+.message{font-size:12px;line-height:1.6;margin-top:12px}
+.success{color:var(--green)}.error{color:#ff8795}
+.history-item{padding:14px 0;border-bottom:1px solid var(--border)}
+.history-item:last-child{border:0}
+.history-top{display:flex;justify-content:space-between;gap:10px}
+.history-top strong{font-size:13px}
+.history-item small{display:block;color:var(--muted);font-size:10px;margin-top:7px}
+.status{font-size:9px;padding:6px 9px;border-radius:20px;background:rgba(216,173,76,.12);color:var(--gold);height:max-content}
+.status.approved{background:rgba(64,221,160,.12);color:var(--green)}
+.status.rejected{background:rgba(255,99,119,.12);color:#ff8795}
+.empty{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:430px){
+ .container{padding:19px 12px 35px}
+ .methods{gap:8px}
+ .method{padding:9px;gap:8px}
+ .method img,.method .bank-logo{width:39px;height:39px}
+ .method strong{font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <div class="brand">DIGITAL <span>INOV</span></div>
+ <a href="dashboard.html" class="back">← Dashboard</a>
+</header>
+
+<main class="container">
+
+ <div class="eyebrow">ESPACE FINANCIER</div>
+ <h1>Retirer mon argent</h1>
+ <p class="subtitle">Demandez un retrait depuis votre portefeuille DIGITAL INOV. Votre demande sera vérifiée par notre administration.</p>
+
+ <div class="balance">
+  <small>Mon solde disponible</small>
+  <h2 id="balance">Chargement...</h2>
+  <small>Le montant sera débité après validation de votre demande.</small>
+ </div>
+
+ <section class="card">
+  <h3>Choisir le moyen de retrait</h3>
+  <p class="description">Sélectionnez votre méthode de réception.</p>
+
+  <div class="methods">
+
+   <button type="button" class="method active" data-method="Orange Money">
+    <img src="https://cdn.jsdelivr.net/gh/terravidhal/logoforge@main/logos/orange-money/icon.svg" alt="Orange Money">
+    <span><strong>Orange Money</strong><small>Disponible</small></span>
+    <span class="check">✓</span>
+   </button>
+
+   <button type="button" class="method disabled" disabled>
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Airtel_logo.svg" alt="Airtel Money">
+    <span><strong>Airtel Money</strong><small>Indisponible</small></span>
+    <span class="coming">BIENTÔT</span>
+   </button>
+
+   <button type="button" class="method disabled" disabled>
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/M-PESA_LOGO-01.svg" alt="M-Pesa">
+    <span><strong>M-Pesa</strong><small>Indisponible</small></span>
+    <span class="coming">BIENTÔT</span>
+   </button>
+
+   <button type="button" class="method disabled" disabled>
+    <span class="bank-logo">VISA</span>
+    <span><strong>Carte Visa</strong><small>Indisponible</small></span>
+    <span class="coming">BIENTÔT</span>
+   </button>
+
+  </div>
+ </section>
+
+ <section class="card">
+  <h3>Informations du retrait</h3>
+  <p class="description">Entrez les informations nécessaires pour recevoir votre argent.</p>
+
+  <form id="withdrawForm">
+
+   <label for="phone">Votre numéro de téléphone</label>
+   <input id="phone" type="tel" maxlength="20" placeholder="+243 847 500 590" required>
+   <div class="hint">Entrez le numéro Orange Money sur lequel vous souhaitez recevoir votre argent.</div>
+
+   <label for="amount">Montant à retirer (FC)</label>
+   <input id="amount" type="number" min="1" step="1" placeholder="Exemple : 10000" required>
+   <div class="hint">Indiquez le montant que vous souhaitez retirer.</div>
+
+   <div class="notice">
+    <strong>Important :</strong> votre demande sera envoyée à l'administration. Le retrait ne sera pas effectué immédiatement. Après vérification et approbation, le montant sera débité de votre portefeuille et le paiement sera effectué.
+   </div>
+
+   <button type="submit" class="primary" id="submitBtn">Envoyer ma demande de retrait →</button>
+   <div id="message" class="message" aria-live="polite"></div>
+  </form>
+ </section>
+
+ <section class="card">
+  <h3>Mes demandes de retrait</h3>
+  <p class="description">Consultez le suivi de vos retraits.</p>
+  <div id="history"><div class="empty">Chargement...</div></div>
+ </section>
+
+</main>
+
+<footer>© 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩</footer>
+
+<script type="module">
+import {auth,db} from "./js/firebase-config.js";
+
+import {
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+ collection,addDoc,query,where,orderBy,onSnapshot,
+ doc,getDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const $=id=>document.getElementById(id);
+
+let currentUser=null;
+let currentBalance=0;
+let pendingTotal=0;
+let selectedMethod="Orange Money";
+let unsubscribeHistory=null;
+
+function formatMoney(value){
+ return Number(value||0).toLocaleString("fr-FR")+" FC";
+}
+
+function showMessage(text,type="success"){
+ $("message").textContent=text;
+ $("message").className="message "+type;
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function statusInfo(status){
+ const s=String(status||"pending").toLowerCase();
+ if(["approved","validated","accepted","confirmed"].includes(s))
+  return ["Confirmé","approved"];
+ if(["rejected","refused"].includes(s))
+  return ["Refusé","rejected"];
+ if(s==="cancelled")return ["Annulé","rejected"];
+ return ["En attente de confirmation",""];
+}
+
+function formatDate(value){
+ if(!value)return "Date non disponible";
+ const date=value.toDate?value.toDate():new Date(value);
+ return date.toLocaleString("fr-FR");
+}
+
+document.querySelectorAll(".method:not(.disabled)").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".method").forEach(m=>m.classList.remove("active"));
+  button.classList.add("active");
+  selectedMethod=button.dataset.method;
+ });
+});
+
+async function loadBalance(uid){
+ const snap=await getDoc(doc(db,"inov_users",uid));
+ if(!snap.exists()){
+  currentBalance=0;
+ }else{
+  const data=snap.data();
+  currentBalance=Number(data.balance??data.walletBalance??0);
+ }
+ if(!Number.isFinite(currentBalance)||currentBalance<0)currentBalance=0;
+ $("balance").textContent=formatMoney(currentBalance);
+}
+
+function renderHistory(rows){
+ if(!rows.length){
+  $("history").innerHTML='<div class="empty">Aucun retrait effectué pour le moment.</div>';
+  return;
+ }
+
+ $("history").innerHTML=rows.map(d=>{
+  const [label,cls]=statusInfo(d.status);
+  return `
+   <div class="history-item">
+    <div class="history-top">
+     <strong>${formatMoney(d.amount)}</strong>
+     <span class="status ${cls}">${label}</span>
+    </div>
+    <small>${escapeHTML(d.method||"Orange Money")}</small>
+    <small>Numéro : ${escapeHTML(d.phone||"Non renseigné")}</small>
+    <small>${formatDate(d.createdAt)}</small>
+    ${d.adminMessage?`<small>Message admin : ${escapeHTML(d.adminMessage)}</small>`:""}
+   </div>
+  `;
+ }).join("");
+}
+
+function listenHistory(uid){
+ if(unsubscribeHistory)unsubscribeHistory();
+
+ const q=query(
+  collection(db,"inov_withdrawal_requests"),
+  where("userId","==",uid),
+  orderBy("createdAt","desc")
+ );
+
+ unsubscribeHistory=onSnapshot(q,snapshot=>{
+  const rows=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+
+  pendingTotal=rows
+   .filter(d=>String(d.status||"pending").toLowerCase()==="pending")
+   .reduce((sum,d)=>sum+Number(d.amount||0),0);
+
+  renderHistory(rows);
+ },error=>{
+  console.error(error);
+  $("history").innerHTML='<div class="empty">Impossible de charger votre historique.</div>';
+ });
+}
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  location.replace("login.html");
+  return;
+ }
+ currentUser=user;
+ try{
+  await loadBalance(user.uid);
+  listenHistory(user.uid);
+ }catch(error){
+  console.error(error);
+  $("balance").textContent="Indisponible";
+ }
+});
+
+$("withdrawForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+
+ if(!currentUser){
+  showMessage("Connectez-vous pour continuer.","error");
+  return;
+ }
+
+ const phone=$("phone").value.trim();
+ const amount=Number($("amount").value);
+
+ if(phone.length<9){
+  showMessage("Veuillez entrer un numéro de téléphone valide.","error");
+  return;
+ }
+
+ if(!Number.isSafeInteger(amount)||amount<=0){
+  showMessage("Veuillez entrer un montant valide en FC.","error");
+  return;
+ }
+
+ const available=currentBalance-pendingTotal;
+
+ if(amount>available){
+  showMessage("Solde disponible pour un nouveau retrait : "+formatMoney(Math.max(0,available))+".","error");
+  return;
+ }
+
+ const btn=$("submitBtn");
+ btn.disabled=true;
+ btn.textContent="Envoi en cours...";
+
+ try{
+  await addDoc(collection(db,"inov_withdrawal_requests"),{
+   userId:currentUser.uid,
+   email:currentUser.email||"",
+   amount:amount,
+   currency:"FC",
+   method:selectedMethod,
+   phone:phone,
+   status:"pending",
+   adminMessage:"",
+   createdAt:serverTimestamp()
+  });
+
+  $("withdrawForm").reset();
+
+  showMessage("Votre demande de retrait a été envoyée avec succès. Elle est en attente de vérification par l'administration.");
+
+ }catch(error){
+  console.error(error);
+  showMessage("Erreur lors de l'envoi. Vérifiez votre connexion ou les règles Firestore.","error");
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Envoyer ma demande de retrait →";
+ }
+});
+</script>
+
+</body>
+</html>
