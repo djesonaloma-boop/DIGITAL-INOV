@@ -1,0 +1,688 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>Créer un compte — DIGITAL INOV</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050914;
+  --surface:#0c1729;
+  --surface2:#101e33;
+  --cyan:#00d4ff;
+  --blue:#087bff;
+  --gold:#d8ad4c;
+  --white:#f4f8ff;
+  --muted:#91a2bb;
+  --border:rgba(255,255,255,.09);
+  --danger:#ff647c;
+}
+body{
+  min-height:100vh;
+  background:
+  radial-gradient(circle at 10% 5%,rgba(0,212,255,.12),transparent 35%),
+  radial-gradient(circle at 95% 90%,rgba(8,123,255,.12),transparent 35%),
+  var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  padding:25px 16px 40px;
+}
+.container{width:100%;max-width:480px;margin:auto}
+.brand{text-align:center;margin:12px 0 25px}
+.logo{
+  width:62px;height:62px;margin:auto auto 12px;
+  display:grid;place-items:center;
+  border:1px solid rgba(0,212,255,.4);
+  border-radius:19px;
+  background:linear-gradient(135deg,#087bff,#00d4ff);
+  color:#fff;font-size:29px;font-weight:900;
+  box-shadow:0 0 30px rgba(0,212,255,.2);
+}
+.brand h1{font-size:23px;letter-spacing:1px}
+.brand h1 span{color:var(--cyan)}
+.brand p{font-size:12px;color:var(--muted);margin-top:7px}
+.card{
+  background:rgba(12,23,41,.94);
+  border:1px solid var(--border);
+  border-radius:23px;
+  padding:23px 19px;
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+.card-title{font-size:22px;margin-bottom:7px}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:23px}
+.progress{display:flex;gap:7px;margin-bottom:23px}
+.progress span{
+  height:5px;flex:1;border-radius:10px;
+  background:#26364d;transition:.3s;
+}
+.progress span.active{background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.step-label{font-size:11px;color:var(--cyan);font-weight:bold;margin-bottom:10px}
+.field{margin-bottom:16px}
+label{display:block;font-size:12px;color:#c5d2e5;margin-bottom:8px}
+input,select{
+  width:100%;height:49px;padding:0 14px;
+  background:#081323;border:1px solid var(--border);
+  border-radius:12px;color:var(--white);
+  font-size:14px;outline:none;
+}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,212,255,.08)}
+input::placeholder{color:#65758d}
+select option{background:#0c1729;color:white}
+.row-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:55px}
+.eye{
+  position:absolute;right:13px;top:50%;transform:translateY(-50%);
+  background:none;border:0;color:var(--cyan);font-size:12px;
+  cursor:pointer;
+}
+.phone-row{display:grid;grid-template-columns:115px 1fr;gap:8px}
+.phone-row select{padding:0 7px;font-size:12px}
+.actions{display:flex;gap:10px;margin-top:22px}
+.btn{
+  height:49px;border:0;border-radius:12px;
+  font-weight:bold;font-size:13px;cursor:pointer;
+}
+.primary{
+  flex:1;color:white;
+  background:linear-gradient(100deg,var(--blue),var(--cyan));
+  box-shadow:0 7px 22px rgba(0,123,255,.2);
+}
+.secondary{
+  padding:0 20px;color:#dce8f7;
+  background:#17263b;border:1px solid var(--border);
+}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.step{display:none}
+.step.active{display:block;animation:appear .35s ease}
+@keyframes appear{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.age-box{
+  height:49px;background:#081323;border:1px solid var(--border);
+  border-radius:12px;display:flex;align-items:center;
+  padding:0 14px;color:var(--cyan);font-size:14px;
+}
+.optional{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.skip{
+  background:none;border:0;color:var(--cyan);
+  font-size:12px;font-weight:bold;cursor:pointer;
+}
+.google{
+  width:100%;height:48px;border:1px solid var(--border);
+  background:#101e33;color:white;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  gap:11px;font-weight:bold;cursor:pointer;margin-top:14px;
+}
+.google img{width:19px;height:19px}
+.divider{
+  display:flex;align-items:center;gap:12px;
+  color:#71839b;font-size:11px;margin:19px 0;
+}
+.divider:before,.divider:after{content:"";height:1px;background:var(--border);flex:1}
+.checkline{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:12px;color:#b6c4d8;line-height:1.5;margin:14px 0;
+}
+.checkline input{width:17px;height:17px;min-width:17px;margin-top:1px;accent-color:var(--cyan)}
+.checkline a,.links a{color:var(--cyan);text-decoration:none}
+.notice{
+  display:none;padding:12px;border-radius:10px;
+  font-size:12px;line-height:1.5;margin-bottom:15px;
+}
+.notice.error{display:block;background:rgba(255,100,124,.1);color:#ff9aaa;border:1px solid rgba(255,100,124,.2)}
+.notice.success{display:block;background:rgba(0,212,150,.1);color:#6ce8bd;border:1px solid rgba(0,212,150,.2)}
+.links{text-align:center;color:var(--muted);font-size:12px;margin-top:22px;line-height:2}
+.footer{text-align:center;color:#65758d;font-size:10px;margin-top:22px}
+.small-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:10px}
+@media(max-width:370px){
+  .card{padding:19px 14px}
+  .row-fields{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <header class="brand">
+    <div class="logo">D</div>
+    <h1>DIGITAL <span>INOV</span></h1>
+    <p>Innovation • Technologie • Transformation numérique</p>
+  </header>
+
+  <main class="card">
+    <h2 class="card-title">Créer un compte</h2>
+    <p class="subtitle">Rejoignez DIGITAL INOV et accédez à nos services numériques.</p>
+
+    <div class="progress">
+      <span class="active" id="progress1"></span>
+      <span id="progress2"></span>
+      <span id="progress3"></span>
+    </div>
+
+    <div id="notice" class="notice"></div>
+
+    <form id="registerForm">
+
+      <!-- ETAPE 1 -->
+      <section class="step active" id="step1">
+        <div class="step-label">ÉTAPE 01 / 03</div>
+        <h3 style="margin-bottom:18px">Informations personnelles</h3>
+
+        <div class="row-fields">
+          <div class="field">
+            <label for="prenom">Prénom *</label>
+            <input id="prenom" type="text" placeholder="Votre prénom" autocomplete="given-name" required>
+          </div>
+          <div class="field">
+            <label for="nom">Nom *</label>
+            <input id="nom" type="text" placeholder="Votre nom" autocomplete="family-name" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="birthdate">Date de naissance *</label>
+          <input id="birthdate" type="date" required>
+        </div>
+
+        <div class="field">
+          <label>Âge calculé automatiquement</label>
+          <div class="age-box" id="ageDisplay">Votre âge apparaîtra ici</div>
+        </div>
+
+        <div class="field">
+          <label for="country">Pays *</label>
+          <select id="country" required>
+            <option value="">Choisir votre pays</option>
+            <option value="CD" data-code="+243">🇨🇩 République démocratique du Congo</option>
+            <option value="CG" data-code="+242">🇨🇬 Congo-Brazzaville</option>
+            <option value="FR" data-code="+33">🇫🇷 France</option>
+            <option value="BE" data-code="+32">🇧🇪 Belgique</option>
+            <option value="CA" data-code="+1">🇨🇦 Canada</option>
+            <option value="US" data-code="+1">🇺🇸 États-Unis</option>
+            <option value="CI" data-code="+225">🇨🇮 Côte d'Ivoire</option>
+            <option value="SN" data-code="+221">🇸🇳 Sénégal</option>
+            <option value="CM" data-code="+237">🇨🇲 Cameroun</option>
+            <option value="GA" data-code="+241">🇬🇦 Gabon</option>
+            <option value="MA" data-code="+212">🇲🇦 Maroc</option>
+            <option value="OTHER" data-code="">🌍 Autre pays</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn primary" onclick="nextStep(1)">Continuer →</button>
+        </div>
+      </section>
+
+      <!-- ETAPE 2 -->
+      <section class="step" id="step2">
+        <div class="step-label">ÉTAPE 02 / 03</div>
+        <h3 style="margin-bottom:18px">Coordonnées et sécurité</h3>
+
+        <div class="field">
+          <label for="identifier">Numéro de téléphone ou Gmail *</label>
+          <input id="identifier" type="text" placeholder="Téléphone ou adresse Gmail" autocomplete="username" required>
+          <p class="small-note">Vous pouvez utiliser votre numéro de téléphone ou votre adresse Gmail.</p>
+        </div>
+
+        <div class="field">
+          <label for="password">Mot de passe *</label>
+          <div class="password-wrap">
+            <input id="password" type="password" placeholder="Minimum 8 caractères" autocomplete="new-password" required>
+            <button class="eye" type="button" onclick="togglePassword('password',this)">Afficher</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirmer le mot de passe *</label>
+          <div class="password-wrap">
+            <input id="confirmPassword" type="password" placeholder="Répéter le mot de passe" autocomplete="new-password" required>
+            <button class="eye" type="button" onclick="togglePassword('confirmPassword',this)">Afficher</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn secondary" onclick="previousStep(2)">← Retour</button>
+          <button type="button" class="btn primary" onclick="nextStep(2)">Continuer →</button>
+        </div>
+
+        <div class="divider">OU</div>
+        <button type="button" class="google" id="googleBtn">
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+          Continuer avec Google
+        </button>
+      </section>
+
+      <!-- ETAPE 3 -->
+      <section class="step" id="step3">
+        <div class="step-label">ÉTAPE 03 / 03</div>
+        <h3 style="margin-bottom:8px">Dernière étape</h3>
+        <p class="subtitle">Finalisez la création de votre compte.</p>
+
+        <div class="field">
+          <div class="optional">
+            <label for="referral">Code de parrainage</label>
+            <button type="button" class="skip" id="skipReferral">Ignorer ↗</button>
+          </div>
+          <input id="referral" type="text" placeholder="Entrez un code (facultatif)">
+          <p class="small-note">Vous n'avez pas de code ? Vous pouvez ignorer cette étape.</p>
+        </div>
+
+        <label class="checkline">
+          <input type="checkbox" id="robotCheck" required>
+          <span>Je confirme que je ne suis pas un robot.</span>
+        </label>
+
+        <label class="checkline">
+          <input type="checkbox" id="termsCheck" required>
+          <span>J'accepte les <a href="terms.html">conditions d'utilisation</a> et la <a href="privacy.html">politique de confidentialité</a>.</span>
+        </label>
+
+        <div class="actions">
+          <button type="button" class="btn secondary" onclick="previousStep(3)">← Retour</button>
+          <button type="submit" class="btn primary" id="submitBtn">Créer mon compte</button>
+        </div>
+      </section>
+
+    </form>
+
+    <div class="links">
+      Vous avez déjà un compte ?<br>
+      <a href="login.html">Se connecter</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    © 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩<br>
+    Kinshasa, République démocratique du Congo
+  </footer>
+</div>
+
+<script type="module">
+import { firebaseConfig } from "./js/firebase-config.js";
+import { initializeApp, getApps } from
+"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+  updateProfile,
+  sendEmailVerification
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* ==================================================
+   CONFIGURATION FIREBASE
+   Remplace les valeurs par celles de ton projet.
+================================================== */
+
+
+const app = getApps().length
+  ? getApps()[0]
+  : initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+const db = getFirestore(app);
+const googleProvider = new GoogleAuthProvider();
+
+googleProvider.setCustomParameters({prompt:"select_account"});
+
+/* ==================================================
+   ELEMENTS
+================================================== */
+
+const $ = id => document.getElementById(id);
+let currentStep = 1;
+let ageValue = null;
+
+function showNotice(message,type="error"){
+  const box = $("notice");
+  box.textContent = message;
+  box.className = "notice " + type;
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function clearNotice(){
+  $("notice").className = "notice";
+  $("notice").textContent = "";
+}
+
+function showStep(number){
+  currentStep = number;
+  document.querySelectorAll(".step").forEach((step,index)=>{
+    step.classList.toggle("active",index + 1 === number);
+  });
+
+  for(let i=1;i<=3;i++){
+    $("progress"+i).classList.toggle("active",i<=number);
+  }
+
+  clearNotice();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function validText(id,label){
+  const value = $(id).value.trim();
+  if(!value){
+    showNotice("Veuillez remplir le champ : "+label);
+    $(id).focus();
+    return false;
+  }
+  return true;
+}
+
+function calculateAge(date){
+  if(!date) return null;
+
+  const birth = new Date(date+"T00:00:00");
+  const today = new Date();
+
+  if(Number.isNaN(birth.getTime()) || birth > today) return null;
+
+  let age = today.getFullYear()-birth.getFullYear();
+  const month = today.getMonth()-birth.getMonth();
+
+  if(month<0 || (month===0 && today.getDate()<birth.getDate())){
+    age--;
+  }
+  return age;
+}
+
+$("birthdate").addEventListener("change",()=>{
+  ageValue = calculateAge($("birthdate").value);
+  $("ageDisplay").textContent =
+    ageValue === null ? "Date invalide" : ageValue+" ans";
+});
+
+/* Limite la date de naissance à aujourd'hui */
+const todayISO = new Date();
+$("birthdate").max = [
+  todayISO.getFullYear(),
+  String(todayISO.getMonth()+1).padStart(2,"0"),
+  String(todayISO.getDate()).padStart(2,"0")
+].join("-");
+
+/* ==================================================
+   NAVIGATION
+================================================== */
+
+window.nextStep = function(step){
+  clearNotice();
+
+  if(step===1){
+    if(!validText("prenom","prénom")) return;
+    if(!validText("nom","nom")) return;
+
+    const age = calculateAge($("birthdate").value);
+    if(age===null){
+      showNotice("Veuillez choisir une date de naissance valide.");
+      return;
+    }
+
+    if(age<18){
+      showNotice("Vous devez avoir au moins 18 ans pour créer un compte.");
+      return;
+    }
+
+    ageValue = age;
+    $("ageDisplay").textContent = age+" ans";
+
+    if(!$("country").value){
+      showNotice("Veuillez choisir votre pays.");
+      return;
+    }
+    showStep(2);
+  }
+
+  if(step===2){
+    const identifier = $("identifier").value.trim();
+    const password = $("password").value;
+    const confirmation = $("confirmPassword").value;
+
+    if(!identifier){
+      showNotice("Entrez votre numéro de téléphone ou votre Gmail.");
+      return;
+    }
+
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier);
+    const isPhone = /^\+?[0-9\s().-]{8,20}$/.test(identifier);
+
+    if(!isEmail && !isPhone){
+      showNotice("Entrez une adresse Gmail valide ou un numéro de téléphone valide.");
+      return;
+    }
+
+    if(password.length<8){
+      showNotice("Votre mot de passe doit contenir au moins 8 caractères.");
+      return;
+    }
+
+    if(password!==confirmation){
+      showNotice("Les deux mots de passe ne correspondent pas.");
+      return;
+    }
+
+    showStep(3);
+  }
+};
+
+window.previousStep = function(step){
+  showStep(step-1);
+};
+
+/* ==================================================
+   MOT DE PASSE
+================================================== */
+
+window.togglePassword = function(id,button){
+  const field = $(id);
+  const visible = field.type==="text";
+  field.type = visible ? "password" : "text";
+  button.textContent = visible ? "Afficher" : "Masquer";
+};
+
+/* ==================================================
+   PARRAINAGE FACULTATIF
+================================================== */
+
+$("skipReferral").addEventListener("click",()=>{
+  $("referral").value="";
+  showNotice("Vous pouvez continuer sans code de parrainage.","success");
+});
+
+/* ==================================================
+   PAYS ET INDICATIF
+================================================== */
+
+$("country").addEventListener("change",()=>{
+  const option = $("country").selectedOptions[0];
+  const code = option?.dataset.code || "";
+  $("identifier").placeholder = code
+    ? "Gmail ou téléphone ("+code+")"
+    : "Téléphone international ou Gmail";
+});
+
+/* ==================================================
+   SAUVEGARDE PROFIL
+================================================== */
+
+async function saveProfile(user,provider){
+  const profile = {
+    prenom: $("prenom").value.trim(),
+    nom: $("nom").value.trim(),
+    displayName: ($("prenom").value.trim()+" "+$("nom").value.trim()).trim(),
+    dateNaissance: $("birthdate").value,
+    age: ageValue,
+    pays: $("country").value,
+    telephone: user.phoneNumber || "",
+    email: user.email || "",
+    photoURL: user.photoURL || "",
+    codeParrainage: $("referral").value.trim(),
+    role: "client",
+    provider: provider,
+    status: "active",
+    createdAt: serverTimestamp()
+  };
+
+  await setDoc(doc(db,"inov_users",user.uid),profile,{merge:true});
+}
+
+/* ==================================================
+   INSCRIPTION EMAIL
+================================================== */
+
+$("registerForm").addEventListener("submit",async(event)=>{
+  event.preventDefault();
+  clearNotice();
+
+  if(currentStep!==3) return;
+
+  if(!$("robotCheck").checked){
+    showNotice("Veuillez confirmer la vérification anti-robot.");
+    return;
+  }
+
+  if(!$("termsCheck").checked){
+    showNotice("Vous devez accepter les conditions d'utilisation.");
+    return;
+  }
+
+  const identifier = $("identifier").value.trim();
+  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier);
+
+  if(!isEmail){
+    showNotice(
+      "L'inscription par téléphone nécessite le service backend de vérification SMS. Cette fonctionnalité doit être configurée avant de pouvoir créer un compte avec un numéro."
+    );
+    return;
+  }
+
+  const button = $("submitBtn");
+  button.disabled = true;
+  button.textContent = "Création en cours...";
+
+  try{
+    const credential = await createUserWithEmailAndPassword(
+      auth,identifier,$("password").value
+    );
+
+    const user = credential.user;
+
+    await updateProfile(user,{
+      displayName: ($("prenom").value.trim()+" "+$("nom").value.trim()).trim()
+    });
+
+    await saveProfile(user,"password");
+
+    try{
+      await sendEmailVerification(user);
+    }catch(error){
+      console.warn("Envoi de vérification email :",error);
+    }
+
+    showNotice("Compte créé avec succès. Vérifiez votre adresse Gmail si possible.","success");
+
+    setTimeout(()=>{
+      window.location.href="dashboard.html";
+    },1600);
+
+  }catch(error){
+    console.error(error);
+
+    const messages = {
+      "auth/email-already-in-use":"Cette adresse Gmail possède déjà un compte.",
+      "auth/weak-password":"Choisissez un mot de passe plus sécurisé.",
+      "auth/invalid-email":"Adresse Gmail invalide.",
+      "auth/network-request-failed":"Problème de connexion Internet."
+    };
+
+    showNotice(messages[error.code] || "Impossible de créer le compte. Vérifiez votre configuration Firebase.");
+
+  }finally{
+    button.disabled = false;
+    button.textContent = "Créer mon compte";
+  }
+});
+
+/* ==================================================
+   INSCRIPTION GOOGLE
+================================================== */
+
+$("googleBtn").addEventListener("click",async()=>{
+  clearNotice();
+
+  const button = $("googleBtn");
+  button.disabled = true;
+  button.textContent = "Connexion Google...";
+
+  try{
+    const result = await signInWithPopup(auth,googleProvider);
+    const user = result.user;
+
+    // Les informations personnelles doivent être complétées.
+    const displayParts = (user.displayName || "").trim().split(/\s+/);
+    if(!$("prenom").value.trim()) $("prenom").value = displayParts[0] || "";
+    if(!$("nom").value.trim()) $("nom").value = displayParts.slice(1).join(" ");
+
+    // Si Google fournit déjà un profil, on complète les données
+    // manquantes avant de continuer.
+    if(!$("birthdate").value || !$("country").value){
+      showNotice(
+        "Google est connecté. Complétez votre date de naissance et votre pays, puis terminez les étapes.",
+        "success"
+      );
+
+      if(user.email) $("identifier").value = user.email;
+      button.disabled = false;
+      button.textContent = "Continuer avec Google";
+      showStep(1);
+      return;
+    }
+
+    ageValue = calculateAge($("birthdate").value);
+
+    if(ageValue===null || ageValue<18){
+      showNotice("Une date de naissance valide indiquant au moins 18 ans est nécessaire.");
+      button.disabled = false;
+      button.textContent = "Continuer avec Google";
+      showStep(1);
+      return;
+    }
+
+    await saveProfile(user,"google");
+
+    showNotice("Connexion Google réussie. Ouverture de votre espace...","success");
+
+    setTimeout(()=>{
+      window.location.href="dashboard.html";
+    },1200);
+
+  }catch(error){
+    console.error(error);
+
+    if(error.code!=="auth/popup-closed-by-user"){
+      showNotice("Connexion Google impossible. Vérifiez la configuration Firebase.");
+    }
+
+  }finally{
+    button.disabled = false;
+    button.textContent = "Continuer avec Google";
+  }
+});
+</script>
+</body>
+</html>

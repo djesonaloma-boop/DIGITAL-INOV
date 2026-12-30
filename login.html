@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<meta name="description" content="Connexion à votre espace DIGITAL INOV">
+<title>Connexion — DIGITAL INOV</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --bg:#050914;
+ --surface:#0c1729;
+ --surface2:#101e33;
+ --cyan:#00d4ff;
+ --blue:#087bff;
+ --gold:#d8ad4c;
+ --white:#f4f8ff;
+ --muted:#91a2bb;
+ --border:rgba(255,255,255,.09);
+}
+
+body{
+ min-height:100vh;
+ padding:25px 16px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-family:Arial,sans-serif;
+ color:var(--white);
+ background:
+ radial-gradient(circle at 10% 10%,rgba(0,212,255,.13),transparent 35%),
+ radial-gradient(circle at 90% 90%,rgba(8,123,255,.13),transparent 35%),
+ var(--bg);
+}
+
+.container{width:100%;max-width:430px}
+
+.brand{text-align:center;margin-bottom:27px}
+
+.logo{
+ width:65px;height:65px;
+ display:grid;place-items:center;
+ margin:0 auto 13px;
+ border-radius:20px;
+ background:linear-gradient(135deg,var(--blue),var(--cyan));
+ color:white;font-size:31px;font-weight:900;
+ box-shadow:0 0 35px rgba(0,212,255,.22);
+}
+
+.brand h1{font-size:24px;letter-spacing:1px}
+.brand h1 span{color:var(--cyan)}
+.brand p{color:var(--muted);font-size:11px;margin-top:8px}
+
+.card{
+ background:rgba(12,23,41,.95);
+ border:1px solid var(--border);
+ border-radius:23px;
+ padding:26px 21px;
+ box-shadow:0 20px 65px rgba(0,0,0,.35);
+}
+
+.card h2{font-size:23px;margin-bottom:8px}
+.description{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.6;
+ margin-bottom:24px;
+}
+
+.field{margin-bottom:18px}
+
+label{
+ display:block;
+ font-size:12px;
+ color:#c5d2e5;
+ margin-bottom:9px;
+}
+
+.input-wrap{position:relative}
+
+input{
+ width:100%;
+ height:51px;
+ padding:0 14px;
+ border-radius:12px;
+ background:#081323;
+ border:1px solid var(--border);
+ color:white;
+ outline:none;
+ font-size:14px;
+}
+
+input:focus{
+ border-color:var(--cyan);
+ box-shadow:0 0 0 3px rgba(0,212,255,.08);
+}
+
+input::placeholder{color:#65758d}
+
+.password-wrap input{padding-right:75px}
+
+.toggle{
+ position:absolute;
+ right:13px;
+ top:50%;
+ transform:translateY(-50%);
+ border:0;
+ background:none;
+ color:var(--cyan);
+ font-size:11px;
+ cursor:pointer;
+}
+
+.options{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin:5px 0 21px;
+}
+
+.remember{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ color:var(--muted);
+ font-size:12px;
+}
+
+.remember input{
+ width:16px;height:16px;
+ accent-color:var(--cyan);
+}
+
+a{color:var(--cyan);text-decoration:none}
+
+.forgot{font-size:12px}
+
+button{font-family:inherit}
+
+.primary{
+ width:100%;
+ height:51px;
+ border:0;
+ border-radius:12px;
+ color:white;
+ font-size:14px;
+ font-weight:bold;
+ cursor:pointer;
+ background:linear-gradient(100deg,var(--blue),var(--cyan));
+ box-shadow:0 8px 25px rgba(0,123,255,.2);
+}
+
+.primary:disabled{opacity:.55;cursor:not-allowed}
+
+.divider{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin:21px 0;
+ color:#71839b;
+ font-size:11px;
+}
+
+.divider:before,.divider:after{
+ content:"";
+ height:1px;
+ flex:1;
+ background:var(--border);
+}
+
+.google{
+ width:100%;
+ height:49px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:11px;
+ border:1px solid var(--border);
+ border-radius:12px;
+ background:var(--surface2);
+ color:white;
+ font-size:13px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.google img{width:19px;height:19px}
+
+.message{
+ display:none;
+ padding:12px;
+ border-radius:10px;
+ margin-bottom:17px;
+ font-size:12px;
+ line-height:1.5;
+}
+
+.message.error{
+ display:block;
+ background:rgba(255,100,124,.1);
+ border:1px solid rgba(255,100,124,.2);
+ color:#ff9aaa;
+}
+
+.message.success{
+ display:block;
+ background:rgba(0,212,150,.1);
+ border:1px solid rgba(0,212,150,.2);
+ color:#6ce8bd;
+}
+
+.register{
+ text-align:center;
+ font-size:12px;
+ color:var(--muted);
+ margin-top:23px;
+ line-height:2;
+}
+
+.security{
+ text-align:center;
+ margin-top:17px;
+ color:#71839b;
+ font-size:10px;
+ line-height:1.7;
+}
+
+.footer{
+ text-align:center;
+ color:#65758d;
+ font-size:10px;
+ margin-top:24px;
+ line-height:1.8;
+}
+
+@media(max-width:360px){
+ .card{padding:22px 15px}
+ .options{align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+ <header class="brand">
+  <div class="logo">D</div>
+  <h1>DIGITAL <span>INOV</span></h1>
+  <p>Innovation • Technologie • Transformation numérique</p>
+ </header>
+
+ <main class="card">
+
+  <h2>Bienvenue !</h2>
+  <p class="description">
+   Connectez-vous à votre compte pour accéder à votre espace DIGITAL INOV.
+  </p>
+
+  <div id="message" class="message"></div>
+
+  <form id="loginForm">
+
+   <div class="field">
+    <label for="identifier">Téléphone ou adresse Gmail</label>
+    <input
+     id="identifier"
+     type="text"
+     placeholder="Ex : +243... ou exemple@gmail.com"
+     autocomplete="username"
+     required
+    >
+   </div>
+
+   <div class="field">
+    <label for="password">Mot de passe</label>
+    <div class="input-wrap password-wrap">
+     <input
+      id="password"
+      type="password"
+      placeholder="Votre mot de passe"
+      autocomplete="current-password"
+      required
+     >
+     <button type="button" class="toggle" id="togglePassword">
+      Afficher
+     </button>
+    </div>
+   </div>
+
+   <div class="options">
+    <label class="remember">
+     <input type="checkbox" id="remember" checked>
+     Se souvenir de moi
+    </label>
+
+    <a class="forgot" href="forgot-password.html">
+     Mot de passe oublié ?
+    </a>
+   </div>
+
+   <button class="primary" type="submit" id="loginBtn">
+    Se connecter →
+   </button>
+
+  </form>
+
+  <div class="divider">OU CONTINUER AVEC</div>
+
+  <button type="button" class="google" id="googleBtn">
+   <img
+    src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+    alt="Google"
+   >
+   Continuer avec Google
+  </button>
+
+  <div class="register">
+   Vous n'avez pas encore de compte ?<br>
+   <a href="register.html">Créer un compte gratuitement</a>
+  </div>
+
+  <div class="security">
+   <span style="color:#00d4ff">◆</span>
+   Connexion sécurisée DIGITAL INOV
+  </div>
+
+ </main>
+
+ <footer class="footer">
+  © 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩<br>
+  Kinshasa, République démocratique du Congo
+ </footer>
+
+</div>
+
+<script type="module">
+import { firebaseConfig } from "./js/firebase-config.js";
+
+import {initializeApp,getApps}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ GoogleAuthProvider,
+ signInWithPopup,
+ setPersistence,
+ browserLocalPersistence,
+ browserSessionPersistence,
+ signInWithCustomToken
+}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+/* =========================================
+   CONFIGURATION FIREBASE
+========================================= */
+
+
+const app = getApps().length
+ ? getApps()[0]
+ : initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const googleProvider = new GoogleAuthProvider();
+
+googleProvider.setCustomParameters({
+ prompt:"select_account"
+});
+
+/* =========================================
+   ELEMENTS
+========================================= */
+
+const $ = id => document.getElementById(id);
+
+const form = $("loginForm");
+const message = $("message");
+const loginBtn = $("loginBtn");
+const googleBtn = $("googleBtn");
+
+function showMessage(text,type="error"){
+ message.textContent = text;
+ message.className = "message "+type;
+}
+
+function clearMessage(){
+ message.textContent = "";
+ message.className = "message";
+}
+
+/* =========================================
+   AFFICHER / MASQUER MOT DE PASSE
+========================================= */
+
+$("togglePassword").addEventListener("click",()=>{
+ const input = $("password");
+ const button = $("togglePassword");
+
+ if(input.type==="password"){
+  input.type="text";
+  button.textContent="Masquer";
+ }else{
+  input.type="password";
+  button.textContent="Afficher";
+ }
+});
+
+/* =========================================
+   SESSION
+========================================= */
+
+async function configurePersistence(){
+ const persistence = $("remember").checked
+  ? browserLocalPersistence
+  : browserSessionPersistence;
+
+ await setPersistence(auth,persistence);
+}
+
+/* =========================================
+   IDENTIFICATION DU TYPE DE COMPTE
+========================================= */
+
+function isEmail(value){
+ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+function isPhone(value){
+ return /^\+?[0-9\s().-]{8,20}$/.test(value);
+}
+
+/* =========================================
+   CONNEXION GMAIL
+========================================= */
+
+async function loginEmail(email,password){
+
+ await configurePersistence();
+
+ const credential = await signInWithEmailAndPassword(
+  auth,
+  email,
+  password
+ );
+
+ return credential.user;
+}
+
+/* =========================================
+   CONNEXION TELEPHONE
+========================================= */
+
+/*
+ IMPORTANT :
+ Le backend doit être développé et déployé sur Vercel.
+
+ Contrat attendu :
+ POST /api/auth/login-phone
+
+ Entrée :
+ {
+   "phone": "+243...",
+   "password": "..."
+ }
+
+ Réponse en cas de succès :
+ {
+   "customToken": "FIREBASE_CUSTOM_TOKEN"
+ }
+
+ Le backend doit vérifier le mot de passe et le numéro,
+ sans jamais révéler l'adresse Gmail associée au numéro.
+*/
+
+async function loginPhone(phone,password){
+
+ await configurePersistence();
+
+ const response = await fetch("/api/auth/login-phone",{
+  method:"POST",
+  headers:{
+   "Content-Type":"application/json"
+  },
+  credentials:"same-origin",
+  body:JSON.stringify({
+   phone:phone,
+   password:password
+  })
+ });
+
+ const result = await response.json().catch(()=>({}));
+
+ if(!response.ok){
+  throw new Error(
+   result.message || "Numéro ou mot de passe incorrect."
+  );
+ }
+
+ if(!result.customToken){
+  throw new Error("Réponse du serveur invalide.");
+ }
+
+ const credential = await signInWithCustomToken(
+  auth,
+  result.customToken
+ );
+
+ return credential.user;
+}
+
+/* =========================================
+   CONNEXION CLASSIQUE
+========================================= */
+
+form.addEventListener("submit",async(event)=>{
+
+ event.preventDefault();
+ clearMessage();
+
+ const identifier = $("identifier").value.trim();
+ const password = $("password").value;
+
+ if(!identifier || !password){
+  showMessage("Veuillez remplir tous les champs.");
+  return;
+ }
+
+ const email = isEmail(identifier);
+ const phone = isPhone(identifier);
+
+ if(!email && !phone){
+  showMessage("Entrez une adresse Gmail ou un numéro valide.");
+  return;
+ }
+
+ loginBtn.disabled = true;
+ loginBtn.textContent = "Connexion en cours...";
+
+ try{
+
+  let user;
+
+  if(email){
+   user = await loginEmail(identifier,password);
+  }else{
+   user = await loginPhone(identifier,password);
+  }
+
+  showMessage("Connexion réussie. Bienvenue !","success");
+
+  setTimeout(()=>{
+   window.location.href="dashboard.html";
+  },800);
+
+ }catch(error){
+
+  console.error("Erreur connexion :",error);
+
+  const errors = {
+   "auth/invalid-credential":"Identifiant ou mot de passe incorrect.",
+   "auth/user-not-found":"Aucun compte trouvé avec ces informations.",
+   "auth/wrong-password":"Mot de passe incorrect.",
+   "auth/too-many-requests":"Trop de tentatives. Réessayez plus tard.",
+   "auth/network-request-failed":"Vérifiez votre connexion Internet."
+  };
+
+  showMessage(
+   errors[error.code] ||
+   error.message ||
+   "Impossible de se connecter. Réessayez."
+  );
+
+ }finally{
+  loginBtn.disabled = false;
+  loginBtn.textContent = "Se connecter →";
+ }
+
+});
+
+/* =========================================
+   CONNEXION GOOGLE
+========================================= */
+
+googleBtn.addEventListener("click",async()=>{
+
+ clearMessage();
+
+ googleBtn.disabled = true;
+ googleBtn.textContent = "Connexion Google...";
+
+ try{
+
+  await configurePersistence();
+
+  const result = await signInWithPopup(
+   auth,
+   googleProvider
+  );
+
+  const user = result.user;
+
+  if(!user){
+   throw new Error("Utilisateur introuvable.");
+  }
+
+  showMessage("Connexion Google réussie !","success");
+
+  setTimeout(()=>{
+   window.location.href="dashboard.html";
+  },800);
+
+ }catch(error){
+
+  console.error("Google login :",error);
+
+  if(error.code==="auth/popup-closed-by-user"){
+   showMessage("Connexion Google annulée.");
+  }else{
+   showMessage("Connexion Google impossible. Vérifiez la configuration Firebase.");
+  }
+
+ }finally{
+  googleBtn.disabled = false;
+  googleBtn.innerHTML = `
+   <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+   Continuer avec Google
+  `;
+ }
+
+});
+
+</script>
+
+</body>
+</html>

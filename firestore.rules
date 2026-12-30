@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function connecte() { return request.auth != null; }
+
+    match /inov_users/{uid} {
+      allow read: if connecte() && request.auth.uid == uid;
+      allow create: if connecte() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['prenom','nom','displayName','dateNaissance','age',
+             'pays','telephone','email','photoURL','codeParrainage','role','provider','status','createdAt'])
+        && request.resource.data.role == 'client'
+        && request.resource.data.status == 'active'
+        && request.resource.data.age is int
+        && request.resource.data.age >= 18;
+      allow update: if connecte() && request.auth.uid == uid
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role','status']);
+    }
+
+    match /inov_serviceRequests/{id} {
+      allow create: if connecte()
+        && request.resource.data.keys().hasOnly(['userId','userEmail','userName','serviceId','serviceName',
+             'projectTitle','description','budget','currency','deadline','contactPhone','status','createdAt'])
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.projectTitle is string
+        && request.resource.data.projectTitle.size() <= 100
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 3000
+        && request.resource.data.createdAt == request.time;
+      allow read: if connecte() && resource.data.userId == request.auth.uid;
+    }
+
+    // Tout le reste est interdit (inov_loginAttempts est réservé au serveur).
+    match /{document=**} { allow read, write: if false; }
+  }
+}
