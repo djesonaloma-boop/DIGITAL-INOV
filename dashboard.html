@@ -1,569 +1,713 @@
+HTML
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#050914">
-<meta name="description" content="Espace client DIGITAL INOV">
+<meta name="description" content="Votre espace personnel DIGITAL INOV">
 <title>Mon espace — DIGITAL INOV</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+
 :root{
---bg:#050914;
---surface:#0c1729;
---surface2:#10243b;
---cyan:#00d4ff;
---blue:#087bff;
---gold:#d8ad4c;
---white:#f4f8ff;
---muted:#91a2bb;
---border:rgba(255,255,255,.09);
+ --bg:#050914;
+ --surface:#0c1729;
+ --surface2:#101e33;
+ --cyan:#00d4ff;
+ --blue:#087bff;
+ --gold:#d8ad4c;
+ --white:#f4f8ff;
+ --muted:#91a2bb;
+ --border:rgba(255,255,255,.08);
 }
+
 body{
-background:var(--bg);color:var(--white);
-font-family:Arial,sans-serif;min-height:100vh;
-}
-button,a{font-family:inherit}
-a{color:inherit;text-decoration:none}
-button{cursor:pointer}
-.app{min-height:100vh}
-.main{
-max-width:1250px;margin:auto;
-padding:22px 25px 110px;
+ background:var(--bg);
+ color:var(--white);
+ font-family:Arial,sans-serif;
+ min-height:100vh;
 }
 
-/* EN-TÊTE */
-.topbar{
-display:flex;align-items:center;
-justify-content:space-between;
-margin-bottom:25px;gap:15px;
+button{font-family:inherit;cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+.app{min-height:100vh;display:flex}
+
+.sidebar{
+ width:245px;
+ position:fixed;
+ top:0;bottom:0;left:0;
+ background:#081323;
+ border-right:1px solid var(--border);
+ padding:25px 16px;
+ display:flex;
+ flex-direction:column;
+ z-index:20;
 }
-.brand{display:flex;align-items:center;gap:12px}
-.brand-icon{
-width:48px;height:48px;border-radius:15px;
-background:linear-gradient(135deg,var(--blue),var(--cyan));
-display:grid;place-items:center;
-font-size:25px;font-weight:900;color:white;
-box-shadow:0 5px 25px #087bff44;
-overflow:hidden;
+
+.brand{
+ display:flex;align-items:center;gap:11px;
+ padding:0 8px 28px;
+ border-bottom:1px solid var(--border);
 }
-.brand-icon img{width:100%;height:100%;object-fit:cover}
-.brand-name{font-size:17px;font-weight:900}
+
+.logo{
+ width:43px;height:43px;
+ border-radius:13px;
+ background:linear-gradient(135deg,var(--blue),var(--cyan));
+ display:grid;place-items:center;
+ font-size:22px;font-weight:900;
+}
+
+.brand-name{font-size:16px;font-weight:bold}
 .brand-name span{color:var(--cyan)}
-.brand small{
-display:block;color:var(--muted);
-font-size:10px;margin-top:4px;
-}
-.top-right{display:flex;align-items:center;gap:12px}
-.avatar{
-width:43px;height:43px;border-radius:50%;
-background:linear-gradient(135deg,var(--blue),var(--cyan));
-display:grid;place-items:center;
-font-weight:bold;overflow:hidden;
-}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.menu-btn{
-width:45px;height:45px;border-radius:13px;
-border:1px solid var(--border);
-background:var(--surface);color:white;
-font-size:24px;display:grid;place-items:center;
-}
-.menu-btn:active{transform:scale(.95)}
+.brand small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
 
-/* BIENVENUE */
+.nav-title{
+ color:#65758d;font-size:10px;
+ text-transform:uppercase;letter-spacing:1px;
+ margin:25px 10px 12px;
+}
+
+.nav-item{
+ display:flex;align-items:center;gap:12px;
+ width:100%;padding:13px 12px;
+ border-radius:11px;margin-bottom:5px;
+ color:#a7b8ce;font-size:13px;
+ background:transparent;border:0;text-align:left;
+}
+
+.nav-item:hover,.nav-item.active{
+ background:rgba(0,212,255,.09);
+ color:var(--cyan);
+}
+
+.nav-icon{width:20px;text-align:center;font-size:17px}
+
+.sidebar-bottom{margin-top:auto}
+
+.sidebar-profile{
+ display:flex;align-items:center;gap:10px;
+ padding:14px 8px;border-top:1px solid var(--border);
+}
+
+.avatar{
+ width:39px;height:39px;border-radius:50%;
+ background:linear-gradient(135deg,#087bff,#00d4ff);
+ display:grid;place-items:center;
+ color:white;font-weight:bold;
+ overflow:hidden;flex-shrink:0;
+}
+
+.avatar img{width:100%;height:100%;object-fit:cover}
+
+.profile-info{min-width:0;flex:1}
+.profile-info strong{
+ display:block;font-size:12px;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.profile-info small{font-size:10px;color:var(--muted)}
+
+.main{
+ width:calc(100% - 245px);
+ margin-left:245px;
+ padding:25px 30px 45px;
+ max-width:1600px;
+}
+
+.topbar{
+ display:flex;align-items:center;
+ justify-content:space-between;
+ gap:15px;margin-bottom:28px;
+}
+
+.top-left{display:flex;align-items:center;gap:12px}
+.menu-button{
+ display:none;width:40px;height:40px;
+ border-radius:11px;background:var(--surface);
+ color:white;border:1px solid var(--border);
+ font-size:19px;
+}
+
+.page-title{font-size:21px}
+.page-subtitle{font-size:12px;color:var(--muted);margin-top:5px}
+
+.top-actions{display:flex;align-items:center;gap:10px}
+
+.icon-button{
+ width:41px;height:41px;
+ border:1px solid var(--border);
+ border-radius:12px;background:var(--surface);
+ color:white;font-size:17px;
+ position:relative;
+}
+
+.dot{
+ width:7px;height:7px;
+ background:#ff647c;border-radius:50%;
+ position:absolute;right:9px;top:8px;
+}
+
+.top-avatar{
+ width:40px;height:40px;border-radius:50%;
+ background:linear-gradient(135deg,var(--blue),var(--cyan));
+ display:grid;place-items:center;
+ overflow:hidden;font-weight:bold;
+}
+.top-avatar img{width:100%;height:100%;object-fit:cover}
+
 .welcome{
-padding:27px 23px;border-radius:22px;
-border:1px solid rgba(0,212,255,.2);
-background:
-radial-gradient(circle at 90% 10%,#00d4ff22,transparent 40%),
-linear-gradient(120deg,#0b1b32,#0b2842);
-position:relative;overflow:hidden;
-margin-bottom:27px;
+ position:relative;overflow:hidden;
+ padding:29px;
+ border:1px solid rgba(0,212,255,.17);
+ border-radius:20px;
+ background:
+ radial-gradient(circle at 90% 20%,rgba(0,212,255,.2),transparent 35%),
+ linear-gradient(110deg,#0b1b32,#0b2842);
+ margin-bottom:23px;
 }
+
 .welcome:after{
-content:"D";position:absolute;right:20px;top:5px;
-font-size:150px;font-weight:900;
-color:#00d4ff0b;
+ content:"D";
+ position:absolute;right:35px;top:50%;
+ transform:translateY(-50%);
+ font-size:130px;font-weight:900;
+ color:rgba(0,212,255,.07);
+ pointer-events:none;
 }
+
 .welcome-content{position:relative;z-index:1}
 .welcome-tag{
-color:var(--cyan);font-size:11px;
-letter-spacing:1px;margin-bottom:15px;display:block;
+ display:inline-block;
+ color:var(--cyan);font-size:10px;
+ letter-spacing:1px;text-transform:uppercase;
+ margin-bottom:12px;
 }
-.welcome h1{font-size:27px;margin-bottom:12px}
-.welcome h1 span{color:var(--cyan)}
+
+.welcome h2{font-size:26px;margin-bottom:10px}
+.welcome h2 span{color:var(--cyan)}
 .welcome p{
-font-size:13px;line-height:1.8;
-color:#b5c7dc;max-width:570px;
+ max-width:510px;
+ color:#b4c6dc;font-size:13px;line-height:1.7;
 }
-.welcome-actions{
-display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;
-}
+
+.welcome-buttons{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+
 .btn{
-display:inline-flex;align-items:center;
-justify-content:center;gap:8px;
-padding:13px 17px;border-radius:11px;
-font-size:12px;font-weight:bold;border:0;
-}
-.primary{
-background:linear-gradient(100deg,var(--blue),var(--cyan));
-color:white;
-}
-.secondary{
-background:#ffffff0b;
-border:1px solid #ffffff22;color:white;
+ border:0;border-radius:10px;
+ padding:13px 18px;font-size:12px;font-weight:bold;
 }
 
-/* TITRES */
-.section-title{
-display:flex;align-items:center;
-justify-content:space-between;
-gap:10px;margin:28px 0 15px;
-}
-.section-title h2{font-size:17px}
-.section-title a{font-size:11px;color:var(--cyan)}
-
-/* PORTEFEUILLE */
-.wallet{
-padding:23px;border-radius:22px;
-border:1px solid #00d4ff44;
-background:
-radial-gradient(circle at 85% 0%,#087bff33,transparent 40%),
-linear-gradient(130deg,#102644,#0d334a);
-position:relative;overflow:hidden;
-}
-.wallet-top{
-display:flex;justify-content:space-between;
-align-items:center;gap:10px;
-}
-.wallet-label{font-size:12px;color:#b6c9dc}
-.wallet-icon{
-width:52px;height:52px;border-radius:15px;
-background:#00d4ff18;display:grid;place-items:center;
-font-size:25px;
-}
-.balance{
-font-size:36px;font-weight:900;
-margin:20px 0 7px;
-}
-.balance span{font-size:19px;color:var(--cyan)}
-.wallet-description{
-font-size:12px;color:#a9bed2;line-height:1.6;
-}
-.wallet-actions{
-display:grid;grid-template-columns:1fr 1fr;
-gap:12px;margin-top:22px;
-}
-.wallet-actions a{
-min-height:52px;padding:12px 8px;
-border-radius:12px;display:flex;
-align-items:center;justify-content:center;
-gap:7px;font-size:12px;font-weight:bold;
-}
-.deposit{
-background:linear-gradient(100deg,var(--blue),var(--cyan));
-color:white;
-}
-.withdraw{
-background:#ffffff0c;border:1px solid #ffffff30;
-}
-.wallet-divider{
-height:1px;background:#ffffff20;margin:22px 0 16px;
-}
-.pending{
-display:grid;grid-template-columns:1fr 1fr;gap:12px;
-}
-.pending small{display:block;color:#a9bed2;font-size:11px}
-.pending strong{display:block;font-size:16px;margin-top:7px}
-
-/* PROJETS */
-.project-grid{
-display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-gap:14px;
-}
-.project-card{
-background:var(--surface);
-border:1px solid var(--border);
-border-radius:16px;overflow:hidden;
-transition:.2s;min-width:0;
-}
-.project-card:active{transform:scale(.98)}
-.project-visual{
-height:135px;display:grid;place-items:center;
-font-size:42px;position:relative;overflow:hidden;
-background:linear-gradient(135deg,#0c3153,#087bff44);
-}
-.project-visual.blue{background:linear-gradient(135deg,#082c51,#087bff66)}
-.project-visual.purple{background:linear-gradient(135deg,#211b4b,#7755d966)}
-.project-visual.gold{background:linear-gradient(135deg,#443316,#d8ad4c66)}
-.project-visual.cyan{background:linear-gradient(135deg,#073747,#00d4ff66)}
-.project-visual.green{background:linear-gradient(135deg,#103d35,#28b98a66)}
-.project-visual img{
-width:100%;height:100%;object-fit:cover;
-}
-.project-info{padding:14px}
-.project-info h3{font-size:13px;margin-bottom:7px}
-.project-info p{
-font-size:10px;color:var(--muted);line-height:1.6;
-}
-.project-type{
-display:inline-block;margin-top:11px;
-font-size:9px;color:var(--cyan);
-background:#00d4ff12;padding:6px 8px;
-border-radius:20px;
+.btn-primary{
+ background:linear-gradient(100deg,var(--blue),var(--cyan));
+ color:white;
 }
 
-/* RACCOURCIS */
-.quick-grid{
-display:grid;grid-template-columns:repeat(4,1fr);
-gap:12px;
+.btn-outline{
+ background:rgba(255,255,255,.05);
+ border:1px solid rgba(255,255,255,.14);
+ color:white;
 }
-.quick-card{
-background:var(--surface);
-border:1px solid var(--border);
-border-radius:14px;padding:17px 10px;
-text-align:center;
-}
-.quick-card .quick-icon{
-width:42px;height:42px;border-radius:12px;
-display:grid;place-items:center;
-margin:0 auto 10px;background:#087bff20;
-font-size:20px;
-}
-.quick-card strong{font-size:11px;display:block}
-.quick-card small{font-size:9px;color:var(--muted);display:block;margin-top:5px}
 
-/* ACTIVITÉ */
+.section-heading{
+ display:flex;align-items:center;
+ justify-content:space-between;
+ gap:12px;margin:27px 0 15px;
+}
+
+.section-heading h3{font-size:16px}
+.section-heading a{font-size:11px;color:var(--cyan)}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:14px;
+}
+
+.stat{
+ padding:19px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:15px;
+ min-width:0;
+}
+
+.stat-icon{
+ width:38px;height:38px;
+ display:grid;place-items:center;
+ background:rgba(0,212,255,.09);
+ border-radius:11px;font-size:17px;
+ margin-bottom:15px;
+}
+
+.stat-label{color:var(--muted);font-size:11px}
+.stat-value{font-size:23px;font-weight:bold;margin-top:7px}
+.stat-note{font-size:10px;color:#6c819b;margin-top:6px}
+
+.services{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:14px;
+}
+
+.service{
+ padding:19px;
+ border-radius:15px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ transition:.2s;
+ cursor:pointer;
+}
+
+.service:hover{
+ border-color:rgba(0,212,255,.4);
+ transform:translateY(-3px);
+}
+
+.service-icon{
+ width:43px;height:43px;
+ display:grid;place-items:center;
+ border-radius:13px;
+ background:rgba(0,123,255,.13);
+ font-size:21px;margin-bottom:15px;
+}
+
+.service h4{font-size:13px;margin-bottom:8px}
+.service p{font-size:11px;color:var(--muted);line-height:1.6}
+.service-link{font-size:11px;color:var(--cyan);margin-top:14px;display:block}
+
+.bottom-grid{
+ display:grid;grid-template-columns:1.4fr 1fr;
+ gap:15px;margin-top:24px;
+}
+
 .panel{
-background:var(--surface);
-border:1px solid var(--border);
-border-radius:16px;padding:19px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:16px;padding:20px;
+ min-width:0;
 }
-.panel h3{font-size:15px;margin-bottom:13px}
-.empty{
-text-align:center;color:var(--muted);
-font-size:12px;line-height:1.8;padding:22px 5px;
-}
-.empty-icon{font-size:30px;margin-bottom:9px}
 
-/* INFORMATIONS */
-.account-row{
-display:flex;justify-content:space-between;
-gap:10px;padding:13px 0;
-border-bottom:1px solid var(--border);
-font-size:12px;
+.panel h3{font-size:15px;margin-bottom:15px}
+
+.empty{
+ text-align:center;
+ padding:25px 10px;
+ color:var(--muted);
+ font-size:12px;line-height:1.8;
 }
+
+.empty-icon{font-size:27px;margin-bottom:10px}
+
+.account-row{
+ display:flex;align-items:center;
+ justify-content:space-between;
+ gap:10px;padding:12px 0;
+ border-bottom:1px solid var(--border);
+ font-size:12px;
+}
+
 .account-row:last-child{border:0}
 .account-row span{color:var(--muted)}
-.account-row strong{text-align:right;overflow-wrap:anywhere}
 .status{
-color:#69dfb3;background:#00d49616;
-padding:5px 9px;border-radius:20px;font-size:10px;
+ color:#69dfb3;
+ background:rgba(0,212,150,.09);
+ padding:6px 9px;border-radius:20px;font-size:10px;
 }
 
-/* NAVIGATION BAS */
-.mobile-nav{
-position:fixed;bottom:0;left:0;right:0;
-height:73px;background:#081323;
-border-top:1px solid var(--border);
-display:flex;justify-content:space-around;
-align-items:center;z-index:20;
-padding-bottom:env(safe-area-inset-bottom);
-}
-.mobile-nav a{
-color:#8ea1ba;font-size:10px;
-display:flex;flex-direction:column;
-align-items:center;gap:5px;min-width:55px;
-}
-.mobile-nav a span{font-size:21px}
-.mobile-nav a.active{color:var(--cyan)}
 .footer{
-text-align:center;color:#65758d;
-font-size:10px;line-height:1.8;
-margin-top:30px;
+ text-align:center;color:#65758d;
+ font-size:10px;margin-top:35px;line-height:1.8;
 }
+
+.mobile-nav{
+ display:none;
+}
+
+.overlay{
+ display:none;position:fixed;inset:0;
+ background:rgba(0,0,0,.65);z-index:15;
+}
+
+.overlay.show{display:block}
+
 .loading{
-position:fixed;inset:0;background:var(--bg);
-z-index:100;display:flex;align-items:center;
-justify-content:center;flex-direction:column;gap:14px;
+ position:fixed;inset:0;z-index:100;
+ background:var(--bg);
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;gap:15px;
 }
+
+.loading-logo{
+ width:55px;height:55px;border-radius:17px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,var(--blue),var(--cyan));
+ font-size:25px;font-weight:bold;
+}
+
 .spinner{
-width:28px;height:28px;border-radius:50%;
-border:2px solid #26364d;
-border-top-color:var(--cyan);
-animation:spin .8s linear infinite;
+ width:24px;height:24px;border-radius:50%;
+ border:2px solid #26364d;
+ border-top-color:var(--cyan);
+ animation:spin .8s linear infinite;
 }
+
 @keyframes spin{to{transform:rotate(360deg)}}
+
 .toast{
-position:fixed;bottom:90px;left:50%;
-transform:translateX(-50%);
-background:#12243b;border:1px solid var(--border);
-padding:13px 17px;border-radius:12px;
-font-size:12px;z-index:200;display:none;
-max-width:90%;text-align:center;
+ position:fixed;bottom:25px;right:25px;
+ background:#12243b;border:1px solid var(--border);
+ border-radius:12px;padding:14px 18px;
+ color:white;font-size:12px;
+ display:none;z-index:200;
+}
+
+@media(max-width:1100px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .services{grid-template-columns:repeat(2,1fr)}
 }
 
 @media(max-width:750px){
-.main{padding:18px 15px 105px}
-.welcome{padding:23px 18px}
-.welcome h1{font-size:23px}
-.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.project-visual{height:115px}
-.quick-grid{grid-template-columns:repeat(2,1fr)}
+ .sidebar{
+  transform:translateX(-100%);
+  transition:.25s;
+  width:260px;
+ }
+ .sidebar.open{transform:translateX(0)}
+ .main{
+  width:100%;margin-left:0;
+  padding:19px 15px 95px;
+ }
+ .menu-button{display:block}
+ .topbar{margin-bottom:20px}
+ .page-title{font-size:18px}
+ .welcome{padding:23px 18px}
+ .welcome h2{font-size:22px}
+ .welcome:after{right:5px;font-size:90px}
+ .bottom-grid{grid-template-columns:1fr}
+ .mobile-nav{
+  display:flex;position:fixed;bottom:0;left:0;right:0;
+  height:68px;background:#081323;
+  border-top:1px solid var(--border);
+  justify-content:space-around;align-items:center;
+  z-index:10;padding-bottom:env(safe-area-inset-bottom);
+ }
+ .mobile-nav button{
+  border:0;background:none;color:#8ea1ba;
+  font-size:10px;display:flex;flex-direction:column;
+  align-items:center;gap:5px;
+ }
+ .mobile-nav button span{font-size:19px}
+ .mobile-nav button.active{color:var(--cyan)}
+ .footer{margin-bottom:15px}
 }
-@media(min-width:751px){
-.main{padding-bottom:45px}
-.mobile-nav{
-position:static;max-width:650px;
-margin:0 auto 20px;border:1px solid var(--border);
-border-radius:16px;
+
+@media(max-width:380px){
+ .stats{gap:9px}
+ .stat{padding:14px}
+ .stat-value{font-size:20px}
+ .services{gap:9px}
+ .service{padding:14px}
+ .top-actions{gap:6px}
 }
-}
-@media(max-width:360px){
-.project-grid{grid-template-columns:1fr}
-.wallet-actions{grid-template-columns:1fr}
-}
+
+.mobile-nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.more{position:relative}
+.more-menu{position:absolute;right:0;top:48px;z-index:30;min-width:180px;background:#0c1729;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:6px;box-shadow:0 12px 35px rgba(0,0,0,.5)}
+.more-menu[hidden]{display:none}
+.more-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#f4f8ff;font-size:14px;padding:12px;cursor:pointer}
 </style>
 </head>
 
 <body>
 
 <div class="loading" id="loading">
- <div class="brand-icon">D</div>
+ <div class="loading-logo">D</div>
  <div class="spinner"></div>
  <p style="font-size:12px;color:#91a2bb">Chargement de votre espace...</p>
 </div>
 
-<main class="main">
+<div class="overlay" id="overlay"></div>
 
-<!-- EN-TÊTE -->
-<header class="topbar">
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
  <div class="brand">
-  <div class="brand-icon" id="brandIcon">
-   <img src="assets/images/icon.png" alt="DIGITAL INOV"
-   onerror="this.parentElement.textContent='D'">
-  </div>
+  <div class="logo">D</div>
   <div>
    <div class="brand-name">DIGITAL <span>INOV</span></div>
    <small>ESPACE CLIENT</small>
   </div>
  </div>
 
- <div class="top-right">
-  <div class="avatar" id="topAvatar">D</div>
-  <button class="menu-btn" onclick="window.location.href='plus.html'"
-  aria-label="Ouvrir le menu">☰</button>
- </div>
-</header>
+ <div class="nav-title">Menu principal</div>
 
-<!-- BIENVENUE -->
-<section class="welcome">
- <div class="welcome-content">
-  <span class="welcome-tag">✦ ESPACE CLIENT DIGITAL INOV</span>
-  <h1>Bonjour, <span id="welcomeName">...</span> !</h1>
-  <p>
-   Bienvenue dans votre espace personnel. Retrouvez votre portefeuille,
-   suivez vos projets et gérez vos demandes en toute simplicité.
-  </p>
-  <div class="welcome-actions">
-   <a href="service.html" class="btn primary">Découvrir nos services →</a>
-   <a href="https://wa.me/243847500590" target="_blank"
-   rel="noopener" class="btn secondary">Nous contacter</a>
+ <button class="nav-item active" data-page="home">
+  <span class="nav-icon">⌂</span> Tableau de bord
+ </button>
+
+ <a href="service.html" class="nav-item">
+  <span class="nav-icon">▦</span> Nos services
+ </a>
+
+ <button class="nav-item" data-action="orders">
+  <span class="nav-icon">▤</span> Mes commandes
+ </button>
+
+ <button class="nav-item" data-action="projects">
+  <span class="nav-icon">◈</span> Mes projets
+ </button>
+
+ <div class="nav-title">Mon compte</div>
+
+ <button class="nav-item" data-action="profile">
+  <span class="nav-icon">♙</span> Mon profil
+ </button>
+
+ <button class="nav-item" data-action="notifications">
+  <span class="nav-icon">♧</span> Notifications
+ </button>
+
+ <button class="nav-item" data-action="settings">
+  <span class="nav-icon">⚙</span> Paramètres
+ </button>
+
+ <div class="sidebar-bottom">
+  <button class="nav-item" id="logoutBtn">
+   <span class="nav-icon">⇥</span> Déconnexion
+  </button>
+
+  <div class="sidebar-profile">
+   <div class="avatar" id="sideAvatar">D</div>
+   <div class="profile-info">
+    <strong id="sideName">Chargement...</strong>
+    <small>Compte client</small>
+   </div>
   </div>
  </div>
-</section>
 
-<!-- PORTEFEUILLE -->
-<div class="section-title">
- <h2>Mon portefeuille</h2>
-</div>
+</aside>
 
-<section class="wallet">
- <div class="wallet-top">
-  <div class="wallet-label">SOLDE DISPONIBLE</div>
-  <div class="wallet-icon">💳</div>
+<!-- MAIN -->
+<main class="main">
+
+ <header class="topbar">
+  <div class="top-left">
+   <button class="menu-button" id="menuBtn">☰</button>
+   <div>
+    <h1 class="page-title">Tableau de bord</h1>
+    <p class="page-subtitle">Votre espace personnel DIGITAL INOV</p>
+   </div>
+  </div>
+
+  <div class="top-actions">
+   <button class="icon-button" id="notificationBtn" title="Notifications">
+    ♧<span class="dot"></span>
+   </button>
+   <div class="top-avatar" id="topAvatar">D</div>
+   <div class="more">
+    <button type="button" class="icon-button" id="moreBtn" aria-label="Plus d'options" aria-expanded="false">
+     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+    </button>
+    <div class="more-menu" id="moreMenu" hidden>
+     <button type="button" data-more="profile">Mon profil</button>
+     <button type="button" data-more="notifications">Notifications</button>
+     <button type="button" data-more="settings">Paramètres</button>
+     <button type="button" data-more="logout">Déconnexion</button>
+    </div>
+   </div>
+  </div>
+ </header>
+
+ <!-- WELCOME -->
+ <section class="welcome">
+  <div class="welcome-content">
+   <span class="welcome-tag">✦ VOTRE ESPACE DIGITAL</span>
+   <h2>Bienvenue, <span id="welcomeName">...</span> !</h2>
+   <p>
+    Heureux de vous retrouver chez DIGITAL INOV.
+    Découvrez nos solutions numériques et développez vos projets avec nous.
+   </p>
+   <div class="welcome-buttons">
+    <a href="service.html" class="btn btn-primary">Découvrir nos services →</a>
+    <a href="https://wa.me/243847500590" target="_blank" rel="noopener" class="btn btn-outline">Nous contacter</a>
+   </div>
+  </div>
+ </section>
+
+ <!-- STATS -->
+ <div class="section-heading">
+  <h3>Vue d'ensemble</h3>
  </div>
 
- <div class="balance"><span id="balance">0</span> <span>FC</span></div>
+ <section class="stats">
 
- <p class="wallet-description">
-  Votre argent disponible pour payer les services DIGITAL INOV.
- </p>
+  <div class="stat">
+   <div class="stat-icon">▤</div>
+   <div class="stat-label">Mes commandes</div>
+   <div class="stat-value">0</div>
+   <div class="stat-note">Aucune commande affichée</div>
+  </div>
 
- <div class="wallet-actions">
-  <a href="depot.html" class="deposit">＋ Faire un dépôt</a>
-  <a href="retrait.html" class="withdraw">↗ Faire un retrait</a>
+  <div class="stat">
+   <div class="stat-icon">◈</div>
+   <div class="stat-label">Mes projets</div>
+   <div class="stat-value">0</div>
+   <div class="stat-note">Aucun projet affiché</div>
+  </div>
+
+  <div class="stat">
+   <div class="stat-icon">✓</div>
+   <div class="stat-label">Projets terminés</div>
+   <div class="stat-value">0</div>
+   <div class="stat-note">En attente de vos premiers projets</div>
+  </div>
+
+  <div class="stat">
+   <div class="stat-icon">★</div>
+   <div class="stat-label">Statut du compte</div>
+   <div class="stat-value" style="font-size:17px">Actif</div>
+   <div class="stat-note">Votre espace personnel</div>
+  </div>
+
+ </section>
+
+ <!-- SERVICES -->
+ <div class="section-heading">
+  <h3>Nos services numériques</h3>
+  <a href="service.html">Tout découvrir →</a>
  </div>
 
- <div class="wallet-divider"></div>
+ <section class="services">
 
- <div class="pending">
-  <div>
-   <small>Dépôts en attente</small>
-   <strong id="pendingDeposits">0 FC</strong>
+  <a href="service.html#developpement" class="service">
+   <div class="service-icon">💻</div>
+   <h4>Développement informatique</h4>
+   <p>Sites web, applications, logiciels et plateformes numériques.</p>
+   <span class="service-link">Découvrir →</span>
+  </a>
+
+  <a href="service.html#design" class="service">
+   <div class="service-icon">🎨</div>
+   <h4>Design graphique</h4>
+   <p>Logos, affiches, flyers et identité visuelle professionnelle.</p>
+   <span class="service-link">Découvrir →</span>
+  </a>
+
+  <a href="service.html#ia" class="service">
+   <div class="service-icon">🤖</div>
+   <h4>Intelligence artificielle</h4>
+   <p>Assistants intelligents, chatbots et automatisation.</p>
+   <span class="service-link">Découvrir →</span>
+  </a>
+
+  <a href="service.html#marketing" class="service">
+   <div class="service-icon">📱</div>
+   <h4>Marketing digital</h4>
+   <p>Communication, publicité et gestion des réseaux sociaux.</p>
+   <span class="service-link">Découvrir →</span>
+  </a>
+
+  <a href="service.html#numerique" class="service">
+   <div class="service-icon">⚙️</div>
+   <h4>Services numériques</h4>
+   <p>Assistance informatique, maintenance et configuration.</p>
+   <span class="service-link">Découvrir →</span>
+  </a>
+
+  <a href="service.html#commerce" class="service">
+   <div class="service-icon">🛒</div>
+   <h4>Commerce électronique</h4>
+   <p>Boutiques en ligne, catalogues et solutions de commande.</p>
+   <span class="service-link">Découvrir →</span>
+  </a>
+
+  <a href="service.html#formation" class="service">
+   <div class="service-icon">🎓</div>
+   <h4>Formation numérique</h4>
+   <p>Apprentissage de l'informatique, du web et de l'IA.</p>
+   <span class="service-link">Découvrir →</span>
+  </a>
+
+  <a href="service.html#entreprises" class="service">
+   <div class="service-icon">🏢</div>
+   <h4>Solutions entreprises</h4>
+   <p>Gestion, facturation et outils pour les entreprises.</p>
+   <span class="service-link">Découvrir →</span>
+  </a>
+
+ </section>
+
+ <!-- BOTTOM -->
+ <section class="bottom-grid">
+
+  <div class="panel">
+   <h3>Activité récente</h3>
+   <div class="empty">
+    <div class="empty-icon">📂</div>
+    <strong>Aucune activité pour le moment</strong><br>
+    Vos commandes et projets apparaîtront ici.
+   </div>
   </div>
-  <div>
-   <small>Retraits en attente</small>
-   <strong id="pendingWithdrawals">0 FC</strong>
+
+  <div class="panel">
+   <h3>Informations du compte</h3>
+
+   <div class="account-row">
+    <span>Nom complet</span>
+    <strong id="accountName">Chargement...</strong>
+   </div>
+
+   <div class="account-row">
+    <span>Adresse Gmail</span>
+    <strong id="accountEmail">Non renseignée</strong>
+   </div>
+
+   <div class="account-row">
+    <span>Pays</span>
+    <strong id="accountCountry">Non renseigné</strong>
+   </div>
+
+   <div class="account-row">
+    <span>Statut</span>
+    <strong class="status">Actif</strong>
+   </div>
   </div>
- </div>
-</section>
 
-<!-- PROJETS -->
-<div class="section-title">
- <h2>Nos réalisations</h2>
- <a href="projets.html">Voir tout →</a>
-</div>
+ </section>
 
-<section class="project-grid">
-
- <a href="projets.html#sites" class="project-card">
-  <div class="project-visual blue">🌐</div>
-  <div class="project-info">
-   <h3>Sites web</h3>
-   <p>Création de sites modernes et professionnels.</p>
-   <span class="project-type">DÉVELOPPEMENT WEB</span>
-  </div>
- </a>
-
- <a href="projets.html#chatbots" class="project-card">
-  <div class="project-visual purple">🤖</div>
-  <div class="project-info">
-   <h3>Chatbots IA</h3>
-   <p>Assistants intelligents et automatisation.</p>
-   <span class="project-type">INTELLIGENCE ARTIFICIELLE</span>
-  </div>
- </a>
-
- <a href="projets.html#api" class="project-card">
-  <div class="project-visual cyan">⚡</div>
-  <div class="project-info">
-   <h3>API numériques</h3>
-   <p>Solutions API et intégrations pour vos projets.</p>
-   <span class="project-type">API & TECHNOLOGIE</span>
-  </div>
- </a>
-
- <a href="projets.html#studio" class="project-card">
-  <div class="project-visual gold">🎙️</div>
-  <div class="project-info">
-   <h3>Studio numérique</h3>
-   <p>Création audio et production numérique.</p>
-   <span class="project-type">STUDIO</span>
-  </div>
- </a>
-
- <a href="projets.html#chansons" class="project-card">
-  <div class="project-visual purple">🎵</div>
-  <div class="project-info">
-   <h3>Chansons</h3>
-   <p>Créations musicales et projets personnalisés.</p>
-   <span class="project-type">CRÉATION MUSICALE</span>
-  </div>
- </a>
-
- <a href="projets.html#applications" class="project-card">
-  <div class="project-visual green">📱</div>
-  <div class="project-info">
-   <h3>Applications</h3>
-   <p>Applications et plateformes numériques.</p>
-   <span class="project-type">APPLICATIONS</span>
-  </div>
- </a>
-
-</section>
-
-<!-- RACCOURCIS -->
-<div class="section-title">
- <h2>Accès rapide</h2>
-</div>
-
-<section class="quick-grid">
- <a href="service.html" class="quick-card">
-  <div class="quick-icon">▦</div>
-  <strong>Services</strong>
-  <small>Nos prestations</small>
- </a>
- <a href="projets.html" class="quick-card">
-  <div class="quick-icon">◈</div>
-  <strong>Projets</strong>
-  <small>Nos réalisations</small>
- </a>
- <a href="depot.html" class="quick-card">
-  <div class="quick-icon">＋</div>
-  <strong>Dépôt</strong>
-  <small>Ajouter des fonds</small>
- </a>
- <a href="retrait.html" class="quick-card">
-  <div class="quick-icon">↗</div>
-  <strong>Retrait</strong>
-  <small>Retirer des fonds</small>
- </a>
-</section>
-
-<!-- ACTIVITÉ -->
-<div class="section-title">
- <h2>Mon activité récente</h2>
-</div>
-
-<section class="panel">
- <div class="empty">
-  <div class="empty-icon">📂</div>
-  <strong>Aucune activité pour le moment</strong><br>
-  Vos demandes, transactions et projets apparaîtront ici.
- </div>
-</section>
-
-<!-- COMPTE -->
-<div class="section-title">
- <h2>Mon compte</h2>
-</div>
-
-<section class="panel">
- <div class="account-row">
-  <span>Nom complet</span>
-  <strong id="accountName">Chargement...</strong>
- </div>
- <div class="account-row">
-  <span>Adresse Gmail</span>
-  <strong id="accountEmail">Non renseignée</strong>
- </div>
- <div class="account-row">
-  <span>Pays</span>
-  <strong id="accountCountry">Non renseigné</strong>
- </div>
- <div class="account-row">
-  <span>Statut du compte</span>
-  <strong class="status">Actif</strong>
- </div>
-</section>
-
-<footer class="footer">
- © 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩<br>
- Innovation • Technologie • Transformation numérique<br>
- Kinshasa, République démocratique du Congo
-</footer>
+ <footer class="footer">
+  © 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩<br>
+  Innovation • Technologie • Transformation numérique<br>
+  Kinshasa, République démocratique du Congo
+ </footer>
 
 </main>
 
-<!-- NAVIGATION DU BAS : CONSERVÉE -->
+</div>
+
+<!-- NAVIGATION MOBILE -->
 <nav class="mobile-nav">
- <a href="dashboard.html" class="active">
-  <span>⌂</span>Accueil
- </a>
- <a href="service.html">
-  <span>▦</span>Services
- </a>
- <a href="projets.html">
-  <span>▱</span>Projets
- </a>
- <a href="commandes.html">
-  <span>▣</span>Commandes
- </a>
- <a href="profil.html">
-  <span>♙</span>Profil
- </a>
+ <button type="button" class="active" data-mobile="home">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Accueil
+ </button>
+ <button type="button" data-mobile="services">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Services
+ </button>
+ <button type="button" data-mobile="projects">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Projets
+ </button>
+ <button type="button" data-mobile="orders">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 14H5z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>Commandes
+ </button>
+ <button type="button" data-mobile="profile">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Profil
+ </button>
 </nav>
 
 <div class="toast" id="toast"></div>
@@ -576,86 +720,270 @@ import {initializeApp,getApps}
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 import {
- getAuth,onAuthStateChanged
+ getAuth,
+ onAuthStateChanged,
+ signOut
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 import {
- getFirestore,doc,getDoc
+ getFirestore,
+ doc,
+ getDoc
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig);
+/* ==========================================
+   CONFIGURATION FIREBASE
+   Utiliser exactement le même projet que
+   register.html et login.html.
+========================================== */
+
+
+const app=getApps().length
+ ?getApps()[0]
+ :initializeApp(firebaseConfig);
+
 const auth=getAuth(app);
 const db=getFirestore(app);
+
 const $=id=>document.getElementById(id);
+
+/* ==========================================
+   AFFICHAGE
+========================================== */
 
 function hideLoading(){
  $("loading").style.display="none";
 }
 
-function showToast(message){
- const el=$("toast");
- el.textContent=message;
- el.style.display="block";
- setTimeout(()=>el.style.display="none",3000);
+function toast(message){
+ const element=$("toast");
+ element.textContent=message;
+ element.style.display="block";
+ setTimeout(()=>element.style.display="none",3000);
 }
 
-const countries={
- CD:"République démocratique du Congo",
- CG:"Congo-Brazzaville",
- FR:"France",BE:"Belgique",CA:"Canada",
- US:"États-Unis",CI:"Côte d'Ivoire",
- SN:"Sénégal",CM:"Cameroun",GA:"Gabon",
- MA:"Maroc",OTHER:"Autre pays"
-};
+function initials(first,last){
+ return ((first||"D").charAt(0)+(last||"").charAt(0)).toUpperCase();
+}
 
 function setAvatar(element,user,profile){
  const photo=profile.photoURL||user.photoURL;
+
  if(photo){
   const img=document.createElement("img");
   img.src=photo;
   img.alt="Photo de profil";
   element.replaceChildren(img);
  }else{
-  const first=(profile.prenom||"D").charAt(0);
-  const last=(profile.nom||"").charAt(0);
-  element.textContent=(first+last).toUpperCase();
+  element.textContent=initials(profile.prenom,profile.nom);
  }
 }
 
+/* ==========================================
+   PAYS
+========================================== */
+
+const countries={
+ CD:"République démocratique du Congo",
+ CG:"Congo-Brazzaville",
+ FR:"France",
+ BE:"Belgique",
+ CA:"Canada",
+ US:"États-Unis",
+ CI:"Côte d'Ivoire",
+ SN:"Sénégal",
+ CM:"Cameroun",
+ GA:"Gabon",
+ MA:"Maroc",
+ OTHER:"Autre pays"
+};
+
+/* ==========================================
+   CHARGEMENT PROFIL
+========================================== */
+
 async function loadProfile(user){
+
  const profileRef=doc(db,"inov_users",user.uid);
  const snapshot=await getDoc(profileRef);
- const profile=snapshot.exists()?snapshot.data():{};
+
+ let profile={};
+
+ if(snapshot.exists()){
+  profile=snapshot.data();
+ }
 
  const prenom=profile.prenom||"Utilisateur";
+ const nom=profile.nom||"";
  const fullName=profile.displayName||
-  (prenom+" "+(profile.nom||"")).trim()||
-  user.displayName||"Utilisateur";
+  (prenom+" "+nom).trim()||
+  user.displayName||
+  "Utilisateur";
 
  $("welcomeName").textContent=prenom;
+ $("sideName").textContent=fullName;
  $("accountName").textContent=fullName;
  $("accountEmail").textContent=
   estAdresseTel(user.email)?"Compte par numéro":(user.email||"Non renseigné");
  $("accountCountry").textContent=
   countries[profile.pays]||"Non renseigné";
 
+ setAvatar($("sideAvatar"),user,profile);
  setAvatar($("topAvatar"),user,profile);
+
 }
 
-onAuthStateChanged(auth,async user=>{
+/* ==========================================
+   AUTHENTIFICATION ET PROTECTION
+========================================== */
+
+onAuthStateChanged(auth,async(user)=>{
+
  if(!user){
   window.location.replace("login.html");
   return;
  }
+
  try{
   await loadProfile(user);
- }catch(error){
-  console.error("Erreur profil :",error);
-  showToast("Impossible de charger le profil.");
- }finally{
   hideLoading();
+ }catch(error){
+  console.error("Chargement du profil :",error);
+  hideLoading();
+  toast("Impossible de charger toutes les informations du profil.");
  }
+
 });
+
+/* ==========================================
+   DECONNEXION
+========================================== */
+
+async function logout(){
+
+ const confirmed=confirm("Voulez-vous vraiment vous déconnecter ?");
+
+ if(!confirmed)return;
+
+ try{
+  await signOut(auth);
+  window.location.replace("login.html");
+ }catch(error){
+  console.error(error);
+  toast("La déconnexion a échoué.");
+ }
+
+}
+
+$("logoutBtn").addEventListener("click",logout);
+
+/* ==========================================
+   MENU MOBILE
+========================================== */
+
+const sidebar=$("sidebar");
+const overlay=$("overlay");
+
+function closeMenu(){
+ sidebar.classList.remove("open");
+ overlay.classList.remove("show");
+}
+
+$("menuBtn").addEventListener("click",()=>{
+ sidebar.classList.add("open");
+ overlay.classList.add("show");
+});
+
+overlay.addEventListener("click",closeMenu);
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+function handleAction(action){
+
+ closeMenu();
+
+ switch(action){
+
+  case "home":
+   window.scrollTo({top:0,behavior:"smooth"});
+   break;
+
+  case "services":
+   window.location.href="service.html";
+   break;
+
+  case "orders":
+   toast("La rubrique commandes sera activée avec le module de commandes.");
+   break;
+
+  case "projects":
+   toast("La rubrique projets sera activée avec le module de projets.");
+   break;
+
+  case "profile":
+   $("accountName").closest(".panel").scrollIntoView({behavior:"smooth",block:"center"});
+   break;
+
+  case "notifications":
+   toast("Vous n'avez pas encore de notifications.");
+   break;
+
+  case "settings":
+   toast("Les paramètres seront disponibles prochainement.");
+   break;
+ }
+}
+
+document.querySelectorAll("[data-action]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  handleAction(button.dataset.action);
+ });
+});
+
+document.querySelectorAll("[data-page]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  handleAction(button.dataset.page);
+ });
+});
+
+document.querySelectorAll("[data-mobile]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const action=button.dataset.mobile;
+
+  document.querySelectorAll("[data-mobile]").forEach(item=>{
+   item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  handleAction(action);
+ });
+});
+
+$("notificationBtn").addEventListener("click",()=>{
+ handleAction("notifications");
+});
+
+/* MENU TROIS POINTS */
+function fermerPlus(){
+ $("moreMenu").hidden=true;
+ $("moreBtn").setAttribute("aria-expanded","false");
+}
+$("moreBtn").addEventListener("click",event=>{
+ event.stopPropagation();
+ $("moreMenu").hidden=!$("moreMenu").hidden;
+ $("moreBtn").setAttribute("aria-expanded",String(!$("moreMenu").hidden));
+});
+document.addEventListener("click",fermerPlus);
+document.querySelectorAll("[data-more]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  if(button.dataset.more==="logout") logout();
+  else if(button.dataset.more==="settings") location.href="plus.html";
+  else handleAction(button.dataset.more);
+ });
+});
+
 </script>
 
 </body>
