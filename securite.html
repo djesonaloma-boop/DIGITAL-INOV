@@ -1,6 +1,258 @@
+
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sécurité — DIGITAL INOV</title>
-<style>body{margin:0;background:#050914;color:#f4f8ff;font-family:Arial,sans-serif;padding:24px}main{max-width:600px;margin:auto}svg{color:#00d4ff}a.b{display:inline-block;padding:13px 18px;border-radius:11px;background:#087bff;color:#fff;text-decoration:none}</style></head>
-<body><main><h1>Sécurité</h1><p>Cette page est en préparation.</p><a class="b" href="service.html">Voir les services</a></main><script src="js/icones.js" defer></script>
-</body></html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<meta name="description" content="Sécurité et protection des comptes et données sur DIGITAL INOV.">
+<title>Sécurité | DIGITAL INOV</title>
+
+<style>
+:root{
+--bg:#050914;--surface:#0c1729;--surface2:#101e33;
+--cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;
+--white:#fff;--muted:#9aabc2;--border:rgba(255,255,255,.09);
+--green:#20d99a;--red:#ff647c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;line-height:1.65}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
+.container{width:min(1050px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#050914ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900}
+.logo-icon{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#00101b;font-size:22px}
+.nav a:last-child{font-size:13px;padding:9px 14px;border-radius:10px;background:var(--surface2);border:1px solid var(--border)}
+.hero{text-align:center;padding:65px 0 50px;background:radial-gradient(ellipse at 50% 0%,#087bff28,transparent 65%)}
+.eyebrow{display:inline-block;padding:6px 13px;border:1px solid #00d4ff40;background:#00d4ff0d;color:var(--cyan);border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:15px}
+h1{font-size:clamp(34px,7vw,56px);line-height:1.15;margin-bottom:15px}
+.gradient{background:linear-gradient(90deg,var(--cyan),white,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:680px;margin:auto;font-size:14px}
+.section{padding:50px 0}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{font-size:clamp(24px,4vw,34px);margin-bottom:8px}
+.section-title p{font-size:13px;color:var(--muted)}
+.status{
+ display:flex;align-items:center;gap:15px;padding:20px;
+ background:#0b342b;border:1px solid #20d99a45;border-radius:18px;margin-bottom:25px;
+}
+.status-icon{font-size:29px}
+.status strong{display:block;color:#a5ffdc;font-size:15px}
+.status p{font-size:12px;color:#b2d8ca}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px}
+.card-icon{width:46px;height:46px;border-radius:14px;background:#00d4ff12;display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+.card h3{font-size:16px;margin-bottom:8px}
+.card p{font-size:13px;color:var(--muted)}
+.card ul{padding-left:18px;color:var(--muted);font-size:12px;margin-top:10px}
+.card li{margin-bottom:5px}
+.warning{padding:20px;border:1px solid #ff647c50;background:#ff647c0c;border-radius:17px;margin-top:20px}
+.warning h3{color:#ff8d9e;margin-bottom:8px;font-size:16px}
+.warning p,.warning li{font-size:13px;color:#e5bfc5}
+.warning ul{padding-left:20px;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.step{padding:18px;background:var(--surface);border:1px solid var(--border);border-radius:16px}
+.number{font-size:24px;color:var(--cyan);font-weight:900}
+.step h3{font-size:14px;margin:6px 0}
+.step p{font-size:12px;color:var(--muted)}
+.contact{padding:30px;border-radius:22px;border:1px solid #00d4ff40;background:linear-gradient(120deg,#087bff20,#00d4ff0c);text-align:center}
+.contact h2{font-size:25px;margin-bottom:10px}
+.contact p{font-size:13px;color:var(--muted);margin-bottom:18px}
+.btn{display:inline-block;padding:12px 20px;border-radius:12px;background:linear-gradient(100deg,var(--cyan),var(--blue));color:#00101b;font-weight:900;font-size:13px}
+.links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.links a{font-size:12px;color:var(--cyan);padding:9px 13px;background:var(--surface2);border:1px solid var(--border);border-radius:10px}
+footer{text-align:center;padding:25px 12px;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
+footer strong{color:var(--gold)}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.status{align-items:flex-start}.section{padding:38px 0}}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="index.html" class="logo">
+   <span class="logo-icon">D</span>
+   <span>DIGITAL <span style="color:var(--cyan)">INOV</span></span>
+  </a>
+  <a href="dashboard.html">Mon espace ↗</a>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="container">
+  <span class="eyebrow">PROTECTION ET CONFIANCE</span>
+  <h1>Votre sécurité est <span class="gradient">importante.</span></h1>
+  <p>
+   Découvrez les bonnes pratiques pour protéger votre compte,
+   vos informations personnelles et vos transactions sur DIGITAL INOV.
+  </p>
+ </div>
+</section>
+
+<main>
+
+<section class="container section">
+ <div class="status">
+  <div class="status-icon">🛡️</div>
+  <div>
+   <strong>La sécurité commence avec vous.</strong>
+   <p>Protégez vos identifiants et signalez immédiatement toute activité suspecte.</p>
+  </div>
+ </div>
+
+ <div class="section-title">
+  <span class="eyebrow">NOS PRINCIPES</span>
+  <h2>Les domaines de protection</h2>
+  <p>Les points essentiels pour utiliser la plateforme avec prudence.</p>
+ </div>
+
+ <div class="grid">
+
+  <article class="card">
+   <div class="card-icon">🔐</div>
+   <h3>Protection du compte</h3>
+   <p>Votre compte est personnel. Gardez vos identifiants confidentiels.</p>
+   <ul>
+    <li>Choisissez un mot de passe fort.</li>
+    <li>Ne partagez jamais votre mot de passe.</li>
+    <li>Déconnectez-vous des appareils partagés.</li>
+   </ul>
+  </article>
+
+  <article class="card">
+   <div class="card-icon">💳</div>
+   <h3>Sécurité des paiements</h3>
+   <p>Les dépôts et retraits doivent être vérifiés avant confirmation.</p>
+   <ul>
+    <li>Vérifiez le numéro du destinataire.</li>
+    <li>Conservez votre référence de transaction.</li>
+    <li>Ne partagez jamais votre PIN Mobile Money.</li>
+   </ul>
+  </article>
+
+  <article class="card">
+   <div class="card-icon">🗄️</div>
+   <h3>Données personnelles</h3>
+   <p>Les informations de votre compte doivent être protégées contre les accès non autorisés.</p>
+   <ul>
+    <li>Utilisez des coordonnées exactes.</li>
+    <li>Évitez les informations sensibles dans les messages.</li>
+    <li>Consultez notre politique de confidentialité.</li>
+   </ul>
+  </article>
+
+  <article class="card">
+   <div class="card-icon">⚙️</div>
+   <h3>Protection technique</h3>
+   <p>Les fonctionnalités sensibles doivent être contrôlées par le serveur.</p>
+   <ul>
+    <li>Vérification des sessions.</li>
+    <li>Contrôle des autorisations.</li>
+    <li>Validation des paiements côté serveur.</li>
+   </ul>
+  </article>
+
+  <article class="card">
+   <div class="card-icon">🤖</div>
+   <h3>Utilisation de l'IA</h3>
+   <p>Utilisez les assistants intelligents sans exposer vos secrets.</p>
+   <ul>
+    <li>Ne transmettez pas vos mots de passe.</li>
+    <li>Ne partagez pas vos clés API privées.</li>
+    <li>Vérifiez les réponses importantes.</li>
+   </ul>
+  </article>
+
+  <article class="card">
+   <div class="card-icon">📱</div>
+   <h3>Sécurité des appareils</h3>
+   <p>La sécurité de votre téléphone contribue à protéger votre compte.</p>
+   <ul>
+    <li>Verrouillez votre appareil.</li>
+    <li>Évitez les applications inconnues.</li>
+    <li>Maintenez votre navigateur à jour.</li>
+   </ul>
+  </article>
+
+ </div>
+</section>
+
+<section class="container section">
+ <div class="section-title">
+  <span class="eyebrow">BONNES PRATIQUES</span>
+  <h2>Comment protéger votre compte ?</h2>
+  <p>Quelques habitudes simples à adopter.</p>
+ </div>
+
+ <div class="steps">
+  <div class="step">
+   <div class="number">01</div>
+   <h3>Mot de passe fort</h3>
+   <p>Utilisez un mot de passe long et unique.</p>
+  </div>
+  <div class="step">
+   <div class="number">02</div>
+   <h3>Informations privées</h3>
+   <p>Ne partagez pas vos codes confidentiels.</p>
+  </div>
+  <div class="step">
+   <div class="number">03</div>
+   <h3>Vérifiez les liens</h3>
+   <p>Accédez à la plateforme par son adresse officielle.</p>
+  </div>
+  <div class="step">
+   <div class="number">04</div>
+   <h3>Signalez les problèmes</h3>
+   <p>Contactez l'assistance si vous remarquez une anomalie.</p>
+  </div>
+ </div>
+
+ <div class="warning">
+  <h3>⚠️ Attention aux tentatives de fraude</h3>
+  <p>Ne communiquez jamais à une personne qui prétend représenter DIGITAL INOV :</p>
+  <ul>
+   <li>Votre mot de passe de connexion.</li>
+   <li>Votre code PIN Orange Money ou autre service mobile money.</li>
+   <li>Un code OTP reçu par SMS ou e-mail.</li>
+   <li>Vos clés API secrètes ou codes de récupération.</li>
+  </ul>
+  <p style="margin-top:10px">
+   Méfiez-vous des demandes de paiement non vérifiées et des promesses
+   de crédit de portefeuille sans confirmation officielle.
+  </p>
+ </div>
+</section>
+
+<section class="container section">
+ <div class="contact">
+  <span class="eyebrow">BESOIN D'AIDE ?</span>
+  <h2>Signaler un problème de sécurité</h2>
+  <p>
+   Si vous remarquez une connexion inconnue, une opération suspecte
+   ou un problème concernant votre compte, contactez notre assistance.
+  </p>
+  <a class="btn" href="https://wa.me/243847500590?text=Bonjour%20DIGITAL%20INOV%2C%20je%20souhaite%20signaler%20un%20probl%C3%A8me%20de%20s%C3%A9curit%C3%A9." target="_blank">
+   Contacter le support WhatsApp →
+  </a>
+  <div class="links">
+   <a href="contact.html">Contact</a>
+   <a href="aide.html">Assistant IA</a>
+   <a href="privacy.html">Confidentialité</a>
+   <a href="terms.html">Conditions générales</a>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <p>© 2026 DIGITAL INOV · Créé par <strong>Jason Aloma 🇨🇩</strong></p>
+ <p>Kinshasa · République démocratique du Congo</p>
+</footer>
+
+</body>
+</html>
