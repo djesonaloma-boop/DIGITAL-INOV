@@ -308,55 +308,6 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
  border:1px dashed #29405b;border-radius:15px;
  color:var(--muted);font-size:12px
 }
-.modal{
- display:none;position:fixed;inset:0;z-index:100;
- background:#020611dc;backdrop-filter:blur(8px);
- align-items:center;justify-content:center;
- padding:15px;overflow-y:auto
-}
-.modal.show{display:flex}
-.modal-box{
- width:100%;max-width:540px;
- background:#0c1729;border:1px solid #00d4ff35;
- border-radius:19px;padding:23px;
- max-height:92vh;overflow-y:auto
-}
-.modal-head{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:20px
-}
-.modal-head h2{font-size:17px}
-.close{
- width:34px;height:34px;border-radius:9px;
- background:#ffffff0b;border:1px solid var(--border);
- color:white;font-size:19px
-}
-.form-group{margin-bottom:14px}
-.form-group label{
- display:block;font-size:10px;color:#b5c6da;
- margin-bottom:8px
-}
-.form-group input,.form-group textarea,
-.form-group select{
- width:100%;padding:13px;
- background:#071222;border:1px solid #ffffff17;
- color:white;border-radius:10px;outline:none;font-size:12px
-}
-.form-group input:focus,.form-group textarea:focus,
-.form-group select:focus{border-color:var(--cyan)}
-.form-group textarea{min-height:100px;resize:vertical;line-height:1.6}
-.form-group select option{background:#0c1729}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form-note{
- color:var(--muted);font-size:10px;
- line-height:1.7;margin:8px 0 15px
-}
-.submit-btn{
- width:100%;padding:14px;border:0;border-radius:10px;
- background:linear-gradient(100deg,var(--blue),var(--cyan));
- color:white;font-size:12px;font-weight:bold
-}
-.submit-btn:disabled{opacity:.5;cursor:not-allowed}
 .toast{
  position:fixed;bottom:25px;left:50%;
  transform:translateX(-50%);
@@ -539,8 +490,7 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
   <h2>Nos domaines d'expertise</h2>
  </div>
  <p class="intro">
-  Sélectionnez un service pour envoyer une demande à notre équipe.
-  Décrivez votre besoin afin que nous puissions étudier votre projet.
+  Sélectionnez un service pour voir ses détails et envoyer une demande à notre équipe.
  </p>
 
  <div class="tools">
@@ -576,7 +526,7 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    </div>
    <div class="card-footer">
     <small>Marketing digital</small>
-    <button class="service-select" data-service="Panel SMM">Choisir <svg><use href="#i-check"/></svg></button>
+    <a class="service-select" href="panel-smm.html">Choisir <svg><use href="#i-check"/></svg></a>
    </div>
   </article>
 
@@ -594,7 +544,7 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    </div>
    <div class="card-footer">
     <small>Développement web</small>
-    <button class="service-select" data-service="Création de sites web">Choisir <svg><use href="#i-check"/></svg></button>
+    <a class="service-select" href="site-web.html">Choisir <svg><use href="#i-check"/></svg></a>
    </div>
   </article>
 
@@ -612,7 +562,7 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    </div>
    <div class="card-footer">
     <small>Développement mobile</small>
-    <button class="service-select" data-service="Création d'applications Android">Choisir <svg><use href="#i-check"/></svg></button>
+    <a class="service-select" href="application-android.html">Choisir <svg><use href="#i-check"/></svg></a>
    </div>
   </article>
 
@@ -630,7 +580,7 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    </div>
    <div class="card-footer">
     <small>Intelligence artificielle</small>
-    <button class="service-select" data-service="Création de chatbots IA">Choisir <svg><use href="#i-check"/></svg></button>
+    <a class="service-select" href="chatbot-ia.html">Choisir <svg><use href="#i-check"/></svg></a>
    </div>
   </article>
 
@@ -648,7 +598,7 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    </div>
    <div class="card-footer">
     <small>Ingénierie logicielle</small>
-    <button class="service-select" data-service="Développement API et logiciels">Choisir <svg><use href="#i-check"/></svg></button>
+    <a class="service-select" href="api-logiciel.html">Choisir <svg><use href="#i-check"/></svg></a>
    </div>
   </article>
 
@@ -666,7 +616,7 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    </div>
    <div class="card-footer">
     <small>Création graphique</small>
-    <button class="service-select" data-service="Design graphique">Choisir <svg><use href="#i-check"/></svg></button>
+    <a class="service-select" href="design.html">Choisir <svg><use href="#i-check"/></svg></a>
    </div>
   </article>
 
@@ -684,7 +634,7 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    </div>
    <div class="card-footer">
     <small>Commerce numérique</small>
-    <button class="service-select" data-service="E-commerce et boutiques en ligne">Choisir <svg><use href="#i-check"/></svg></button>
+    <a class="service-select" href="ecommerce.html">Choisir <svg><use href="#i-check"/></svg></a>
    </div>
   </article>
 
@@ -702,7 +652,7 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    </div>
    <div class="card-footer">
     <small>Communication digitale</small>
-    <button class="service-select" data-service="Marketing digital et SEO">Choisir <svg><use href="#i-check"/></svg></button>
+    <a class="service-select" href="marketing-seo.html">Choisir <svg><use href="#i-check"/></svg></a>
    </div>
   </article>
 
@@ -720,7 +670,7 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    </div>
    <div class="card-footer">
     <small>Support technique</small>
-    <button class="service-select" data-service="Maintenance et assistance technique">Choisir <svg><use href="#i-check"/></svg></button>
+    <a class="service-select" href="maintenance.html">Choisir <svg><use href="#i-check"/></svg></a>
    </div>
   </article>
 
@@ -738,7 +688,7 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    </div>
    <div class="card-footer">
     <small>Solutions professionnelles</small>
-    <button class="service-select" data-service="Automatisation des entreprises">Choisir <svg><use href="#i-check"/></svg></button>
+    <a class="service-select" href="automatisation.html">Choisir <svg><use href="#i-check"/></svg></a>
    </div>
   </article>
 
@@ -756,7 +706,7 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    </div>
    <div class="card-footer">
     <small>Apprentissage</small>
-    <button class="service-select" data-service="Formation numérique">Choisir <svg><use href="#i-check"/></svg></button>
+    <a class="service-select" href="formation.html">Choisir <svg><use href="#i-check"/></svg></a>
    </div>
   </article>
 
@@ -774,7 +724,7 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    </div>
    <div class="card-footer">
     <small>Technologie IA</small>
-    <button class="service-select" data-service="Intégration de solutions IA">Choisir <svg><use href="#i-check"/></svg></button>
+    <a class="service-select" href="integration-ia.html">Choisir <svg><use href="#i-check"/></svg></a>
    </div>
   </article>
 
@@ -879,125 +829,23 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
  </a>
 </nav>
 
-<!-- Fenêtre de demande -->
-<div class="modal" id="requestModal">
- <div class="modal-box">
-  <div class="modal-head">
-   <h2>Demande de service</h2>
-   <button class="close" type="button" id="closeModal" aria-label="Fermer">×</button>
-  </div>
-
-  <form id="serviceForm">
-   <div class="form-group">
-    <label for="serviceName">Service sélectionné</label>
-    <input id="serviceName" name="serviceName" readonly required>
-   </div>
-
-   <div class="form-group">
-    <label for="projectTitle">Nom de votre projet *</label>
-    <input id="projectTitle" name="projectTitle" maxlength="100"
-     placeholder="Exemple : Site web pour mon entreprise" required>
-   </div>
-
-   <div class="form-group">
-    <label for="description">Décrivez votre besoin *</label>
-    <textarea id="description" name="description" maxlength="3000"
-     placeholder="Expliquez ce que vous souhaitez réaliser..." required></textarea>
-   </div>
-
-   <div class="form-row">
-    <div class="form-group">
-     <label for="budget">Budget estimé</label>
-     <input id="budget" name="budget" type="number" min="0"
-      max="1000000000" placeholder="Ex : 50000">
-    </div>
-    <div class="form-group">
-     <label for="currency">Devise</label>
-     <select id="currency" name="currency">
-      <option value="FC">Franc congolais (FC)</option>
-      <option value="USD">Dollar américain (USD)</option>
-      <option value="A discuter">À discuter</option>
-     </select>
-    </div>
-   </div>
-
-   <div class="form-row">
-    <div class="form-group">
-     <label for="deadline">Délai souhaité</label>
-     <select id="deadline" name="deadline">
-      <option value="Flexible">Flexible</option>
-      <option value="Urgent">Urgent</option>
-      <option value="1 semaine">1 semaine</option>
-      <option value="2 semaines">2 semaines</option>
-      <option value="1 mois">1 mois</option>
-      <option value="À discuter">À discuter</option>
-     </select>
-    </div>
-    <div class="form-group">
-     <label for="phone">Téléphone de contact</label>
-     <input id="phone" name="phone" type="tel" maxlength="25"
-      placeholder="+243...">
-    </div>
-   </div>
-
-   <p class="form-note">
-    Votre demande sera envoyée à DIGITAL INOV pour étude.
-    Aucun paiement ne sera effectué lors de cet envoi.
-   </p>
-
-   <button class="submit-btn" id="submitBtn" type="submit">
-    Envoyer ma demande
-   </button>
-  </form>
- </div>
-</div>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="module">
-import {firebaseConfig} from "./js/firebase-config.js";
-import {initializeApp,getApps} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,collection,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-
-const $=id=>document.getElementById(id);
-let currentUser=null;
-let selectedFilter="all";
-let toastTimer=null;
-
-function toast(message){
- const el=$("toast");
- el.textContent=message;
- el.style.display="block";
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>el.style.display="none",3500);
-}
-
-onAuthStateChanged(auth,user=>{
- currentUser=user;
-});
-
+<script>
 const cards=[...document.querySelectorAll(".service-card")];
-
+let selectedFilter="all";
 function filterServices(){
- const term=$("serviceSearch").value.trim().toLowerCase();
+ const term=document.getElementById("serviceSearch").value.trim().toLowerCase();
  let count=0;
-
  cards.forEach(card=>{
   const category=card.dataset.category;
   const searchable=(card.dataset.search+" "+card.textContent).toLowerCase();
   const categoryMatch=selectedFilter==="all"||category===selectedFilter;
   const textMatch=searchable.includes(term);
   const visible=categoryMatch&&textMatch;
-
   card.style.display=visible?"":"none";
   if(visible)count++;
  });
-
  let empty=document.getElementById("noServices");
  if(count===0){
   if(!empty){
@@ -1005,15 +853,13 @@ function filterServices(){
    empty.id="noServices";
    empty.className="empty";
    empty.textContent="Aucun service ne correspond à votre recherche.";
-   $("serviceGrid").append(empty);
+   document.getElementById("serviceGrid").append(empty);
   }
  }else if(empty){
   empty.remove();
  }
 }
-
-$("serviceSearch").addEventListener("input",filterServices);
-
+document.getElementById("serviceSearch").addEventListener("input",filterServices);
 document.querySelectorAll("[data-filter]").forEach(button=>{
  button.addEventListener("click",()=>{
   selectedFilter=button.dataset.filter;
@@ -1021,90 +867,6 @@ document.querySelectorAll("[data-filter]").forEach(button=>{
   button.classList.add("active");
   filterServices();
  });
-});
-
-function openModal(service){
- $("serviceName").value=service;
- $("requestModal").classList.add("show");
- document.body.style.overflow="hidden";
-}
-
-function closeModal(){
- $("requestModal").classList.remove("show");
- document.body.style.overflow="";
-}
-
-document.querySelectorAll("[data-service]").forEach(button=>{
- button.addEventListener("click",()=>{
-  openModal(button.dataset.service);
- });
-});
-
-$("closeModal").addEventListener("click",closeModal);
-
-$("requestModal").addEventListener("click",event=>{
- if(event.target===$("requestModal"))closeModal();
-});
-
-document.addEventListener("keydown",event=>{
- if(event.key==="Escape")closeModal();
-});
-
-$("serviceForm").addEventListener("submit",async event=>{
- event.preventDefault();
-
- if(!currentUser){
-  toast("Connectez-vous pour envoyer une demande.");
-  setTimeout(()=>window.location.href="login.html",1000);
-  return;
- }
-
- const form=event.currentTarget;
- if(!form.reportValidity())return;
-
- const submit=$("submitBtn");
- const amount=$("budget").value.trim();
-
- if(amount && (!Number.isFinite(Number(amount))||Number(amount)<0)){
-  toast("Veuillez vérifier votre budget.");
-  return;
- }
-
- const data={
-  userId:currentUser.uid,
-  email:currentUser.email||"",
-  serviceName:$("serviceName").value,
-  title:$("projectTitle").value.trim(),
-  projectTitle:$("projectTitle").value.trim(),
-  description:$("description").value.trim(),
-  budget:amount?Number(amount):null,
-  currency:$("currency").value,
-  deadline:$("deadline").value,
-  phone:$("phone").value.trim(),
-  status:"pending",
-  createdAt:serverTimestamp()
- };
-
- if(!data.title||!data.description){
-  toast("Veuillez compléter les champs obligatoires.");
-  return;
- }
-
- submit.disabled=true;
- submit.textContent="Envoi en cours...";
-
- try{
-  await addDoc(collection(db,"serviceRequests"),data);
-  toast("Votre demande a été envoyée avec succès !");
-  form.reset();
-  closeModal();
- }catch(error){
-  console.error("Erreur demande:",error);
-  toast("Impossible d'envoyer la demande. Réessayez plus tard.");
- }finally{
-  submit.disabled=false;
-  submit.textContent="Envoyer ma demande";
- }
 });
 </script>
 
