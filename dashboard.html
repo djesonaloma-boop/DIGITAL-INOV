@@ -153,8 +153,8 @@ a{text-decoration:none;color:inherit}
 .bottom-grid{grid-template-columns:1fr}
 .support{align-items:flex-start;flex-direction:column}
 .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:68px;background:#081323;border-top:1px solid var(--border);justify-content:space-around;align-items:center;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
-.mobile-nav button{border:0;background:none;color:#8ea1ba;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
-.mobile-nav button.active{color:var(--cyan)}
+.mobile-nav a{border:0;background:none;color:#8ea1ba;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.mobile-nav a.active{color:var(--cyan)}
 .mobile-nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .footer{margin-bottom:15px}
 }
@@ -316,11 +316,11 @@ a{text-decoration:none;color:inherit}
 </div>
 
 <nav class="mobile-nav">
- <button type="button" class="active" data-mobile="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Accueil</button>
- <button type="button" data-mobile="services"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Services</button>
- <button type="button" data-mobile="projects"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Projets</button>
- <button type="button" data-mobile="orders"><svg viewBox="0 0 24 24"><path d="M6 7h12l1 14H5z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>Commandes</button>
- <button type="button" data-mobile="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Profil</button>
+ <a href="dashboard.html" class="active"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Accueil</a>
+ <a href="service.html"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Services</a>
+ <a href="projet.html"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Projets</a>
+ <a href="commandes.html"><svg viewBox="0 0 24 24"><path d="M6 7h12l1 14H5z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>Commandes</a>
+ <a href="profil.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Profil</a>
 </nav>
 
 <div class="toast" id="toast"></div>
@@ -573,7 +573,7 @@ function handleAction(action){
  switch(action){
   case "home":window.scrollTo({top:0,behavior:"smooth"});break;
   case "services":window.location.href="service.html";break;
-  case "projects":$("projectsSection").scrollIntoView({behavior:"smooth"});break;
+  case "projects":window.location.href="projet.html";break;
   case "orders":window.location.href="commandes.html";break;
   case "profile":window.location.href="profil.html";break;
   case "notifications":window.location.href="notifications.html";break;
@@ -583,12 +583,6 @@ function handleAction(action){
 
 document.querySelectorAll("[data-action]").forEach(button=>{
  button.addEventListener("click",()=>handleAction(button.dataset.action));
-});
-document.querySelectorAll("[data-mobile]").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll("[data-mobile]").forEach(item=>item.classList.remove("active"));
-  button.classList.add("active");handleAction(button.dataset.mobile);
- });
 });
 </script>
 </body>
