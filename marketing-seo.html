@@ -1,6 +1,388 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Marketing et SEO — DIGITAL INOV</title>
-<style>body{margin:0;background:#050914;color:#f4f8ff;font-family:Arial,sans-serif;padding:24px}main{max-width:600px;margin:auto}svg{color:#00d4ff}a.b{display:inline-block;padding:13px 18px;border-radius:11px;background:#087bff;color:#fff;text-decoration:none}</style></head>
-<body><main><h1>Marketing et SEO</h1><p>Cette page est en préparation.</p><a class="b" href="service.html">Voir les services</a></main><script src="js/icones.js" defer></script>
-</body></html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>Marketing & SEO — DIGITAL INOV</title>
+
+<style>
+:root{
+  --bg:#050914;--panel:#0c1729;--panel2:#101e33;
+  --cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;
+  --text:#f4f8ff;--muted:#91a2ba;
+  --border:rgba(255,255,255,.09);--green:#16c784;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  padding-bottom:40px;touch-action:manipulation;
+}
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:#050914;border-bottom:1px solid var(--border);
+  padding:15px;
+}
+.top{
+  max-width:850px;margin:auto;display:flex;
+  align-items:center;justify-content:space-between;gap:10px;
+}
+.brand{font-size:19px;font-weight:900;letter-spacing:.5px}
+.brand span{color:var(--cyan)}
+.back{
+  text-decoration:none;color:white;background:#14243b;
+  padding:10px 14px;border-radius:10px;font-size:12px;
+  border:1px solid var(--border);
+}
+.container{max-width:850px;margin:auto;padding:95px 18px 120px}
+.hero{
+  padding:25px 20px;border:1px solid rgba(0,212,255,.2);
+  border-radius:20px;background:linear-gradient(135deg,#102844,#071321 65%,#14213a);
+  margin-bottom:22px;
+}
+.tag{color:var(--cyan);font-size:11px;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:27px;margin:12px 0}
+.hero p{color:#b3c4d9;font-size:14px;line-height:1.7;margin:0}
+.hero-icon{font-size:38px;margin-bottom:10px}
+.section-title{font-size:17px;margin:25px 0 13px}
+.section-title small{display:block;font-size:11px;color:var(--muted);font-weight:normal;margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.service-card{background:var(--panel);border:1px solid var(--border);padding:14px;border-radius:15px}
+.service-card .emoji{font-size:25px}
+.service-card h3{font-size:13px;margin:10px 0 6px}
+.service-card p{color:var(--muted);font-size:11px;line-height:1.5;margin:0 0 9px}
+.price{color:var(--cyan);font-weight:bold;font-size:13px}
+.form-box{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:17px;margin-top:14px}
+label{display:block;font-size:12px;font-weight:bold;margin:15px 0 7px}
+input,select,textarea{
+  width:100%;background:#071222;border:1px solid #263850;
+  color:white;border-radius:10px;padding:13px;font-size:13px;outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+textarea{min-height:100px;resize:vertical}
+select option{background:#0c1729}
+.check-list{display:grid;gap:9px}
+.check-item{
+  display:flex;align-items:flex-start;gap:10px;
+  background:#091426;border:1px solid var(--border);
+  border-radius:10px;padding:11px;font-size:12px;
+}
+.check-item input{width:17px;height:17px;margin:0;accent-color:var(--cyan);flex-shrink:0}
+.check-item strong{display:block;margin-bottom:4px}
+.check-item small{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.total{
+  background:linear-gradient(120deg,#0c2940,#10213a);
+  border:1px solid rgba(0,212,255,.3);
+  border-radius:15px;padding:17px;margin-top:18px;
+}
+.total small{color:var(--muted)}
+.total strong{display:block;font-size:27px;color:var(--cyan);margin-top:7px}
+.notice{
+  color:#a9bad0;background:#101c2d;border-left:3px solid var(--gold);
+  padding:12px;border-radius:8px;font-size:11px;line-height:1.6;margin-top:15px;
+}
+.submit{
+  width:100%;border:0;background:linear-gradient(100deg,#087bff,#00bde9);
+  color:white;font-weight:bold;font-size:14px;padding:16px;
+  border-radius:12px;margin-top:18px;cursor:pointer;
+}
+.submit:disabled{opacity:.5}
+footer{text-align:center;color:#64758c;font-size:11px;padding:25px 10px}
+.sticky-total{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#081222;border-top:1px solid var(--border);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.sticky-inner{max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sticky-inner small{display:block;color:var(--muted);font-size:10px}
+.sticky-inner strong{font-size:20px;color:var(--cyan)}
+.sticky-inner button{width:auto;padding:12px 18px;font-size:12px;flex-shrink:0;border:0;border-radius:12px;background:linear-gradient(100deg,#087bff,#00bde9);color:white;font-weight:900;cursor:pointer}
+@media(max-width:480px){
+  .grid{grid-template-columns:1fr 1fr}
+  .container{padding:85px 13px 120px}
+  .hero h1{font-size:23px}
+  .two{grid-template-columns:1fr}
+  .sticky-inner strong{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <div class="brand">DIGITAL <span>INOV</span></div>
+    <a class="back" href="service.html">← Services</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="hero-icon">📈</div>
+    <div class="tag">MARKETING DIGITAL & RÉFÉRENCEMENT</div>
+    <h1>Développez votre visibilité en ligne</h1>
+    <p>Attirez plus de visiteurs, améliorez votre positionnement sur Google, développez votre marque et trouvez de nouveaux clients grâce à nos services de marketing digital.</p>
+  </section>
+
+  <h2 class="section-title">Nos services disponibles
+    <small>Découvrez les prestations proposées par DIGITAL INOV.</small>
+  </h2>
+
+  <div class="grid">
+    <div class="service-card"><div class="emoji">🔎</div><h3>Audit SEO</h3><p>Analyse technique et recommandations pour votre site.</p><div class="price">25 000 FC</div></div>
+    <div class="service-card"><div class="emoji">🌐</div><h3>SEO basique</h3><p>Optimisation des titres, descriptions et pages.</p><div class="price">50 000 FC</div></div>
+    <div class="service-card"><div class="emoji">🚀</div><h3>SEO professionnel</h3><p>Optimisation approfondie et stratégie de référencement.</p><div class="price">100 000 FC</div></div>
+    <div class="service-card"><div class="emoji">👑</div><h3>SEO Premium</h3><p>Stratégie complète pour développer votre visibilité.</p><div class="price">180 000 FC</div></div>
+    <div class="service-card"><div class="emoji">📍</div><h3>Google Business</h3><p>Création ou optimisation de votre fiche professionnelle.</p><div class="price">25 000 FC</div></div>
+    <div class="service-card"><div class="emoji">📱</div><h3>Marketing réseaux sociaux</h3><p>Stratégie de contenu et visibilité sur les réseaux.</p><div class="price">40 000 FC</div></div>
+    <div class="service-card"><div class="emoji">✍️</div><h3>Contenu SEO</h3><p>Rédaction et optimisation d'une page web.</p><div class="price">15 000 FC / page</div></div>
+    <div class="service-card"><div class="emoji">🎯</div><h3>Recherche de mots-clés</h3><p>Identification des recherches pertinentes pour votre activité.</p><div class="price">20 000 FC</div></div>
+    <div class="service-card"><div class="emoji">📣</div><h3>Campagne publicitaire</h3><p>Préparation et configuration d'une campagne publicitaire.</p><div class="price">40 000 FC</div></div>
+    <div class="service-card"><div class="emoji">🔗</div><h3>Stratégie de liens</h3><p>Conseils et stratégie de liens entrants de qualité.</p><div class="price">35 000 FC</div></div>
+    <div class="service-card"><div class="emoji">📊</div><h3>Analyse des concurrents</h3><p>Étude de la concurrence et des opportunités SEO.</p><div class="price">30 000 FC</div></div>
+    <div class="service-card"><div class="emoji">💼</div><h3>Marketing complet</h3><p>Accompagnement marketing et stratégie digitale globale.</p><div class="price">250 000 FC</div></div>
+  </div>
+
+  <h2 class="section-title">Commander un service
+    <small>Remplissez les informations de votre projet.</small>
+  </h2>
+
+  <form id="orderForm" class="form-box">
+
+    <label>1. Choisissez votre prestation *</label>
+    <select id="service" required>
+      <option value="">Sélectionner un service</option>
+      <option value="25000">Audit SEO — 25 000 FC</option>
+      <option value="50000">SEO basique — 50 000 FC</option>
+      <option value="100000">SEO professionnel — 100 000 FC</option>
+      <option value="180000">SEO Premium — 180 000 FC</option>
+      <option value="25000">Google Business — 25 000 FC</option>
+      <option value="40000">Marketing réseaux sociaux — 40 000 FC</option>
+      <option value="15000">Contenu SEO — 15 000 FC par page</option>
+      <option value="20000">Recherche de mots-clés — 20 000 FC</option>
+      <option value="40000">Campagne publicitaire — 40 000 FC</option>
+      <option value="35000">Stratégie de liens — 35 000 FC</option>
+      <option value="30000">Analyse des concurrents — 30 000 FC</option>
+      <option value="250000">Marketing complet — 250 000 FC</option>
+      <option value="0">Autre service — Sur devis</option>
+    </select>
+
+    <div id="otherBox" style="display:none">
+      <label>Précisez le service souhaité *</label>
+      <input id="otherService" placeholder="Ex : Marketing pour mon entreprise">
+      <p style="color:var(--muted);font-size:11px;line-height:1.6;margin-top:7px">Vous avez choisi <strong style="color:white">Autre</strong> : écrivez votre besoin. L'équipe vous enverra le prix depuis l'espace admin.</p>
+    </div>
+
+    <div id="pageBox" style="display:none">
+      <label>Nombre de pages à optimiser *</label>
+      <input type="number" id="pageCount" min="1" max="1000" value="1">
+    </div>
+
+    <label>2. Type de projet *</label>
+    <select id="projectType" required>
+      <option value="">Choisir le type de projet</option>
+      <option>Site web professionnel</option>
+      <option>Boutique e-commerce</option>
+      <option>Entreprise</option>
+      <option>Restaurant</option>
+      <option>Application mobile</option>
+      <option>Marque personnelle</option>
+      <option>Chaîne YouTube</option>
+      <option>Page Facebook</option>
+      <option>Compte Instagram</option>
+      <option>Compte TikTok</option>
+      <option>Autre</option>
+    </select>
+
+    <label>3. Nom de votre entreprise ou projet *</label>
+    <input id="businessName" required placeholder="Nom de votre entreprise">
+
+    <label>4. Adresse de votre site ou de votre page</label>
+    <input id="website" type="url" placeholder="https://exemple.com">
+
+    <label>5. Décrivez votre activité *</label>
+    <textarea id="description" required placeholder="Expliquez votre activité, vos produits, vos services et vos objectifs..."></textarea>
+
+    <label>6. Quel est votre objectif principal ? *</label>
+    <select id="goal" required>
+      <option value="">Choisir votre objectif</option>
+      <option>Apparaître sur Google</option>
+      <option>Obtenir plus de visiteurs</option>
+      <option>Augmenter mes ventes</option>
+      <option>Trouver de nouveaux clients</option>
+      <option>Développer ma marque</option>
+      <option>Améliorer ma présence sur les réseaux sociaux</option>
+      <option>Lancer une campagne publicitaire</option>
+      <option>Améliorer mon positionnement local</option>
+      <option>Autre objectif</option>
+    </select>
+
+    <label>7. Zone géographique ciblée</label>
+    <input id="location" placeholder="Ex : Kinshasa, toute la RDC, Afrique, international">
+
+    <label>8. Services supplémentaires</label>
+    <div class="check-list">
+      <label class="check-item"><input type="checkbox" class="extra" value="15000"><span><strong>Rapport détaillé</strong><small>Rapport de performance — 15 000 FC</small></span></label>
+      <label class="check-item"><input type="checkbox" class="extra" value="20000"><span><strong>Suivi pendant 30 jours</strong><small>Suivi et recommandations — 20 000 FC</small></span></label>
+      <label class="check-item"><input type="checkbox" class="extra" value="30000"><span><strong>Suivi pendant 3 mois</strong><small>Accompagnement et analyse — 30 000 FC</small></span></label>
+      <label class="check-item"><input type="checkbox" class="extra" value="10000"><span><strong>Optimisation mobile</strong><small>Amélioration de l'expérience mobile — 10 000 FC</small></span></label>
+      <label class="check-item"><input type="checkbox" class="extra" value="15000"><span><strong>Configuration Analytics</strong><small>Installation et configuration — 15 000 FC</small></span></label>
+      <label class="check-item"><input type="checkbox" class="extra" value="15000"><span><strong>Configuration Search Console</strong><small>Configuration et suivi technique — 15 000 FC</small></span></label>
+      <label class="check-item"><input type="checkbox" class="extra" value="10000"><span><strong>Création de contenu supplémentaire</strong><small>Contenu promotionnel — 10 000 FC</small></span></label>
+    </div>
+
+    <label>9. Délai souhaité</label>
+    <select id="deadline">
+      <option>Normal</option>
+      <option>Urgent</option>
+      <option>À discuter</option>
+    </select>
+
+    <label>10. Informations complémentaires</label>
+    <textarea id="details" placeholder="Ajoutez vos instructions, vos préférences ou vos remarques..."></textarea>
+
+    <h3 class="section-title">Vos coordonnées</h3>
+
+    <label>Nom complet *</label>
+    <input id="clientName" required placeholder="Votre nom complet">
+
+    <label>Numéro WhatsApp *</label>
+    <input id="whatsapp" required type="tel" placeholder="+243...">
+
+    <label>Adresse Gmail</label>
+    <input id="email" type="email" placeholder="exemple@gmail.com">
+
+    <div class="total">
+      <small>Prix estimatif de votre commande</small>
+      <strong id="totalPrice">0 FC</strong>
+      <small id="priceInfo">Sélectionnez une prestation pour calculer le prix.</small>
+    </div>
+
+    <div class="notice">
+      Le prix affiché est une estimation basée sur les prestations sélectionnées.
+      Les budgets publicitaires, abonnements externes et frais de plateformes
+      ne sont pas inclus. Les résultats SEO dépendent notamment de la concurrence
+      et ne peuvent pas être garantis.
+    </div>
+
+    <button type="submit" class="submit" id="submitBtn">Envoyer ma commande →</button>
+
+  </form>
+
+</main>
+
+<div class="sticky-total">
+  <div class="sticky-inner">
+    <div><small id="stickyLabel">TOTAL ESTIMÉ</small><strong id="stickyTotal">0 FC</strong></div>
+    <button type="button" onclick="document.getElementById('submitBtn').click()">Commander →</button>
+  </div>
+</div>
+
+<footer>© 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩</footer>
+
+<!-- SCRIPT 1 : CALCUL - SANS FIREBASE -->
+<script>
+(function(){
+ var $ = function(id){ return document.getElementById(id); };
+ var money = function(v){ return new Intl.NumberFormat("fr-FR").format(v)+" FC"; };
+ function calculatePrice(){
+  var service = $("service");
+  var pageCount = $("pageCount");
+  var base = Number(service.value || 0);
+  var opt = service.options[service.selectedIndex];
+  var isPageService = opt && opt.text.indexOf("Contenu SEO") !== -1;
+  $("pageBox").style.display = isPageService ? "block" : "none";
+  if(isPageService) base = base * Math.max(1, Number(pageCount.value || 1));
+  var isOther = service.value === "0";
+  $("otherBox").style.display = isOther ? "block" : "none";
+  var extras = 0;
+  document.querySelectorAll(".extra:checked").forEach(function(item){ extras += Number(item.value); });
+  var total = base + extras;
+  var totalText = isOther ? "Sur devis" : money(total);
+  $("totalPrice").textContent = totalText;
+  $("stickyTotal").textContent = totalText;
+  $("stickyLabel").textContent = isOther ? "TOTAL — SUR DEVIS" : "TOTAL ESTIMÉ";
+  $("priceInfo").textContent = isOther ? "Prix à déterminer après étude de votre demande. L'équipe vous enverra le prix depuis l'espace admin." : "Prestation : " + money(base) + " · Options : " + money(extras);
+  window.SEO_CALC = { base:base, extras:extras, total: isOther ? null : total, isOther:isOther };
+  return window.SEO_CALC;
+ }
+ window.SEO_CALCULATE = calculatePrice;
+ $("service").addEventListener("change",calculatePrice);
+ $("pageCount").addEventListener("input",calculatePrice);
+ document.querySelectorAll(".extra").forEach(function(item){ item.addEventListener("change",calculatePrice); });
+ // Anti-zoom : bloque pincement + double-tap
+ document.addEventListener("gesturestart",function(e){ e.preventDefault(); });
+ document.addEventListener("touchmove",function(e){ if(e.touches && e.touches.length>1) e.preventDefault(); },{passive:false});
+ var lastTouch=0;
+ document.addEventListener("touchend",function(e){ var now=Date.now(); if(now-lastTouch<=300) e.preventDefault(); lastTouch=now; },{passive:false});
+ calculatePrice();
+})();
+</script>
+
+<!-- SCRIPT 2 : FIREBASE - ENVOI -->
+<script type="module">
+import { firebaseConfig } from "./js/firebase-config.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = function(id){ return document.getElementById(id); };
+let currentUser = null;
+
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+ if(!user){ location.replace("login.html"); }
+ else{ $("email").value = user.email || ""; }
+});
+
+$("orderForm").addEventListener("submit",async function(event){
+ event.preventDefault();
+ if(!currentUser){ alert("Veuillez vous connecter pour commander."); location.replace("login.html"); return; }
+ var service = $("service");
+ var selected = service.options[service.selectedIndex];
+ var serviceName = selected ? selected.text : "";
+ if(!service.value){ alert("Veuillez choisir une prestation."); return; }
+ if(service.value==="0" && !$("otherService").value.trim()){ alert("Veuillez préciser le service souhaité."); return; }
+ var pricing = window.SEO_CALCULATE ? window.SEO_CALCULATE() : {base:0,extras:0,total:0,isOther:false};
+ var extras = [];
+ document.querySelectorAll(".extra:checked").forEach(function(item){
+  extras.push({ name:item.parentElement.querySelector("strong").textContent, price:Number(item.value) });
+ });
+ var submitBtn = $("submitBtn");
+ var order = {
+  userId:currentUser.uid, email:currentUser.email || $("email").value.trim(),
+  category:"marketing_seo",
+  service: pricing.isOther ? $("otherService").value.trim() : serviceName,
+  projectType:$("projectType").value,
+  businessName:$("businessName").value.trim(),
+  website:$("website").value.trim(),
+  description:$("description").value.trim(),
+  goal:$("goal").value,
+  targetLocation:$("location").value.trim(),
+  pageCount: serviceName.indexOf("Contenu SEO")!==-1 ? Number($("pageCount").value) : 0,
+  extras, deadline:$("deadline").value, details:$("details").value.trim(),
+  clientName:$("clientName").value.trim(), whatsapp:$("whatsapp").value.trim(),
+  basePrice:pricing.base, extrasPrice:pricing.extras, totalPrice:pricing.total,
+  currency:"FC", priceStatus: pricing.isOther ? "quote_required" : "estimated",
+  pricingType: pricing.isOther ? "custom_quote" : "fixed_estimate",
+  adminPrice: null,
+  status:"pending", paymentStatus:"unpaid",
+  adminMessage:"", createdAt:serverTimestamp()
+ };
+ submitBtn.disabled=true; submitBtn.textContent="Envoi de votre commande...";
+ try{
+  await addDoc(collection(db,"serviceRequests"),order);
+  alert("Votre commande a été envoyée avec succès !\n\nNotre équipe DIGITAL INOV va étudier votre demande." + (pricing.isOther ? "\n\nPour votre projet Autre, nous vous enverrons le prix depuis l'espace admin." : ""));
+  location.replace("commandes.html");
+ }catch(error){
+  console.error("Erreur commande :",error);
+  alert("Impossible d'envoyer votre commande. Vérifiez votre connexion et réessayez.");
+  submitBtn.disabled=false; submitBtn.textContent="Envoyer ma commande →";
+ }
+});
+</script>
+
+</body>
+</html>
