@@ -1,6 +1,406 @@
+HTML
+
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Questions fréquentes — DIGITAL INOV</title>
-<style>body{margin:0;background:#050914;color:#f4f8ff;font-family:Arial,sans-serif;padding:24px}main{max-width:600px;margin:auto}svg{color:#00d4ff}a.b{display:inline-block;padding:13px 18px;border-radius:11px;background:#087bff;color:#fff;text-decoration:none}</style></head>
-<body><main><h1>Questions fréquentes</h1><p>Cette page est en préparation.</p><a class="b" href="service.html">Voir les services</a></main><script src="js/icones.js" defer></script>
-</body></html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<title>FAQ | DIGITAL INOV</title>
+<style>
+:root{
+--bg:#050914;--surface:#0c1729;--surface2:#101e33;
+--cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;
+--white:#f5f8ff;--muted:#91a2bb;
+--border:rgba(255,255,255,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+button,input{font:inherit}
+header{
+position:sticky;top:0;z-index:10;background:rgba(5,9,20,.95);
+backdrop-filter:blur(15px);border-bottom:1px solid var(--border);
+padding:14px 16px
+}
+.top{max-width:950px;margin:auto;display:flex;align-items:center;gap:12px}
+.back{
+width:40px;height:40px;border-radius:12px;background:var(--surface2);
+display:grid;place-items:center;color:white;text-decoration:none;font-size:22px
+}
+.logo{
+width:40px;height:40px;border-radius:13px;
+background:linear-gradient(135deg,var(--cyan),var(--blue));
+display:grid;place-items:center;color:#001323;font-weight:900
+}
+.brand{font-size:15px;font-weight:900}
+.brand small{display:block;color:var(--cyan);font-size:10px;margin-top:4px}
+main{max-width:850px;margin:25px auto;padding:0 15px 40px}
+.hero{
+background:linear-gradient(135deg,#102744,#091323);
+border:1px solid var(--border);border-radius:21px;padding:23px;
+text-align:center
+}
+.hero-icon{font-size:37px;margin-bottom:13px}
+.hero h1{font-size:25px;margin-bottom:10px}
+.hero h1 span{color:var(--cyan)}
+.hero p{font-size:13px;color:#aabbd0;line-height:1.7}
+.search{
+display:flex;align-items:center;gap:10px;margin-top:20px;
+background:#07101e;border:1px solid #263a54;
+padding:5px 14px;border-radius:13px
+}
+.search span{font-size:19px;color:var(--cyan)}
+.search input{
+width:100%;height:42px;background:transparent;border:0;
+outline:0;color:white;font-size:13px
+}
+.search input::placeholder{color:#71829a}
+.categories{
+display:flex;gap:8px;overflow-x:auto;padding:18px 0 12px;
+scrollbar-width:none
+}
+.categories::-webkit-scrollbar{display:none}
+.cat{
+white-space:nowrap;border:1px solid var(--border);
+background:var(--surface);color:var(--muted);
+padding:10px 14px;border-radius:20px;font-size:11px
+}
+.cat.active{background:#00d4ff15;border-color:var(--cyan);color:var(--cyan)}
+.section-heading{
+display:flex;align-items:center;justify-content:space-between;
+gap:10px;margin:18px 0 13px
+}
+.section-heading h2{font-size:17px}
+.section-heading span{font-size:11px;color:var(--muted)}
+.questions{display:grid;gap:10px}
+.question{
+background:var(--surface);border:1px solid var(--border);
+border-radius:15px;overflow:hidden
+}
+.question.hidden{display:none}
+.question-btn{
+width:100%;display:flex;align-items:center;justify-content:space-between;
+gap:12px;text-align:left;padding:16px;background:transparent;
+color:white;border:0;font-size:13px;font-weight:bold;line-height:1.5
+}
+.arrow{
+width:27px;height:27px;flex-shrink:0;border-radius:9px;
+background:var(--surface2);display:grid;place-items:center;
+color:var(--cyan);transition:.2s
+}
+.answer{
+display:none;padding:0 16px 16px;
+font-size:12px;color:#aabbd0;line-height:1.8
+}
+.question.open .answer{display:block}
+.question.open .arrow{transform:rotate(180deg);background:#00d4ff18}
+.answer a{color:var(--cyan);text-decoration:none}
+.empty{
+display:none;text-align:center;padding:35px 15px;
+background:var(--surface);border-radius:15px;color:var(--muted);
+font-size:13px;line-height:1.7
+}
+.help{
+margin-top:25px;background:linear-gradient(135deg,#102744,#0a1528);
+border:1px solid rgba(0,212,255,.18);
+border-radius:18px;padding:20px;text-align:center
+}
+.help h3{font-size:17px;margin-bottom:8px}
+.help p{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:15px}
+.help-buttons{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.btn{
+display:inline-block;text-decoration:none;border:0;border-radius:11px;
+padding:12px 16px;font-size:12px;font-weight:bold
+}
+.btn-ai{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#001323}
+.btn-support{background:var(--surface2);color:white;border:1px solid var(--border)}
+footer{text-align:center;color:#64758c;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="top">
+<a href="dashboard.html" class="back">‹</a>
+<div class="logo">DI</div>
+<div class="brand">DIGITAL INOV<small>FOIRE AUX QUESTIONS</small></div>
+</div>
+</header>
+
+<main>
+
+<section class="hero">
+<div class="hero-icon">❓</div>
+<h1>Questions <span>fréquentes</span></h1>
+<p>Retrouvez rapidement les réponses aux questions les plus posées sur DIGITAL INOV.</p>
+<div class="search">
+<span>⌕</span>
+<input id="searchInput" type="search" placeholder="Rechercher une question...">
+</div>
+</section>
+
+<div class="categories" id="categories">
+<button class="cat active" data-category="all">Toutes</button>
+<button class="cat" data-category="compte">👤 Compte</button>
+<button class="cat" data-category="depot">💰 Dépôts</button>
+<button class="cat" data-category="retrait">💸 Retraits</button>
+<button class="cat" data-category="commandes">📦 Commandes</button>
+<button class="cat" data-category="wallet">👛 Portefeuille</button>
+<button class="cat" data-category="services">💻 Services</button>
+<button class="cat" data-category="vip">👑 VIP</button>
+<button class="cat" data-category="formation">📚 Formations</button>
+<button class="cat" data-category="securite">🔐 Sécurité</button>
+</div>
+
+<div class="section-heading">
+<h2>Questions et réponses</h2>
+<span id="resultCount">0 questions</span>
+</div>
+
+<div class="questions" id="questions">
+
+<!-- COMPTE -->
+<article class="question" data-category="compte">
+<button class="question-btn"><span>Comment créer un compte DIGITAL INOV ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Rendez-vous sur la page d'inscription, remplissez les informations demandées et créez votre mot de passe. Suivez ensuite les instructions affichées pour accéder à votre espace personnel.</div>
+</article>
+
+<article class="question" data-category="compte">
+<button class="question-btn"><span>Comment me connecter à mon compte ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Ouvrez la page de connexion, saisissez votre adresse Gmail ou votre numéro selon les méthodes disponibles, puis votre mot de passe.</div>
+</article>
+
+<article class="question" data-category="compte">
+<button class="question-btn"><span>J'ai oublié mon mot de passe. Que faire ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Utilisez la fonction « Mot de passe oublié » sur la page de connexion si elle est disponible. Suivez les instructions de récupération. Ne communiquez jamais votre mot de passe à une autre personne.</div>
+</article>
+
+<article class="question" data-category="compte">
+<button class="question-btn"><span>Comment modifier mes informations personnelles ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Accédez à votre profil depuis votre Dashboard. Les informations modifiables sont accessibles dans les paramètres de votre compte.</div>
+</article>
+
+<!-- DEPOTS -->
+<article class="question" data-category="depot">
+<button class="question-btn"><span>Comment effectuer un dépôt ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Ouvrez la page Dépôt, sélectionnez Orange Money, effectuez votre transfert vers le numéro officiel affiché, puis saisissez le montant et l'identifiant de transaction demandé. Votre demande sera vérifiée par l'administration.</div>
+</article>
+
+<article class="question" data-category="depot">
+<button class="question-btn"><span>Quel est le numéro Orange Money pour déposer ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Le numéro Orange Money actuellement indiqué pour les dépôts DIGITAL INOV est <strong>+243 847 500 590</strong>. Vérifiez toujours le numéro affiché sur la page officielle de dépôt avant d'envoyer de l'argent.</div>
+</article>
+
+<article class="question" data-category="depot">
+<button class="question-btn"><span>Mon dépôt n'apparaît pas dans mon portefeuille. Pourquoi ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Les dépôts doivent être vérifiés avant le crédit du portefeuille. Vérifiez le statut dans votre historique. Si le délai devient anormalement long, contactez l'assistance avec votre référence de transaction. Ne soumettez pas plusieurs fois la même demande.</div>
+</article>
+
+<article class="question" data-category="depot">
+<button class="question-btn"><span>Combien de temps prend la validation d'un dépôt ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Le délai dépend de la vérification de la transaction et de la disponibilité de l'administration. Consultez le statut de votre demande dans votre historique. Aucun délai précis ne peut être garanti.</div>
+</article>
+
+<!-- RETRAITS -->
+<article class="question" data-category="retrait">
+<button class="question-btn"><span>Comment retirer mon argent ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Ouvrez la page Retrait, saisissez le numéro du bénéficiaire et le montant demandé, puis envoyez votre demande. L'administration vérifiera et traitera votre demande.</div>
+</article>
+
+<article class="question" data-category="retrait">
+<button class="question-btn"><span>Pourquoi mon retrait est-il en attente ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Votre demande doit être contrôlée avant son traitement. Consultez la page des transactions pour suivre son statut et le message éventuel de l'administration.</div>
+</article>
+
+<article class="question" data-category="retrait">
+<button class="question-btn"><span>Quels moyens de retrait sont disponibles ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Orange Money est le moyen actuellement indiqué comme disponible. Airtel Money, M-Pesa et les cartes bancaires sont annoncés comme bientôt disponibles. Vérifiez la page Retrait pour connaître les moyens réellement activés.</div>
+</article>
+
+<!-- COMMANDES -->
+<article class="question" data-category="commandes">
+<button class="question-btn"><span>Comment commander un service ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Choisissez le service qui vous intéresse, consultez son tarif, remplissez le formulaire de commande avec les informations demandées et envoyez votre demande. L'équipe DIGITAL INOV examinera votre projet.</div>
+</article>
+
+<article class="question" data-category="commandes">
+<button class="question-btn"><span>Comment suivre ma commande ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Consultez les pages Projets ou Transactions de votre espace personnel pour retrouver les informations et le statut de vos demandes.</div>
+</article>
+
+<article class="question" data-category="commandes">
+<button class="question-btn"><span>Ma commande est en attente. Est-elle déjà terminée ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Non. « En attente » signifie que votre demande n'a pas encore été traitée ou validée. Attendez une mise à jour officielle de son statut.</div>
+</article>
+
+<article class="question" data-category="commandes">
+<button class="question-btn"><span>Est-ce que ma commande est payée automatiquement ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Non. L'envoi d'une commande ne signifie pas que le paiement a été effectué. Consultez les instructions de paiement et attendez la confirmation officielle.</div>
+</article>
+
+<!-- PORTEFEUILLE -->
+<article class="question" data-category="wallet">
+<button class="question-btn"><span>À quoi sert le portefeuille DIGITAL INOV ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Le portefeuille permet de suivre votre solde en francs congolais (FC) et les mouvements enregistrés sur votre compte. Les opérations dépendent des services activés.</div>
+</article>
+
+<article class="question" data-category="wallet">
+<button class="question-btn"><span>Pourquoi mon solde n'a-t-il pas changé ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Un dépôt ou un retrait peut être en cours de vérification. Le solde ne doit changer qu'après validation effective de l'opération. Consultez vos transactions.</div>
+</article>
+
+<article class="question" data-category="wallet">
+<button class="question-btn"><span>Où consulter mes transactions ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Ouvrez la page Transactions depuis votre espace personnel pour consulter les opérations disponibles et leurs statuts.</div>
+</article>
+
+<!-- SERVICES -->
+<article class="question" data-category="services">
+<button class="question-btn"><span>Quels services propose DIGITAL INOV ?</span><span class="arrow">⌄</span></button>
+<div class="answer">DIGITAL INOV propose notamment la création de sites web, applications Android, chatbots IA, API et logiciels, boutiques e-commerce, conception graphique, marketing digital, automatisation, intégration IA, maintenance et formations numériques.</div>
+</article>
+
+<article class="question" data-category="services">
+<button class="question-btn"><span>Comment connaître le prix d'un service ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Consultez la page Tarifs ou la page du service concerné. Certains projets personnalisés nécessitent un devis après étude de vos besoins.</div>
+</article>
+
+<article class="question" data-category="services">
+<button class="question-btn"><span>Est-ce que les services sont réalisés immédiatement ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Non. Une demande doit être étudiée, planifiée et acceptée avant le début de la réalisation. Le délai dépend du projet et de sa complexité.</div>
+</article>
+
+<!-- VIP -->
+<article class="question" data-category="vip">
+<button class="question-btn"><span>Comment devenir membre VIP ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Ouvrez la page VIP, choisissez votre niveau et votre durée d'abonnement, puis envoyez votre demande. L'activation intervient après vérification du paiement par l'administration.</div>
+</article>
+
+<article class="question" data-category="vip">
+<button class="question-btn"><span>Quels sont les avantages VIP ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Les niveaux VIP proposent des réductions sur les prestations DIGITAL INOV éligibles. Les avantages exacts dépendent du niveau choisi et des conditions affichées sur la page VIP.</div>
+</article>
+
+<!-- FORMATIONS -->
+<article class="question" data-category="formation">
+<button class="question-btn"><span>Comment accéder aux formations ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Connectez-vous à votre compte puis ouvrez la bibliothèque des formations. Les cours publiés sont présentés sous forme de documents PDF à consulter et télécharger.</div>
+</article>
+
+<article class="question" data-category="formation">
+<button class="question-btn"><span>Qui publie les cours PDF ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Les cours sont publiés par l'administration depuis son espace de gestion. Les utilisateurs peuvent consulter et télécharger les cours rendus disponibles.</div>
+</article>
+
+<article class="question" data-category="formation">
+<button class="question-btn"><span>Les certificats sont-ils des diplômes officiels ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Les certificats de DIGITAL INOV ACADEMY sont des certificats de participation. Ils ne remplacent pas un diplôme d'État ou une certification officiellement reconnue.</div>
+</article>
+
+<!-- SECURITE -->
+<article class="question" data-category="securite">
+<button class="question-btn"><span>Comment protéger mon compte ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Utilisez un mot de passe fort et unique. Ne partagez jamais votre mot de passe, vos codes de vérification ou vos informations confidentielles. Déconnectez-vous des appareils que vous ne contrôlez pas.</div>
+</article>
+
+<article class="question" data-category="securite">
+<button class="question-btn"><span>Est-ce que le support peut demander mon mot de passe ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Non. Ne communiquez jamais votre mot de passe ou votre code OTP, même à une personne qui prétend travailler pour DIGITAL INOV.</div>
+</article>
+
+<article class="question" data-category="securite">
+<button class="question-btn"><span>Que faire si je remarque une activité suspecte ?</span><span class="arrow">⌄</span></button>
+<div class="answer">Sécurisez votre compte, changez votre mot de passe si possible et contactez rapidement l'assistance officielle. Ne transmettez aucun code secret.</div>
+</article>
+
+</div>
+
+<div class="empty" id="empty">
+🔎<br><br>
+<strong>Aucun résultat trouvé.</strong><br>
+Essayez d'autres mots-clés ou contactez notre assistant IA.
+</div>
+
+<section class="help">
+<h3>Vous n'avez pas trouvé votre réponse ?</h3>
+<p>Notre assistant intelligent peut vous aider à comprendre les services et le fonctionnement de DIGITAL INOV.</p>
+<div class="help-buttons">
+<a class="btn btn-ai" href="aide.html">✦ Parler à INOV AI</a>
+<a class="btn btn-support" href="https://wa.me/243847500590" target="_blank" rel="noopener">Contacter le support</a>
+</div>
+</section>
+
+</main>
+
+<footer>© 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩</footer>
+
+<script>
+const searchInput=document.getElementById("searchInput");
+const questions=[...document.querySelectorAll(".question")];
+const categories=[...document.querySelectorAll(".cat")];
+const empty=document.getElementById("empty");
+const resultCount=document.getElementById("resultCount");
+
+let selectedCategory="all";
+
+function filterQuestions(){
+const term=searchInput.value.toLowerCase().trim();
+let visible=0;
+
+questions.forEach(question=>{
+const category=question.dataset.category;
+const text=question.textContent.toLowerCase();
+
+const categoryMatch=
+selectedCategory==="all"||category===selectedCategory;
+
+const searchMatch=!term||text.includes(term);
+const show=categoryMatch&&searchMatch;
+
+question.classList.toggle("hidden",!show);
+
+if(show){
+visible++;
+if(term){
+question.classList.add("open");
+}else{
+question.classList.remove("open");
+}
+}
+});
+
+empty.style.display=visible===0?"block":"none";
+resultCount.textContent=visible+(visible>1?" questions":" question");
+}
+
+categories.forEach(button=>{
+button.addEventListener("click",()=>{
+selectedCategory=button.dataset.category;
+
+categories.forEach(b=>{
+b.classList.toggle("active",b===button);
+});
+
+filterQuestions();
+});
+});
+
+searchInput.addEventListener("input",filterQuestions);
+
+questions.forEach(question=>{
+const button=question.querySelector(".question-btn");
+
+button.addEventListener("click",()=>{
+const wasOpen=question.classList.contains("open");
+
+questions.forEach(q=>q.classList.remove("open"));
+
+if(!wasOpen)question.classList.add("open");
+});
+});
+
+filterQuestions();
+</script>
+
+</body>
+</html>
