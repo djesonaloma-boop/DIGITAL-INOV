@@ -1,6 +1,433 @@
+
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Notifications — DIGITAL INOV</title>
-<style>body{margin:0;background:#050914;color:#f4f8ff;font-family:Arial,sans-serif;padding:24px}main{max-width:600px;margin:auto}svg{color:#00d4ff}a.b{display:inline-block;padding:13px 18px;border-radius:11px;background:#087bff;color:#fff;text-decoration:none}</style></head>
-<body><main><h1>Notifications</h1><p>Cette page est en préparation.</p><a class="b" href="service.html">Voir les services</a></main><script src="js/icones.js" defer></script>
-</body></html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050914">
+  <title>Notifications | DIGITAL INOV</title>
+  <style>
+    :root {
+      --bg:#050914;
+      --panel:#0c1729;
+      --panel2:#101e33;
+      --cyan:#00d4ff;
+      --blue:#087bff;
+      --gold:#d8ad4c;
+      --white:#f5f8ff;
+      --muted:#91a2bb;
+      --border:rgba(255,255,255,.08);
+      --green:#20d69a;
+      --red:#ff647c;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      min-height:100vh;background:var(--bg);color:var(--white);
+      font-family:Arial,sans-serif;padding-bottom:35px;
+    }
+    header{
+      position:sticky;top:0;z-index:10;
+      background:rgba(5,9,20,.94);backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border);padding:17px 5%;
+    }
+    .top{max-width:950px;margin:auto;display:flex;align-items:center;gap:13px}
+    .back{
+      width:40px;height:40px;border-radius:13px;
+      display:grid;place-items:center;background:var(--panel2);
+      color:white;text-decoration:none;font-size:22px;
+    }
+    .logo{
+      width:39px;height:39px;border-radius:12px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--cyan),var(--blue));
+      color:#00101c;font-weight:900;
+    }
+    .brand{font-weight:900;font-size:16px}
+    .brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+    main{max-width:850px;margin:28px auto;padding:0 16px}
+    .heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    h1{font-size:25px}
+    .subtitle{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.5}
+    .count{
+      background:rgba(0,212,255,.1);color:var(--cyan);
+      padding:9px 13px;border-radius:20px;font-size:12px;font-weight:bold;
+    }
+    .stats{
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0;
+    }
+    .stat{
+      background:var(--panel);border:1px solid var(--border);
+      border-radius:16px;padding:17px;
+    }
+    .stat strong{font-size:25px;display:block;margin-bottom:6px}
+    .stat span{font-size:12px;color:var(--muted)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+    button{
+      cursor:pointer;border:0;border-radius:11px;padding:11px 14px;
+      font-weight:bold;font-size:12px;
+    }
+    .primary{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#00101c}
+    .secondary{background:var(--panel2);color:white;border:1px solid var(--border)}
+    .filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}
+    .filter{
+      background:var(--panel);color:var(--muted);
+      border:1px solid var(--border);white-space:nowrap;
+    }
+    .filter.active{background:rgba(0,212,255,.13);color:var(--cyan);border-color:var(--cyan)}
+    #notificationList{display:grid;gap:11px;margin-top:8px}
+    .notice{
+      display:flex;gap:13px;align-items:flex-start;
+      background:var(--panel);border:1px solid var(--border);
+      border-radius:16px;padding:16px;position:relative;
+      transition:.2s;
+    }
+    .notice.unread{border-left:3px solid var(--cyan);background:#0d1c30}
+    .notice-icon{
+      width:43px;height:43px;flex-shrink:0;border-radius:13px;
+      display:grid;place-items:center;background:var(--panel2);font-size:20px;
+    }
+    .notice-content{flex:1;min-width:0}
+    .notice-title{font-size:14px;font-weight:bold;margin-bottom:7px}
+    .notice-message{font-size:12px;line-height:1.6;color:#b4c1d4;overflow-wrap:anywhere}
+    .notice-date{font-size:10px;color:var(--muted);margin-top:10px}
+    .notice-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    .notice-actions button{padding:8px 10px;font-size:11px}
+    .read-btn{background:rgba(0,212,255,.1);color:var(--cyan)}
+    .delete-btn{background:rgba(255,100,124,.1);color:var(--red)}
+    .empty{
+      text-align:center;padding:55px 15px;background:var(--panel);
+      border:1px solid var(--border);border-radius:17px;
+    }
+    .empty-icon{font-size:42px;margin-bottom:14px}
+    .empty h3{font-size:16px;margin-bottom:8px}
+    .empty p{color:var(--muted);font-size:12px;line-height:1.6}
+    .loading{text-align:center;color:var(--muted);padding:35px}
+    .error{color:var(--red);font-size:12px;text-align:center;padding:15px}
+    footer{text-align:center;color:#65758c;font-size:11px;margin-top:35px;padding:15px}
+    @media(max-width:500px){
+      h1{font-size:22px}
+      .stats{gap:9px}
+      .stat{padding:14px}
+      .notice{padding:13px}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <a class="back" href="dashboard.html">‹</a>
+    <div class="logo">DI</div>
+    <div class="brand">
+      DIGITAL INOV
+      <small>CENTRE DE NOTIFICATIONS</small>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="heading">
+    <div>
+      <h1>Mes notifications 🔔</h1>
+      <p class="subtitle">Retrouvez ici toutes les actualités de votre compte.</p>
+    </div>
+    <div class="count" id="totalBadge">0 notification</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="totalCount">0</strong>
+      <span>Total des notifications</span>
+    </div>
+    <div class="stat">
+      <strong id="unreadCount" style="color:var(--cyan)">0</strong>
+      <span>Notifications non lues</span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="markAllBtn">✓ Tout marquer comme lu</button>
+    <button class="secondary" id="refreshBtn">↻ Actualiser</button>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" data-filter="all">Toutes</button>
+    <button class="filter" data-filter="unread">Non lues</button>
+    <button class="filter" data-filter="read">Déjà lues</button>
+  </div>
+
+  <div id="notificationList">
+    <div class="loading">Chargement de vos notifications...</div>
+  </div>
+</main>
+
+<footer>© 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩</footer>
+
+<script type="module">
+import { auth, db } from "./js/firebase-config.js";
+
+import {
+  collection,
+  query,
+  where,
+  onSnapshot,
+  doc,
+  updateDoc,
+  deleteDoc,
+  writeBatch
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+import {
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const list = document.getElementById("notificationList");
+const totalCount = document.getElementById("totalCount");
+const unreadCount = document.getElementById("unreadCount");
+const totalBadge = document.getElementById("totalBadge");
+
+let notifications = [];
+let currentFilter = "all";
+let currentUser = null;
+let unsubscribe = null;
+
+const icons = {
+  deposit:"💰",
+  withdrawal:"💸",
+  payment:"💳",
+  order:"📦",
+  project:"💻",
+  training:"📚",
+  message:"✉️",
+  vip:"👑",
+  security:"🔐",
+  system:"🔔"
+};
+
+function dateText(timestamp){
+  if(!timestamp) return "Date inconnue";
+
+  const date = timestamp.toDate
+    ? timestamp.toDate()
+    : new Date(timestamp);
+
+  if(isNaN(date.getTime())) return "Date inconnue";
+
+  return date.toLocaleString("fr-FR",{
+    day:"2-digit",
+    month:"long",
+    year:"numeric",
+    hour:"2-digit",
+    minute:"2-digit"
+  });
+}
+
+function safeText(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function render(){
+  const unread = notifications.filter(n => n.read !== true).length;
+
+  totalCount.textContent = notifications.length;
+  unreadCount.textContent = unread;
+  totalBadge.textContent =
+    notifications.length + (notifications.length > 1 ? " notifications" : " notification");
+
+  let filtered = notifications;
+
+  if(currentFilter === "unread"){
+    filtered = notifications.filter(n => n.read !== true);
+  } else if(currentFilter === "read"){
+    filtered = notifications.filter(n => n.read === true);
+  }
+
+  if(!filtered.length){
+    list.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">🔔</div>
+        <h3>Aucune notification</h3>
+        <p>Les nouvelles notifications apparaîtront ici automatiquement.</p>
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(n => `
+    <article class="notice ${n.read === true ? "" : "unread"}">
+      <div class="notice-icon">${icons[n.type] || "🔔"}</div>
+      <div class="notice-content">
+        <div class="notice-title">${safeText(n.title || "Notification DIGITAL INOV")}</div>
+        <div class="notice-message">${safeText(n.message || n.body || "")}</div>
+        <div class="notice-date">🕒 ${safeText(dateText(n.createdAt))}</div>
+
+        <div class="notice-actions">
+          ${n.read !== true ? `
+            <button class="read-btn" data-action="read" data-id="${safeText(n.id)}">
+              ✓ Marquer comme lu
+            </button>` : ""}
+          ${n.link ? `
+            <button class="secondary" data-action="open" data-id="${safeText(n.id)}">
+              Ouvrir →
+            </button>` : ""}
+          <button class="delete-btn" data-action="delete" data-id="${safeText(n.id)}">
+            Supprimer
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function startListening(uid){
+  if(unsubscribe) unsubscribe();
+
+  const q = query(
+    collection(db,"inov_notifications"),
+    where("userId","==",uid)
+  );
+
+  unsubscribe = onSnapshot(q, snapshot => {
+    notifications = snapshot.docs.map(item => ({
+      id:item.id,
+      ...item.data()
+    }));
+
+    notifications.sort((a,b) => {
+      const ta = a.createdAt?.toMillis?.() || 0;
+      const tb = b.createdAt?.toMillis?.() || 0;
+      return tb - ta;
+    });
+
+    render();
+  }, error => {
+    console.error(error);
+    list.innerHTML = `
+      <div class="error">
+        Impossible de charger les notifications.
+        Vérifiez vos règles Firestore et votre connexion.
+      </div>`;
+  });
+}
+
+onAuthStateChanged(auth, user => {
+  if(!user){
+    window.location.href = "login.html";
+    return;
+  }
+
+  currentUser = user;
+  startListening(user.uid);
+});
+
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click",() => {
+    currentFilter = button.dataset.filter;
+
+    document.querySelectorAll(".filter").forEach(b => {
+      b.classList.toggle("active",b === button);
+    });
+
+    render();
+  });
+});
+
+list.addEventListener("click",async event => {
+  const button = event.target.closest("button[data-action]");
+  if(!button || !currentUser) return;
+
+  const id = button.dataset.id;
+  const action = button.dataset.action;
+  const item = notifications.find(n => n.id === id);
+
+  if(!item) return;
+
+  button.disabled = true;
+
+  try{
+    const ref = doc(db,"inov_notifications",id);
+
+    if(action === "read"){
+      await updateDoc(ref,{
+        read:true
+      });
+    }
+
+    if(action === "delete"){
+      if(!confirm("Supprimer cette notification ?")){
+        button.disabled = false;
+        return;
+      }
+
+      await deleteDoc(ref);
+    }
+
+    if(action === "open"){
+      if(item.read !== true){
+        await updateDoc(ref,{read:true});
+      }
+
+      if(typeof item.link === "string" &&
+         item.link.length < 500 &&
+         !item.link.startsWith("//") &&
+         !/^(javascript|data):/i.test(item.link)){
+        window.location.href = item.link;
+      }
+    }
+  }catch(error){
+    console.error(error);
+    alert("Une erreur est survenue. Réessayez.");
+    button.disabled = false;
+  }
+});
+
+document.getElementById("markAllBtn").addEventListener("click",async () => {
+  if(!currentUser) return;
+
+  const unread = notifications.filter(n => n.read !== true);
+
+  if(!unread.length){
+    alert("Toutes vos notifications sont déjà lues.");
+    return;
+  }
+
+  const button = document.getElementById("markAllBtn");
+  button.disabled = true;
+
+  try{
+    // Firestore limite un batch à 500 opérations.
+    for(let i = 0; i < unread.length; i += 450){
+      const batch = writeBatch(db);
+
+      unread.slice(i,i + 450).forEach(n => {
+        batch.update(doc(db,"inov_notifications",n.id),{
+          read:true
+        });
+      });
+
+      await batch.commit();
+    }
+  }catch(error){
+    console.error(error);
+    alert("Impossible de mettre toutes les notifications à jour.");
+  }finally{
+    button.disabled = false;
+  }
+});
+
+document.getElementById("refreshBtn").addEventListener("click",() => {
+  if(currentUser) startListening(currentUser.uid);
+});
+
+window.addEventListener("beforeunload",() => {
+  if(unsubscribe) unsubscribe();
+});
+</script>
+
+</body>
+</html>
