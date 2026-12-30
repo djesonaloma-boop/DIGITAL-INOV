@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>Commander une application Android - DIGITAL INOV</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#050914;--panel:#0c1729;--panel2:#101e33;
+--cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;
+--white:#f4f8ff;--muted:#91a4bd;
+--border:rgba(255,255,255,.09)
+}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;min-height:100vh;padding-bottom:30px}
+header{
+height:65px;padding:0 16px;display:flex;align-items:center;
+justify-content:space-between;background:#081222;
+border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10
+}
+.logo{font-size:19px;font-weight:900}.logo span{color:var(--cyan)}
+.back{color:white;text-decoration:none;background:var(--panel2);padding:10px 13px;border-radius:10px;font-size:12px}
+.container{max-width:760px;margin:auto;padding:18px 14px 120px}
+.hero{
+background:linear-gradient(135deg,#102b4b,#091426 65%,#17213a);
+border:1px solid rgba(0,212,255,.2);border-radius:19px;padding:22px 18px;margin-bottom:17px
+}
+.tag{display:inline-block;color:var(--cyan);background:rgba(0,212,255,.1);padding:7px 11px;border-radius:20px;font-size:10px;font-weight:bold;margin-bottom:12px}
+h1{font-size:25px;line-height:1.3;margin-bottom:9px}
+.hero p{font-size:13px;color:#bdcce0;line-height:1.7}
+.section{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:17px;margin-bottom:15px}
+.section-title{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:bold;margin-bottom:14px}
+.number{width:26px;height:26px;display:grid;place-items:center;background:rgba(0,212,255,.13);color:var(--cyan);border-radius:8px;font-size:12px}
+label{display:block;font-size:12px;font-weight:bold;color:#dce8f7;margin:13px 0 8px}
+input,select,textarea{
+width:100%;background:#071222;border:1px solid rgba(255,255,255,.12);
+border-radius:10px;padding:13px;color:white;font-size:14px;outline:none;font-family:Arial,sans-serif
+}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+select option{background:#0c1729}
+textarea{min-height:110px;resize:vertical;line-height:1.6}
+.hint{font-size:11px;color:var(--muted);line-height:1.6;margin-top:7px}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.price-card{
+background:#091629;border:1px solid var(--border);border-radius:12px;
+padding:13px;cursor:pointer;transition:.2s;position:relative
+}
+.price-card.active{border-color:var(--cyan);background:rgba(0,212,255,.08)}
+.price-card input{position:absolute;opacity:0;width:1px;height:1px}
+.price-name{font-size:12px;font-weight:bold;margin-bottom:8px}
+.price-value{font-size:16px;color:var(--cyan);font-weight:900}
+.price-desc{font-size:10px;color:var(--muted);line-height:1.5;margin-top:7px}
+.price-card.active:after{content:"✓";position:absolute;right:10px;top:9px;color:var(--cyan);font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.choice{
+background:#091629;border:1px solid var(--border);border-radius:10px;
+padding:11px;display:flex;align-items:center;gap:8px;
+font-size:11px;cursor:pointer;line-height:1.4
+}
+.choice input{width:17px;height:17px;padding:0;accent-color:var(--cyan);flex-shrink:0}
+.choice strong{color:var(--cyan);display:block;margin-top:3px}
+.other-box{display:none;margin-top:12px}
+.summary{background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.2);border-radius:13px;padding:15px;margin-bottom:15px}
+.summary-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:7px 0;color:#c7d5e8}
+.summary-line strong{color:white;text-align:right}
+.total{border-top:1px solid rgba(255,255,255,.12);margin-top:7px;padding-top:13px;display:flex;justify-content:space-between;align-items:center}
+.total span{font-size:13px;font-weight:bold}
+.total strong{font-size:22px;color:var(--cyan)}
+button{width:100%;border:0;border-radius:12px;padding:15px;background:linear-gradient(100deg,#087bff,#00c9ed);color:white;font-size:14px;font-weight:900;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.note{text-align:center;font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
+#message{display:none;padding:13px;border-radius:10px;font-size:12px;line-height:1.6;margin-bottom:14px}
+.success{display:block!important;background:rgba(0,220,140,.1);border:1px solid #00b77b;color:#8fffd0}
+.error{display:block!important;background:rgba(255,70,70,.1);border:1px solid #ff5b5b;color:#ffaaaa}
+footer{text-align:center;padding:20px 10px;color:#71849e;font-size:11px}
+footer span{color:var(--gold)}
+.sticky-total{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#081222;border-top:1px solid var(--border);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.sticky-inner{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sticky-inner small{display:block;color:var(--muted);font-size:10px}
+.sticky-inner strong{font-size:20px;color:var(--cyan)}
+.sticky-inner button{width:auto;padding:12px 18px;font-size:12px;flex-shrink:0}
+@media(max-width:430px){.prices,.grid{grid-template-columns:1fr}h1{font-size:22px}.section{padding:14px}.sticky-inner strong{font-size:17px}}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">DIGITAL <span>INOV</span></div>
+  <a href="service.html" class="back">← Services</a>
+</header>
+
+<main class="container">
+
+<div class="hero">
+  <div class="tag">DÉVELOPPEMENT MOBILE ANDROID</div>
+  <h1>Commandez votre application Android</h1>
+  <p>Votre idée mérite une application professionnelle. Choisissez votre formule, décrivez votre projet et envoyez votre commande à notre équipe.</p>
+</div>
+
+<div id="message"></div>
+
+<form id="orderForm">
+
+<div class="section">
+  <div class="section-title"><span class="number">1</span> Choisissez votre application</div>
+  <p class="hint" style="margin-bottom:12px">Cliquez sur la formule que vous voulez. Le petit ✓ apparaît.</p>
+  <div class="prices">
+    <label class="price-card"><input type="radio" name="appType" value="Application Android simple" data-price="250000"><div class="price-name">Application Android simple</div><div class="price-value">250 000 FC</div><div class="price-desc">Application simple, interface professionnelle et fonctions de base.</div></label>
+    <label class="price-card"><input type="radio" name="appType" value="Application professionnelle" data-price="450000"><div class="price-name">Application professionnelle</div><div class="price-value">450 000 FC</div><div class="price-desc">Application d'entreprise et fonctions professionnelles.</div></label>
+    <label class="price-card"><input type="radio" name="appType" value="Application e-commerce" data-price="600000"><div class="price-name">Application e-commerce</div><div class="price-value">600 000 FC</div><div class="price-desc">Produits, panier, commandes et gestion commerciale.</div></label>
+    <label class="price-card"><input type="radio" name="appType" value="Application réseau social" data-price="1200000"><div class="price-name">Application réseau social</div><div class="price-value">1 200 000 FC</div><div class="price-desc">Profils, publications, likes, commentaires et messagerie.</div></label>
+    <label class="price-card"><input type="radio" name="appType" value="Application avancée" data-price="1500000"><div class="price-name">Application avancée</div><div class="price-value">À partir de 1 500 000 FC</div><div class="price-desc">Backend, base de données et automatisations.</div></label>
+    <label class="price-card"><input type="radio" name="appType" value="Autre application" data-price="0"><div class="price-name">Autre application</div><div class="price-value">Sur devis</div><div class="price-desc">Votre projet personnalisé.</div></label>
+  </div>
+  <div class="other-box" id="otherBox">
+    <label for="otherName">Quel type d'application voulez-vous créer ? *</label>
+    <input id="otherName" type="text" maxlength="120" placeholder="Exemple : application de livraison">
+    <p class="hint">Vous avez choisi <strong style="color:white">Autre</strong> : écrivez votre projet. L'équipe vous enverra le prix depuis l'espace admin, après étude.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title"><span class="number">2</span> Informations de votre application</div>
+  <label for="appName">Nom de votre application *</label>
+  <input id="appName" required maxlength="120" placeholder="Exemple : Aloma App">
+  <label for="description">Description complète de votre projet *</label>
+  <textarea id="description" required minlength="20" maxlength="4000" placeholder="Expliquez votre idée : à quoi servira votre application ? Qui va l'utiliser ? Quelles sont les fonctionnalités que vous imaginez ?"></textarea>
+  <label for="development">Type de développement souhaité *</label>
+  <select id="development" required>
+    <option value="Android natif">Android natif (application APK)</option>
+    <option value="WebView">WebView (site web transformé en application)</option>
+    <option value="À conseiller par le développeur">Je veux les conseils du développeur</option>
+  </select>
+  <label for="package">Format souhaité</label>
+  <select id="package">
+    <option value="APK installable">APK installable sur Android</option>
+    <option value="AAB Play Store">AAB pour publication Play Store</option>
+    <option value="APK et AAB">APK et AAB</option>
+    <option value="À définir">À définir avec le développeur</option>
+  </select>
+</div>
+
+<div class="section">
+  <div class="section-title"><span class="number">3</span> Fonctionnalités supplémentaires</div>
+  <p class="hint">Cochez ce que vous voulez. Le prix s'ajoute au total en bas, automatiquement.</p>
+  <div class="grid" id="extras">
+    <label class="choice"><input type="checkbox" value="Backend sécurisé" data-price="150000"><span>Backend sécurisé<strong>+150 000 FC</strong></span></label>
+    <label class="choice"><input type="checkbox" value="Firebase et base de données" data-price="100000"><span>Firebase / Base de données<strong>+100 000 FC</strong></span></label>
+    <label class="choice"><input type="checkbox" value="Connexion Google" data-price="50000"><span>Connexion Google<strong>+50 000 FC</strong></span></label>
+    <label class="choice"><input type="checkbox" value="Espace administrateur" data-price="150000"><span>Espace administrateur<strong>+150 000 FC</strong></span></label>
+    <label class="choice"><input type="checkbox" value="Notifications push" data-price="75000"><span>Notifications push<strong>+75 000 FC</strong></span></label>
+    <label class="choice"><input type="checkbox" value="Messagerie intégrée" data-price="100000"><span>Messagerie intégrée<strong>+100 000 FC</strong></span></label>
+    <label class="choice"><input type="checkbox" value="Paiement intégré" data-price="150000"><span>Paiement intégré<strong>+150 000 FC</strong></span></label>
+    <label class="choice"><input type="checkbox" value="Appels audio et vidéo" data-price="200000"><span>Appels audio / vidéo<strong>+200 000 FC</strong></span></label>
+    <label class="choice"><input type="checkbox" value="Géolocalisation et cartes" data-price="100000"><span>Géolocalisation / Cartes<strong>+100 000 FC</strong></span></label>
+    <label class="choice"><input type="checkbox" value="Mode hors connexion" data-price="75000"><span>Mode hors connexion<strong>+75 000 FC</strong></span></label>
+  </div>
+  <label for="otherFeatures">Autres fonctionnalités (facultatif)</label>
+  <textarea id="otherFeatures" style="min-height:80px" placeholder="Écrivez les autres fonctions que vous souhaitez..."></textarea>
+</div>
+
+<div class="section">
+  <div class="section-title"><span class="number">4</span> Design et identité</div>
+  <label for="design">Style de votre application</label>
+  <select id="design">
+    <option value="Professionnel et moderne">Professionnel et moderne</option>
+    <option value="Bleu nuit et cyan">Bleu nuit et cyan</option>
+    <option value="Luxe et élégant">Luxe et élégant</option>
+    <option value="Minimaliste">Minimaliste</option>
+    <option value="Coloré et dynamique">Coloré et dynamique</option>
+    <option value="Choix du développeur">Je laisse le développeur choisir</option>
+  </select>
+  <label for="colors">Couleurs préférées</label>
+  <input id="colors" type="text" placeholder="Exemple : noir, violet et or">
+  <label for="logo">Avez-vous déjà un logo ?</label>
+  <select id="logo">
+    <option value="Oui">Oui, j'ai déjà un logo</option>
+    <option value="Non">Non, je souhaite aussi créer un logo</option>
+    <option value="À discuter">À discuter</option>
+  </select>
+</div>
+
+<div class="section">
+  <div class="section-title"><span class="number">5</span> Budget et délai</div>
+  <label for="budget">Votre budget disponible</label>
+  <select id="budget">
+    <option value="À discuter">À discuter</option>
+    <option value="250 000 à 500 000 FC">250 000 à 500 000 FC</option>
+    <option value="500 000 à 1 000 000 FC">500 000 à 1 000 000 FC</option>
+    <option value="1 000 000 à 2 000 000 FC">1 000 000 à 2 000 000 FC</option>
+    <option value="2 000 000 à 5 000 000 FC">2 000 000 à 5 000 000 FC</option>
+    <option value="Plus de 5 000 000 FC">Plus de 5 000 000 FC</option>
+  </select>
+  <label for="deadline">Délai souhaité</label>
+  <select id="deadline">
+    <option value="À confirmer">À confirmer avec le développeur</option>
+    <option value="Urgent">Le plus rapidement possible</option>
+    <option value="1 semaine">1 semaine</option>
+    <option value="2 semaines">2 semaines</option>
+    <option value="1 mois">1 mois</option>
+    <option value="Flexible">Je suis flexible</option>
+  </select>
+</div>
+
+<div class="section">
+  <div class="section-title"><span class="number">6</span> Vos coordonnées</div>
+  <label for="clientName">Votre nom complet *</label>
+  <input id="clientName" required maxlength="120" placeholder="Votre nom et prénom">
+  <label for="whatsapp">Votre numéro WhatsApp *</label>
+  <input id="whatsapp" type="tel" required maxlength="25" placeholder="+243 000 000 000">
+  <p class="hint">Nous utiliserons ce numéro pour vous contacter au sujet de votre application.</p>
+  <label for="email">Votre adresse Gmail (facultatif)</label>
+  <input id="email" type="email" placeholder="exemple@gmail.com">
+</div>
+
+<div class="section">
+  <div class="section-title"><span class="number">7</span> Récapitulatif de la commande</div>
+  <div class="summary">
+    <div class="summary-line"><span>Application</span><strong id="sumType">Non sélectionnée</strong></div>
+    <div class="summary-line"><span>Développement</span><strong id="sumDevelopment">Android natif</strong></div>
+    <div class="summary-line"><span>Prix de base</span><strong id="sumBase">0 FC</strong></div>
+    <div class="summary-line"><span>Options</span><strong id="sumExtras">0 FC</strong></div>
+    <div class="total"><span>Prix estimatif</span><strong id="sumTotal">0 FC</strong></div>
+    <p class="hint" id="quoteHint">Choisissez votre application pour voir le prix.</p>
+  </div>
+  <button type="submit" id="submitBtn">Envoyer ma commande</button>
+  <p class="note">Votre demande sera étudiée par DIGITAL INOV. Le prix final et le délai seront confirmés avant tout paiement. L'envoi de la commande ne constitue pas un paiement.</p>
+</div>
+
+</form>
+</main>
+
+<div class="sticky-total">
+  <div class="sticky-inner">
+    <div><small id="stickyLabel">TOTAL ESTIMÉ</small><strong id="stickyTotal">0 FC</strong></div>
+    <button type="button" onclick="document.getElementById('submitBtn').click()">Commander →</button>
+  </div>
+</div>
+
+<footer>© 2026 DIGITAL INOV · Créé par <span>Jason Aloma 🇨🇩</span></footer>
+
+<!-- SCRIPT 1 : CALCUL - SANS FIREBASE -->
+<script>
+(function(){
+ var $ = function(id){ return document.getElementById(id); };
+ var money = function(v){ return new Intl.NumberFormat("fr-FR").format(v)+" FC"; };
+ function selectedApp(){ return document.querySelector('input[name="appType"]:checked'); }
+ function selectedExtras(){ return Array.prototype.slice.call(document.querySelectorAll("#extras input:checked")); }
+ function calculate(){
+  var app = selectedApp();
+  var extras = selectedExtras();
+  var base = app ? Number(app.dataset.price) : 0;
+  var extraTotal = extras.reduce(function(s,i){ return s + Number(i.dataset.price); },0);
+  var custom = app && app.value==="Autre application";
+  $("sumType").textContent = app ? (custom ? ($("otherName").value.trim()||"Autre application") : app.value) : "Non sélectionnée";
+  $("sumDevelopment").textContent = $("development").value;
+  $("sumBase").textContent = custom ? "Sur devis" : money(base);
+  $("sumExtras").textContent = money(extraTotal);
+  var totalText = custom ? "Sur devis" : money(base+extraTotal);
+  $("sumTotal").textContent = totalText;
+  $("stickyTotal").textContent = totalText;
+  $("stickyLabel").textContent = custom ? "TOTAL — SUR DEVIS" : "TOTAL ESTIMÉ";
+  $("quoteHint").textContent = custom
+   ? "Vous avez choisi Autre : écrivez votre projet. L'équipe vous enverra le prix depuis l'espace admin."
+   : app ? "Prix estimatif : le prix définitif sera confirmé après analyse de vos besoins."
+   : "Choisissez votre application pour voir le prix.";
+  document.querySelectorAll(".price-card").forEach(function(card){
+   var r = card.querySelector("input");
+   if(r) card.classList.toggle("active", r.checked);
+  });
+  window.APP_CALC = { app:app, extras:extras, base:base, extraTotal:extraTotal, custom:custom, total: custom?null:(base+extraTotal) };
+  return window.APP_CALC;
+ }
+ window.APP_CALCULATE = calculate;
+ document.querySelectorAll('input[name="appType"]').forEach(function(r){
+  r.addEventListener("change",function(){
+   var custom = r.checked && r.value==="Autre application";
+   $("otherBox").style.display = custom ? "block" : "none";
+   $("otherName").required = !!custom;
+   calculate();
+  });
+ });
+ document.querySelectorAll("#extras input").forEach(function(i){ i.addEventListener("change",calculate); });
+ $("otherName").addEventListener("input",calculate);
+ $("development").addEventListener("change",calculate);
+ calculate();
+})();
+</script>
+
+<!-- SCRIPT 2 : FIREBASE - ENVOI -->
+<script type="module">
+import { firebaseConfig } from "./js/firebase-config.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const form=document.getElementById("orderForm");
+const message=document.getElementById("message");
+const submitBtn=document.getElementById("submitBtn");
+let currentUser=null;
+let sending=false;
+
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+ if(!user){
+  message.textContent="Connectez-vous à votre compte DIGITAL INOV pour envoyer votre commande.";
+  message.className="error";
+  submitBtn.disabled=true;
+  submitBtn.textContent="Connexion obligatoire";
+ }else{
+  submitBtn.disabled=false;
+  submitBtn.textContent="Envoyer ma commande";
+ }
+});
+function showMessage(text,type){ message.textContent=text; message.className=type; message.scrollIntoView({behavior:"smooth",block:"center"}); }
+
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(sending) return;
+ if(!currentUser){ showMessage("Vous devez vous connecter avant de commander.","error"); return; }
+ const calc = window.APP_CALCULATE ? window.APP_CALCULATE() : null;
+ const appType = calc ? calc.app : null;
+ if(!appType){ showMessage("Veuillez sélectionner un type d'application.","error"); return; }
+ const custom = appType.value==="Autre application";
+ if(custom && !document.getElementById("otherName").value.trim()){ showMessage("Veuillez préciser le type de votre application.","error"); document.getElementById("otherName").focus(); return; }
+ const description=document.getElementById("description").value.trim();
+ if(description.length<20){ showMessage("Votre description doit contenir au moins 20 caractères.","error"); return; }
+ const phone=document.getElementById("whatsapp").value.trim();
+ if(phone.replace(/\D/g,"").length<9){ showMessage("Veuillez saisir un numéro WhatsApp valide.","error"); return; }
+ const email=document.getElementById("email").value.trim();
+ if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showMessage("Veuillez saisir une adresse e-mail valide.","error"); return; }
+ const extras = calc.extras.map(i=>({name:i.value, price:Number(i.dataset.price)}));
+ const order={
+  userId:currentUser.uid, email:currentUser.email||email||"",
+  category:"android_app_creation", service:"Création d'application Android",
+  appType:appType.value, customProjectType:custom?document.getElementById("otherName").value.trim():"",
+  appName:document.getElementById("appName").value.trim(), description,
+  developmentType:document.getElementById("development").value,
+  packageFormat:document.getElementById("package").value,
+  features:extras.map(i=>i.name), featurePrices:extras,
+  otherFeatures:document.getElementById("otherFeatures").value.trim(),
+  design:document.getElementById("design").value,
+  preferredColors:document.getElementById("colors").value.trim(),
+  logoStatus:document.getElementById("logo").value,
+  basePrice: custom?null:Number(appType.dataset.price),
+  extrasTotal: calc.extraTotal,
+  estimatedTotal: calc.total,
+  currency:"FC", pricingType: custom?"custom_quote":"fixed_estimate",
+  adminPrice: null,
+  budget:document.getElementById("budget").value,
+  deadline:document.getElementById("deadline").value,
+  clientName:document.getElementById("clientName").value.trim(),
+  whatsapp:phone, status:"pending", paymentStatus:"unpaid", adminMessage:"",
+  createdAt:serverTimestamp()
+ };
+ sending=true; submitBtn.disabled=true; submitBtn.textContent="Envoi de votre commande...";
+ try{
+  const docRef=await addDoc(collection(db,"serviceRequests"),order);
+  showMessage("Votre commande a bien été envoyée ! Référence : "+docRef.id+". DIGITAL INOV étudiera votre projet et vous contactera sur WhatsApp." + (custom ? " Pour votre projet Autre, nous vous enverrons le prix depuis l'espace admin." : ""),"success");
+  form.reset();
+  document.getElementById("otherBox").style.display="none";
+  document.getElementById("otherName").required=false;
+  if(window.APP_CALCULATE) window.APP_CALCULATE();
+ }catch(error){
+  console.error("Erreur commande application Android :",error);
+  showMessage("Impossible d'envoyer votre commande. Vérifiez votre connexion et réessayez.","error");
+ }finally{
+  sending=false; submitBtn.disabled=!currentUser; submitBtn.textContent="Envoyer ma commande";
+ }
+});
+</script>
+
+</body>
+</html>
