@@ -1,422 +1,196 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#050914">
-<meta name="description" content="Votre espace personnel DIGITAL INOV">
-<title>Mon espace — DIGITAL INOV</title>
+<meta name="description" content="Espace client DIGITAL INOV">
+<title>Tableau de bord — DIGITAL INOV</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-
 :root{
- --bg:#050914;
- --surface:#0c1729;
- --surface2:#101e33;
- --cyan:#00d4ff;
- --blue:#087bff;
- --gold:#d8ad4c;
- --white:#f4f8ff;
- --muted:#91a2bb;
- --border:rgba(255,255,255,.08);
+--bg:#050914;--surface:#0c1729;--surface2:#101e33;
+--cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;
+--white:#f4f8ff;--muted:#91a2bb;
+--border:rgba(255,255,255,.08)
 }
-
-body{
- background:var(--bg);
- color:var(--white);
- font-family:Arial,sans-serif;
- min-height:100vh;
-}
-
-button{font-family:inherit;cursor:pointer}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;min-height:100vh}
+button,input{font-family:inherit}
+button{cursor:pointer}
 a{text-decoration:none;color:inherit}
-
 .app{min-height:100vh;display:flex}
 
 .sidebar{
- width:245px;
- position:fixed;
- top:0;bottom:0;left:0;
- background:#081323;
- border-right:1px solid var(--border);
- padding:25px 16px;
- display:flex;
- flex-direction:column;
- z-index:20;
+width:245px;position:fixed;top:0;bottom:0;left:0;
+background:#081323;border-right:1px solid var(--border);
+padding:25px 16px;display:flex;flex-direction:column;z-index:20
 }
-
-.brand{
- display:flex;align-items:center;gap:11px;
- padding:0 8px 28px;
- border-bottom:1px solid var(--border);
-}
-
-.logo{
- width:43px;height:43px;
- border-radius:13px;
- background:linear-gradient(135deg,var(--blue),var(--cyan));
- display:grid;place-items:center;
- font-size:22px;font-weight:900;
-}
-
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px 25px;border-bottom:1px solid var(--border)}
+.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-size:22px;font-weight:900}
 .brand-name{font-size:16px;font-weight:bold}
 .brand-name span{color:var(--cyan)}
 .brand small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
-
-.nav-title{
- color:#65758d;font-size:10px;
- text-transform:uppercase;letter-spacing:1px;
- margin:25px 10px 12px;
-}
-
-.nav-item{
- display:flex;align-items:center;gap:12px;
- width:100%;padding:13px 12px;
- border-radius:11px;margin-bottom:5px;
- color:#a7b8ce;font-size:13px;
- background:transparent;border:0;text-align:left;
-}
-
-.nav-item:hover,.nav-item.active{
- background:rgba(0,212,255,.09);
- color:var(--cyan);
-}
-
+.nav-title{color:#65758d;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin:25px 10px 12px}
+.nav-item{display:flex;align-items:center;gap:12px;width:100%;padding:13px 12px;border-radius:11px;margin-bottom:5px;color:#a7b8ce;font-size:13px;background:transparent;border:0;text-align:left}
+.nav-item:hover,.nav-item.active{background:#00d4ff12;color:var(--cyan)}
 .nav-icon{width:20px;text-align:center;font-size:17px}
-
 .sidebar-bottom{margin-top:auto}
-
-.sidebar-profile{
- display:flex;align-items:center;gap:10px;
- padding:14px 8px;border-top:1px solid var(--border);
-}
-
-.avatar{
- width:39px;height:39px;border-radius:50%;
- background:linear-gradient(135deg,#087bff,#00d4ff);
- display:grid;place-items:center;
- color:white;font-weight:bold;
- overflow:hidden;flex-shrink:0;
-}
-
+.sidebar-profile{display:flex;align-items:center;gap:10px;padding:14px 8px;border-top:1px solid var(--border)}
+.avatar{width:39px;height:39px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;overflow:hidden;font-weight:bold;flex-shrink:0}
 .avatar img{width:100%;height:100%;object-fit:cover}
-
 .profile-info{min-width:0;flex:1}
-.profile-info strong{
- display:block;font-size:12px;
- overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
+.profile-info strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .profile-info small{font-size:10px;color:var(--muted)}
 
-.main{
- width:calc(100% - 245px);
- margin-left:245px;
- padding:25px 30px 45px;
- max-width:1600px;
-}
+.main{width:calc(100% - 245px);margin-left:245px;padding:25px 30px 45px;max-width:1600px}
 
-.topbar{
- display:flex;align-items:center;
- justify-content:space-between;
- gap:15px;margin-bottom:28px;
-}
+.page-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;min-height:52px}
+.head-logo{width:48px;height:48px;object-fit:contain;border-radius:14px}
+.menu-plus{width:48px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:14px}
+.menu-plus span{display:block;width:21px;height:2px;border-radius:5px;background:var(--white)}
+.menu-plus:active{transform:scale(.95);border-color:var(--cyan)}
 
-.top-left{display:flex;align-items:center;gap:12px}
-.menu-button{
- display:none;width:40px;height:40px;
- border-radius:11px;background:var(--surface);
- color:white;border:1px solid var(--border);
- font-size:19px;
-}
-
-.page-title{font-size:21px}
-.page-subtitle{font-size:12px;color:var(--muted);margin-top:5px}
-
-.top-actions{display:flex;align-items:center;gap:10px}
-
-.icon-button{
- width:41px;height:41px;
- border:1px solid var(--border);
- border-radius:12px;background:var(--surface);
- color:white;font-size:17px;
- position:relative;
-}
-
-.dot{
- width:7px;height:7px;
- background:#ff647c;border-radius:50%;
- position:absolute;right:9px;top:8px;
-}
-
-.top-avatar{
- width:40px;height:40px;border-radius:50%;
- background:linear-gradient(135deg,var(--blue),var(--cyan));
- display:grid;place-items:center;
- overflow:hidden;font-weight:bold;
-}
-.top-avatar img{width:100%;height:100%;object-fit:cover}
-
-.welcome{
- position:relative;overflow:hidden;
- padding:29px;
- border:1px solid rgba(0,212,255,.17);
- border-radius:20px;
- background:
- radial-gradient(circle at 90% 20%,rgba(0,212,255,.2),transparent 35%),
- linear-gradient(110deg,#0b1b32,#0b2842);
- margin-bottom:23px;
-}
-
-.welcome:after{
- content:"D";
- position:absolute;right:35px;top:50%;
- transform:translateY(-50%);
- font-size:130px;font-weight:900;
- color:rgba(0,212,255,.07);
- pointer-events:none;
-}
-
+.welcome{position:relative;overflow:hidden;padding:28px;border:1px solid #00d4ff30;border-radius:20px;background:radial-gradient(circle at 90% 20%,#00d4ff30,transparent 35%),linear-gradient(110deg,#0b1b32,#0b2842);margin-bottom:24px}
+.welcome:after{content:"D";position:absolute;right:35px;top:50%;transform:translateY(-50%);font-size:140px;font-weight:900;color:#00d4ff0c;pointer-events:none}
 .welcome-content{position:relative;z-index:1}
-.welcome-tag{
- display:inline-block;
- color:var(--cyan);font-size:10px;
- letter-spacing:1px;text-transform:uppercase;
- margin-bottom:12px;
-}
+.welcome-tag{display:inline-block;color:var(--cyan);font-size:10px;letter-spacing:1px;margin-bottom:13px}
+.welcome h1{font-size:27px;margin-bottom:10px}
+.welcome h1 span{color:var(--cyan)}
+.welcome p{max-width:560px;color:#b4c6dc;font-size:13px;line-height:1.8}
+.welcome-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 17px;font-size:11px;font-weight:bold}
+.btn-primary{background:linear-gradient(100deg,var(--blue),var(--cyan));color:white}
+.btn-outline{background:#ffffff0d;color:white;border:1px solid #ffffff25}
 
-.welcome h2{font-size:26px;margin-bottom:10px}
-.welcome h2 span{color:var(--cyan)}
-.welcome p{
- max-width:510px;
- color:#b4c6dc;font-size:13px;line-height:1.7;
-}
-
-.welcome-buttons{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-
-.btn{
- border:0;border-radius:10px;
- padding:13px 18px;font-size:12px;font-weight:bold;
-}
-
-.btn-primary{
- background:linear-gradient(100deg,var(--blue),var(--cyan));
- color:white;
-}
-
-.btn-outline{
- background:rgba(255,255,255,.05);
- border:1px solid rgba(255,255,255,.14);
- color:white;
-}
-
-.section-heading{
- display:flex;align-items:center;
- justify-content:space-between;
- gap:12px;margin:27px 0 15px;
-}
-
-.section-heading h3{font-size:16px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 15px}
+.section-heading h2{font-size:17px}
 .section-heading a{font-size:11px;color:var(--cyan)}
 
-.stats{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:14px;
-}
+.wallet{position:relative;overflow:hidden;background:linear-gradient(125deg,#0b2340,#102e4b 65%,#0a3a51);border:1px solid #00d4ff40;border-radius:19px;padding:23px;margin-bottom:20px}
+.wallet:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;border:1px solid #00d4ff22;right:-50px;top:-80px;box-shadow:0 0 0 22px #00d4ff08,0 0 0 45px #00d4ff05}
+.wallet-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.wallet-label{font-size:12px;color:#c1d5e9}
+.wallet-icon{width:43px;height:43px;border-radius:13px;background:#00d4ff19;display:grid;place-items:center;font-size:22px}
+.balance{font-size:33px;font-weight:bold;margin:17px 0 5px;position:relative;z-index:1}
+.balance small{font-size:15px;color:var(--cyan)}
+.balance-caption{font-size:11px;color:#9eb4ca;position:relative;z-index:1}
+.wallet-actions{display:flex;gap:10px;margin-top:21px;position:relative;z-index:1;flex-wrap:wrap}
+.wallet-btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:13px 19px;font-size:12px;font-weight:bold;min-width:130px}
+.deposit-btn{background:linear-gradient(100deg,var(--blue),var(--cyan));color:white}
+.withdraw-btn{background:#ffffff12;color:white;border:1px solid #ffffff25}
+.wallet-info{display:flex;gap:25px;flex-wrap:wrap;margin-top:18px;padding-top:15px;border-top:1px solid #ffffff19;position:relative;z-index:1}
+.wallet-info div{font-size:10px;color:#a8bed2}
+.wallet-info strong{display:block;color:white;font-size:13px;margin-top:5px}
 
-.stat{
- padding:19px;
- background:var(--surface);
- border:1px solid var(--border);
- border-radius:15px;
- min-width:0;
-}
+.quick-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.quick-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:17px;min-width:0}
+.quick-icon{font-size:21px;margin-bottom:12px}
+.quick-label{font-size:10px;color:var(--muted)}
+.quick-value{font-size:22px;font-weight:bold;margin-top:7px}
+.quick-note{font-size:9px;color:#71859e;margin-top:5px}
 
-.stat-icon{
- width:38px;height:38px;
- display:grid;place-items:center;
- background:rgba(0,212,255,.09);
- border-radius:11px;font-size:17px;
- margin-bottom:15px;
-}
+.portfolio-intro{color:var(--muted);font-size:11px;line-height:1.7;margin-top:-7px;margin-bottom:15px}
+.portfolio-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.search-box{flex:1;min-width:180px;position:relative}
+.search-box input{width:100%;padding:12px 14px 12px 38px;background:var(--surface);border:1px solid var(--border);border-radius:10px;color:white;outline:none;font-size:12px}
+.search-box input:focus{border-color:var(--cyan)}
+.search-box span{position:absolute;left:13px;top:11px;color:var(--muted)}
+.filters{display:flex;gap:7px;overflow-x:auto;padding-bottom:7px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filter-btn{flex-shrink:0;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:9px 13px;color:#a8b8cc;font-size:10px}
+.filter-btn.active{background:#00d4ff16;color:var(--cyan);border-color:#00d4ff60}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.work-card{background:var(--surface);border:1px solid var(--border);border-radius:15px;overflow:hidden;transition:.2s;min-width:0}
+.work-card:hover{transform:translateY(-3px);border-color:#00d4ff60}
+.work-image{height:155px;background:#101e33;position:relative;overflow:hidden}
+.work-image img{width:100%;height:100%;object-fit:cover;display:block}
+.work-category{position:absolute;top:10px;left:10px;background:#050914dd;border:1px solid #ffffff25;border-radius:20px;padding:6px 9px;font-size:9px;color:var(--cyan)}
+.work-body{padding:15px}
+.work-body h3{font-size:13px;margin-bottom:7px}
+.work-body p{font-size:10px;color:var(--muted);line-height:1.7;min-height:34px}
+.work-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}
+.work-footer a{color:var(--cyan);font-size:10px}
+.work-footer small{color:#7588a0;font-size:9px}
+.no-results{grid-column:1/-1;text-align:center;background:var(--surface);border:1px dashed #29405b;border-radius:15px;padding:30px;color:var(--muted);font-size:12px;line-height:1.8}
 
-.stat-label{color:var(--muted);font-size:11px}
-.stat-value{font-size:23px;font-weight:bold;margin-top:7px}
-.stat-note{font-size:10px;color:#6c819b;margin-top:6px}
+.project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.project-card{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:17px;min-width:0}
+.project-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.project-name{font-size:13px;font-weight:bold}
+.project-type{font-size:10px;color:var(--muted);margin-top:6px}
+.project-status{font-size:9px;padding:6px 9px;border-radius:20px;background:#d8ad4c17;color:var(--gold);white-space:nowrap}
+.progress-line{height:6px;border-radius:20px;background:#1a2a40;margin-top:18px;overflow:hidden}
+.progress-line span{height:100%;display:block;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:20px}
+.progress-text{display:flex;justify-content:space-between;margin-top:8px;font-size:10px;color:var(--muted)}
+.project-empty{grid-column:1/-1;background:var(--surface);border:1px dashed #29405b;border-radius:15px;padding:28px 15px;text-align:center}
+.project-empty .empty-icon{font-size:30px;margin-bottom:12px}
+.project-empty h3{font-size:13px;margin-bottom:8px}
+.project-empty p{font-size:11px;color:var(--muted);line-height:1.7}
+.primary-link{display:inline-block;background:linear-gradient(100deg,var(--blue),var(--cyan));padding:11px 16px;border-radius:9px;font-size:11px;font-weight:bold;margin-top:15px}
 
-.services{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:14px;
-}
-
-.service{
- padding:19px;
- border-radius:15px;
- background:var(--surface);
- border:1px solid var(--border);
- transition:.2s;
- cursor:pointer;
-}
-
-.service:hover{
- border-color:rgba(0,212,255,.4);
- transform:translateY(-3px);
-}
-
-.service-icon{
- width:43px;height:43px;
- display:grid;place-items:center;
- border-radius:13px;
- background:rgba(0,123,255,.13);
- font-size:21px;margin-bottom:15px;
-}
-
-.service h4{font-size:13px;margin-bottom:8px}
-.service p{font-size:11px;color:var(--muted);line-height:1.6}
-.service-link{font-size:11px;color:var(--cyan);margin-top:14px;display:block}
-
-.bottom-grid{
- display:grid;grid-template-columns:1.4fr 1fr;
- gap:15px;margin-top:24px;
-}
-
-.panel{
- background:var(--surface);
- border:1px solid var(--border);
- border-radius:16px;padding:20px;
- min-width:0;
-}
-
-.panel h3{font-size:15px;margin-bottom:15px}
-
-.empty{
- text-align:center;
- padding:25px 10px;
- color:var(--muted);
- font-size:12px;line-height:1.8;
-}
-
-.empty-icon{font-size:27px;margin-bottom:10px}
-
-.account-row{
- display:flex;align-items:center;
- justify-content:space-between;
- gap:10px;padding:12px 0;
- border-bottom:1px solid var(--border);
- font-size:12px;
-}
-
-.account-row:last-child{border:0}
+.bottom-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:23px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:19px;min-width:0}
+.panel h3{font-size:14px;margin-bottom:15px}
+.empty{text-align:center;padding:20px 10px;color:var(--muted);font-size:11px;line-height:1.8}
+.empty-icon{font-size:25px;margin-bottom:8px}
+.transaction{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--border)}
+.transaction:last-child{border:0}
+.transaction-icon{width:36px;height:36px;border-radius:10px;background:#00d4ff12;display:grid;place-items:center}
+.transaction-info{flex:1;min-width:0}
+.transaction-info strong{font-size:11px;display:block}
+.transaction-info small{font-size:9px;color:var(--muted);display:block;margin-top:5px}
+.transaction-amount{font-size:11px;font-weight:bold;text-align:right}
+.transaction-amount small{display:block;font-size:9px;color:var(--gold);margin-top:4px}
+.account-row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);font-size:11px}
 .account-row span{color:var(--muted)}
-.status{
- color:#69dfb3;
- background:rgba(0,212,150,.09);
- padding:6px 9px;border-radius:20px;font-size:10px;
-}
+.status-active{color:#69dfb3}
 
-.footer{
- text-align:center;color:#65758d;
- font-size:10px;margin-top:35px;line-height:1.8;
-}
-
-.mobile-nav{
- display:none;
-}
-
-.overlay{
- display:none;position:fixed;inset:0;
- background:rgba(0,0,0,.65);z-index:15;
-}
-
+.support{margin-top:22px;padding:21px;border-radius:16px;background:linear-gradient(110deg,#10233c,#0b3145);border:1px solid #00d4ff25;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.support h3{font-size:15px;margin-bottom:7px}
+.support p{font-size:11px;color:#a8bfd4;line-height:1.6}
+.support a{flex-shrink:0;background:#00d4ff;color:#06111e;padding:12px 15px;border-radius:9px;font-size:11px;font-weight:bold}
+.footer{text-align:center;color:#65758d;font-size:10px;margin-top:30px;line-height:1.8}
+.mobile-nav{display:none}
+.overlay{display:none;position:fixed;inset:0;background:#000a;z-index:15}
 .overlay.show{display:block}
-
-.loading{
- position:fixed;inset:0;z-index:100;
- background:var(--bg);
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;gap:15px;
-}
-
-.loading-logo{
- width:55px;height:55px;border-radius:17px;
- display:grid;place-items:center;
- background:linear-gradient(135deg,var(--blue),var(--cyan));
- font-size:25px;font-weight:bold;
-}
-
-.spinner{
- width:24px;height:24px;border-radius:50%;
- border:2px solid #26364d;
- border-top-color:var(--cyan);
- animation:spin .8s linear infinite;
-}
-
+.loading{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px}
+.loading-logo{width:55px;height:55px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--cyan));font-size:25px;font-weight:bold}
+.spinner{width:24px;height:24px;border-radius:50%;border:2px solid #26364d;border-top-color:var(--cyan);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:85px;right:20px;max-width:calc(100% - 40px);background:#12243b;border:1px solid var(--border);border-radius:12px;padding:14px 18px;color:white;font-size:12px;display:none;z-index:200}
 
-.toast{
- position:fixed;bottom:25px;right:25px;
- background:#12243b;border:1px solid var(--border);
- border-radius:12px;padding:14px 18px;
- color:white;font-size:12px;
- display:none;z-index:200;
-}
-
-@media(max-width:1100px){
- .stats{grid-template-columns:repeat(2,1fr)}
- .services{grid-template-columns:repeat(2,1fr)}
-}
-
+@media(max-width:1150px){.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:750px){
- .sidebar{
-  transform:translateX(-100%);
-  transition:.25s;
-  width:260px;
- }
- .sidebar.open{transform:translateX(0)}
- .main{
-  width:100%;margin-left:0;
-  padding:19px 15px 95px;
- }
- .menu-button{display:block}
- .topbar{margin-bottom:20px}
- .page-title{font-size:18px}
- .welcome{padding:23px 18px}
- .welcome h2{font-size:22px}
- .welcome:after{right:5px;font-size:90px}
- .bottom-grid{grid-template-columns:1fr}
- .mobile-nav{
-  display:flex;position:fixed;bottom:0;left:0;right:0;
-  height:68px;background:#081323;
-  border-top:1px solid var(--border);
-  justify-content:space-around;align-items:center;
-  z-index:10;padding-bottom:env(safe-area-inset-bottom);
- }
- .mobile-nav button{
-  border:0;background:none;color:#8ea1ba;
-  font-size:10px;display:flex;flex-direction:column;
-  align-items:center;gap:5px;
- }
- .mobile-nav button span{font-size:19px}
- .mobile-nav button.active{color:var(--cyan)}
- .footer{margin-bottom:15px}
-}
-
-@media(max-width:380px){
- .stats{gap:9px}
- .stat{padding:14px}
- .stat-value{font-size:20px}
- .services{gap:9px}
- .service{padding:14px}
- .top-actions{gap:6px}
-}
-
+.sidebar{display:none}
+.main{width:100%;margin-left:0;padding:15px 15px 100px}
+.page-head{margin-bottom:15px}
+.welcome{padding:22px 17px}
+.welcome h1{font-size:23px}
+.welcome:after{right:5px;font-size:90px}
+.quick-stats{gap:8px}
+.quick-card{padding:12px 9px}
+.quick-value{font-size:18px}
+.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.work-image{height:120px}
+.work-body{padding:11px}
+.project-list{grid-template-columns:1fr}
+.bottom-grid{grid-template-columns:1fr}
+.support{align-items:flex-start;flex-direction:column}
+.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:68px;background:#081323;border-top:1px solid var(--border);justify-content:space-around;align-items:center;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+.mobile-nav button{border:0;background:none;color:#8ea1ba;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.mobile-nav button.active{color:var(--cyan)}
 .mobile-nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.more{position:relative}
-.more-menu{position:absolute;right:0;top:48px;z-index:30;min-width:180px;background:#0c1729;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:6px;box-shadow:0 12px 35px rgba(0,0,0,.5)}
-.more-menu[hidden]{display:none}
-.more-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#f4f8ff;font-size:14px;padding:12px;cursor:pointer}
+.footer{margin-bottom:15px}
+}
+@media(max-width:380px){
+.portfolio-grid{grid-template-columns:1fr}
+.work-image{height:170px}
+.balance{font-size:28px}
+.wallet{padding:18px}
+.wallet-btn{flex:1;min-width:0;padding:12px 8px}
+}
 </style>
 </head>
 
@@ -428,561 +202,407 @@ a{text-decoration:none;color:inherit}
  <p style="font-size:12px;color:#91a2bb">Chargement de votre espace...</p>
 </div>
 
-<div class="overlay" id="overlay"></div>
-
 <div class="app">
-
-<!-- SIDEBAR -->
-<aside class="sidebar" id="sidebar">
-
+<aside class="sidebar">
  <div class="brand">
   <div class="logo">D</div>
-  <div>
-   <div class="brand-name">DIGITAL <span>INOV</span></div>
-   <small>ESPACE CLIENT</small>
-  </div>
+  <div><div class="brand-name">DIGITAL <span>INOV</span></div><small>ESPACE CLIENT</small></div>
  </div>
 
  <div class="nav-title">Menu principal</div>
-
- <button class="nav-item active" data-page="home">
-  <span class="nav-icon">⌂</span> Tableau de bord
- </button>
-
- <a href="service.html" class="nav-item">
-  <span class="nav-icon">▦</span> Nos services
- </a>
-
- <button class="nav-item" data-action="orders">
-  <span class="nav-icon">▤</span> Mes commandes
- </button>
-
- <button class="nav-item" data-action="projects">
-  <span class="nav-icon">◈</span> Mes projets
- </button>
+ <button class="nav-item active" data-action="home"><span class="nav-icon">⌂</span>Tableau de bord</button>
+ <a href="service.html" class="nav-item"><span class="nav-icon">▦</span>Nos services</a>
+ <button class="nav-item" data-action="orders"><span class="nav-icon">▤</span>Mes commandes</button>
+ <button class="nav-item" data-action="projects"><span class="nav-icon">◈</span>Mes projets</button>
 
  <div class="nav-title">Mon compte</div>
-
- <button class="nav-item" data-action="profile">
-  <span class="nav-icon">♙</span> Mon profil
- </button>
-
- <button class="nav-item" data-action="notifications">
-  <span class="nav-icon">♧</span> Notifications
- </button>
-
- <button class="nav-item" data-action="settings">
-  <span class="nav-icon">⚙</span> Paramètres
- </button>
+ <button class="nav-item" data-action="profile"><span class="nav-icon">♙</span>Mon profil</button>
+ <button class="nav-item" data-action="notifications"><span class="nav-icon">♧</span>Notifications</button>
+ <a href="plus.html" class="nav-item"><span class="nav-icon">☰</span>Plus de paramètres</a>
 
  <div class="sidebar-bottom">
-  <button class="nav-item" id="logoutBtn">
-   <span class="nav-icon">⇥</span> Déconnexion
-  </button>
-
+  <button class="nav-item" id="logoutBtn"><span class="nav-icon">⇥</span>Déconnexion</button>
   <div class="sidebar-profile">
    <div class="avatar" id="sideAvatar">D</div>
-   <div class="profile-info">
-    <strong id="sideName">Chargement...</strong>
-    <small>Compte client</small>
-   </div>
+   <div class="profile-info"><strong id="sideName">Chargement...</strong><small>Compte client</small></div>
   </div>
  </div>
-
 </aside>
 
-<!-- MAIN -->
 <main class="main">
 
- <header class="topbar">
-  <div class="top-left">
-   <button class="menu-button" id="menuBtn">☰</button>
-   <div>
-    <h1 class="page-title">Tableau de bord</h1>
-    <p class="page-subtitle">Votre espace personnel DIGITAL INOV</p>
-   </div>
-  </div>
-
-  <div class="top-actions">
-   <button class="icon-button" id="notificationBtn" title="Notifications">
-    ♧<span class="dot"></span>
-   </button>
-   <div class="top-avatar" id="topAvatar">D</div>
-   <div class="more">
-    <button type="button" class="icon-button" id="moreBtn" aria-label="Plus d'options" aria-expanded="false">
-     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
-    </button>
-    <div class="more-menu" id="moreMenu" hidden>
-     <button type="button" data-more="profile">Mon profil</button>
-     <button type="button" data-more="notifications">Notifications</button>
-     <button type="button" data-more="settings">Paramètres</button>
-     <button type="button" data-more="logout">Déconnexion</button>
-    </div>
-   </div>
-  </div>
- </header>
-
- <!-- WELCOME -->
- <section class="welcome">
-  <div class="welcome-content">
-   <span class="welcome-tag">✦ VOTRE ESPACE DIGITAL</span>
-   <h2>Bienvenue, <span id="welcomeName">...</span> !</h2>
-   <p>
-    Heureux de vous retrouver chez DIGITAL INOV.
-    Découvrez nos solutions numériques et développez vos projets avec nous.
-   </p>
-   <div class="welcome-buttons">
-    <a href="service.html" class="btn btn-primary">Découvrir nos services →</a>
-    <a href="https://wa.me/243847500590" target="_blank" rel="noopener" class="btn btn-outline">Nous contacter</a>
-   </div>
-  </div>
- </section>
-
- <!-- STATS -->
- <div class="section-heading">
-  <h3>Vue d'ensemble</h3>
- </div>
-
- <section class="stats">
-
-  <div class="stat">
-   <div class="stat-icon">▤</div>
-   <div class="stat-label">Mes commandes</div>
-   <div class="stat-value">0</div>
-   <div class="stat-note">Aucune commande affichée</div>
-  </div>
-
-  <div class="stat">
-   <div class="stat-icon">◈</div>
-   <div class="stat-label">Mes projets</div>
-   <div class="stat-value">0</div>
-   <div class="stat-note">Aucun projet affiché</div>
-  </div>
-
-  <div class="stat">
-   <div class="stat-icon">✓</div>
-   <div class="stat-label">Projets terminés</div>
-   <div class="stat-value">0</div>
-   <div class="stat-note">En attente de vos premiers projets</div>
-  </div>
-
-  <div class="stat">
-   <div class="stat-icon">★</div>
-   <div class="stat-label">Statut du compte</div>
-   <div class="stat-value" style="font-size:17px">Actif</div>
-   <div class="stat-note">Votre espace personnel</div>
-  </div>
-
- </section>
-
- <!-- SERVICES -->
- <div class="section-heading">
-  <h3>Nos services numériques</h3>
-  <a href="service.html">Tout découvrir →</a>
- </div>
-
- <section class="services">
-
-  <a href="service.html#developpement" class="service">
-   <div class="service-icon">💻</div>
-   <h4>Développement informatique</h4>
-   <p>Sites web, applications, logiciels et plateformes numériques.</p>
-   <span class="service-link">Découvrir →</span>
-  </a>
-
-  <a href="service.html#design" class="service">
-   <div class="service-icon">🎨</div>
-   <h4>Design graphique</h4>
-   <p>Logos, affiches, flyers et identité visuelle professionnelle.</p>
-   <span class="service-link">Découvrir →</span>
-  </a>
-
-  <a href="service.html#ia" class="service">
-   <div class="service-icon">🤖</div>
-   <h4>Intelligence artificielle</h4>
-   <p>Assistants intelligents, chatbots et automatisation.</p>
-   <span class="service-link">Découvrir →</span>
-  </a>
-
-  <a href="service.html#marketing" class="service">
-   <div class="service-icon">📱</div>
-   <h4>Marketing digital</h4>
-   <p>Communication, publicité et gestion des réseaux sociaux.</p>
-   <span class="service-link">Découvrir →</span>
-  </a>
-
-  <a href="service.html#numerique" class="service">
-   <div class="service-icon">⚙️</div>
-   <h4>Services numériques</h4>
-   <p>Assistance informatique, maintenance et configuration.</p>
-   <span class="service-link">Découvrir →</span>
-  </a>
-
-  <a href="service.html#commerce" class="service">
-   <div class="service-icon">🛒</div>
-   <h4>Commerce électronique</h4>
-   <p>Boutiques en ligne, catalogues et solutions de commande.</p>
-   <span class="service-link">Découvrir →</span>
-  </a>
-
-  <a href="service.html#formation" class="service">
-   <div class="service-icon">🎓</div>
-   <h4>Formation numérique</h4>
-   <p>Apprentissage de l'informatique, du web et de l'IA.</p>
-   <span class="service-link">Découvrir →</span>
-  </a>
-
-  <a href="service.html#entreprises" class="service">
-   <div class="service-icon">🏢</div>
-   <h4>Solutions entreprises</h4>
-   <p>Gestion, facturation et outils pour les entreprises.</p>
-   <span class="service-link">Découvrir →</span>
-  </a>
-
- </section>
-
- <!-- BOTTOM -->
- <section class="bottom-grid">
-
-  <div class="panel">
-   <h3>Activité récente</h3>
-   <div class="empty">
-    <div class="empty-icon">📂</div>
-    <strong>Aucune activité pour le moment</strong><br>
-    Vos commandes et projets apparaîtront ici.
-   </div>
-  </div>
-
-  <div class="panel">
-   <h3>Informations du compte</h3>
-
-   <div class="account-row">
-    <span>Nom complet</span>
-    <strong id="accountName">Chargement...</strong>
-   </div>
-
-   <div class="account-row">
-    <span>Adresse Gmail</span>
-    <strong id="accountEmail">Non renseignée</strong>
-   </div>
-
-   <div class="account-row">
-    <span>Pays</span>
-    <strong id="accountCountry">Non renseigné</strong>
-   </div>
-
-   <div class="account-row">
-    <span>Statut</span>
-    <strong class="status">Actif</strong>
-   </div>
-  </div>
-
- </section>
-
- <footer class="footer">
-  © 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩<br>
-  Innovation • Technologie • Transformation numérique<br>
-  Kinshasa, République démocratique du Congo
- </footer>
-
-</main>
-
+<div class="page-head">
+ <img class="head-logo" src="assets/images/icon.png" alt="DIGITAL INOV" onerror="this.style.display='none'">
+ <button type="button" class="menu-plus" onclick="window.location.href='plus.html'" aria-label="Ouvrir le menu Plus">
+  <span></span><span></span><span></span>
+ </button>
 </div>
 
-<!-- NAVIGATION MOBILE -->
+<section class="welcome" id="homeSection">
+ <div class="welcome-content">
+  <span class="welcome-tag">✦ DIGITAL INOV · ESPACE CLIENT</span>
+  <h1>Bonjour, <span id="welcomeName">...</span> !</h1>
+  <p>Bienvenue dans votre espace personnel. Découvrez nos réalisations, gérez votre portefeuille et suivez l'évolution de vos projets avec DIGITAL INOV.</p>
+  <div class="welcome-actions">
+   <a href="service.html" class="btn btn-primary">Découvrir nos services →</a>
+   <a href="#portfolioSection" class="btn btn-outline">Voir nos réalisations</a>
+  </div>
+ </div>
+</section>
+
+<div class="section-heading"><h2>Mon portefeuille</h2></div>
+<section class="wallet">
+ <div class="wallet-top">
+  <div class="wallet-label">SOLDE DISPONIBLE</div>
+  <div class="wallet-icon">💳</div>
+ </div>
+ <div class="balance"><span id="balance">0</span> <small>FC</small></div>
+ <div class="balance-caption">Votre argent disponible pour payer les services DIGITAL INOV.</div>
+ <div class="wallet-actions">
+  <a href="depot.html" class="wallet-btn deposit-btn">＋ Faire un dépôt</a>
+  <a href="retrait.html" class="wallet-btn withdraw-btn">↗ Faire un retrait</a>
+ </div>
+ <div class="wallet-info">
+  <div>Dépôts en attente<strong id="pendingDeposits">0 FC</strong></div>
+  <div>Retraits en attente<strong id="pendingWithdrawals">0 FC</strong></div>
+ </div>
+</section>
+
+<section class="quick-stats">
+ <div class="quick-card"><div class="quick-icon">📁</div><div class="quick-label">Mes projets</div><div class="quick-value" id="projectCount">0</div><div class="quick-note">Projets enregistrés</div></div>
+ <div class="quick-card"><div class="quick-icon">⚙️</div><div class="quick-label">En cours</div><div class="quick-value" id="activeProjects">0</div><div class="quick-note">En réalisation</div></div>
+ <div class="quick-card"><div class="quick-icon">✓</div><div class="quick-label">Terminés</div><div class="quick-value" id="completedProjects">0</div><div class="quick-note">Projets livrés</div></div>
+</section>
+
+<section id="portfolioSection">
+ <div class="section-heading"><h2>Nos réalisations</h2><a href="projects.html">Voir tout →</a></div>
+ <p class="portfolio-intro">Découvrez quelques réalisations, créations numériques et solutions développées par DIGITAL INOV.</p>
+ <div class="portfolio-tools">
+  <div class="search-box"><span>⌕</span><input type="search" id="projectSearch" placeholder="Rechercher une réalisation..."></div>
+ </div>
+ <div class="filters" id="portfolioFilters">
+  <button class="filter-btn active" data-category="all">Tout</button>
+  <button class="filter-btn" data-category="site">Sites web</button>
+  <button class="filter-btn" data-category="chatbot">Chatbots</button>
+  <button class="filter-btn" data-category="api">API</button>
+  <button class="filter-btn" data-category="application">Applications</button>
+  <button class="filter-btn" data-category="studio">Studio</button>
+  <button class="filter-btn" data-category="chanson">Chansons</button>
+  <button class="filter-btn" data-category="design">Design</button>
+  <button class="filter-btn" data-category="autre">Autres</button>
+ </div>
+ <div class="portfolio-grid" id="portfolioGrid"><div class="no-results">Chargement des réalisations...</div></div>
+</section>
+
+<section id="projectsSection">
+ <div class="section-heading"><h2>Mes projets</h2><a href="service.html">Nouvelle demande →</a></div>
+ <div class="project-list" id="projectList">
+  <div class="project-empty"><div class="empty-icon">📂</div><h3>Vos projets apparaîtront ici</h3><p>Suivez ici les projets créés et acceptés par DIGITAL INOV.</p><a href="service.html" class="primary-link">Découvrir nos services →</a></div>
+ </div>
+</section>
+
+<section class="bottom-grid">
+ <div class="panel">
+  <h3>Dernières transactions</h3>
+  <div id="transactionList"><div class="empty"><div class="empty-icon">💳</div>Aucune transaction pour le moment.</div></div>
+ </div>
+ <div class="panel">
+  <h3>Informations du compte</h3>
+  <div class="account-row"><span>Nom complet</span><strong id="accountName">Chargement...</strong></div>
+  <div class="account-row"><span>E-mail</span><strong id="accountEmail">Non renseigné</strong></div>
+  <div class="account-row"><span>Pays</span><strong id="accountCountry">Non renseigné</strong></div>
+  <div class="account-row"><span>Statut</span><strong class="status-active">● Actif</strong></div>
+ </div>
+</section>
+
+<section class="support">
+ <div><h3>Besoin d'aide pour votre projet ?</h3><p>Notre équipe peut vous accompagner dans vos demandes et vos réalisations numériques.</p></div>
+ <a href="https://wa.me/243847500590" target="_blank" rel="noopener">Contacter l'équipe ↗</a>
+</section>
+
+<footer class="footer">
+ © 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩<br>
+ Innovation • Technologie • Transformation numérique<br>
+ Kinshasa, République démocratique du Congo
+</footer>
+</main>
+</div>
+
 <nav class="mobile-nav">
- <button type="button" class="active" data-mobile="home">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Accueil
- </button>
- <button type="button" data-mobile="services">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Services
- </button>
- <button type="button" data-mobile="projects">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Projets
- </button>
- <button type="button" data-mobile="orders">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 14H5z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>Commandes
- </button>
- <button type="button" data-mobile="profile">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Profil
- </button>
+ <button type="button" class="active" data-mobile="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Accueil</button>
+ <button type="button" data-mobile="services"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Services</button>
+ <button type="button" data-mobile="projects"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Projets</button>
+ <button type="button" data-mobile="orders"><svg viewBox="0 0 24 24"><path d="M6 7h12l1 14H5z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>Commandes</button>
+ <button type="button" data-mobile="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Profil</button>
 </nav>
 
 <div class="toast" id="toast"></div>
 
 <script type="module">
-import { firebaseConfig } from "./js/firebase-config.js";
-import { estAdresseTel } from "./js/phone.js";
+import {firebaseConfig} from "./js/firebase-config.js";
+import {initializeApp,getApps} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,collection,query,where,getDocs,limit} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-import {initializeApp,getApps}
-from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
-import {
- getAuth,
- onAuthStateChanged,
- signOut
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-import {
- getFirestore,
- doc,
- getDoc
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-/* ==========================================
-   CONFIGURATION FIREBASE
-   Utiliser exactement le même projet que
-   register.html et login.html.
-========================================== */
-
-
-const app=getApps().length
- ?getApps()[0]
- :initializeApp(firebaseConfig);
-
+const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-
 const $=id=>document.getElementById(id);
 
-/* ==========================================
-   AFFICHAGE
-========================================== */
-
-function hideLoading(){
- $("loading").style.display="none";
-}
+let portfolioItems=[];
+let selectedCategory="all";
+let toastTimer;
 
 function toast(message){
- const element=$("toast");
- element.textContent=message;
- element.style.display="block";
- setTimeout(()=>element.style.display="none",3000);
+ const el=$("toast");
+ el.textContent=message;
+ el.style.display="block";
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.style.display="none",3000);
 }
 
+function hideLoading(){$("loading").style.display="none"}
+function money(value){
+ const amount=Number(value||0);
+ return Number.isFinite(amount)?new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(amount):"0";
+}
 function initials(first,last){
  return ((first||"D").charAt(0)+(last||"").charAt(0)).toUpperCase();
 }
-
-function setAvatar(element,user,profile){
+function setAvatar(el,user,profile){
  const photo=profile.photoURL||user.photoURL;
-
  if(photo){
   const img=document.createElement("img");
-  img.src=photo;
-  img.alt="Photo de profil";
-  element.replaceChildren(img);
+  img.src=photo;img.alt="Photo de profil";
+  el.replaceChildren(img);
  }else{
-  element.textContent=initials(profile.prenom,profile.nom);
+  el.textContent=initials(profile.prenom,profile.nom);
  }
 }
-
-/* ==========================================
-   PAYS
-========================================== */
 
 const countries={
- CD:"République démocratique du Congo",
- CG:"Congo-Brazzaville",
- FR:"France",
- BE:"Belgique",
- CA:"Canada",
- US:"États-Unis",
- CI:"Côte d'Ivoire",
- SN:"Sénégal",
- CM:"Cameroun",
- GA:"Gabon",
- MA:"Maroc",
- OTHER:"Autre pays"
+ CD:"République démocratique du Congo",CG:"Congo-Brazzaville",
+ FR:"France",BE:"Belgique",CA:"Canada",US:"États-Unis",
+ CI:"Côte d'Ivoire",SN:"Sénégal",CM:"Cameroun",GA:"Gabon",
+ MA:"Maroc",OTHER:"Autre pays"
 };
 
-/* ==========================================
-   CHARGEMENT PROFIL
-========================================== */
-
 async function loadProfile(user){
-
- const profileRef=doc(db,"inov_users",user.uid);
- const snapshot=await getDoc(profileRef);
-
- let profile={};
-
- if(snapshot.exists()){
-  profile=snapshot.data();
- }
-
- const prenom=profile.prenom||"Utilisateur";
- const nom=profile.nom||"";
- const fullName=profile.displayName||
-  (prenom+" "+nom).trim()||
-  user.displayName||
-  "Utilisateur";
-
- $("welcomeName").textContent=prenom;
- $("sideName").textContent=fullName;
- $("accountName").textContent=fullName;
- $("accountEmail").textContent=
-  estAdresseTel(user.email)?"Compte par numéro":(user.email||"Non renseigné");
- $("accountCountry").textContent=
-  countries[profile.pays]||"Non renseigné";
-
+ const snap=await getDoc(doc(db,"inov_users",user.uid));
+ const profile=snap.exists()?snap.data():{};
+ const first=profile.prenom||"Utilisateur";
+ const full=profile.displayName||[profile.prenom,profile.nom].filter(Boolean).join(" ")||user.displayName||"Utilisateur";
+ $("welcomeName").textContent=first;
+ $("sideName").textContent=full;
+ $("accountName").textContent=full;
+ $("accountEmail").textContent=user.email||"Non renseigné";
+ $("accountCountry").textContent=countries[profile.pays]||"Non renseigné";
  setAvatar($("sideAvatar"),user,profile);
- setAvatar($("topAvatar"),user,profile);
-
 }
 
-/* ==========================================
-   AUTHENTIFICATION ET PROTECTION
-========================================== */
-
-onAuthStateChanged(auth,async(user)=>{
-
- if(!user){
-  window.location.replace("login.html");
-  return;
- }
-
+async function loadWallet(user){
  try{
-  await loadProfile(user);
-  hideLoading();
+  const snap=await getDoc(doc(db,"inov_wallets",user.uid));
+  const wallet=snap.exists()?snap.data():{};
+  $("balance").textContent=money(wallet.balance||0);
+  $("pendingDeposits").textContent=money(wallet.pendingDeposits||0)+" FC";
+  $("pendingWithdrawals").textContent=money(wallet.pendingWithdrawals||0)+" FC";
  }catch(error){
-  console.error("Chargement du profil :",error);
-  hideLoading();
-  toast("Impossible de charger toutes les informations du profil.");
+  console.error("Portefeuille:",error);
+  $("balance").textContent="Indisponible";
+  $("pendingDeposits").textContent="Indisponible";
+  $("pendingWithdrawals").textContent="Indisponible";
+ }
+}
+
+async function loadProjects(user){
+ try{
+  const q=query(collection(db,"inov_projects"),where("userId","==",user.uid));
+  const snap=await getDocs(q);
+  const projects=snap.docs.map(d=>({id:d.id,...d.data()}));
+  $("projectCount").textContent=projects.length;
+  const active=projects.filter(p=>["accepted","in_progress","review","en_cours"].includes(String(p.status||"").toLowerCase())).length;
+  const completed=projects.filter(p=>["completed","termine","terminé"].includes(String(p.status||"").toLowerCase())).length;
+  $("activeProjects").textContent=active;
+  $("completedProjects").textContent=completed;
+  const list=$("projectList");
+  list.replaceChildren();
+
+  if(!projects.length){
+   list.innerHTML='<div class="project-empty"><div class="empty-icon">📂</div><h3>Aucun projet pour le moment</h3><p>Vos projets apparaîtront ici lorsqu’ils seront créés par DIGITAL INOV.</p><a href="service.html" class="primary-link">Découvrir nos services →</a></div>';
+   return;
+  }
+
+  const labels={pending:"En attente",accepted:"Accepté",in_progress:"En cours",en_cours:"En cours",review:"En révision",completed:"Terminé",termine:"Terminé"};
+  projects.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+
+  projects.forEach(project=>{
+   const status=String(project.status||"pending").toLowerCase();
+   const progress=Math.max(0,Math.min(100,Number(project.progress)||0));
+   const card=document.createElement("article");card.className="project-card";
+   const top=document.createElement("div");top.className="project-top";
+   const details=document.createElement("div");
+   const name=document.createElement("div");name.className="project-name";name.textContent=project.title||project.projectTitle||"Projet sans titre";
+   const type=document.createElement("div");type.className="project-type";type.textContent=project.serviceName||project.category||"Projet DIGITAL INOV";
+   details.append(name,type);
+   const badge=document.createElement("span");badge.className="project-status";badge.textContent=labels[status]||"En attente";
+   top.append(details,badge);
+   const line=document.createElement("div");line.className="progress-line";
+   const fill=document.createElement("span");fill.style.width=progress+"%";line.append(fill);
+   const text=document.createElement("div");text.className="progress-text";
+   const label=document.createElement("span");label.textContent="Progression";
+   const percent=document.createElement("strong");percent.textContent=progress+"%";
+   text.append(label,percent);
+   card.append(top,line,text);list.append(card);
+  });
+ }catch(error){
+  console.error("Projets:",error);
+  $("projectList").innerHTML='<div class="project-empty">Impossible de charger vos projets actuellement.</div>';
+ }
+}
+
+function safeImage(url){
+ if(typeof url!=="string")return "";
+ try{
+  const parsed=new URL(url,window.location.origin);
+  if(!["https:","http:"].includes(parsed.protocol))return "";
+  return parsed.href;
+ }catch{return ""}
+}
+
+function renderPortfolio(){
+ const grid=$("portfolioGrid");
+ const term=$("projectSearch").value.trim().toLowerCase();
+ const filtered=portfolioItems.filter(item=>{
+  const category=String(item.category||"autre").toLowerCase();
+  const searchable=[item.title,item.description,item.category,item.type].join(" ").toLowerCase();
+  return (selectedCategory==="all"||category===selectedCategory)&&searchable.includes(term);
+ });
+ grid.replaceChildren();
+
+ if(!filtered.length){
+  const empty=document.createElement("div");empty.className="no-results";
+  empty.textContent="Aucune réalisation publiée dans cette catégorie pour le moment.";
+  grid.append(empty);return;
  }
 
-});
+ filtered.forEach(item=>{
+  const card=document.createElement("article");card.className="work-card";
+  const imageWrap=document.createElement("div");imageWrap.className="work-image";
+  const img=document.createElement("img");img.loading="lazy";img.alt=item.title||"Réalisation DIGITAL INOV";
+  img.src=safeImage(item.imageURL||item.imageUrl||item.image)||"assets/images/project-placeholder.png";
+  img.onerror=()=>{img.style.display="none"};
+  const category=document.createElement("span");category.className="work-category";
+  category.textContent=item.categoryLabel||item.category||"Projet";
+  imageWrap.append(img,category);
 
-/* ==========================================
-   DECONNEXION
-========================================== */
+  const body=document.createElement("div");body.className="work-body";
+  const title=document.createElement("h3");title.textContent=item.title||"Réalisation DIGITAL INOV";
+  const description=document.createElement("p");description.textContent=item.description||"Découvrez cette réalisation de DIGITAL INOV.";
+  const footer=document.createElement("div");footer.className="work-footer";
+  const link=document.createElement("a");link.textContent="Voir le projet →";
+  const projectUrl=safeImage(item.projectURL||item.projectUrl||"");
+  if(projectUrl){link.href=projectUrl;link.target="_blank";link.rel="noopener noreferrer"}
+  else{
+   link.href="#";
+   link.addEventListener("click",e=>{e.preventDefault();toast("Les détails de ce projet seront disponibles prochainement.")});
+  }
+  const date=document.createElement("small");date.textContent=item.year||"DIGITAL INOV";
+  footer.append(link,date);body.append(title,description,footer);
+  card.append(imageWrap,body);grid.append(card);
+ });
+}
+
+async function loadPortfolio(){
+ try{
+  const q=query(collection(db,"inov_portfolio"),where("published","==",true),limit(60));
+  const snap=await getDocs(q);
+  portfolioItems=snap.docs.map(d=>({id:d.id,...d.data()}));
+  renderPortfolio();
+ }catch(error){
+  console.error("Portfolio:",error);
+  $("portfolioGrid").innerHTML='<div class="no-results">Les réalisations ne sont pas disponibles actuellement.</div>';
+ }
+}
+
+document.querySelectorAll("[data-category]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  selectedCategory=button.dataset.category;
+  document.querySelectorAll("[data-category]").forEach(item=>item.classList.remove("active"));
+  button.classList.add("active");renderPortfolio();
+ });
+});
+$("projectSearch").addEventListener("input",renderPortfolio);
+
+async function loadTransactions(user){
+ try{
+  const q=query(collection(db,"inov_transactions"),where("userId","==",user.uid),limit(20));
+  const snap=await getDocs(q);
+  const items=snap.docs.map(d=>({id:d.id,...d.data()}));
+  items.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  const list=$("transactionList");list.replaceChildren();
+
+  if(!items.length){
+   list.innerHTML='<div class="empty"><div class="empty-icon">💳</div>Aucune transaction pour le moment.</div>';return;
+  }
+
+  items.slice(0,5).forEach(item=>{
+   const row=document.createElement("div");row.className="transaction";
+   const icon=document.createElement("div");icon.className="transaction-icon";icon.textContent=item.type==="deposit"?"↓":"↑";
+   const info=document.createElement("div");info.className="transaction-info";
+   const title=document.createElement("strong");title.textContent=item.type==="deposit"?"Dépôt":"Retrait";
+   const method=document.createElement("small");method.textContent=item.method||"Transaction";
+   info.append(title,method);
+   const amount=document.createElement("div");amount.className="transaction-amount";amount.textContent=money(item.amount)+" FC";
+   const status=document.createElement("small");
+   status.textContent={pending:"En attente",approved:"Confirmé",rejected:"Refusé"}[item.status]||"En traitement";
+   amount.append(status);row.append(icon,info,amount);list.append(row);
+  });
+ }catch(error){
+  console.error("Transactions:",error);
+  $("transactionList").innerHTML='<div class="empty">Historique momentanément indisponible.</div>';
+ }
+}
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){window.location.replace("login.html");return}
+ try{
+  await Promise.all([
+   loadProfile(user),loadWallet(user),loadProjects(user),
+   loadTransactions(user),loadPortfolio()
+  ]);
+ }catch(error){console.error(error);toast("Certaines informations ne sont pas disponibles.")}
+ finally{hideLoading()}
+});
 
 async function logout(){
-
- const confirmed=confirm("Voulez-vous vraiment vous déconnecter ?");
-
- if(!confirmed)return;
-
- try{
-  await signOut(auth);
-  window.location.replace("login.html");
- }catch(error){
-  console.error(error);
-  toast("La déconnexion a échoué.");
- }
-
+ if(!confirm("Voulez-vous vraiment vous déconnecter ?"))return;
+ try{await signOut(auth);window.location.replace("login.html")}
+ catch(error){toast("La déconnexion a échoué.")}
 }
-
 $("logoutBtn").addEventListener("click",logout);
 
-/* ==========================================
-   MENU MOBILE
-========================================== */
-
-const sidebar=$("sidebar");
-const overlay=$("overlay");
-
-function closeMenu(){
- sidebar.classList.remove("open");
- overlay.classList.remove("show");
-}
-
-$("menuBtn").addEventListener("click",()=>{
- sidebar.classList.add("open");
- overlay.classList.add("show");
-});
-
-overlay.addEventListener("click",closeMenu);
-
-/* ==========================================
-   NAVIGATION
-========================================== */
-
 function handleAction(action){
-
- closeMenu();
-
  switch(action){
-
-  case "home":
-   window.scrollTo({top:0,behavior:"smooth"});
-   break;
-
-  case "services":
-   window.location.href="service.html";
-   break;
-
-  case "orders":
-   toast("La rubrique commandes sera activée avec le module de commandes.");
-   break;
-
-  case "projects":
-   toast("La rubrique projets sera activée avec le module de projets.");
-   break;
-
-  case "profile":
-   $("accountName").closest(".panel").scrollIntoView({behavior:"smooth",block:"center"});
-   break;
-
-  case "notifications":
-   toast("Vous n'avez pas encore de notifications.");
-   break;
-
-  case "settings":
-   toast("Les paramètres seront disponibles prochainement.");
-   break;
+  case "home":window.scrollTo({top:0,behavior:"smooth"});break;
+  case "services":window.location.href="service.html";break;
+  case "projects":$("projectsSection").scrollIntoView({behavior:"smooth"});break;
+  case "orders":window.location.href="commandes.html";break;
+  case "profile":window.location.href="profile.html";break;
+  case "notifications":window.location.href="notifications.html";break;
+  case "settings":window.location.href="plus.html";break;
  }
 }
 
 document.querySelectorAll("[data-action]").forEach(button=>{
- button.addEventListener("click",()=>{
-  handleAction(button.dataset.action);
- });
+ button.addEventListener("click",()=>handleAction(button.dataset.action));
 });
-
-document.querySelectorAll("[data-page]").forEach(button=>{
- button.addEventListener("click",()=>{
-  handleAction(button.dataset.page);
- });
-});
-
 document.querySelectorAll("[data-mobile]").forEach(button=>{
  button.addEventListener("click",()=>{
-  const action=button.dataset.mobile;
-
-  document.querySelectorAll("[data-mobile]").forEach(item=>{
-   item.classList.remove("active");
-  });
-
-  button.classList.add("active");
-  handleAction(action);
+  document.querySelectorAll("[data-mobile]").forEach(item=>item.classList.remove("active"));
+  button.classList.add("active");handleAction(button.dataset.mobile);
  });
 });
-
-$("notificationBtn").addEventListener("click",()=>{
- handleAction("notifications");
-});
-
-/* MENU TROIS POINTS */
-function fermerPlus(){
- $("moreMenu").hidden=true;
- $("moreBtn").setAttribute("aria-expanded","false");
-}
-$("moreBtn").addEventListener("click",event=>{
- event.stopPropagation();
- $("moreMenu").hidden=!$("moreMenu").hidden;
- $("moreBtn").setAttribute("aria-expanded",String(!$("moreMenu").hidden));
-});
-document.addEventListener("click",fermerPlus);
-document.querySelectorAll("[data-more]").forEach(button=>{
- button.addEventListener("click",()=>{
-  if(button.dataset.more==="logout") logout();
-  else if(button.dataset.more==="settings") location.href="plus.html";
-  else handleAction(button.dataset.more);
- });
-});
-
 </script>
-
 </body>
 </html>
