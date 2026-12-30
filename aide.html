@@ -1,6 +1,568 @@
+
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aide — DIGITAL INOV</title>
-<style>body{margin:0;background:#050914;color:#f4f8ff;font-family:Arial,sans-serif;padding:24px}main{max-width:600px;margin:auto}svg{color:#00d4ff}a.b{display:inline-block;padding:13px 18px;border-radius:11px;background:#087bff;color:#fff;text-decoration:none}</style></head>
-<body><main><h1>Aide</h1><p>Cette page est en préparation.</p><a class="b" href="service.html">Voir les services</a></main><script src="js/icones.js" defer></script>
-</body></html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<title>Aide et Assistance | DIGITAL INOV</title>
+<style>
+:root{
+--bg:#050914;--surface:#0b1424;--surface2:#101e32;
+--cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;
+--text:#f4f8ff;--muted:#8797ad;
+--border:rgba(255,255,255,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+header{
+position:sticky;top:0;z-index:10;background:rgba(5,9,20,.95);
+backdrop-filter:blur(15px);border-bottom:1px solid var(--border);
+padding:13px 16px
+}
+.top{max-width:950px;margin:auto;display:flex;align-items:center;gap:12px}
+.back{
+width:40px;height:40px;border-radius:12px;background:var(--surface2);
+display:grid;place-items:center;color:white;text-decoration:none;font-size:22px
+}
+.logo{
+width:40px;height:40px;border-radius:13px;
+background:linear-gradient(135deg,var(--cyan),var(--blue));
+display:grid;place-items:center;color:#001323;font-weight:900
+}
+.brand{font-weight:900;font-size:15px}
+.brand small{display:block;color:var(--cyan);font-size:10px;margin-top:4px}
+main{max-width:950px;margin:25px auto;padding:0 15px 40px}
+.hero{
+background:linear-gradient(135deg,#102744,#091323);
+border:1px solid var(--border);border-radius:21px;padding:22px;
+position:relative;overflow:hidden
+}
+.hero:after{
+content:"✦";position:absolute;right:20px;top:10px;
+font-size:90px;color:#00d4ff12
+}
+.hero h1{font-size:25px;margin-bottom:9px}
+.hero h1 span{color:var(--cyan)}
+.hero p{font-size:13px;color:#aabbd0;line-height:1.7;max-width:550px}
+.status{
+display:inline-flex;align-items:center;gap:7px;margin-top:15px;
+font-size:11px;color:#45e6ae;background:#20d69a15;
+padding:8px 12px;border-radius:20px
+}
+.dot{width:7px;height:7px;background:#20d69a;border-radius:50%}
+.section-title{font-size:17px;margin:25px 0 13px}
+.help-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.help-card{
+background:var(--surface);border:1px solid var(--border);
+border-radius:16px;padding:16px;color:white;text-align:left;
+min-height:110px
+}
+.help-card .emoji{font-size:23px}
+.help-card b{display:block;font-size:13px;margin:10px 0 5px}
+.help-card small{color:var(--muted);font-size:11px;line-height:1.5}
+.contact{
+margin-top:20px;background:var(--surface);border:1px solid var(--border);
+padding:17px;border-radius:17px;display:flex;align-items:center;
+justify-content:space-between;gap:12px;flex-wrap:wrap
+}
+.contact p{font-size:12px;color:var(--muted);margin-top:6px}
+.whatsapp{
+background:#168d60;color:white;text-decoration:none;
+padding:12px 15px;border-radius:11px;font-size:12px;font-weight:bold
+}
+.ai-panel{
+margin-top:27px;background:var(--surface);
+border:1px solid rgba(0,212,255,.22);border-radius:20px;overflow:hidden
+}
+.ai-header{
+padding:15px;display:flex;align-items:center;justify-content:space-between;
+border-bottom:1px solid var(--border)
+}
+.ai-brand{display:flex;align-items:center;gap:11px}
+.ai-logo{
+width:42px;height:42px;border-radius:15px;
+background:radial-gradient(circle at 30% 30%,#9cf8ff,#008cff 65%,#081c53);
+display:grid;place-items:center;font-size:22px;
+box-shadow:0 0 20px #008cff44
+}
+.ai-brand b{font-size:14px}
+.ai-brand small{display:block;color:var(--cyan);font-size:10px;margin-top:4px}
+.ai-actions{display:flex;gap:7px}
+.ai-actions button{
+width:36px;height:36px;border:1px solid var(--border);
+background:var(--surface2);color:white;border-radius:11px;font-size:17px
+}
+#messages{
+height:390px;overflow-y:auto;padding:16px;
+display:flex;flex-direction:column;gap:13px
+}
+.welcome{text-align:center;margin:auto 0;padding:15px 0}
+.orb{
+width:76px;height:76px;border-radius:50%;margin:0 auto 16px;
+background:radial-gradient(circle at 35% 30%,#8af4ff,#008cff 50%,#081c53);
+box-shadow:0 0 30px #008cff55;display:grid;place-items:center;font-size:32px
+}
+.welcome h2{font-size:20px;margin-bottom:8px}
+.welcome h2 span{color:var(--cyan)}
+.welcome p{font-size:12px;color:var(--muted);line-height:1.7;max-width:310px;margin:auto}
+.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}
+.suggestion{
+background:var(--surface2);border:1px solid var(--border);
+color:white;text-align:left;border-radius:13px;padding:12px;font-size:12px
+}
+.suggestion:hover{border-color:var(--cyan)}
+.message{
+max-width:88%;padding:12px 14px;border-radius:16px;
+font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere
+}
+.user{align-self:flex-end;background:linear-gradient(135deg,#087cff,#0758c4);border-bottom-right-radius:4px}
+.bot{align-self:flex-start;background:var(--surface2);border:1px solid var(--border);border-bottom-left-radius:4px}
+.bot-label{color:var(--cyan);font-size:10px;font-weight:bold;margin-bottom:6px}
+.composer-area{padding:12px;border-top:1px solid var(--border)}
+.composer{
+display:flex;align-items:flex-end;gap:7px;
+background:#07101e;border:1px solid #263a54;padding:7px;border-radius:17px
+}
+.composer textarea{
+flex:1;min-width:0;max-height:110px;min-height:40px;resize:none;
+background:transparent;color:white;border:0;outline:0;
+padding:11px 5px;font-size:13px
+}
+.attach{
+width:38px;height:40px;border:0;background:transparent;color:#9aacc4;font-size:22px
+}
+.send{
+width:42px;height:42px;border:0;border-radius:13px;
+background:linear-gradient(135deg,var(--cyan),var(--blue));
+color:#001323;font-size:18px;font-weight:bold
+}
+.disclaimer{text-align:center;color:#64758c;font-size:10px;margin-top:9px}
+.mode-row{display:flex;gap:8px;margin-bottom:10px;overflow-x:auto}
+.mode{
+padding:8px 12px;border-radius:20px;background:transparent;
+border:1px solid var(--border);color:var(--muted);font-size:10px;white-space:nowrap
+}
+.mode.active{border-color:var(--cyan);color:var(--cyan)}
+.history-empty{color:var(--muted);font-size:12px;text-align:center;padding:20px}
+footer{text-align:center;color:#64758c;font-size:11px;padding:20px}
+@media(min-width:650px){
+.help-grid{grid-template-columns:repeat(4,1fr)}
+#messages{height:460px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="top">
+<a href="dashboard.html" class="back">‹</a>
+<div class="logo">DI</div>
+<div class="brand">DIGITAL INOV<small>AIDE ET ASSISTANCE</small></div>
+</div>
+</header>
+
+<main>
+
+<section class="hero">
+<h1>Comment pouvons-nous <span>vous aider ?</span></h1>
+<p>Bienvenue dans le centre d'aide DIGITAL INOV. Consultez les informations utiles ou discutez directement avec notre assistant intelligent.</p>
+<div class="status"><span class="dot"></span> Assistant IA disponible</div>
+</section>
+
+<h2 class="section-title">Centre d'assistance</h2>
+
+<div class="help-grid">
+<button class="help-card" onclick="askHelp('Comment effectuer un dépôt sur DIGITAL INOV ?')">
+<div class="emoji">💰</div>
+<b>Dépôts</b>
+<small>Comment ajouter de l'argent à mon portefeuille ?</small>
+</button>
+
+<button class="help-card" onclick="askHelp('Comment effectuer un retrait sur DIGITAL INOV ?')">
+<div class="emoji">💸</div>
+<b>Retraits</b>
+<small>Comment récupérer mon argent ?</small>
+</button>
+
+<button class="help-card" onclick="askHelp('Comment suivre mes commandes et mes projets ?')">
+<div class="emoji">📦</div>
+<b>Commandes</b>
+<small>Suivre mes commandes et projets.</small>
+</button>
+
+<button class="help-card" onclick="askHelp('Comment utiliser les formations PDF de DIGITAL INOV ?')">
+<div class="emoji">📚</div>
+<b>Formations</b>
+<small>Accéder et télécharger mes cours.</small>
+</button>
+
+<button class="help-card" onclick="askHelp('Comment fonctionne le portefeuille DIGITAL INOV ?')">
+<div class="emoji">👛</div>
+<b>Portefeuille</b>
+<small>Comprendre mon solde et mes transactions.</small>
+</button>
+
+<button class="help-card" onclick="askHelp('Comment modifier les informations de mon compte ?')">
+<div class="emoji">👤</div>
+<b>Mon compte</b>
+<small>Profil, connexion et sécurité.</small>
+</button>
+
+<button class="help-card" onclick="askHelp('Comment acheter un abonnement VIP ?')">
+<div class="emoji">👑</div>
+<b>Abonnement VIP</b>
+<small>Découvrir les avantages VIP.</small>
+</button>
+
+<button class="help-card" onclick="askHelp('Comment contacter le service client DIGITAL INOV ?')">
+<div class="emoji">🎧</div>
+<b>Service client</b>
+<small>Obtenir de l'assistance.</small>
+</button>
+</div>
+
+<div class="contact">
+<div>
+<b>Besoin d'un agent humain ?</b>
+<p>Contactez directement notre équipe sur WhatsApp.</p>
+</div>
+<a class="whatsapp" href="https://wa.me/243847500590" target="_blank" rel="noopener">WhatsApp ↗</a>
+</div>
+
+<section class="ai-panel">
+<div class="ai-header">
+<div class="ai-brand">
+<div class="ai-logo">✦</div>
+<div>
+<b>INOV ASSISTANT AI</b>
+<small>INTELLIGENCE ARTIFICIELLE</small>
+</div>
+</div>
+<div class="ai-actions">
+<button onclick="newChat()" title="Nouvelle discussion">＋</button>
+<button onclick="showHistory()" title="Historique">◷</button>
+</div>
+</div>
+
+<div id="messages">
+<section class="welcome" id="welcome">
+<div class="orb">✦</div>
+<h2>Bonjour ! Je suis <span>INOV AI</span></h2>
+<p>Ton assistant intelligent DIGITAL INOV. Pose-moi une question concernant nos services, ton compte ou tout autre sujet.</p>
+<div class="suggestions">
+<button class="suggestion" onclick="suggest('Comment commander un site web ?')">🌐 Commander un site</button>
+<button class="suggestion" onclick="suggest('Comment fonctionne mon portefeuille ?')">👛 Mon portefeuille</button>
+<button class="suggestion" onclick="suggest('Quels sont les services proposés ?')">💻 Nos services</button>
+<button class="suggestion" onclick="suggest('Comment télécharger une formation ?')">📚 Mes formations</button>
+</div>
+</section>
+</div>
+
+<div class="composer-area">
+<div class="mode-row">
+<button class="mode active" onclick="selectMode(this,'Assistance')">🎧 Assistance</button>
+<button class="mode" onclick="selectMode(this,'Explication')">💡 Explication</button>
+<button class="mode" onclick="selectMode(this,'Technique')">💻 Technique</button>
+</div>
+<div class="composer">
+<button class="attach" onclick="document.getElementById('fileInput').click()">＋</button>
+<input type="file" id="fileInput" accept="image/*,.txt,.pdf" hidden>
+<textarea id="prompt" placeholder="Écrire votre question..." rows="1"></textarea>
+<button class="send" id="sendBtn" onclick="sendMessage()">➤</button>
+</div>
+<div class="disclaimer">INOV AI peut faire des erreurs. Vérifiez les informations importantes.</div>
+</div>
+</section>
+
+</main>
+
+<footer>© 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩</footer>
+
+<script>
+const API_URL="https://davbot-digital.pages.dev/api/intelligence-artificielle/ask";
+
+const IDENTITY={
+botName:"INOV AI",
+creator:"Jason Aloma",
+style:["calme","clair","professionnel"],
+knowledge:"Tu es INOV AI, l'assistant intelligent officiel de DIGITAL INOV, une plateforme numérique créée par Jason Aloma, développeur congolais de Kinshasa, RDC.",
+rules:`Tu es l'assistant officiel de DIGITAL INOV.
+Réponds en français, de façon claire, professionnelle, polie et concise.
+Aide les utilisateurs concernant les commandes, dépôts, retraits, portefeuille, services numériques, abonnements VIP, formations PDF, projets, transactions et comptes.
+Ne prétends jamais avoir accès au compte, au solde, aux paiements ou aux commandes réels de l'utilisateur.
+Ne confirme jamais un dépôt, un retrait, un paiement ou une commande sans preuve venant du système officiel.
+Pour les opérations de compte, oriente l'utilisateur vers les pages correspondantes ou vers le support humain.
+Ne demande jamais de mot de passe, code de connexion, clé API secrète ou code OTP.
+Les paiements et les demandes sont vérifiés par l'administration.
+Si tu ne connais pas une information, dis-le honnêtement et conseille de contacter le support.
+DIGITAL INOV a été créé par Jason Aloma en RDC.
+`
+};
+
+const messages=document.getElementById("messages");
+const promptBox=document.getElementById("prompt");
+const fileInput=document.getElementById("fileInput");
+const sendBtn=document.getElementById("sendBtn");
+
+let mode="Assistance";
+let currentFile=null;
+let busy=false;
+let history=[];
+let toastTimer;
+
+try{
+history=JSON.parse(localStorage.getItem("digital_inov_ai_history"))||[];
+}catch(e){history=[];}
+
+function notify(message){
+let old=document.getElementById("aiToast");
+if(!old){
+old=document.createElement("div");
+old.id="aiToast";
+old.style.cssText="position:fixed;top:78px;left:50%;transform:translateX(-50%);background:#14243a;border:1px solid #ffffff20;border-radius:12px;padding:11px 16px;font-size:12px;z-index:99;max-width:90%;text-align:center";
+document.body.appendChild(old);
+}
+old.textContent=message;
+old.style.display="block";
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>old.style.display="none",2600);
+}
+
+function selectMode(button,value){
+mode=value;
+document.querySelectorAll(".mode").forEach(b=>{
+b.classList.toggle("active",b===button);
+});
+notify("Mode "+value+" sélectionné");
+}
+
+function addMessage(text,type){
+const div=document.createElement("div");
+div.className="message "+type;
+
+if(type==="bot"){
+const label=document.createElement("div");
+label.className="bot-label";
+label.textContent="✦ INOV AI";
+div.appendChild(label);
+}
+
+const content=document.createElement("div");
+content.textContent=text;
+div.appendChild(content);
+
+messages.appendChild(div);
+messages.scrollTop=messages.scrollHeight;
+return div;
+}
+
+function saveHistory(){
+try{
+localStorage.setItem(
+"digital_inov_ai_history",
+JSON.stringify(history.slice(-100))
+);
+}catch(e){}
+}
+
+async function imageToDataURL(file){
+const img=await createImageBitmap(file);
+const scale=Math.min(1,1280/Math.max(img.width,img.height));
+const canvas=document.createElement("canvas");
+canvas.width=img.width*scale;
+canvas.height=img.height*scale;
+const ctx=canvas.getContext("2d");
+ctx.fillStyle="#fff";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.drawImage(img,0,0,canvas.width,canvas.height);
+return canvas.toDataURL("image/jpeg",.82);
+}
+
+function extractReply(data){
+if(typeof data==="string")return data;
+if(!data||typeof data!=="object")return "";
+for(const key of ["reply","response","answer","message","result","text","data"]){
+const value=extractReply(data[key]);
+if(value)return value;
+}
+return "";
+}
+
+async function sendMessage(){
+const text=promptBox.value.trim();
+if((!text&&!currentFile)||busy)return;
+
+busy=true;
+sendBtn.disabled=true;
+
+const file=currentFile;
+currentFile=null;
+fileInput.value="";
+
+const welcome=document.getElementById("welcome");
+if(welcome)welcome.style.display="none";
+
+promptBox.value="";
+promptBox.style.height="40px";
+
+const shown=text+(file?(text?"\n":"")+"📎 "+file.name:"");
+addMessage(shown,"user");
+
+const loading=addMessage("INOV AI réfléchit...","bot");
+const previous=history.slice(-20);
+
+try{
+let message=text||"Analyse ce fichier.";
+let image;
+
+if(file){
+if(file.type.startsWith("image/")){
+image=await imageToDataURL(file);
+}else if(file.type==="text/plain"||file.name.toLowerCase().endsWith(".txt")){
+message+="\n\nContenu du fichier "+file.name+":\n"+(await file.text()).slice(0,12000);
+}else{
+throw new Error("Ce fichier n'est pas pris en charge. Envoyez une image ou un fichier TXT.");
+}
+}
+
+const body={
+...IDENTITY,
+message,
+history:previous,
+rules:IDENTITY.rules+" Mode de conversation actuel : "+mode+"."
+};
+
+if(image)body.image=image;
+
+const response=await fetch(API_URL,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"Accept":"application/json"
+},
+body:JSON.stringify(body)
+});
+
+if(!response.ok){
+throw new Error("Erreur du serveur : "+response.status);
+}
+
+const raw=await response.text();
+let data=raw;
+
+try{data=JSON.parse(raw)}catch(e){}
+
+const answer=extractReply(data);
+if(!answer)throw new Error("Le serveur n'a pas retourné de réponse.");
+
+loading.lastChild.textContent=answer;
+
+history.push(
+{role:"user",content:shown},
+{role:"assistant",content:answer}
+);
+
+saveHistory();
+
+}catch(error){
+console.error(error);
+loading.lastChild.textContent=
+"Je rencontre un problème pour répondre. Vérifiez votre connexion et réessayez. ("+error.message+")";
+notify("Erreur de connexion à l'assistant");
+}
+
+busy=false;
+sendBtn.disabled=false;
+messages.scrollTop=messages.scrollHeight;
+}
+
+function suggest(text){
+promptBox.value=text;
+sendMessage();
+}
+
+function askHelp(text){
+document.querySelector(".ai-panel").scrollIntoView({behavior:"smooth"});
+setTimeout(()=>suggest(text),350);
+}
+
+function newChat(){
+if(busy)return;
+messages.innerHTML="";
+
+const welcome=document.createElement("section");
+welcome.className="welcome";
+welcome.id="welcome";
+welcome.innerHTML=`
+<div class="orb">✦</div>
+<h2>Bonjour ! Je suis <span>INOV AI</span></h2>
+<p>Nouvelle discussion. Comment puis-je vous aider aujourd'hui ?</p>
+<div class="suggestions">
+<button class="suggestion" onclick="suggest('Comment commander un site web ?')">🌐 Commander un site</button>
+<button class="suggestion" onclick="suggest('Comment fonctionne mon portefeuille ?')">👛 Mon portefeuille</button>
+<button class="suggestion" onclick="suggest('Quels sont les services proposés ?')">💻 Nos services</button>
+<button class="suggestion" onclick="suggest('Comment télécharger une formation ?')">📚 Mes formations</button>
+</div>`;
+messages.appendChild(welcome);
+
+history=[];
+saveHistory();
+notify("Nouvelle discussion");
+}
+
+function showHistory(){
+if(busy)return;
+
+if(!history.length){
+notify("Aucun historique disponible");
+return;
+}
+
+messages.innerHTML="";
+const title=document.createElement("div");
+title.className="history-empty";
+title.textContent="Historique de vos conversations";
+messages.appendChild(title);
+
+history.forEach(item=>{
+addMessage(
+item.content,
+item.role==="user"?"user":"bot"
+);
+});
+
+messages.scrollTop=messages.scrollHeight;
+}
+
+promptBox.addEventListener("input",()=>{
+promptBox.style.height="40px";
+promptBox.style.height=Math.min(promptBox.scrollHeight,110)+"px";
+});
+
+promptBox.addEventListener("keydown",event=>{
+if(event.key==="Enter"&&!event.shiftKey){
+event.preventDefault();
+sendMessage();
+}
+});
+
+fileInput.addEventListener("change",()=>{
+if(!fileInput.files.length)return;
+const file=fileInput.files[0];
+
+if(file.size>10*1024*1024){
+notify("Fichier trop volumineux. Maximum 10 Mo.");
+fileInput.value="";
+return;
+}
+
+currentFile=file;
+notify("Fichier ajouté : "+file.name);
+});
+</script>
+
+</body>
+</html>
