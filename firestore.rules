@@ -31,6 +31,19 @@ service cloud.firestore {
       allow read: if connecte() && resource.data.userId == request.auth.uid;
     }
 
+    function mien() { return connecte() && resource.data.userId == request.auth.uid; }
+    function nouveau() { return connecte() && request.resource.data.userId == request.auth.uid
+      && request.resource.data.status == 'pending' && request.resource.data.keys().size() <= 25; }
+    match /serviceRequests/{id} { allow read: if mien(); allow create: if nouveau(); }
+    match /inov_deposit_requests/{id} { allow read: if mien(); allow create: if nouveau()
+      && request.resource.data.amount is number && request.resource.data.amount > 0; }
+    match /inov_withdrawal_requests/{id} { allow read: if mien(); allow create: if nouveau()
+      && request.resource.data.amount is number && request.resource.data.amount > 0; }
+    match /inov_wallets/{uid} { allow read: if connecte() && request.auth.uid == uid; }
+    match /inov_transactions/{id} { allow read: if mien(); }
+    match /inov_projects/{id} { allow read: if mien(); }
+    match /inov_portfolio/{id} { allow read: if mien(); }
+
     // Tout le reste est interdit (inov_loginAttempts est réservé au serveur).
     match /{document=**} { allow read, write: if false; }
   }

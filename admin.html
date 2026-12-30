@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Administration — DIGITAL INOV</title>
+<style>
+body{margin:0;background:#050914;color:#f4f8ff;font-family:Arial,sans-serif;padding:16px;max-width:700px;margin:auto}
+input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #ffffff22;background:#101e33;color:#fff}
+button{cursor:pointer;display:inline-flex;gap:6px;align-items:center;margin:4px 4px 4px 0}
+.actif{border-color:#00d4ff;color:#00d4ff}
+article{background:#0c1729;border-radius:14px;padding:14px;margin:10px 0;overflow-wrap:anywhere;font-size:14px}
+article p{margin:3px 0}b{color:#91a2bb;font-weight:400}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+[hidden]{display:none!important}
+</style></head><body>
+<h1>Administration</h1>
+<form id="f"><input id="code" type="password" placeholder="Code secret" autocomplete="current-password" required> <button>Entrer</button></form>
+<p id="msg" role="status"></p>
+<main id="app" hidden><nav id="nav"></nav><div id="liste"></div></main>
+<script>
+const $=id=>document.getElementById(id);
+const R=[["serviceRequests","Commandes","M4 6h16M4 12h16M4 18h10"],["inov_serviceRequests","Projets","M3 7h6l2 2h10v10H3z"],["inov_deposit_requests","Dépôts","M12 4v12m-5-5 5 5 5-5M4 20h16"],["inov_withdrawal_requests","Retraits","M12 16V4m-5 5 5-5 5 5M4 20h16"],["inov_users","Clients","M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9c1-8 15-8 16 0"]];
+let col=R[0][0];
+async function api(corps){
+  const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(corps)});
+  const d=await r.json().catch(()=>({message:"Serveur indisponible."}));
+  if(!r.ok){if(r.status===401){$("app").hidden=true;$("f").hidden=false}throw new Error(d.message)}
+  return d;
+}
+function bouton(texte,action){const b=document.createElement("button");b.textContent=texte;b.onclick=async()=>{try{await action()}catch(e){alert(e.message)}};return b}
+async function charger(){
+  const {items}=await api({action:"list",col});
+  $("app").hidden=false;$("f").hidden=true;$("msg").textContent=items.length?"":"Rien pour le moment.";
+  [...$("nav").children].forEach((b,i)=>b.className=R[i][0]===col?"actif":"");
+  $("liste").replaceChildren(...items.map(x=>{
+    const a=document.createElement("article");
+    for(const [k,v] of Object.entries(x)){
+      const p=document.createElement("p"),n=document.createElement("b");n.textContent=k+" : ";
+      p.append(n,v&&v._seconds?new Date(v._seconds*1000).toLocaleString("fr-FR"):String(v));a.append(p);
+    }
+    if(col==="inov_users"){
+      const bloque=x.status==="blocked";
+      a.append(bouton(bloque?"Débloquer":"Bloquer",async()=>{if(confirm("Confirmer ?")){await api({action:"block",col,id:x.id,blocked:!bloque});await charger()}}));
+    }else for(const [s,t] of [["approved","Approuver"],["completed","Terminer"],["rejected","Refuser"]])
+      a.append(bouton(t,async()=>{const message=prompt(t+" : message au client (facultatif)","");if(message===null)return;await api({action:"status",col,id:x.id,status:s,message});await charger()}));
+    return a;
+  }));
+}
+const voir=()=>charger().catch(e=>$("msg").textContent=e.message);
+for(const [c,t,d] of R){const b=document.createElement("button");b.innerHTML=`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;b.append(t);b.onclick=()=>{col=c;$("liste").replaceChildren();voir()};$("nav").append(b)}
+$("nav").append(bouton("Déconnexion",async()=>{await api({action:"logout"});location.reload()}));
+$("f").onsubmit=async e=>{e.preventDefault();try{await api({action:"login",code:$("code").value});$("code").value="";await charger()}catch(err){$("msg").textContent=err.message}};
+charger().catch(()=>{});
+</script></body></html>
