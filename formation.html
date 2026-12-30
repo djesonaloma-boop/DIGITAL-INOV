@@ -1,6 +1,352 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Formation — DIGITAL INOV</title>
-<style>body{margin:0;background:#050914;color:#f4f8ff;font-family:Arial,sans-serif;padding:24px}main{max-width:600px;margin:auto}svg{color:#00d4ff}a.b{display:inline-block;padding:13px 18px;border-radius:11px;background:#087bff;color:#fff;text-decoration:none}</style></head>
-<body><main><h1>Formation</h1><p>Cette page est en préparation.</p><a class="b" href="service.html">Voir les services</a></main><script src="js/icones.js" defer></script>
-</body></html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>Formation numérique — DIGITAL INOV</title>
+
+<style>
+:root{
+  --bg:#050914;--panel:#0c1729;--cyan:#00d4ff;
+  --blue:#087bff;--gold:#d8ad4c;--text:#f4f8ff;
+  --muted:#91a2ba;--border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;padding-bottom:35px;touch-action:manipulation}
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:#050914;border-bottom:1px solid var(--border);padding:15px}
+.top{max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-size:19px;font-weight:900}.brand span{color:var(--cyan)}
+.back{text-decoration:none;color:white;background:#14243b;padding:10px 14px;border-radius:10px;font-size:12px;border:1px solid var(--border)}
+.container{max-width:850px;margin:auto;padding:95px 18px 120px}
+.hero{padding:25px 20px;border:1px solid rgba(0,212,255,.2);border-radius:20px;background:linear-gradient(135deg,#102844,#071321 65%,#14213a);margin-bottom:22px}
+.tag{color:var(--cyan);font-size:11px;font-weight:bold;letter-spacing:2px}
+.hero-icon{font-size:40px;margin-bottom:10px}
+.hero h1{font-size:27px;margin:12px 0}
+.hero p{color:#b3c4d9;font-size:14px;line-height:1.7;margin:0}
+.section-title{font-size:17px;margin:25px 0 13px}
+.section-title small{display:block;font-size:11px;color:var(--muted);font-weight:normal;margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.card{
+  position:relative;display:block;
+  background:var(--panel);border:1px solid var(--border);
+  padding:14px;border-radius:15px;cursor:pointer;transition:.2s;
+}
+.card.active{border-color:var(--cyan);background:rgba(0,212,255,.08)}
+.card.active:after{
+  content:"✓";position:absolute;right:10px;top:9px;
+  width:22px;height:22px;display:grid;place-items:center;
+  background:var(--cyan);color:#04101c;font-weight:900;font-size:13px;border-radius:50%;
+}
+.card input{position:absolute;opacity:0;width:1px;height:1px}
+.emoji{font-size:27px}
+.card h3{font-size:13px;margin:10px 0 6px}
+.card p{color:var(--muted);font-size:11px;line-height:1.5;margin:0 0 9px}
+.price{color:var(--cyan);font-weight:bold;font-size:13px}
+.form-box{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:17px;margin-top:14px}
+label{display:block;font-size:12px;font-weight:bold;margin:15px 0 7px}
+input,select,textarea{width:100%;background:#071222;border:1px solid #263850;color:white;border-radius:10px;padding:13px;font-size:13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+textarea{min-height:90px;resize:vertical}
+select option{background:#0c1729}
+.check-list{display:grid;gap:9px}
+.check-item{display:flex;align-items:flex-start;gap:10px;background:#091426;border:1px solid var(--border);border-radius:10px;padding:11px;font-size:12px;cursor:pointer}
+.check-item input{width:17px;height:17px;margin:0;accent-color:var(--cyan);flex-shrink:0}
+.check-item strong{display:block;margin-bottom:4px}
+.check-item small{color:var(--muted)}
+.total{background:linear-gradient(120deg,#0c2940,#10213a);border:1px solid rgba(0,212,255,.3);border-radius:15px;padding:17px;margin-top:18px}
+.total small{color:var(--muted)}
+.total strong{display:block;font-size:27px;color:var(--cyan);margin-top:7px}
+.notice{color:#a9bad0;background:#101c2d;border-left:3px solid var(--gold);padding:12px;border-radius:8px;font-size:11px;line-height:1.6;margin-top:15px}
+.submit{width:100%;border:0;background:linear-gradient(100deg,#087bff,#00bde9);color:white;font-weight:bold;font-size:14px;padding:16px;border-radius:12px;margin-top:18px;cursor:pointer}
+.submit:disabled{opacity:.5}
+footer{text-align:center;color:#64758c;font-size:11px;padding:25px 10px}
+.sticky-total{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#081222;border-top:1px solid var(--border);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.sticky-inner{max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sticky-inner small{display:block;color:var(--muted);font-size:10px}
+.sticky-inner strong{font-size:20px;color:var(--cyan)}
+.sticky-inner button{width:auto;padding:12px 18px;font-size:12px;flex-shrink:0;border:0;border-radius:12px;background:linear-gradient(100deg,#087bff,#00bde9);color:white;font-weight:900;cursor:pointer}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.container{padding:85px 13px 120px}.hero h1{font-size:23px}.sticky-inner strong{font-size:17px}}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <div class="brand">DIGITAL <span>INOV</span></div>
+    <a class="back" href="service.html">← Services</a>
+  </div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <div class="hero-icon">🎓</div>
+  <div class="tag">DIGITAL INOV ACADEMY</div>
+  <h1>Apprenez les compétences du monde numérique</h1>
+  <p>Développez vos compétences grâce à nos formations numériques. Apprenez à créer des sites web, des applications, utiliser l'intelligence artificielle, développer votre activité et maîtriser les outils informatiques.</p>
+</section>
+
+<h2 class="section-title">Nos formations disponibles<small>Cliquez sur la formation que vous voulez. Le coche ✓ apparaît.</small></h2>
+
+<div class="grid">
+  <label class="card"><input type="radio" name="courseCard" value="50000"><div class="emoji">💻</div><h3>Développement web</h3><p>HTML, CSS, JavaScript et création de sites web.</p><div class="price">50 000 FC</div></label>
+  <label class="card"><input type="radio" name="courseCard" value="80000"><div class="emoji">📱</div><h3>Développement Android</h3><p>Apprenez à concevoir des applications Android.</p><div class="price">80 000 FC</div></label>
+  <label class="card"><input type="radio" name="courseCard" value="40000"><div class="emoji">🤖</div><h3>Intelligence artificielle</h3><p>Comprendre et utiliser les outils d'IA et les assistants.</p><div class="price">40 000 FC</div></label>
+  <label class="card"><input type="radio" name="courseCard" value="35000"><div class="emoji">🎨</div><h3>Design graphique</h3><p>Logos, affiches, flyers et identité visuelle.</p><div class="price">35 000 FC</div></label>
+  <label class="card"><input type="radio" name="courseCard" value="40000"><div class="emoji">📈</div><h3>Marketing digital</h3><p>Publicité, réseaux sociaux et stratégie commerciale.</p><div class="price">40 000 FC</div></label>
+  <label class="card"><input type="radio" name="courseCard" value="60000"><div class="emoji">🔐</div><h3>Cybersécurité</h3><p>Protection des comptes, données et systèmes informatiques.</p><div class="price">60 000 FC</div></label>
+  <label class="card"><input type="radio" name="courseCard" value="45000"><div class="emoji">🗄️</div><h3>Base de données</h3><p>Apprenez à organiser et gérer les données numériques.</p><div class="price">45 000 FC</div></label>
+  <label class="card"><input type="radio" name="courseCard" value="45000"><div class="emoji">⚙️</div><h3>Programmation Python</h3><p>Les bases de Python et la création de petits programmes.</p><div class="price">45 000 FC</div></label>
+  <label class="card"><input type="radio" name="courseCard" value="25000"><div class="emoji">🌐</div><h3>Informatique générale</h3><p>Ordinateur, logiciels, internet et outils bureautiques.</p><div class="price">25 000 FC</div></label>
+  <label class="card"><input type="radio" name="courseCard" value="30000"><div class="emoji">📊</div><h3>Bureautique</h3><p>Word, Excel, PowerPoint et outils professionnels.</p><div class="price">30 000 FC</div></label>
+  <label class="card"><input type="radio" name="courseCard" value="45000"><div class="emoji">🛒</div><h3>E-commerce</h3><p>Créer et gérer une boutique en ligne.</p><div class="price">45 000 FC</div></label>
+  <label class="card"><input type="radio" name="courseCard" value="35000"><div class="emoji">🚀</div><h3>Entrepreneuriat numérique</h3><p>Créer et développer une activité sur internet.</p><div class="price">35 000 FC</div></label>
+  <label class="card"><input type="radio" name="courseCard" value="50000"><div class="emoji">🔌</div><h3>API et intégrations</h3><p>Connecter des applications et utiliser des API.</p><div class="price">50 000 FC</div></label>
+  <label class="card"><input type="radio" name="courseCard" value="35000"><div class="emoji">🎬</div><h3>Montage vidéo</h3><p>Montage, effets et création de vidéos numériques.</p><div class="price">35 000 FC</div></label>
+  <label class="card"><input type="radio" name="courseCard" value="50000"><div class="emoji">☁️</div><h3>Cloud et hébergement</h3><p>Déploiement de sites et gestion de projets en ligne.</p><div class="price">50 000 FC</div></label>
+  <label class="card"><input type="radio" name="courseCard" value="0"><div class="emoji">👑</div><h3>Formation personnalisée</h3><p>Un programme adapté à votre objectif.</p><div class="price">Sur devis</div></label>
+</div>
+
+<h2 class="section-title">Inscription à une formation<small>Choisissez votre programme et vos préférences d'apprentissage.</small></h2>
+
+<form id="orderForm" class="form-box">
+
+  <label>1. Choisissez votre formation *</label>
+  <select id="course" required>
+    <option value="">Sélectionner une formation</option>
+    <option value="50000">Développement web — 50 000 FC</option>
+    <option value="80000">Développement Android — 80 000 FC</option>
+    <option value="40000">Intelligence artificielle — 40 000 FC</option>
+    <option value="35000">Design graphique — 35 000 FC</option>
+    <option value="40000">Marketing digital — 40 000 FC</option>
+    <option value="60000">Cybersécurité — 60 000 FC</option>
+    <option value="45000">Base de données — 45 000 FC</option>
+    <option value="45000">Programmation Python — 45 000 FC</option>
+    <option value="25000">Informatique générale — 25 000 FC</option>
+    <option value="30000">Bureautique — 30 000 FC</option>
+    <option value="45000">E-commerce — 45 000 FC</option>
+    <option value="35000">Entrepreneuriat numérique — 35 000 FC</option>
+    <option value="50000">API et intégrations — 50 000 FC</option>
+    <option value="35000">Montage vidéo — 35 000 FC</option>
+    <option value="50000">Cloud et hébergement — 50 000 FC</option>
+    <option value="0">Formation personnalisée — Sur devis</option>
+  </select>
+
+  <div id="otherBox" style="display:none">
+    <label>Précisez la formation souhaitée *</label>
+    <input id="otherCourse" placeholder="Ex : Formation en intelligence artificielle avancée">
+    <p style="color:var(--muted);font-size:11px;line-height:1.6;margin-top:7px">Vous avez choisi <strong style="color:white">Autre</strong> : écrivez votre besoin. L'équipe vous enverra le prix depuis l'espace admin.</p>
+  </div>
+
+  <label>2. Votre niveau actuel *</label>
+  <select id="level" required>
+    <option value="">Choisir votre niveau</option>
+    <option>Débutant complet</option>
+    <option>Débutant avec quelques connaissances</option>
+    <option>Intermédiaire</option>
+    <option>Avancé</option>
+  </select>
+
+  <label>3. Mode de formation souhaité *</label>
+  <select id="mode" required>
+    <option value="">Choisir un mode</option>
+    <option>Formation en ligne</option>
+    <option>Formation en présentiel à Kinshasa</option>
+    <option>Vidéos et supports de cours</option>
+    <option>Accompagnement individuel</option>
+    <option>À discuter</option>
+  </select>
+
+  <label>4. Durée souhaitée</label>
+  <select id="duration">
+    <option>1 mois</option>
+    <option>2 mois</option>
+    <option>3 mois</option>
+    <option>6 mois</option>
+    <option>À définir selon le programme</option>
+  </select>
+
+  <label>5. Votre objectif de formation *</label>
+  <textarea id="goal" required placeholder="Ex : apprendre à créer des sites web, trouver un emploi, lancer mon entreprise..."></textarea>
+
+  <label>6. Quel appareil utilisez-vous ?</label>
+  <select id="device">
+    <option>Smartphone Android</option>
+    <option>iPhone</option>
+    <option>Ordinateur Windows</option>
+    <option>Ordinateur Mac</option>
+    <option>Plusieurs appareils</option>
+  </select>
+
+  <label>7. Options supplémentaires</label>
+  <div class="check-list">
+    <label class="check-item"><input type="checkbox" class="extra" value="10000"><span><strong>Accompagnement individuel</strong><small>Suivi personnalisé — 10 000 FC</small></span></label>
+    <label class="check-item"><input type="checkbox" class="extra" value="5000"><span><strong>Supports PDF supplémentaires</strong><small>Documents et exercices — 5 000 FC</small></span></label>
+    <label class="check-item"><input type="checkbox" class="extra" value="10000"><span><strong>Projets pratiques</strong><small>Exercices et projets guidés — 10 000 FC</small></span></label>
+    <label class="check-item"><input type="checkbox" class="extra" value="15000"><span><strong>Suivi pendant 30 jours</strong><small>Assistance après la formation — 15 000 FC</small></span></label>
+    <label class="check-item"><input type="checkbox" class="extra" value="10000"><span><strong>Évaluation finale</strong><small>Test de connaissances — 10 000 FC</small></span></label>
+    <label class="check-item"><input type="checkbox" class="extra" value="15000"><span><strong>Certificat de formation</strong><small>Certificat de participation après validation — 15 000 FC</small></span></label>
+  </div>
+
+  <label>8. Quand souhaitez-vous commencer ?</label>
+  <select id="startDate">
+    <option>Le plus tôt possible</option>
+    <option>Cette semaine</option>
+    <option>La semaine prochaine</option>
+    <option>Le mois prochain</option>
+    <option>À discuter</option>
+  </select>
+
+  <label>9. Informations complémentaires</label>
+  <textarea id="details" placeholder="Vos questions, disponibilités ou besoins particuliers..."></textarea>
+
+  <h3 class="section-title">Vos coordonnées</h3>
+
+  <label>Nom complet *</label>
+  <input id="clientName" required placeholder="Votre nom complet">
+
+  <label>Numéro WhatsApp *</label>
+  <input id="whatsapp" type="tel" required placeholder="+243...">
+
+  <label>Adresse Gmail</label>
+  <input id="email" type="email" placeholder="exemple@gmail.com">
+
+  <div class="total">
+    <small>Prix estimatif de votre formation</small>
+    <strong id="totalPrice">0 FC</strong>
+    <small id="priceInfo">Sélectionnez une formation pour calculer le prix.</small>
+  </div>
+
+  <div class="notice">
+    Les prix affichés correspondent aux tarifs indicatifs des formations.
+    Les horaires, le programme détaillé et les modalités d'accès seront
+    confirmés par notre équipe avant le début de la formation.
+    Le certificat, lorsqu'il est proposé, est un certificat de participation
+    DIGITAL INOV et non un diplôme d'État ou une certification officielle.
+  </div>
+
+  <button type="submit" class="submit" id="submitBtn">Envoyer mon inscription →</button>
+
+</form>
+
+</main>
+
+<div class="sticky-total">
+  <div class="sticky-inner">
+    <div><small id="stickyLabel">TOTAL ESTIMÉ</small><strong id="stickyTotal">0 FC</strong></div>
+    <button type="button" onclick="document.getElementById('submitBtn').click()">S'inscrire →</button>
+  </div>
+</div>
+
+<footer>© 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩</footer>
+
+<!-- SCRIPT 1 : CALCUL + COCHE - SANS FIREBASE -->
+<script>
+(function(){
+ var $ = function(id){ return document.getElementById(id); };
+ var money = function(v){ return new Intl.NumberFormat("fr-FR").format(v)+" FC"; };
+ function calculatePrice(){
+  var course = $("course");
+  var base = Number(course.value || 0);
+  var isOther = course.value === "0";
+  $("otherBox").style.display = isOther ? "block" : "none";
+  var extras = 0;
+  document.querySelectorAll(".extra:checked").forEach(function(item){ extras += Number(item.value); });
+  var total = base + extras;
+  var totalText = isOther ? "Sur devis" : money(total);
+  $("totalPrice").textContent = totalText;
+  $("stickyTotal").textContent = totalText;
+  $("stickyLabel").textContent = isOther ? "TOTAL — SUR DEVIS" : "TOTAL ESTIMÉ";
+  $("priceInfo").textContent = isOther ? "Le prix sera communiqué après étude de votre besoin. L'équipe vous enverra le prix depuis l'espace admin." : "Formation : " + money(base) + " · Options : " + money(extras);
+  document.querySelectorAll(".card").forEach(function(card){
+    var r = card.querySelector("input");
+    if(r) card.classList.toggle("active", r.checked);
+  });
+  window.FORM_CALC = { base:base, extras:extras, total: isOther ? null : total, isOther:isOther };
+  return window.FORM_CALC;
+ }
+ window.FORM_CALCULATE = calculatePrice;
+ document.querySelectorAll('input[name="courseCard"]').forEach(function(radio){
+  radio.addEventListener("change",function(){
+    if(radio.checked){ $("course").value = radio.value; calculatePrice(); }
+  });
+ });
+ $("course").addEventListener("change",function(){
+  var v = $("course").value;
+  document.querySelectorAll('input[name="courseCard"]').forEach(function(radio){
+    radio.checked = (v !== "" && radio.value === v);
+  });
+  calculatePrice();
+ });
+ document.querySelectorAll(".extra").forEach(function(item){ item.addEventListener("change",calculatePrice); });
+ document.addEventListener("gesturestart",function(e){ e.preventDefault(); });
+ document.addEventListener("touchmove",function(e){ if(e.touches && e.touches.length>1) e.preventDefault(); },{passive:false});
+ var lastTouch=0;
+ document.addEventListener("touchend",function(e){ var now=Date.now(); if(now-lastTouch<=300) e.preventDefault(); lastTouch=now; },{passive:false});
+ calculatePrice();
+})();
+</script>
+
+<!-- SCRIPT 2 : FIREBASE - ENVOI -->
+<script type="module">
+import { firebaseConfig } from "./js/firebase-config.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = function(id){ return document.getElementById(id); };
+let currentUser = null;
+
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+ if(!user){ location.replace("login.html"); }
+ else{ $("email").value = user.email || ""; }
+});
+
+$("orderForm").addEventListener("submit",async function(event){
+ event.preventDefault();
+ if(!currentUser){ alert("Veuillez vous connecter pour vous inscrire."); location.replace("login.html"); return; }
+ var course = $("course");
+ if(!course.value){ alert("Veuillez choisir une formation."); return; }
+ var pricing = window.FORM_CALCULATE ? window.FORM_CALCULATE() : {base:0,extras:0,total:0,isOther:false};
+ if(pricing.isOther && !$("otherCourse").value.trim()){ alert("Veuillez préciser la formation souhaitée."); return; }
+ var extras = [];
+ document.querySelectorAll(".extra:checked").forEach(function(item){
+  extras.push({ name:item.parentElement.querySelector("strong").textContent, price:Number(item.value) });
+ });
+ var submitBtn = $("submitBtn");
+ var order = {
+  userId:currentUser.uid, email:currentUser.email || $("email").value.trim(),
+  category:"digital_training",
+  service: pricing.isOther ? $("otherCourse").value.trim() : course.options[course.selectedIndex].text,
+  level:$("level").value, mode:$("mode").value, duration:$("duration").value,
+  goal:$("goal").value.trim(), device:$("device").value,
+  extras, startDate:$("startDate").value, details:$("details").value.trim(),
+  clientName:$("clientName").value.trim(), whatsapp:$("whatsapp").value.trim(),
+  basePrice:pricing.base, extrasPrice:pricing.extras, totalPrice:pricing.total,
+  currency:"FC", priceStatus: pricing.isOther ? "quote_required" : "estimated",
+  pricingType: pricing.isOther ? "custom_quote" : "fixed_estimate",
+  adminPrice: null,
+  status:"pending", paymentStatus:"unpaid", trainingStatus:"not_started",
+  adminMessage:"", createdAt:serverTimestamp()
+ };
+ submitBtn.disabled=true; submitBtn.textContent="Envoi de votre inscription...";
+ try{
+  await addDoc(collection(db,"serviceRequests"),order);
+  alert("Votre demande d'inscription a été envoyée avec succès !\n\nNotre équipe DIGITAL INOV vous contactera pour confirmer les détails." + (pricing.isOther ? "\n\nPour votre formation personnalisée, nous vous enverrons le prix depuis l'espace admin." : ""));
+  location.replace("commandes.html");
+ }catch(error){
+  console.error("Erreur inscription :",error);
+  alert("Impossible d'envoyer votre inscription. Vérifiez votre connexion et réessayez.");
+  submitBtn.disabled=false; submitBtn.textContent="Envoyer mon inscription →";
+ }
+});
+</script>
+
+</body>
+</html>
