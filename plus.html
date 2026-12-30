@@ -1,201 +1,66 @@
-HTML
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050914">
 <title>Plus de paramètres — DIGITAL INOV</title>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{
- --bg:#050914;
- --surface:#0c1729;
- --surface2:#10243b;
- --cyan:#00d4ff;
- --blue:#087bff;
- --gold:#d8ad4c;
- --white:#f4f8ff;
- --muted:#91a2bb;
- --border:rgba(255,255,255,.09);
-}
-body{
- background:var(--bg);color:var(--white);
- font-family:Arial,sans-serif;min-height:100vh;
-}
+:root{--bg:#050914;--surface:#0c1729;--cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;--white:#f4f8ff;--muted:#91a2bb;--border:rgba(255,255,255,.09)}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;min-height:100vh}
 a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer}
-.container{
- max-width:950px;margin:auto;
- padding:22px 18px 45px;
-}
-.header{
- display:flex;align-items:center;
- justify-content:space-between;
- gap:12px;margin-bottom:28px;
-}
-.header-left{display:flex;align-items:center;gap:12px}
-.back{
- width:43px;height:43px;border-radius:13px;
- background:var(--surface);border:1px solid var(--border);
- color:white;font-size:23px;
-}
-.logo{
- width:45px;height:45px;border-radius:14px;
- display:grid;place-items:center;
- background:linear-gradient(135deg,var(--blue),var(--cyan));
- font-size:24px;font-weight:900;
-}
+.container{max-width:950px;margin:auto;padding:22px 18px 45px}
+.header{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.back{width:43px;height:43px;border-radius:13px;background:var(--surface);border:1px solid var(--border);color:#fff;display:grid;place-items:center}
+.logo{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--cyan));font-size:24px;font-weight:900}
 .brand{font-size:15px;font-weight:900}
 .brand span{color:var(--cyan)}
-.brand small{
- display:block;font-size:9px;
- color:var(--muted);margin-top:4px;
-}
-.header-title{
- font-size:23px;margin-bottom:8px;
-}
-.subtitle{
- font-size:12px;color:var(--muted);
- line-height:1.7;
-}
-.user-card{
- display:flex;align-items:center;gap:14px;
- padding:18px;border-radius:17px;
- background:linear-gradient(120deg,#0c2844,#0b1b32);
- border:1px solid #00d4ff30;
- margin:25px 0;
-}
-.avatar{
- width:52px;height:52px;border-radius:50%;
- display:grid;place-items:center;
- background:linear-gradient(135deg,var(--blue),var(--cyan));
- font-weight:bold;font-size:18px;overflow:hidden;
-}
+.brand small{display:block;font-size:9px;color:var(--muted);margin-top:4px}
+.header-title{font-size:23px;margin-bottom:8px}
+.subtitle{font-size:12px;color:var(--muted);line-height:1.7}
+.user-card{display:flex;align-items:center;gap:14px;padding:18px;border-radius:17px;background:linear-gradient(120deg,#0c2844,#0b1b32);border:1px solid #00d4ff30;margin:25px 0}
+.avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--cyan));font-weight:bold;font-size:18px;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .user-info{min-width:0;flex:1}
-.user-info strong{
- display:block;font-size:14px;
- overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-.user-info small{
- display:block;font-size:11px;
- color:var(--muted);margin-top:5px;
-}
-.user-badge{
- font-size:9px;padding:7px 9px;
- border-radius:20px;color:#69dfb3;
- background:#00d49616;
-}
-.section-title{
- font-size:14px;margin:27px 0 13px;
- display:flex;align-items:center;gap:9px;
-}
-.section-title:before{
- content:"";width:4px;height:17px;
- border-radius:5px;background:var(--cyan);
-}
-.menu-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
-}
-.menu-card{
- display:flex;align-items:center;gap:12px;
- padding:16px 13px;
- min-height:83px;
- background:var(--surface);
- border:1px solid var(--border);
- border-radius:15px;
- transition:.2s;
-}
+.user-info strong{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user-info small{display:block;font-size:11px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+.user-badge{font-size:9px;padding:7px 9px;border-radius:20px;color:#69dfb3;background:#00d49616}
+.section-title{font-size:14px;margin:27px 0 13px;display:flex;align-items:center;gap:9px}
+.section-title:before{content:"";width:4px;height:17px;border-radius:5px;background:var(--cyan)}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.menu-card{display:flex;align-items:center;gap:12px;padding:16px 13px;min-height:83px;background:var(--surface);border:1px solid var(--border);border-radius:15px;transition:.2s}
 .menu-card:active{transform:scale(.98)}
 .menu-card:hover{border-color:#00d4ff55}
-.menu-icon{
- width:43px;height:43px;flex-shrink:0;
- display:grid;place-items:center;
- border-radius:13px;background:#087bff1c;
- font-size:21px;
-}
+.menu-icon{width:43px;height:43px;flex-shrink:0;display:grid;place-items:center;border-radius:13px;background:#087bff1c;color:var(--cyan)}
+.menu-icon svg{width:22px;height:22px}
 .menu-text{min-width:0;flex:1}
-.menu-text strong{
- display:block;font-size:12px;
- margin-bottom:5px;
-}
-.menu-text small{
- display:block;font-size:10px;
- line-height:1.5;color:var(--muted);
-}
-.arrow{color:#7189a4;font-size:17px}
-.vip{
- background:linear-gradient(120deg,#302516,#172238);
- border-color:#d8ad4c44;
-}
-.vip .menu-icon{background:#d8ad4c20}
+.menu-text strong{display:block;font-size:12px;margin-bottom:5px}
+.menu-text small{display:block;font-size:10px;line-height:1.5;color:var(--muted)}
+.arrow{color:#7189a4;display:flex}
+.arrow svg{width:16px;height:16px}
+.vip{background:linear-gradient(120deg,#302516,#172238);border-color:#d8ad4c44}
+.vip .menu-icon{background:#d8ad4c20;color:var(--gold)}
 .vip .menu-text strong{color:var(--gold)}
-.admin{
- background:linear-gradient(120deg,#0a2940,#0c1729);
- border-color:#00d4ff35;
-}
+.admin{background:linear-gradient(120deg,#0a2940,#0c1729);border-color:#00d4ff35}
 .admin .menu-icon{background:#00d4ff20}
-.danger{
- width:100%;margin-top:27px;
- display:flex;align-items:center;
- justify-content:center;gap:10px;
- padding:15px;border-radius:13px;
- background:#ff526b12;
- border:1px solid #ff526b33;
- color:#ff8294;font-size:13px;font-weight:bold;
-}
-.footer{
- text-align:center;color:#65758d;
- font-size:10px;line-height:1.8;
- margin-top:30px;
-}
-.toast{
- display:none;position:fixed;
- left:50%;bottom:25px;transform:translateX(-50%);
- padding:13px 17px;border-radius:12px;
- background:#142941;border:1px solid var(--border);
- color:white;font-size:12px;z-index:50;
- width:max-content;max-width:90%;
-}
-@media(max-width:420px){
- .container{padding:18px 13px 35px}
- .menu-grid{gap:9px}
- .menu-card{padding:13px 10px;gap:9px}
- .menu-icon{width:38px;height:38px;font-size:19px}
- .menu-text strong{font-size:11px}
- .menu-text small{font-size:9px}
- .header-title{font-size:21px}
-}
+.danger{width:100%;margin-top:27px;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;border-radius:13px;background:#ff526b12;border:1px solid #ff526b33;color:#ff8294;font-size:13px;font-weight:bold}
+.danger svg{width:19px;height:19px}
+.footer{text-align:center;color:#65758d;font-size:10px;line-height:1.8;margin-top:30px}
+.toast{display:none;position:fixed;left:50%;bottom:25px;transform:translateX(-50%);padding:13px 17px;border-radius:12px;background:#142941;border:1px solid var(--border);color:#fff;font-size:12px;z-index:50;width:max-content;max-width:90%}
+@media(max-width:420px){.container{padding:18px 13px 35px}.menu-grid{gap:9px}.menu-card{padding:13px 10px;gap:9px}.menu-icon{width:38px;height:38px}.menu-text strong{font-size:11px}.menu-text small{font-size:9px}.header-title{font-size:21px}.arrow{display:none}}
 </style>
 </head>
-
 <body>
-
 <div class="container">
-
 <header class="header">
- <div class="header-left">
-  <button class="back" onclick="history.back()" aria-label="Retour">‹</button>
-  <div class="logo">D</div>
-  <div class="brand">
-   DIGITAL <span>INOV</span>
-   <small>ESPACE CLIENT</small>
-  </div>
- </div>
+ <button class="back" onclick="history.back()" aria-label="Retour"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m15 18-6-6 6-6" /> </svg></button>
+ <div class="logo">D</div>
+ <div class="brand">DIGITAL <span>INOV</span><small>ESPACE CLIENT</small></div>
 </header>
-
 <h1 class="header-title">Plus de paramètres</h1>
-<p class="subtitle">
- Retrouvez ici tous les outils et les fonctionnalités
- de votre compte DIGITAL INOV.
-</p>
-
-<!-- COMPTE -->
+<p class="subtitle">Retrouvez ici tous les outils et les fonctionnalités de votre compte DIGITAL INOV.</p>
 <section class="user-card">
  <div class="avatar" id="avatar">D</div>
  <div class="user-info">
@@ -205,352 +70,283 @@ button{font-family:inherit;cursor:pointer}
  <span class="user-badge">CLIENT</span>
 </section>
 
-<!-- ESPACE CLIENT -->
 <h2 class="section-title">Mon espace</h2>
-
 <div class="menu-grid">
-
  <a class="menu-card" href="dashboard.html">
-  <div class="menu-icon">⌂</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg></div>
   <div class="menu-text">
    <strong>Tableau de bord</strong>
    <small>Accueil et aperçu de votre compte</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
  <a class="menu-card" href="profil.html">
-  <div class="menu-icon">♙</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /> </svg></div>
   <div class="menu-text">
    <strong>Mon profil</strong>
    <small>Informations personnelles et photo</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
  <a class="menu-card" href="commandes.html">
-  <div class="menu-icon">▣</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" /> </svg></div>
   <div class="menu-text">
    <strong>Mes commandes</strong>
    <small>Consulter mes commandes</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
  <a class="menu-card" href="projets.html">
-  <div class="menu-icon">◈</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" /> <path d="M8 10v4" /> <path d="M12 10v2" /> <path d="M16 10v6" /> </svg></div>
   <div class="menu-text">
    <strong>Mes projets</strong>
    <small>Suivre mes projets numériques</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
 </div>
 
-<!-- PORTEFEUILLE -->
 <h2 class="section-title">Mon portefeuille</h2>
-
 <div class="menu-grid">
-
  <a class="menu-card" href="depot.html">
-  <div class="menu-icon">＋</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M8 12h8" /> <path d="M12 8v8" /> </svg></div>
   <div class="menu-text">
    <strong>Faire un dépôt</strong>
    <small>Ajouter de l'argent à mon solde</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
  <a class="menu-card" href="retrait.html">
-  <div class="menu-icon">↗</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="12" x="2" y="6" rx="2" /> <circle cx="12" cy="12" r="2" /> <path d="M6 12h.01M18 12h.01" /> </svg></div>
   <div class="menu-text">
    <strong>Faire un retrait</strong>
    <small>Demander un retrait de fonds</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
  <a class="menu-card" href="transactions.html">
-  <div class="menu-icon">⇄</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 3 4 7l4 4" /> <path d="M4 7h16" /> <path d="m16 21 4-4-4-4" /> <path d="M20 17H4" /> </svg></div>
   <div class="menu-text">
    <strong>Transactions</strong>
    <small>Historique des mouvements</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
  <a class="menu-card" href="tarifs.html">
-  <div class="menu-icon">💰</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></div>
   <div class="menu-text">
    <strong>Tarifs et forfaits</strong>
    <small>Voir les prix de nos services</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
 </div>
 
-<!-- SERVICES -->
 <h2 class="section-title">Services DIGITAL INOV</h2>
-
 <div class="menu-grid">
-
  <a class="menu-card" href="service.html">
-  <div class="menu-icon">▦</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /> </svg></div>
   <div class="menu-text">
    <strong>Nos services</strong>
    <small>Découvrir nos prestations</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
  <a class="menu-card" href="projets.html">
-  <div class="menu-icon">🌐</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /> </svg></div>
   <div class="menu-text">
    <strong>Nos réalisations</strong>
    <small>Sites, API, IA et applications</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
- <a class="menu-card" href="vip.html">
-  <div class="menu-icon">👑</div>
+ <a class="menu-card vip" href="vip.html">
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /> <path d="M5 21h14" /> </svg></div>
   <div class="menu-text">
    <strong>Espace VIP</strong>
    <small>Accès aux offres et avantages VIP</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
  <a class="menu-card" href="formations.html">
-  <div class="menu-icon">🎓</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /> </svg></div>
   <div class="menu-text">
    <strong>Formations</strong>
    <small>Apprendre les compétences numériques</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
 </div>
 
-<!-- COMMUNICATION -->
 <h2 class="section-title">Communication et assistance</h2>
-
 <div class="menu-grid">
-
  <a class="menu-card" href="notifications.html">
-  <div class="menu-icon">♧</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /> <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /> </svg></div>
   <div class="menu-text">
    <strong>Notifications</strong>
    <small>Actualités et alertes de votre compte</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
- <a class="menu-card admin"
- href="https://wa.me/243847500590?text=Bonjour%20DIGITAL%20INOV%2C%20je%20souhaite%20parler%20avec%20un%20administrateur."
- target="_blank" rel="noopener">
-  <div class="menu-icon">💬</div>
+ <a class="menu-card admin" href="https://wa.me/243847500590?text=Bonjour%20DIGITAL%20INOV%2C%20je%20souhaite%20parler%20avec%20un%20administrateur." target="_blank" rel="noopener">
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /> </svg></div>
   <div class="menu-text">
    <strong>Parler avec l'admin</strong>
    <small>Contacter notre administrateur sur WhatsApp</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
  <a class="menu-card" href="aide.html">
-  <div class="menu-icon">❔</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <path d="M12 17h.01" /> </svg></div>
   <div class="menu-text">
    <strong>Aide et assistance</strong>
    <small>Obtenir de l'aide sur la plateforme</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
  <a class="menu-card" href="faq.html">
-  <div class="menu-icon">📖</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 7v14" /> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /> </svg></div>
   <div class="menu-text">
    <strong>Questions fréquentes</strong>
    <small>Consulter les réponses utiles</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
 </div>
 
-<!-- ENTREPRISE -->
 <h2 class="section-title">À propos de l'entreprise</h2>
-
 <div class="menu-grid">
-
  <a class="menu-card" href="about.html">
-  <div class="menu-icon">🏢</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" /> <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /> <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" /> <path d="M10 6h4" /> <path d="M10 10h4" /> <path d="M10 14h4" /> <path d="M10 18h4" /> </svg></div>
   <div class="menu-text">
    <strong>Notre entreprise</strong>
    <small>Découvrir DIGITAL INOV et son histoire</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
  <a class="menu-card" href="contact.html">
-  <div class="menu-icon">📞</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> </svg></div>
   <div class="menu-text">
    <strong>Nous contacter</strong>
    <small>Nos moyens de contact</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
  <a class="menu-card" href="terms.html">
-  <div class="menu-icon">📄</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg></div>
   <div class="menu-text">
    <strong>Conditions d'utilisation</strong>
    <small>Lire les règles de la plateforme</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
  <a class="menu-card" href="privacy.html">
-  <div class="menu-icon">🔒</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /> </svg></div>
   <div class="menu-text">
    <strong>Confidentialité</strong>
    <small>Protection de vos informations</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
 </div>
 
-<!-- PARAMÈTRES -->
 <h2 class="section-title">Configuration du compte</h2>
-
 <div class="menu-grid">
-
  <a class="menu-card" href="parametres.html">
-  <div class="menu-icon">⚙️</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /> <circle cx="12" cy="12" r="3" /> </svg></div>
   <div class="menu-text">
    <strong>Paramètres</strong>
    <small>Gérer les préférences de votre compte</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
  <a class="menu-card" href="securite.html">
-  <div class="menu-icon">🛡️</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg></div>
   <div class="menu-text">
    <strong>Sécurité du compte</strong>
    <small>Mot de passe et protection</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
  <a class="menu-card" href="langue.html">
-  <div class="menu-icon">🌍</div>
+  <div class="menu-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg></div>
   <div class="menu-text">
    <strong>Langue et région</strong>
    <small>Préférences linguistiques</small>
   </div>
-  <span class="arrow">›</span>
+  <span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></span>
  </a>
-
 </div>
 
-<button class="danger" id="logoutBtn">
- ⇥ Déconnexion de mon compte
-</button>
-
+<button class="danger" id="logoutBtn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /> <polyline points="16 17 21 12 16 7" /> <line x1="21" x2="9" y1="12" y2="12" /> </svg> Déconnexion de mon compte</button>
 <footer class="footer">
  © 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩<br>
  Innovation • Technologie • Transformation numérique<br>
  Kinshasa, République démocratique du Congo
 </footer>
-
 </div>
-
 <div class="toast" id="toast"></div>
-
 <script type="module">
 import { firebaseConfig } from "./js/firebase-config.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-import {initializeApp,getApps}
-from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
-import {
- getAuth,onAuthStateChanged,signOut
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-import {
- getFirestore,doc,getDoc
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-
-const $=id=>document.getElementById(id);
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = id => document.getElementById(id);
 
 function toast(message){
- const el=$("toast");
- el.textContent=message;
- el.style.display="block";
- setTimeout(()=>el.style.display="none",3000);
+  const el = $("toast");
+  el.textContent = message;
+  el.style.display = "block";
+  setTimeout(() => el.style.display = "none", 3000);
 }
 
-function setAvatar(user,profile){
- const element=$("avatar");
- const photo=profile.photoURL||user.photoURL;
-
- if(photo){
-  const img=document.createElement("img");
-  img.src=photo;
-  img.alt="Photo de profil";
-  element.replaceChildren(img);
- }else{
-  element.textContent=(
-   (profile.prenom||"D").charAt(0)+
-   (profile.nom||"").charAt(0)
-  ).toUpperCase();
- }
+function setAvatar(user, profile){
+  const photo = profile.photoURL || user.photoURL;
+  if(photo){
+    const img = document.createElement("img");
+    img.src = photo;
+    img.alt = "Photo de profil";
+    $("avatar").replaceChildren(img);
+  }else{
+    $("avatar").textContent = ((profile.prenom || "D").charAt(0) + (profile.nom || "").charAt(0)).toUpperCase();
+  }
 }
 
-onAuthStateChanged(auth,async user=>{
- if(!user){
-  window.location.replace("login.html");
-  return;
- }
+const contact = user =>
+  user.email?.endsWith("@tel.digital-inov.vercel.app") ? "Compte par numéro" : (user.email || "Compte client");
 
- try{
-  const ref=doc(db,"inov_users",user.uid);
-  const snapshot=await getDoc(ref);
-  const profile=snapshot.exists()?snapshot.data():{};
-
-  $("userName").textContent=
-   profile.displayName||
-   ((profile.prenom||"Utilisateur")+" "+(profile.nom||"")).trim();
-
-  $("userEmail").textContent=user.email||"Compte client";
-  setAvatar(user,profile);
-
- }catch(error){
-  console.error(error);
-  $("userName").textContent=user.displayName||"Mon compte";
-  $("userEmail").textContent=user.email||"Compte client";
- }
+onAuthStateChanged(auth, async user => {
+  if(!user){
+    window.location.replace("login.html");
+    return;
+  }
+  $("userEmail").textContent = contact(user);
+  try{
+    const snapshot = await getDoc(doc(db, "inov_users", user.uid));
+    const profile = snapshot.exists() ? snapshot.data() : {};
+    $("userName").textContent = profile.displayName ||
+      ((profile.prenom || "Utilisateur") + " " + (profile.nom || "")).trim();
+    setAvatar(user, profile);
+  }catch(error){
+    console.error(error);
+    $("userName").textContent = user.displayName || "Mon compte";
+  }
 });
 
-$("logoutBtn").addEventListener("click",async()=>{
- if(!confirm("Voulez-vous vraiment vous déconnecter ?"))return;
-
- try{
-  await signOut(auth);
-  window.location.replace("login.html");
- }catch(error){
-  console.error(error);
-  toast("Impossible de vous déconnecter.");
- }
+$("logoutBtn").addEventListener("click", async () => {
+  if(!confirm("Voulez-vous vraiment vous déconnecter ?")) return;
+  try{
+    await signOut(auth);
+    window.location.replace("login.html");
+  }catch(error){
+    console.error(error);
+    toast("Impossible de vous déconnecter.");
+  }
 });
 </script>
-
 </body>
 </html>
