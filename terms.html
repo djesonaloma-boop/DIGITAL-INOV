@@ -1,31 +1,427 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050914">
-<title>Conditions d'utilisation — DIGITAL INOV</title>
+<meta name="description" content="Conditions générales d'utilisation de DIGITAL INOV.">
+<title>Conditions générales | DIGITAL INOV</title>
+
 <style>
+:root{
+--bg:#050914;--surface:#0c1729;--surface2:#101e33;
+--cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;
+--white:#fff;--muted:#9aabc2;--border:rgba(255,255,255,.09);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#050914;color:#f4f8ff;font-family:Arial,sans-serif;padding:24px 16px;line-height:1.7}
-main{max-width:620px;margin:auto;background:#0c1729;border-radius:20px;padding:24px 20px}
-h1{font-size:23px;margin-bottom:14px}h2{font-size:16px;margin:18px 0 6px;color:#00d4ff}
-p{color:#c5d2e5;font-size:14px;margin-bottom:10px}a{color:#00d4ff}
-input,button{width:100%;height:50px;border-radius:12px;border:1px solid #223450;font-size:15px;margin-bottom:12px}
-input{background:#081323;color:#fff;padding:0 14px}
-button{background:#087bff;color:#fff;font-weight:bold;border:0}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;line-height:1.7}
+a{text-decoration:none;color:inherit}
+.container{width:min(950px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#050914ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900}
+.logo-icon{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#00101b;font-size:22px}
+.nav a:last-child{font-size:13px;padding:9px 14px;border-radius:10px;background:var(--surface2);border:1px solid var(--border)}
+.hero{text-align:center;padding:60px 0 40px;background:radial-gradient(ellipse at 50% 0%,#087bff25,transparent 65%)}
+.eyebrow{display:inline-block;padding:6px 13px;border:1px solid #00d4ff40;background:#00d4ff0d;color:var(--cyan);border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:15px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.2;margin-bottom:13px}
+.gradient{background:linear-gradient(90deg,var(--cyan),white,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:14px}
+.updated{margin-top:15px;color:var(--gold);font-size:12px}
+.content{padding:25px 0 65px}
+.intro{padding:22px;background:#087bff12;border:1px solid #087bff35;border-radius:17px;margin-bottom:22px;color:#d5e6fa;font-size:14px}
+.legal-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:25px;margin-bottom:15px;scroll-margin-top:90px}
+.legal-card h2{font-size:18px;margin-bottom:12px;color:var(--cyan)}
+.legal-card p{font-size:13px;color:#c1cde0;margin-bottom:10px}
+.legal-card ul{padding-left:20px;color:#c1cde0;font-size:13px;margin:8px 0 12px}
+.legal-card li{margin-bottom:6px}
+.legal-card strong{color:white}
+.notice{padding:18px;border:1px solid #d8ad4c45;background:#d8ad4c0c;border-radius:15px;color:#e9d9b5;font-size:13px;margin:20px 0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.links a{padding:10px 14px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);font-size:12px;color:var(--cyan)}
+footer{text-align:center;padding:25px 12px;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
+footer strong{color:var(--gold)}
+@media(max-width:600px){.legal-card{padding:19px}.content{padding-top:15px}}
 </style>
 </head>
+
 <body>
-<main>
-<h1>Conditions d'utilisation</h1>
-<p><strong>Projet à relire avant publication.</strong></p>
-<h2>Compte</h2><p>Vous devez avoir au moins 18 ans, donner des informations exactes et garder votre mot de passe secret.</p>
-<h2>Services</h2><p>Envoyer une demande ne crée pas de contrat. Le prix et les délais sont fixés d'un commun accord.</p>
-<h2>Utilisation</h2><p>La fraude, le piratage et l'usurpation d'identité sont interdits et peuvent entraîner la fermeture du compte.</p>
-<h2>Contact</h2><p><a href="https://wa.me/243847500590">WhatsApp</a></p>
-<p><a href="register.html">← Retour</a></p>
+
+<header>
+ <div class="container nav">
+  <a href="index.html" class="logo">
+   <span class="logo-icon">D</span>
+   <span>DIGITAL <span style="color:var(--cyan)">INOV</span></span>
+  </a>
+  <a href="dashboard.html">Mon espace ↗</a>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="container">
+  <span class="eyebrow">DOCUMENT JURIDIQUE</span>
+  <h1>Conditions <span class="gradient">générales</span></h1>
+  <p>Conditions générales d'utilisation de la plateforme DIGITAL INOV.</p>
+  <div class="updated">Version du 31 décembre 2026</div>
+ </div>
+</section>
+
+<main class="container content">
+
+ <div class="intro">
+  En utilisant DIGITAL INOV, vous reconnaissez avoir pris connaissance
+  des présentes conditions générales. Elles encadrent l'accès à la
+  plateforme, l'utilisation des services, les commandes et les paiements.
+  Veuillez les lire attentivement avant toute utilisation.
+ </div>
+
+ <section class="legal-card" id="article1">
+  <h2>1. Présentation de DIGITAL INOV</h2>
+  <p>
+   DIGITAL INOV est une initiative entrepreneuriale numérique créée
+   par <strong>Jason Aloma</strong>, développeur congolais basé à
+   Kinshasa, en République démocratique du Congo.
+  </p>
+  <p>La plateforme propose notamment des services dans les domaines suivants :</p>
+  <ul>
+   <li>Création de sites web et applications Android.</li>
+   <li>Intelligence artificielle et chatbots.</li>
+   <li>API, logiciels et intégrations numériques.</li>
+   <li>Design graphique et communication visuelle.</li>
+   <li>Marketing digital, référencement et promotion.</li>
+   <li>Automatisation et maintenance informatique.</li>
+   <li>Formations et accompagnement numérique.</li>
+  </ul>
+ </section>
+
+ <section class="legal-card" id="article2">
+  <h2>2. Acceptation des conditions</h2>
+  <p>
+   L'accès et l'utilisation de la plateforme impliquent l'acceptation
+   des présentes conditions.
+  </p>
+  <p>
+   Si vous n'acceptez pas ces conditions, vous devez cesser d'utiliser
+   les services concernés.
+  </p>
+  <p>
+   DIGITAL INOV peut mettre à jour ces conditions pour tenir compte
+   de l'évolution des services, de la sécurité ou des obligations légales.
+   Les modifications importantes devront être portées à la connaissance
+   des utilisateurs.
+  </p>
+ </section>
+
+ <section class="legal-card" id="article3">
+  <h2>3. Création et sécurité du compte</h2>
+  <p>Pour utiliser les fonctionnalités réservées aux membres, l'utilisateur doit créer un compte avec des informations exactes.</p>
+  <ul>
+   <li>Fournir des informations personnelles correctes.</li>
+   <li>Utiliser une adresse e-mail ou un numéro de contact valide.</li>
+   <li>Conserver son mot de passe confidentiel.</li>
+   <li>Ne pas partager son compte avec des personnes non autorisées.</li>
+   <li>Signaler toute activité suspecte ou utilisation non autorisée.</li>
+  </ul>
+  <p>
+   L'utilisateur est responsable des activités réalisées depuis son compte,
+   sous réserve des dispositions légales applicables et des incidents
+   de sécurité qui ne lui sont pas imputables.
+  </p>
+ </section>
+
+ <section class="legal-card" id="article4">
+  <h2>4. Commandes et prestations</h2>
+  <p>
+   Les utilisateurs peuvent soumettre des demandes de création ou
+   d'intégration de services numériques depuis la plateforme.
+  </p>
+  <ul>
+   <li>Une demande envoyée constitue une demande de prestation, pas une livraison immédiate.</li>
+   <li>Les détails du projet doivent être suffisamment précis.</li>
+   <li>Les délais sont communiqués ou convenus selon la complexité du projet.</li>
+   <li>Les fonctionnalités supplémentaires peuvent entraîner des frais additionnels.</li>
+   <li>Une demande peut nécessiter une discussion ou un devis avant confirmation.</li>
+  </ul>
+  <p>
+   Le début des travaux et les modalités de paiement doivent être
+   confirmés avec DIGITAL INOV. Le simple envoi d'un formulaire
+   ne garantit pas l'acceptation du projet.
+  </p>
+ </section>
+
+ <section class="legal-card" id="article5">
+  <h2>5. Tarifs et prix</h2>
+  <p>
+   Les prix affichés sont exprimés en <strong>francs congolais (FC)</strong>,
+   sauf indication contraire.
+  </p>
+  <p>
+   Les tarifs affichés peuvent être modifiés pour les nouvelles commandes.
+   Le prix applicable à une prestation est celui confirmé au moment
+   de l'accord sur cette commande.
+  </p>
+  <p>
+   Certaines prestations personnalisées sont proposées sur devis.
+   Les coûts de fournisseurs externes, licences, hébergement,
+   noms de domaine et consommations API peuvent être facturés séparément
+   lorsqu'ils ne sont pas inclus dans l'offre.
+  </p>
+ </section>
+
+ <section class="legal-card" id="article6">
+  <h2>6. Dépôts et moyens de paiement</h2>
+  <p>
+   La plateforme propose un système de portefeuille numérique interne
+   permettant de suivre les opérations et de payer certains services,
+   selon les fonctionnalités disponibles.
+  </p>
+  <p><strong>Moyen de dépôt actuellement annoncé :</strong></p>
+  <ul>
+   <li>Orange Money : +243 847 500 590.</li>
+   <li>Airtel Money : bientôt disponible.</li>
+   <li>M-Pesa : bientôt disponible.</li>
+   <li>Carte bancaire : bientôt disponible.</li>
+  </ul>
+  <p>
+   Après un transfert, l'utilisateur doit soumettre les informations
+   demandées, notamment l'identifiant de transaction.
+  </p>
+  <p>
+   Un dépôt reste en attente jusqu'à sa vérification et sa confirmation
+   par l'administration. Le solde n'est crédité qu'après validation.
+   Une capture d'écran ou une déclaration de transfert ne constitue
+   pas à elle seule une preuve suffisante de paiement.
+  </p>
+ </section>
+
+ <section class="legal-card" id="article7">
+  <h2>7. Retraits et portefeuille</h2>
+  <p>
+   Les demandes de retrait sont soumises à vérification et approbation.
+   Elles doivent contenir des informations exactes sur le bénéficiaire.
+  </p>
+  <ul>
+   <li>Un retrait n'est pas automatiquement exécuté lors de son envoi.</li>
+   <li>Le solde disponible doit être suffisant.</li>
+   <li>Les opérations peuvent être contrôlées pour prévenir les erreurs et les fraudes.</li>
+   <li>Les délais dépendent de la vérification et du moyen de paiement.</li>
+  </ul>
+  <p>
+   Les crédits et débits du portefeuille doivent être effectués
+   uniquement après les validations nécessaires.
+  </p>
+ </section>
+
+ <section class="legal-card" id="article8">
+  <h2>8. Abonnements API et logiciels</h2>
+  <p>
+   Certains services numériques fonctionnent par abonnement mensuel
+   ou pour une durée déterminée.
+  </p>
+  <ul>
+   <li>La durée choisie détermine la période de l'abonnement.</li>
+   <li>La génération ou l'activation d'une clé API intervient après validation du paiement et des conditions du service.</li>
+   <li>Les quotas, limites techniques et fonctionnalités dépendent de l'offre et du fournisseur.</li>
+   <li>Les coûts d'utilisation externes peuvent être séparés du prix de l'abonnement.</li>
+  </ul>
+  <p>
+   Il est interdit de revendre, partager ou utiliser une clé API
+   de manière frauduleuse ou contraire aux règles du fournisseur.
+  </p>
+ </section>
+
+ <section class="legal-card" id="article9">
+  <h2>9. Programme VIP</h2>
+  <p>
+   DIGITAL INOV peut proposer plusieurs niveaux d'abonnement VIP
+   donnant accès à des avantages définis dans chaque formule.
+  </p>
+  <p>
+   Les avantages, réductions, durées et conditions dépendent du niveau
+   choisi. L'activation intervient après vérification du paiement.
+  </p>
+  <p>
+   Les réductions ne s'appliquent pas automatiquement aux frais
+   de fournisseurs externes, consommations API ou services exclus
+   de l'offre.
+  </p>
+ </section>
+
+ <section class="legal-card" id="article10">
+  <h2>10. Formations et contenus numériques</h2>
+  <p>
+   DIGITAL INOV peut proposer des formations, documents PDF,
+   supports pédagogiques et exercices pratiques.
+  </p>
+  <ul>
+   <li>Les contenus sont destinés à l'apprentissage personnel.</li>
+   <li>La redistribution commerciale sans autorisation est interdite.</li>
+   <li>Un certificat de participation ne constitue pas un diplôme d'État ni une certification officielle.</li>
+   <li>L'accès aux formations payantes dépend des conditions de l'offre.</li>
+  </ul>
+ </section>
+
+ <section class="legal-card" id="article11">
+  <h2>11. Utilisation de l'intelligence artificielle</h2>
+  <p>
+   Les assistants IA et outils automatisés peuvent produire des réponses
+   susceptibles de contenir des erreurs ou des informations incomplètes.
+  </p>
+  <p>
+   L'utilisateur doit vérifier les informations importantes avant
+   de prendre une décision. Les réponses générées par IA ne remplacent
+   pas un avis professionnel dans les domaines spécialisés.
+  </p>
+  <p>
+   L'utilisateur ne doit pas transmettre de mots de passe, codes OTP,
+   données bancaires confidentielles ou clés API secrètes dans les
+   conversations avec les assistants.
+  </p>
+ </section>
+
+ <section class="legal-card" id="article12">
+  <h2>12. Obligations de l'utilisateur</h2>
+  <p>Il est notamment interdit de :</p>
+  <ul>
+   <li>Utiliser la plateforme pour des activités illégales ou frauduleuses.</li>
+   <li>Usurper l'identité d'une autre personne.</li>
+   <li>Tenter de contourner les systèmes de sécurité.</li>
+   <li>Diffuser des virus, logiciels malveillants ou contenus dangereux.</li>
+   <li>Utiliser les services pour harceler, escroquer ou porter atteinte aux droits d'autrui.</li>
+   <li>Transmettre des contenus dont l'utilisateur ne possède pas les droits nécessaires.</li>
+  </ul>
+ </section>
+
+ <section class="legal-card" id="article13">
+  <h2>13. Propriété intellectuelle</h2>
+  <p>
+   Les éléments propres à DIGITAL INOV, notamment son identité visuelle,
+   ses textes, interfaces, logos et contenus, sont protégés par les
+   règles applicables en matière de propriété intellectuelle.
+  </p>
+  <p>
+   Leur reproduction ou exploitation sans autorisation est interdite.
+   Les droits sur les réalisations commandées sont définis selon
+   les accords conclus avec le client et les licences des composants utilisés.
+  </p>
+ </section>
+
+ <section class="legal-card" id="article14">
+  <h2>14. Données personnelles et confidentialité</h2>
+  <p>
+   Les informations fournies peuvent être utilisées pour gérer les comptes,
+   traiter les commandes, répondre aux demandes, suivre les paiements
+   et améliorer les services.
+  </p>
+  <p>
+   DIGITAL INOV doit limiter l'accès aux données aux personnes et
+   systèmes autorisés et mettre en place des mesures raisonnables
+   de protection.
+  </p>
+  <p>
+   Les données ne doivent pas être utilisées à des fins incompatibles
+   avec le service demandé, sous réserve des obligations légales applicables.
+  </p>
+ </section>
+
+ <section class="legal-card" id="article15">
+  <h2>15. Disponibilité et responsabilité</h2>
+  <p>
+   DIGITAL INOV s'efforce de maintenir la plateforme accessible,
+   mais ne garantit pas une disponibilité permanente sans interruption.
+  </p>
+  <p>
+   Des opérations de maintenance, incidents techniques, interruptions
+   réseau ou indisponibilités de fournisseurs externes peuvent affecter
+   certains services.
+  </p>
+  <p>
+   Dans les limites autorisées par la loi, DIGITAL INOV ne garantit
+   pas les résultats commerciaux, le classement d'un site sur Google,
+   la performance d'une campagne publicitaire ou les résultats d'un
+   outil fourni par un tiers.
+  </p>
+ </section>
+
+ <section class="legal-card" id="article16">
+  <h2>16. Suspension et fermeture de compte</h2>
+  <p>
+   Un compte peut être suspendu ou limité en cas de fraude présumée,
+   d'utilisation abusive, de violation des présentes conditions
+   ou de risque pour la sécurité de la plateforme.
+  </p>
+  <p>
+   Lorsque cela est possible et approprié, l'utilisateur sera informé
+   du motif et pourra contacter le support pour demander un examen.
+  </p>
+ </section>
+
+ <section class="legal-card" id="article17">
+  <h2>17. Réclamations et assistance</h2>
+  <p>
+   Pour toute question, difficulté liée à une commande, un dépôt,
+   un retrait ou un compte, l'utilisateur peut contacter l'équipe
+   DIGITAL INOV.
+  </p>
+  <p>
+   WhatsApp : <strong>+243 847 500 590</strong>
+  </p>
+  <p>
+   Il est recommandé de fournir une référence de commande ou de transaction,
+   sans transmettre de mot de passe ni de code confidentiel.
+  </p>
+ </section>
+
+ <section class="legal-card" id="article18">
+  <h2>18. Droit applicable et litiges</h2>
+  <p>
+   Les présentes conditions sont destinées à être interprétées
+   conformément aux lois applicables en République démocratique du Congo,
+   sous réserve des règles impératives applicables.
+  </p>
+  <p>
+   En cas de désaccord, les parties chercheront d'abord une solution
+   amiable. À défaut, le différend pourra être soumis aux autorités
+   ou juridictions compétentes.
+  </p>
+ </section>
+
+ <section class="legal-card" id="article19">
+  <h2>19. Contact et entrée en vigueur</h2>
+  <p>
+   Les présentes conditions entrent en vigueur à compter de leur
+   publication sur la plateforme.
+  </p>
+  <p>
+   Pour toute question relative à ces conditions, contactez DIGITAL INOV :
+  </p>
+  <ul>
+   <li>Fondateur : Jason Aloma 🇨🇩</li>
+   <li>Localisation : Kinshasa, RDC</li>
+   <li>WhatsApp : +243 847 500 590</li>
+  </ul>
+  <div class="links">
+   <a href="contact.html">Nous contacter</a>
+   <a href="aide.html">Centre d'aide</a>
+   <a href="faq.html">Questions fréquentes</a>
+   <a href="privacy.html">Confidentialité</a>
+  </div>
+ </section>
+
+ <div class="notice">
+  <strong>Information importante :</strong> ce document constitue
+  une base de conditions générales à adapter à la structure juridique
+  réelle de DIGITAL INOV, à ses pratiques effectives et aux lois
+  applicables. Il ne remplace pas une vérification par un juriste.
+ </div>
+
 </main>
-<script src="js/icones.js" defer></script>
+
+<footer>
+ <p>© 2026 DIGITAL INOV · Créé par <strong>Jason Aloma 🇨🇩</strong></p>
+ <p>Kinshasa · République démocratique du Congo</p>
+</footer>
+
 </body>
 </html>
