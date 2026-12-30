@@ -538,7 +538,15 @@ async function saveProfile(user,provider){
     createdAt: serverTimestamp()
   };
 
-  await setDoc(doc(db,"inov_users",user.uid),profile,{merge:true});
+  let minuteur;
+  const delai = new Promise((_,refuser)=>{
+    minuteur = setTimeout(()=>refuser({code:"firestore/pas-de-reponse"}),15000);
+  });
+  try{
+    await Promise.race([setDoc(doc(db,"inov_users",user.uid),profile,{merge:true}),delai]);
+  }finally{
+    clearTimeout(minuteur);
+  }
 }
 
 /* ==================================================
@@ -576,17 +584,20 @@ $("registerForm").addEventListener("submit",async(event)=>{
   button.textContent = "Création en cours...";
 
   try{
-    const credential = await createUserWithEmailAndPassword(
-      auth,identifier,$("password").value
-    );
-
-    const user = credential.user;
+    /* Compte déjà ouvert (Google, ou essai précédent) : on complète seulement le profil. */
+    let user = auth.currentUser;
+    if(!user || user.email !== identifier.toLowerCase()){
+      const credential = await createUserWithEmailAndPassword(
+        auth,identifier,$("password").value
+      );
+      user = credential.user;
+    }
 
     await updateProfile(user,{
       displayName: ($("prenom").value.trim()+" "+$("nom").value.trim()).trim()
     });
 
-    await saveProfile(user,"password");
+    await saveProfile(user,user.providerData[0]?.providerId === "google.com" ? "google" : "password");
 
     try{
       await sendEmailVerification(user);
@@ -610,7 +621,7 @@ $("registerForm").addEventListener("submit",async(event)=>{
       "auth/network-request-failed":"Problème de connexion Internet."
     };
 
-    showNotice(messages[error.code] || "Impossible de créer le compte. Vérifiez votre configuration Firebase.");
+    showNotice(messages[error.code] || "Impossible de créer le compte ("+(error.code || error.message)+").");
 
   }finally{
     button.disabled = false;
@@ -675,7 +686,7 @@ $("googleBtn").addEventListener("click",async()=>{
     console.error(error);
 
     if(error.code!=="auth/popup-closed-by-user"){
-      showNotice("Connexion Google impossible. Vérifiez la configuration Firebase.");
+      showNotice("Connexion Google impossible ("+(error.code || error.message)+").");
     }
 
   }finally{
