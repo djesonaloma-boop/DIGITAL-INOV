@@ -1,33 +1,25 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#050914">
   <title>Notifications | DIGITAL INOV</title>
   <style>
     :root {
-      --bg:#050914;
-      --panel:#0c1729;
-      --panel2:#101e33;
-      --cyan:#00d4ff;
-      --blue:#087bff;
-      --gold:#d8ad4c;
-      --white:#f5f8ff;
-      --muted:#91a2bb;
-      --border:rgba(255,255,255,.08);
-      --green:#20d69a;
-      --red:#ff647c;
+      --bg:#050914;--panel:#0c1729;--panel2:#101e33;
+      --cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;
+      --white:#f5f8ff;--muted:#91a2bb;--border:rgba(255,255,255,.08);
+      --green:#20d69a;--red:#ff647c;
     }
     *{box-sizing:border-box;margin:0;padding:0}
     body{
       min-height:100vh;background:var(--bg);color:var(--white);
-      font-family:Arial,sans-serif;padding-bottom:35px;
+      font-family:Arial,sans-serif;padding-bottom:35px;touch-action:manipulation;
     }
     header{
-      position:sticky;top:0;z-index:10;
-      background:rgba(5,9,20,.94);backdrop-filter:blur(16px);
+      position:fixed;top:0;left:0;right:0;z-index:100;
+      background:#050914;
       border-bottom:1px solid var(--border);padding:17px 5%;
     }
     .top{max-width:950px;margin:auto;display:flex;align-items:center;gap:13px}
@@ -44,7 +36,7 @@
     }
     .brand{font-weight:900;font-size:16px}
     .brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-    main{max-width:850px;margin:28px auto;padding:0 16px}
+    main{max-width:850px;margin:95px auto 0;padding:0 16px}
     .heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
     h1{font-size:25px}
     .subtitle{color:var(--muted);font-size:13px;margin-top:8px;line-height:1.5}
@@ -52,34 +44,22 @@
       background:rgba(0,212,255,.1);color:var(--cyan);
       padding:9px 13px;border-radius:20px;font-size:12px;font-weight:bold;
     }
-    .stats{
-      display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0;
-    }
-    .stat{
-      background:var(--panel);border:1px solid var(--border);
-      border-radius:16px;padding:17px;
-    }
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+    .stat{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:17px}
     .stat strong{font-size:25px;display:block;margin-bottom:6px}
     .stat span{font-size:12px;color:var(--muted)}
     .actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:17px}
-    button{
-      cursor:pointer;border:0;border-radius:11px;padding:11px 14px;
-      font-weight:bold;font-size:12px;
-    }
+    button{cursor:pointer;border:0;border-radius:11px;padding:11px 14px;font-weight:bold;font-size:12px}
     .primary{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#00101c}
     .secondary{background:var(--panel2);color:white;border:1px solid var(--border)}
     .filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}
-    .filter{
-      background:var(--panel);color:var(--muted);
-      border:1px solid var(--border);white-space:nowrap;
-    }
+    .filter{background:var(--panel);color:var(--muted);border:1px solid var(--border);white-space:nowrap}
     .filter.active{background:rgba(0,212,255,.13);color:var(--cyan);border-color:var(--cyan)}
     #notificationList{display:grid;gap:11px;margin-top:8px}
     .notice{
       display:flex;gap:13px;align-items:flex-start;
       background:var(--panel);border:1px solid var(--border);
-      border-radius:16px;padding:16px;position:relative;
-      transition:.2s;
+      border-radius:16px;padding:16px;position:relative;transition:.2s;
     }
     .notice.unread{border-left:3px solid var(--cyan);background:#0d1c30}
     .notice-icon{
@@ -135,14 +115,8 @@
   </div>
 
   <div class="stats">
-    <div class="stat">
-      <strong id="totalCount">0</strong>
-      <span>Total des notifications</span>
-    </div>
-    <div class="stat">
-      <strong id="unreadCount" style="color:var(--cyan)">0</strong>
-      <span>Notifications non lues</span>
-    </div>
+    <div class="stat"><strong id="totalCount">0</strong><span>Total des notifications</span></div>
+    <div class="stat"><strong id="unreadCount" style="color:var(--cyan)">0</strong><span>Notifications non lues</span></div>
   </div>
 
   <div class="actions">
@@ -164,22 +138,17 @@
 <footer>© 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩</footer>
 
 <script type="module">
-import { auth, db } from "./js/firebase-config.js";
-
+import { firebaseConfig } from "./js/firebase-config.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {
-  collection,
-  query,
-  where,
-  onSnapshot,
-  doc,
-  updateDoc,
-  deleteDoc,
-  writeBatch
+  collection, query, where, onSnapshot, doc,
+  updateDoc, deleteDoc, writeBatch, getDocs
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-import {
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
 const list = document.getElementById("notificationList");
 const totalCount = document.getElementById("totalCount");
@@ -190,64 +159,45 @@ let notifications = [];
 let currentFilter = "all";
 let currentUser = null;
 let unsubscribe = null;
+let loadedOnce = false;
+
+// Sécurité : si au bout de 8s rien n'est arrivé, on débloque l'écran
+setTimeout(() => {
+  if (!loadedOnce && list.textContent.includes("Chargement")) {
+    list.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">🔔</div>
+        <h3>Aucune notification</h3>
+        <p>Les nouvelles notifications apparaîtront ici automatiquement.<br>Si le problème persiste, vérifie ta connexion et appuie sur Actualiser.</p>
+      </div>`;
+  }
+}, 8000);
 
 const icons = {
-  deposit:"💰",
-  withdrawal:"💸",
-  payment:"💳",
-  order:"📦",
-  project:"💻",
-  training:"📚",
-  message:"✉️",
-  vip:"👑",
-  security:"🔐",
-  system:"🔔"
+  deposit:"💰", withdrawal:"💸", payment:"💳", order:"📦",
+  project:"💻", training:"📚", message:"✉️", vip:"👑",
+  security:"🔐", system:"🔔"
 };
 
 function dateText(timestamp){
   if(!timestamp) return "Date inconnue";
-
-  const date = timestamp.toDate
-    ? timestamp.toDate()
-    : new Date(timestamp);
-
+  const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
   if(isNaN(date.getTime())) return "Date inconnue";
-
-  return date.toLocaleString("fr-FR",{
-    day:"2-digit",
-    month:"long",
-    year:"numeric",
-    hour:"2-digit",
-    minute:"2-digit"
-  });
+  return date.toLocaleString("fr-FR",{ day:"2-digit", month:"long", year:"numeric", hour:"2-digit", minute:"2-digit" });
 }
-
 function safeText(value){
   return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
   })[char]);
 }
-
 function render(){
   const unread = notifications.filter(n => n.read !== true).length;
-
   totalCount.textContent = notifications.length;
   unreadCount.textContent = unread;
-  totalBadge.textContent =
-    notifications.length + (notifications.length > 1 ? " notifications" : " notification");
-
+  totalBadge.textContent = notifications.length + (notifications.length > 1 ? " notifications" : " notification");
   let filtered = notifications;
-
-  if(currentFilter === "unread"){
-    filtered = notifications.filter(n => n.read !== true);
-  } else if(currentFilter === "read"){
-    filtered = notifications.filter(n => n.read === true);
-  }
-
+  if(currentFilter === "unread") filtered = notifications.filter(n => n.read !== true);
+  else if(currentFilter === "read") filtered = notifications.filter(n => n.read === true);
   if(!filtered.length){
     list.innerHTML = `
       <div class="empty">
@@ -257,7 +207,6 @@ function render(){
       </div>`;
     return;
   }
-
   list.innerHTML = filtered.map(n => `
     <article class="notice ${n.read === true ? "" : "unread"}">
       <div class="notice-icon">${icons[n.type] || "🔔"}</div>
@@ -265,62 +214,49 @@ function render(){
         <div class="notice-title">${safeText(n.title || "Notification DIGITAL INOV")}</div>
         <div class="notice-message">${safeText(n.message || n.body || "")}</div>
         <div class="notice-date">🕒 ${safeText(dateText(n.createdAt))}</div>
-
         <div class="notice-actions">
-          ${n.read !== true ? `
-            <button class="read-btn" data-action="read" data-id="${safeText(n.id)}">
-              ✓ Marquer comme lu
-            </button>` : ""}
-          ${n.link ? `
-            <button class="secondary" data-action="open" data-id="${safeText(n.id)}">
-              Ouvrir →
-            </button>` : ""}
-          <button class="delete-btn" data-action="delete" data-id="${safeText(n.id)}">
-            Supprimer
-          </button>
+          ${n.read !== true ? `<button class="read-btn" data-action="read" data-id="${safeText(n.id)}">✓ Marquer comme lu</button>` : ""}
+          ${n.link ? `<button class="secondary" data-action="open" data-id="${safeText(n.id)}">Ouvrir →</button>` : ""}
+          <button class="delete-btn" data-action="delete" data-id="${safeText(n.id)}">Supprimer</button>
         </div>
       </div>
     </article>
   `).join("");
 }
 
+async function fallbackLoad(uid){
+  // Si onSnapshot bloque (règles / réseau), on essaye une lecture simple
+  try{
+    const q = query(collection(db,"inov_notifications"), where("userId","==",uid));
+    const snap = await getDocs(q);
+    notifications = snap.docs.map(item => ({ id:item.id, ...item.data() }));
+    notifications.sort((a,b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+    loadedOnce = true;
+    render();
+  }catch(e){
+    console.error("Fallback notifications :", e);
+    loadedOnce = true;
+    list.innerHTML = `<div class="error">Impossible de charger les notifications.<br>Vérifie tes règles Firestore pour <b>inov_notifications</b> et ta connexion, puis appuie sur Actualiser.</div>`;
+  }
+}
+
 function startListening(uid){
   if(unsubscribe) unsubscribe();
-
-  const q = query(
-    collection(db,"inov_notifications"),
-    where("userId","==",uid)
-  );
-
+  list.innerHTML = '<div class="loading">Chargement de vos notifications...</div>';
+  const q = query(collection(db,"inov_notifications"), where("userId","==",uid));
   unsubscribe = onSnapshot(q, snapshot => {
-    notifications = snapshot.docs.map(item => ({
-      id:item.id,
-      ...item.data()
-    }));
-
-    notifications.sort((a,b) => {
-      const ta = a.createdAt?.toMillis?.() || 0;
-      const tb = b.createdAt?.toMillis?.() || 0;
-      return tb - ta;
-    });
-
+    loadedOnce = true;
+    notifications = snapshot.docs.map(item => ({ id:item.id, ...item.data() }));
+    notifications.sort((a,b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
     render();
   }, error => {
     console.error(error);
-    list.innerHTML = `
-      <div class="error">
-        Impossible de charger les notifications.
-        Vérifiez vos règles Firestore et votre connexion.
-      </div>`;
+    fallbackLoad(uid);
   });
 }
 
 onAuthStateChanged(auth, user => {
-  if(!user){
-    window.location.href = "login.html";
-    return;
-  }
-
+  if(!user){ location.replace("login.html"); return; }
   currentUser = user;
   startListening(user.uid);
 });
@@ -328,11 +264,7 @@ onAuthStateChanged(auth, user => {
 document.querySelectorAll(".filter").forEach(button => {
   button.addEventListener("click",() => {
     currentFilter = button.dataset.filter;
-
-    document.querySelectorAll(".filter").forEach(b => {
-      b.classList.toggle("active",b === button);
-    });
-
+    document.querySelectorAll(".filter").forEach(b => { b.classList.toggle("active",b === button); });
     render();
   });
 });
@@ -340,42 +272,21 @@ document.querySelectorAll(".filter").forEach(button => {
 list.addEventListener("click",async event => {
   const button = event.target.closest("button[data-action]");
   if(!button || !currentUser) return;
-
   const id = button.dataset.id;
   const action = button.dataset.action;
   const item = notifications.find(n => n.id === id);
-
   if(!item) return;
-
   button.disabled = true;
-
   try{
     const ref = doc(db,"inov_notifications",id);
-
-    if(action === "read"){
-      await updateDoc(ref,{
-        read:true
-      });
-    }
-
+    if(action === "read") await updateDoc(ref,{ read:true });
     if(action === "delete"){
-      if(!confirm("Supprimer cette notification ?")){
-        button.disabled = false;
-        return;
-      }
-
+      if(!confirm("Supprimer cette notification ?")){ button.disabled = false; return; }
       await deleteDoc(ref);
     }
-
     if(action === "open"){
-      if(item.read !== true){
-        await updateDoc(ref,{read:true});
-      }
-
-      if(typeof item.link === "string" &&
-         item.link.length < 500 &&
-         !item.link.startsWith("//") &&
-         !/^(javascript|data):/i.test(item.link)){
+      if(item.read !== true) await updateDoc(ref,{read:true});
+      if(typeof item.link === "string" && item.link.length < 500 && !item.link.startsWith("//") && !/^(javascript|data):/i.test(item.link)){
         window.location.href = item.link;
       }
     }
@@ -388,28 +299,16 @@ list.addEventListener("click",async event => {
 
 document.getElementById("markAllBtn").addEventListener("click",async () => {
   if(!currentUser) return;
-
   const unread = notifications.filter(n => n.read !== true);
-
-  if(!unread.length){
-    alert("Toutes vos notifications sont déjà lues.");
-    return;
-  }
-
+  if(!unread.length){ alert("Toutes vos notifications sont déjà lues."); return; }
   const button = document.getElementById("markAllBtn");
   button.disabled = true;
-
   try{
-    // Firestore limite un batch à 500 opérations.
     for(let i = 0; i < unread.length; i += 450){
       const batch = writeBatch(db);
-
       unread.slice(i,i + 450).forEach(n => {
-        batch.update(doc(db,"inov_notifications",n.id),{
-          read:true
-        });
+        batch.update(doc(db,"inov_notifications",n.id),{ read:true });
       });
-
       await batch.commit();
     }
   }catch(error){
