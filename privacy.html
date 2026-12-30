@@ -1,31 +1,378 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050914">
-<title>Politique de confidentialité — DIGITAL INOV</title>
+<meta name="description" content="Politique de confidentialité et protection des données personnelles de DIGITAL INOV.">
+<title>Politique de confidentialité | DIGITAL INOV</title>
+
 <style>
+:root{
+--bg:#050914;--surface:#0c1729;--surface2:#101e33;
+--cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;
+--white:#fff;--muted:#9aabc2;--border:rgba(255,255,255,.09);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#050914;color:#f4f8ff;font-family:Arial,sans-serif;padding:24px 16px;line-height:1.7}
-main{max-width:620px;margin:auto;background:#0c1729;border-radius:20px;padding:24px 20px}
-h1{font-size:23px;margin-bottom:14px}h2{font-size:16px;margin:18px 0 6px;color:#00d4ff}
-p{color:#c5d2e5;font-size:14px;margin-bottom:10px}a{color:#00d4ff}
-input,button{width:100%;height:50px;border-radius:12px;border:1px solid #223450;font-size:15px;margin-bottom:12px}
-input{background:#081323;color:#fff;padding:0 14px}
-button{background:#087bff;color:#fff;font-weight:bold;border:0}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;line-height:1.7}
+a{text-decoration:none;color:inherit}
+.container{width:min(950px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#050914ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900}
+.logo-icon{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#00101b;font-size:22px}
+.nav a:last-child{font-size:13px;padding:9px 14px;border-radius:10px;background:var(--surface2);border:1px solid var(--border)}
+.hero{text-align:center;padding:60px 0 40px;background:radial-gradient(ellipse at 50% 0%,#087bff25,transparent 65%)}
+.eyebrow{display:inline-block;padding:6px 13px;border:1px solid #00d4ff40;background:#00d4ff0d;color:var(--cyan);border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:15px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.2;margin-bottom:13px}
+.gradient{background:linear-gradient(90deg,var(--cyan),white,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:14px}
+.updated{margin-top:15px;color:var(--gold);font-size:12px}
+.content{padding:25px 0 65px}
+.intro{padding:22px;background:#087bff12;border:1px solid #087bff35;border-radius:17px;margin-bottom:22px;color:#d5e6fa;font-size:14px}
+.legal-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:25px;margin-bottom:15px;scroll-margin-top:90px}
+.legal-card h2{font-size:18px;margin-bottom:12px;color:var(--cyan)}
+.legal-card p{font-size:13px;color:#c1cde0;margin-bottom:10px}
+.legal-card ul{padding-left:20px;color:#c1cde0;font-size:13px;margin:8px 0 12px}
+.legal-card li{margin-bottom:6px}
+.legal-card strong{color:white}
+.notice{padding:18px;border:1px solid #d8ad4c45;background:#d8ad4c0c;border-radius:15px;color:#e9d9b5;font-size:13px;margin:20px 0}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.links a{padding:10px 14px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);font-size:12px;color:var(--cyan)}
+footer{text-align:center;padding:25px 12px;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
+footer strong{color:var(--gold)}
+@media(max-width:600px){.legal-card{padding:19px}.content{padding-top:15px}}
 </style>
 </head>
+
 <body>
-<main>
-<h1>Politique de confidentialité</h1>
-<p><strong>Projet à relire avant publication.</strong></p>
-<h2>Données collectées</h2><p>Nom, prénom, date de naissance, pays, e-mail ou téléphone, photo du compte Google, code de parrainage et demandes de service.</p>
-<h2>Utilisation</h2><p>Gérer votre compte et traiter vos demandes.</p>
-<h2>Hébergement</h2><p>Les données sont traitées par Google Firebase et le site est hébergé par Vercel.</p>
-<h2>Vos droits</h2><p>Vous pouvez demander la consultation, la correction ou la suppression de vos données via <a href="https://wa.me/243847500590">WhatsApp</a>.</p>
-<p><a href="register.html">← Retour</a></p>
+
+<header>
+ <div class="container nav">
+  <a href="index.html" class="logo">
+   <span class="logo-icon">D</span>
+   <span>DIGITAL <span style="color:var(--cyan)">INOV</span></span>
+  </a>
+  <a href="dashboard.html">Mon espace ↗</a>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="container">
+  <span class="eyebrow">PROTECTION DES DONNÉES</span>
+  <h1>Politique de <span class="gradient">confidentialité</span></h1>
+  <p>Nous respectons votre vie privée et prenons la protection de vos informations au sérieux.</p>
+  <div class="updated">Dernière mise à jour : 31 décembre 2026</div>
+ </div>
+</section>
+
+<main class="container content">
+
+ <div class="intro">
+  Cette politique explique quelles informations peuvent être collectées
+  lorsque vous utilisez DIGITAL INOV, pourquoi elles sont utilisées,
+  comment elles sont protégées et quels sont vos droits.
+  Nous vous invitons à la lire attentivement.
+ </div>
+
+ <section class="legal-card">
+  <h2>1. Responsable du traitement</h2>
+  <p>
+   DIGITAL INOV est une initiative numérique créée par
+   <strong>Jason Aloma 🇨🇩</strong>, basée à Kinshasa,
+   en République démocratique du Congo.
+  </p>
+  <p>
+   Pour toute question concernant vos informations personnelles,
+   vous pouvez contacter notre équipe via WhatsApp au
+   <strong>+243 847 500 590</strong> ou depuis la page contact.
+  </p>
+ </section>
+
+ <section class="legal-card">
+  <h2>2. Informations que nous pouvons collecter</h2>
+  <p>Selon les services que vous utilisez, nous pouvons traiter les catégories de données suivantes :</p>
+  <ul>
+   <li><strong>Identité :</strong> nom, post-nom, prénom et date de naissance si demandés.</li>
+   <li><strong>Coordonnées :</strong> adresse e-mail et numéro de téléphone.</li>
+   <li><strong>Compte :</strong> identifiant utilisateur et informations nécessaires à l'authentification.</li>
+   <li><strong>Commandes :</strong> services demandés, descriptions, options, budget et historique des projets.</li>
+   <li><strong>Transactions :</strong> montants, références de dépôts, retraits et statuts de paiement.</li>
+   <li><strong>Assistance :</strong> messages envoyés au support et demandes de contact.</li>
+   <li><strong>Technique :</strong> informations nécessaires au fonctionnement, à la sécurité et au diagnostic de la plateforme.</li>
+  </ul>
+  <p>
+   Nous ne demandons que les informations utiles au fonctionnement
+   des services concernés.
+  </p>
+ </section>
+
+ <section class="legal-card">
+  <h2>3. Pourquoi utilisons-nous vos données ?</h2>
+  <ul>
+   <li>Créer et gérer votre compte.</li>
+   <li>Vous permettre de vous connecter à la plateforme.</li>
+   <li>Recevoir et traiter vos commandes.</li>
+   <li>Vérifier les demandes de dépôt et de retrait.</li>
+   <li>Gérer votre portefeuille et vos historiques.</li>
+   <li>Vous fournir les services et abonnements commandés.</li>
+   <li>Répondre à vos questions et demandes d'assistance.</li>
+   <li>Prévenir les fraudes, abus et accès non autorisés.</li>
+   <li>Améliorer les performances et la qualité de la plateforme.</li>
+  </ul>
+ </section>
+
+ <section class="legal-card">
+  <h2>4. Authentification et services Firebase</h2>
+  <p>
+   DIGITAL INOV utilise des services techniques de Firebase pour
+   certaines fonctionnalités de la plateforme.
+  </p>
+  <p>Selon la configuration réellement déployée, ces services peuvent inclure :</p>
+  <ul>
+   <li><strong>Firebase Authentication :</strong> gestion des connexions et comptes utilisateurs.</li>
+   <li><strong>Cloud Firestore :</strong> stockage de données liées aux comptes, commandes et opérations.</li>
+   <li><strong>Firebase Storage :</strong> stockage éventuel de fichiers et documents.</li>
+  </ul>
+  <p>
+   Les données peuvent être traitées par ces fournisseurs selon leurs
+   propres conditions et politiques de confidentialité. Leur utilisation
+   dépend de la configuration technique active.
+  </p>
+ </section>
+
+ <section class="legal-card">
+  <h2>5. Paiements et transactions</h2>
+  <p>
+   Lorsqu'un utilisateur effectue un dépôt ou demande un retrait,
+   certaines informations sont nécessaires pour vérifier et suivre
+   l'opération.
+  </p>
+  <ul>
+   <li>Montant de l'opération.</li>
+   <li>Moyen de paiement sélectionné.</li>
+   <li>Identifiant ou référence de transaction.</li>
+   <li>Numéro de téléphone du bénéficiaire lorsqu'il est nécessaire.</li>
+   <li>Statut de vérification ou de traitement.</li>
+  </ul>
+  <p>
+   DIGITAL INOV ne doit jamais demander votre code PIN Mobile Money,
+   votre mot de passe bancaire ou votre code OTP.
+   Ne communiquez jamais ces informations à un tiers.
+  </p>
+ </section>
+
+ <section class="legal-card">
+  <h2>6. Assistant IA et conversations</h2>
+  <p>
+   Certaines fonctionnalités peuvent utiliser des outils d'intelligence
+   artificielle pour répondre à vos questions ou vous accompagner.
+  </p>
+  <p>
+   Les messages et fichiers que vous transmettez à ces fonctionnalités
+   peuvent être envoyés au service technique ou fournisseur nécessaire
+   pour produire une réponse.
+  </p>
+  <ul>
+   <li>Ne transmettez pas de mots de passe ou codes confidentiels.</li>
+   <li>Ne partagez pas de données bancaires sensibles.</li>
+   <li>Évitez de transmettre des informations personnelles concernant d'autres personnes sans autorisation.</li>
+   <li>Vérifiez les réponses importantes générées par l'IA.</li>
+  </ul>
+  <p>
+   Les durées de conservation et les modalités de traitement des
+   fournisseurs d'IA dépendent de leurs politiques respectives.
+  </p>
+ </section>
+
+ <section class="legal-card">
+  <h2>7. Cookies et stockage local</h2>
+  <p>
+   La plateforme ou ses fournisseurs techniques peuvent utiliser
+   des cookies ou des mécanismes de stockage local pour assurer
+   certaines fonctions.
+  </p>
+  <p>Ces mécanismes peuvent servir à :</p>
+  <ul>
+   <li>Maintenir une session de connexion.</li>
+   <li>Enregistrer certaines préférences d'affichage.</li>
+   <li>Améliorer la navigation et le fonctionnement des pages.</li>
+   <li>Conserver temporairement des informations nécessaires à une fonctionnalité.</li>
+  </ul>
+  <p>
+   Vous pouvez gérer les cookies et les données locales depuis les
+   paramètres de votre navigateur. Leur suppression peut entraîner
+   la perte de certaines préférences ou la déconnexion du compte.
+  </p>
+ </section>
+
+ <section class="legal-card">
+  <h2>8. Partage des données</h2>
+  <p>
+   DIGITAL INOV ne vend pas vos informations personnelles.
+   Certaines données peuvent toutefois être communiquées lorsque
+   cela est nécessaire :
+  </p>
+  <ul>
+   <li>Aux fournisseurs techniques indispensables au fonctionnement de la plateforme.</li>
+   <li>Aux prestataires de paiement pour vérifier une opération, lorsque nécessaire.</li>
+   <li>Aux personnes autorisées chargées du traitement de votre commande ou de votre assistance.</li>
+   <li>Aux autorités compétentes lorsque la loi l'exige.</li>
+  </ul>
+  <p>
+   Les informations communiquées doivent être limitées à ce qui est
+   nécessaire à la finalité concernée.
+  </p>
+ </section>
+
+ <section class="legal-card">
+  <h2>9. Sécurité des informations</h2>
+  <p>
+   Nous cherchons à protéger les informations personnelles contre
+   les accès non autorisés, la perte, la modification et la divulgation.
+  </p>
+  <p>Les mesures de sécurité peuvent comprendre :</p>
+  <ul>
+   <li>Authentification des utilisateurs.</li>
+   <li>Règles d'accès aux données.</li>
+   <li>Contrôle des autorisations administratives.</li>
+   <li>Protection des opérations sensibles côté serveur.</li>
+   <li>Surveillance et correction des problèmes techniques.</li>
+  </ul>
+  <p>
+   Aucun système informatique ne peut garantir une sécurité absolue.
+   En cas d'incident, les mesures appropriées doivent être prises
+   conformément aux obligations applicables.
+  </p>
+ </section>
+
+ <section class="legal-card">
+  <h2>10. Durée de conservation</h2>
+  <p>
+   Les informations sont conservées pendant la durée nécessaire
+   aux finalités pour lesquelles elles ont été collectées.
+  </p>
+  <p>
+   Certaines données peuvent être conservées plus longtemps lorsque
+   cela est nécessaire pour respecter une obligation légale, gérer
+   un litige, prévenir une fraude ou assurer le suivi d'une transaction.
+  </p>
+  <p>
+   Les durées précises doivent être définies selon les catégories
+   de données et les obligations applicables.
+  </p>
+ </section>
+
+ <section class="legal-card">
+  <h2>11. Vos droits concernant vos données</h2>
+  <p>
+   Selon les règles applicables, vous pouvez notamment demander :
+  </p>
+  <ul>
+   <li>L'accès aux informations personnelles vous concernant.</li>
+   <li>La correction des informations inexactes.</li>
+   <li>La suppression de certaines données lorsque cela est possible.</li>
+   <li>La limitation de certains traitements.</li>
+   <li>Des explications sur l'utilisation de vos informations.</li>
+   <li>Le retrait d'un consentement lorsque le traitement repose sur celui-ci.</li>
+  </ul>
+  <p>
+   Certaines données peuvent devoir être conservées pour des raisons
+   légales, de sécurité ou de gestion des transactions.
+  </p>
+ </section>
+
+ <section class="legal-card">
+  <h2>12. Suppression du compte</h2>
+  <p>
+   Si vous souhaitez fermer votre compte DIGITAL INOV, vous pouvez
+   contacter l'assistance pour demander sa suppression.
+  </p>
+  <p>
+   La demande sera vérifiée avant traitement. Certaines informations
+   relatives aux transactions, obligations légales ou litiges peuvent
+   être conservées lorsque la loi le permet ou l'exige.
+  </p>
+  <p>
+   La suppression du compte ne signifie pas nécessairement la suppression
+   immédiate de toutes les données conservées par les fournisseurs
+   techniques ou soumises à des obligations de conservation.
+  </p>
+ </section>
+
+ <section class="legal-card">
+  <h2>13. Protection des mineurs</h2>
+  <p>
+   Les personnes qui n'ont pas l'âge légal requis pour utiliser certains
+   services doivent obtenir l'autorisation de leur représentant légal
+   lorsque celle-ci est nécessaire.
+  </p>
+  <p>
+   Nous ne cherchons pas à collecter volontairement des informations
+   personnelles auprès de mineurs en violation des règles applicables.
+  </p>
+ </section>
+
+ <section class="legal-card">
+  <h2>14. Liens et services externes</h2>
+  <p>
+   DIGITAL INOV peut contenir des liens vers des sites ou services
+   appartenant à des tiers.
+  </p>
+  <p>
+   Ces services disposent de leurs propres politiques de confidentialité.
+   Nous vous recommandons de les consulter avant de leur transmettre
+   des informations personnelles.
+  </p>
+ </section>
+
+ <section class="legal-card">
+  <h2>15. Modifications de cette politique</h2>
+  <p>
+   Cette politique peut être mise à jour pour refléter les évolutions
+   techniques, les nouveaux services ou les changements des règles
+   applicables.
+  </p>
+  <p>
+   La date de dernière mise à jour sera modifiée lors de la publication
+   d'une nouvelle version.
+  </p>
+ </section>
+
+ <section class="legal-card">
+  <h2>16. Nous contacter</h2>
+  <p>
+   Pour toute question, demande d'accès, de correction ou de suppression
+   de données personnelles, contactez DIGITAL INOV.
+  </p>
+  <ul>
+   <li>Responsable : Jason Aloma 🇨🇩</li>
+   <li>Localisation : Kinshasa, RDC</li>
+   <li>WhatsApp : +243 847 500 590</li>
+  </ul>
+  <div class="links">
+   <a href="contact.html">Nous contacter</a>
+   <a href="aide.html">Centre d'aide</a>
+   <a href="terms.html">Conditions générales</a>
+   <a href="faq.html">FAQ</a>
+  </div>
+ </section>
+
+ <div class="notice">
+  <strong>Important :</strong> cette politique est un modèle à adapter
+  aux traitements réellement effectués par DIGITAL INOV. Avant publication,
+  vérifie notamment les fournisseurs utilisés, les transferts éventuels
+  de données, les durées de conservation et les procédures de suppression.
+  Une validation juridique locale est recommandée.
+ </div>
+
 </main>
-<script src="js/icones.js" defer></script>
+
+<footer>
+ <p>© 2026 DIGITAL INOV · Créé par <strong>Jason Aloma 🇨🇩</strong></p>
+ <p>Kinshasa · République démocratique du Congo</p>
+</footer>
+
 </body>
 </html>
