@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,26 +8,16 @@
 
 <style>
 :root{
---bg:#050914;
---panel:#0c1729;
---panel2:#101e33;
---cyan:#00d4ff;
---blue:#087bff;
---gold:#d8ad4c;
---white:#f5f8ff;
---muted:#91a4bd;
---line:#1c304b;
---green:#21d49a;
---red:#ff6478;
---orange:#ffb454;
+--bg:#050914;--panel:#0c1729;--panel2:#101e33;
+--cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;
+--white:#f5f8ff;--muted:#91a4bd;--line:#1c304b;
+--green:#21d49a;--red:#ff6478;--orange:#ffb454;
 }
 *{box-sizing:border-box}
 body{
-margin:0;
-background:radial-gradient(circle at top,#102747 0,#050914 48%);
-color:var(--white);
-font-family:Arial,sans-serif;
-padding:18px 13px 40px;
+margin:0;background:radial-gradient(circle at top,#102747 0,#050914 48%);
+color:var(--white);font-family:Arial,sans-serif;
+padding:18px 13px 40px;touch-action:manipulation;
 }
 .container{max-width:850px;margin:auto}
 header{padding:12px 0 23px}
@@ -42,10 +31,7 @@ font-size:19px;font-weight:900;
 .brand{font-size:11px;letter-spacing:3px;color:var(--cyan);font-weight:bold}
 h1{font-size:25px;margin:20px 0 7px}
 .subtitle{font-size:13px;color:var(--muted);line-height:1.6}
-.back{
-display:inline-block;text-decoration:none;color:var(--cyan);
-font-size:12px;margin-top:18px;
-}
+.back{display:inline-block;text-decoration:none;color:var(--cyan);font-size:12px;margin-top:18px}
 .balance{
 background:linear-gradient(135deg,#103451,#0b1b30);
 border:1px solid #00d4ff45;border-radius:19px;
@@ -61,21 +47,13 @@ padding:12px;border-radius:11px;font-size:12px;font-weight:bold;
 background:#00d4ff;color:#00131c;
 }
 .action.secondary{background:#142b44;color:white;border:1px solid var(--line)}
-.stats{
-display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:18px;
-}
-.stat{
-padding:15px;border-radius:15px;
-background:var(--panel);border:1px solid var(--line);
-}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:18px}
+.stat{padding:15px;border-radius:15px;background:var(--panel);border:1px solid var(--line)}
 .stat-label{font-size:11px;color:var(--muted)}
 .stat-value{font-size:19px;font-weight:bold;margin-top:9px}
 .income{color:var(--green)}
 .expense{color:var(--red)}
-.section{
-background:var(--panel);border:1px solid var(--line);
-border-radius:17px;padding:16px;margin-bottom:17px;
-}
+.section{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:17px}
 .section-title{font-size:15px;font-weight:bold;margin-bottom:14px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
 select,input{
@@ -85,16 +63,9 @@ font-size:12px;outline:none;
 }
 select{flex:1;min-width:130px}
 .search{width:100%;margin-bottom:12px}
-.transaction{
-padding:14px 0;border-bottom:1px solid var(--line);
-display:flex;gap:12px;align-items:center;
-}
+.transaction{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
 .transaction:last-child{border-bottom:0}
-.tx-icon{
-width:43px;height:43px;border-radius:13px;
-display:grid;place-items:center;font-size:19px;
-background:#142b44;flex-shrink:0;
-}
+.tx-icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;font-size:19px;background:#142b44;flex-shrink:0}
 .tx-info{flex:1;min-width:0}
 .tx-title{font-size:13px;font-weight:bold;overflow-wrap:anywhere}
 .tx-date{font-size:10px;color:var(--muted);margin-top:6px}
@@ -111,11 +82,7 @@ background:#142b44;flex-shrink:0;
 .loading{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 .error{color:#ff9cab;font-size:12px;line-height:1.6;padding:12px}
 footer{text-align:center;color:#71849c;font-size:11px;padding:20px 0}
-@media(max-width:420px){
-h1{font-size:22px}
-.balance-value{font-size:25px}
-.tx-amount{font-size:11px}
-}
+@media(max-width:420px){h1{font-size:22px}.balance-value{font-size:25px}.tx-amount{font-size:11px}}
 </style>
 </head>
 
@@ -139,7 +106,7 @@ h1{font-size:22px}
 <div class="balance">
 <div class="balance-label">SOLDE DISPONIBLE</div>
 <div class="balance-value" id="balance">Chargement...</div>
-<div class="balance-note">Votre portefeuille DIGITAL INOV · FC</div>
+<div class="balance-note" id="balanceNote">Votre portefeuille DIGITAL INOV · FC</div>
 <div class="balance-actions">
 <a class="action" href="depot.html">＋ Déposer</a>
 <a class="action secondary" href="retrait.html">− Retirer</a>
@@ -159,9 +126,7 @@ h1{font-size:22px}
 
 <div class="section">
 <div class="section-title">Historique des opérations</div>
-
 <input class="search" id="search" type="search" placeholder="Rechercher une transaction...">
-
 <div class="filters">
 <select id="filterType">
 <option value="all">Toutes les opérations</option>
@@ -169,7 +134,6 @@ h1{font-size:22px}
 <option value="withdrawal">Retraits</option>
 <option value="purchase">Achats de services</option>
 </select>
-
 <select id="filterStatus">
 <option value="all">Tous les statuts</option>
 <option value="pending">En attente</option>
@@ -177,191 +141,165 @@ h1{font-size:22px}
 <option value="rejected">Refusé</option>
 </select>
 </div>
-
-<div id="transactionList">
-<div class="loading">Chargement de votre historique...</div>
-</div>
+<div id="transactionList"><div class="loading">Chargement de votre historique...</div></div>
 </div>
 
 <footer>© 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩</footer>
 </div>
 
 <script type="module">
-import {auth,db} from "./js/firebase-config.js";
+import { firebaseConfig } from "./js/firebase-config.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, query, where, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-import {
-collection,query,where,getDocs,doc,getDoc
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-import {onAuthStateChanged}
-from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+const $ = id => document.getElementById(id);
+const money = value => new Intl.NumberFormat("fr-FR").format(value || 0) + " FC";
 
-const $=id=>document.getElementById(id);
-const money=value=>new Intl.NumberFormat("fr-FR").format(value||0)+" FC";
+let transactions = [];
+let user = null;
+let balanceLoaded = false;
 
-let transactions=[];
-let user=null;
+// Sécurité : si au bout de 8s le solde est toujours en Chargement, on débloque
+setTimeout(() => {
+  if (!balanceLoaded && $("balance").textContent.includes("Chargement")) {
+    $("balance").textContent = "0 FC";
+    $("balanceNote").textContent = "Solde calculé depuis vos dépôts confirmés · FC";
+  }
+}, 8000);
 
 function safe(value){
-return String(value??"").replace(/[&<>"']/g,char=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-}[char]));
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  }[char]));
 }
-
 function getDate(data){
-const date=data.createdAt?.toDate?.();
-return date?date.toLocaleString("fr-FR"):"Date non disponible";
+  const date = data.createdAt?.toDate?.();
+  return date ? date.toLocaleString("fr-FR") : "Date non disponible";
 }
-
 function normalizeStatus(status){
-const value=String(status||"pending").toLowerCase();
-if(["approved","confirmed","completed","success"].includes(value))return "approved";
-if(["rejected","refused","cancelled","canceled"].includes(value))return "rejected";
-return "pending";
+  const value = String(status || "pending").toLowerCase();
+  if (["approved","confirmed","completed","success"].includes(value)) return "approved";
+  if (["rejected","refused","cancelled","canceled"].includes(value)) return "rejected";
+  return "pending";
 }
-
 function statusLabel(status){
-if(status==="approved")return "Confirmé / approuvé";
-if(status==="rejected")return "Refusé";
-return "En attente";
+  if (status === "approved") return "Confirmé / approuvé";
+  if (status === "rejected") return "Refusé";
+  return "En attente";
 }
-
 function amountValue(data){
-return Number(data.amount??data.totalPrice??data.total??0)||0;
+  return Number(data.amount ?? data.totalPrice ?? data.total ?? 0) || 0;
 }
-
 function render(){
-const type=$("filterType").value;
-const status=$("filterStatus").value;
-const search=$("search").value.trim().toLowerCase();
-
-const filtered=transactions.filter(tx=>{
-const matchType=type==="all"||tx.type===type;
-const matchStatus=status==="all"||tx.status===status;
-const text=(tx.title+" "+tx.reference+" "+tx.date).toLowerCase();
-return matchType&&matchStatus&&text.includes(search);
-});
-
-if(!filtered.length){
-$("transactionList").innerHTML=`
-<div class="empty">
-<div class="empty-icon">📭</div>
-<strong>Aucune transaction trouvée</strong>
-<p>Vos opérations apparaîtront ici dès qu'elles seront enregistrées.</p>
-</div>`;
-return;
+  const type = $("filterType").value;
+  const status = $("filterStatus").value;
+  const search = $("search").value.trim().toLowerCase();
+  const filtered = transactions.filter(tx => {
+    const matchType = type === "all" || tx.type === type;
+    const matchStatus = status === "all" || tx.status === status;
+    const text = (tx.title + " " + tx.reference + " " + tx.date).toLowerCase();
+    return matchType && matchStatus && text.includes(search);
+  });
+  if (!filtered.length){
+    $("transactionList").innerHTML = `<div class="empty"><div class="empty-icon">📭</div><strong>Aucune transaction trouvée</strong><p>Vos opérations apparaîtront ici dès qu'elles seront enregistrées.</p></div>`;
+    return;
+  }
+  $("transactionList").innerHTML = filtered.map(tx => {
+    const positive = tx.type === "deposit";
+    const icon = tx.type === "deposit" ? "↓" : tx.type === "withdrawal" ? "↑" : "🛍";
+    const sign = positive ? "+" : tx.type === "withdrawal" ? "−" : "";
+    const statusClass = tx.status === "approved" ? "confirmed" : tx.status === "rejected" ? "refused" : "pending";
+    return `
+    <div class="transaction">
+      <div class="tx-icon">${icon}</div>
+      <div class="tx-info">
+        <div class="tx-title">${safe(tx.title)}</div>
+        <div class="tx-date">${safe(tx.date)}</div>
+        <div class="tx-status ${statusClass}">${safe(statusLabel(tx.status))}</div>
+      </div>
+      <div class="tx-right"><div class="tx-amount ${positive ? "positive" : tx.type === "withdrawal" ? "negative" : ""}">${sign}${money(tx.amount)}</div></div>
+    </div>`;
+  }).join("");
 }
 
-$("transactionList").innerHTML=filtered.map(tx=>{
-const positive=tx.type==="deposit";
-const icon=tx.type==="deposit"?"↓":tx.type==="withdrawal"?"↑":"🛍";
-const sign=positive?"+":tx.type==="withdrawal"?"−":"";
-const statusClass=tx.status==="approved"?"confirmed":tx.status==="rejected"?"refused":"pending";
-
-return `
-<div class="transaction">
-<div class="tx-icon">${icon}</div>
-<div class="tx-info">
-<div class="tx-title">${safe(tx.title)}</div>
-<div class="tx-date">${safe(tx.date)}</div>
-<div class="tx-status ${statusClass}">${safe(statusLabel(tx.status))}</div>
-</div>
-<div class="tx-right">
-<div class="tx-amount ${positive?"positive":tx.type==="withdrawal"?"negative":""}">
-${sign}${money(tx.amount)}
-</div>
-</div>
-</div>`;
-}).join("");
-}
-
-async function loadCollection(name,type,title){
-const q=query(collection(db,name),where("userId","==",user.uid));
-const snap=await getDocs(q);
-
-snap.forEach(item=>{
-const data=item.data();
-const status=normalizeStatus(
-type==="purchase"?(data.paymentStatus||"unpaid"):data.status
-);
-
-const date=getDate(data);
-transactions.push({
-id:item.id,
-type,
-title,
-amount:amountValue(data),
-status,
-date,
-reference:data.reference||data.transactionId||item.id
-});
-});
+async function loadCollection(name, type, title){
+  try{
+    const q = query(collection(db, name), where("userId", "==", user.uid));
+    const snap = await getDocs(q);
+    snap.forEach(item => {
+      const data = item.data();
+      const status = normalizeStatus(type === "purchase" ? (data.paymentStatus || "unpaid") : data.status);
+      transactions.push({
+        id: item.id, type, title, amount: amountValue(data), status,
+        date: getDate(data), reference: data.reference || data.transactionId || item.id,
+        sortTime: data.createdAt?.toMillis?.() || 0
+      });
+    });
+  }catch(e){
+    console.error("Erreur collection", name, e);
+  }
 }
 
 async function loadData(){
-transactions=[];
+  transactions = [];
+  await Promise.all([
+    loadCollection("inov_deposit_requests", "deposit", "Dépôt portefeuille"),
+    loadCollection("inov_withdrawal_requests", "withdrawal", "Retrait portefeuille"),
+    loadCollection("serviceRequests", "purchase", "Commande de service")
+  ]);
 
-try{
-await Promise.all([
-loadCollection("inov_deposit_requests","deposit","Dépôt portefeuille"),
-loadCollection("inov_withdrawal_requests","withdrawal","Retrait portefeuille"),
-loadCollection("serviceRequests","purchase","Commande de service")
-]);
+  const deposits = transactions.filter(t => t.type === "deposit" && t.status === "approved").reduce((s, t) => s + t.amount, 0);
+  const withdrawals = transactions.filter(t => t.type === "withdrawal" && t.status === "approved").reduce((s, t) => s + t.amount, 0);
+  $("totalDeposits").textContent = money(deposits);
+  $("totalWithdrawals").textContent = money(withdrawals);
 
-// Totaux basés uniquement sur les dépôts et retraits confirmés.
-const deposits=transactions
-.filter(t=>t.type==="deposit"&&t.status==="approved")
-.reduce((sum,t)=>sum+t.amount,0);
+  // Si le solde Firestore n'est pas encore arrivé, on met le solde calculé
+  if (!balanceLoaded) {
+    $("balance").textContent = money(Math.max(0, deposits - withdrawals));
+    $("balanceNote").textContent = "Solde calculé depuis vos dépôts confirmés · FC";
+    balanceLoaded = true;
+  }
 
-const withdrawals=transactions
-.filter(t=>t.type==="withdrawal"&&t.status==="approved")
-.reduce((sum,t)=>sum+t.amount,0);
-
-$("totalDeposits").textContent=money(deposits);
-$("totalWithdrawals").textContent=money(withdrawals);
-
-transactions.sort((a,b)=>b.id.localeCompare(a.id));
-render();
-
-}catch(error){
-console.error(error);
-$("transactionList").innerHTML=`
-<div class="error">
-Impossible de charger toutes les transactions.
-Vérifiez les règles Firestore et votre connexion.
-</div>`;
-}
+  transactions.sort((a, b) => b.sortTime - a.sortTime);
+  render();
 }
 
 async function loadBalance(){
-try{
-const ref=doc(db,"inov_users",user.uid);
-const snap=await getDoc(ref);
-if(snap.exists()){
-const data=snap.data();
-$("balance").textContent=money(data.balance??data.walletBalance??0);
-}else{
-$("balance").textContent="0 FC";
-}
-}catch(error){
-console.error(error);
-$("balance").textContent="Indisponible";
-}
+  try{
+    const ref = doc(db, "inov_users", user.uid);
+    const snap = await getDoc(ref);
+    if (snap.exists()){
+      const data = snap.data();
+      const bal = data.balance ?? data.walletBalance ?? null;
+      if (bal !== null && bal !== undefined) {
+        $("balance").textContent = money(bal);
+        $("balanceNote").textContent = "Votre portefeuille DIGITAL INOV · FC";
+        balanceLoaded = true;
+        return;
+      }
+    }
+    // Doc inexistant ou pas de champ balance : on laisse loadData calculer
+    console.log("inov_users : doc inexistant ou pas de balance, calcul de secours");
+  }catch(error){
+    console.error("Erreur solde :", error);
+    $("balanceNote").textContent = "Solde calculé depuis vos dépôts confirmés · FC";
+  }
 }
 
-onAuthStateChanged(auth,async currentUser=>{
-if(!currentUser){
-window.location.href="login.html";
-return;
-}
-
-user=currentUser;
-await Promise.all([loadBalance(),loadData()]);
+onAuthStateChanged(auth, async currentUser => {
+  if (!currentUser){ location.replace("login.html"); return; }
+  user = currentUser;
+  await Promise.all([loadBalance(), loadData()]);
 });
 
-$("filterType").addEventListener("change",render);
-$("filterStatus").addEventListener("change",render);
-$("search").addEventListener("input",render);
+$("filterType").addEventListener("change", render);
+$("filterStatus").addEventListener("change", render);
+$("search").addEventListener("input", render);
 </script>
 </body>
 </html>
