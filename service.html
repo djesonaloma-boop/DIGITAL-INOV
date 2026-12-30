@@ -30,22 +30,26 @@ button,input,textarea,select{font-family:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
 svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.app{min-height:100vh}
 .main{
  max-width:1250px;
  margin:auto;
- padding:22px 25px 100px;
+ padding:95px 25px 100px;
 }
+/* HEADER FIXE - HORS DU MAIN, PLUS DE FANTOME */
 .header{
- position: sticky;
- top: 0;
- z-index: 50;
- background: #050914;
- padding: 12px 0;
+ position:fixed;
+ top:0;left:0;right:0;
+ z-index:100;
+ background:#050914;
+ border-bottom:1px solid var(--border);
+}
+.header-inner{
+ max-width:1250px;
+ margin:auto;
+ padding:12px 25px;
  display:flex;
  justify-content:space-between;
  align-items:center;
- margin-bottom:28px;
 }
 .brand{display:flex;align-items:center;gap:12px}
 .brand-logo{
@@ -329,7 +333,8 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
  .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:650px){
- .main{padding:15px 14px 95px}
+ .main{padding:85px 14px 95px}
+ .header-inner{padding:10px 14px}
  .hero{padding:25px 19px}
  .hero h1{font-size:26px}
  .hero:after{right:0;font-size:110px}
@@ -444,25 +449,27 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 </symbol>
 </svg>
 
-<main class="main">
-
 <header class="header">
- <a href="dashboard.html" class="brand">
-  <div class="brand-logo">D</div>
-  <div>
-   <div class="brand-name">DIGITAL <span>INOV</span></div>
-   <small>INNOVATION • TECHNOLOGIE</small>
+ <div class="header-inner">
+  <a href="dashboard.html" class="brand">
+   <div class="brand-logo">D</div>
+   <div>
+    <div class="brand-name">DIGITAL <span>INOV</span></div>
+    <small>INNOVATION • TECHNOLOGIE</small>
+   </div>
+  </a>
+  <div class="header-actions">
+   <a class="header-btn" href="dashboard.html" aria-label="Tableau de bord">
+    <svg><use href="#i-home"/></svg><span>Dashboard</span>
+   </a>
+   <a class="header-btn" href="plus.html" aria-label="Menu Plus">
+    <svg><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+   </a>
   </div>
- </a>
- <div class="header-actions">
-  <a class="header-btn" href="dashboard.html" aria-label="Tableau de bord">
-   <svg><use href="#i-home"/></svg><span>Dashboard</span>
-  </a>
-  <a class="header-btn" href="plus.html" aria-label="Menu Plus">
-   <svg><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-  </a>
  </div>
 </header>
+
+<main class="main">
 
 <section class="hero">
  <div class="hero-content">
