@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>Commander un site web - DIGITAL INOV</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#050914;--panel:#0c1729;--panel2:#101e33;
+--cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;--white:#f4f8ff;
+--muted:#91a4bd;--border:rgba(255,255,255,.09);
+}
+body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;min-height:100vh;padding-bottom:30px}
+header{height:65px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;background:#081222;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.logo{font-size:19px;font-weight:900}
+.logo span{color:var(--cyan)}
+.back{color:white;text-decoration:none;background:var(--panel2);padding:10px 13px;border-radius:10px;font-size:12px}
+.container{max-width:760px;margin:auto;padding:18px 14px 120px}
+.hero{background:linear-gradient(135deg,#102b4b,#091426 65%,#17213a);border:1px solid rgba(0,212,255,.2);border-radius:19px;padding:22px 18px;margin-bottom:17px}
+.tag{display:inline-block;color:var(--cyan);background:rgba(0,212,255,.1);padding:7px 11px;border-radius:20px;font-size:10px;font-weight:bold;margin-bottom:12px}
+h1{font-size:25px;line-height:1.3;margin-bottom:9px}
+.hero p{font-size:13px;color:#bdcce0;line-height:1.7}
+.section{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:17px;margin-bottom:15px}
+.section-title{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:bold;margin-bottom:14px}
+.number{width:26px;height:26px;display:grid;place-items:center;background:rgba(0,212,255,.13);color:var(--cyan);border-radius:8px;font-size:12px}
+label{display:block;font-size:12px;font-weight:bold;color:#dce8f7;margin:13px 0 8px}
+input,select,textarea{width:100%;background:#071222;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:13px;color:white;font-size:14px;outline:none;font-family:Arial,sans-serif}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+select option{background:#0c1729}
+textarea{min-height:110px;resize:vertical;line-height:1.6}
+.hint{font-size:11px;color:var(--muted);line-height:1.6;margin-top:7px}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.price-card{background:#091629;border:1px solid var(--border);border-radius:12px;padding:13px;cursor:pointer;transition:.2s;position:relative}
+.price-card.active{border-color:var(--cyan);background:rgba(0,212,255,.08)}
+.price-card input{position:absolute;opacity:0;width:1px;height:1px}
+.price-name{font-size:12px;font-weight:bold;margin-bottom:8px}
+.price-value{font-size:16px;color:var(--cyan);font-weight:900}
+.price-desc{font-size:10px;color:var(--muted);line-height:1.5;margin-top:7px}
+.price-card.active:after{content:"✓";position:absolute;right:10px;top:9px;color:var(--cyan);font-weight:bold}
+.other-box{display:none;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.choice{background:#091629;border:1px solid var(--border);border-radius:10px;padding:11px;display:flex;align-items:center;gap:8px;font-size:11px;cursor:pointer;line-height:1.4}
+.choice input{width:17px;height:17px;padding:0;accent-color:var(--cyan)}
+.choice strong{color:var(--cyan);display:block;margin-top:3px}
+.domain-box{display:none;margin-top:12px}
+.summary{background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.2);border-radius:13px;padding:15px;margin-bottom:15px}
+.summary-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:7px 0;color:#c7d5e8}
+.summary-line strong{color:white;text-align:right}
+.total{border-top:1px solid rgba(255,255,255,.12);margin-top:7px;padding-top:13px;display:flex;justify-content:space-between;align-items:center}
+.total span{font-size:13px;font-weight:bold}
+.total strong{font-size:22px;color:var(--cyan)}
+button{width:100%;border:0;border-radius:12px;padding:15px;background:linear-gradient(100deg,#087bff,#00c9ed);color:white;font-size:14px;font-weight:900;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.note{text-align:center;font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
+#message{display:none;padding:13px;border-radius:10px;font-size:12px;line-height:1.6;margin-bottom:14px}
+.success{display:block!important;background:rgba(0,220,140,.1);border:1px solid #00b77b;color:#8fffd0}
+.error{display:block!important;background:rgba(255,70,70,.1);border:1px solid #ff5b5b;color:#ffaaaa}
+footer{text-align:center;padding:20px 10px;color:#71849e;font-size:11px}
+footer span{color:var(--gold)}
+/* Barre totale fixe en bas */
+.sticky-total{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#081222;border-top:1px solid var(--border);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.sticky-inner{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sticky-inner small{display:block;color:var(--muted);font-size:10px}
+.sticky-inner strong{font-size:20px;color:var(--cyan)}
+.sticky-inner button{width:auto;padding:12px 18px;font-size:12px;flex-shrink:0}
+@media(max-width:430px){.prices,.grid{grid-template-columns:1fr}h1{font-size:22px}.section{padding:14px}.sticky-inner strong{font-size:17px}}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">DIGITAL <span>INOV</span></div>
+  <a href="service.html" class="back">← Services</a>
+</header>
+
+<main class="container">
+
+<div class="hero">
+  <div class="tag">COMMANDE DE CRÉATION WEB</div>
+  <h1>Commandez votre site web professionnel</h1>
+  <p>Choisissez votre formule, votre domaine, vos options et envoyez votre commande à notre équipe.</p>
+</div>
+
+<div id="message"></div>
+
+<form id="orderForm">
+
+<!-- TYPE DE SITE -->
+<div class="section">
+  <div class="section-title"><span class="number">1</span> Choisissez votre site web</div>
+  <p class="hint" style="margin-bottom:12px">Cliquez sur la formule que vous voulez. Le petit ✓ apparaît.</p>
+  <div class="prices" id="priceCards">
+    <label class="price-card"><input type="radio" name="siteType" value="Site vitrine" data-price="150000"><div class="price-name">Site vitrine</div><div class="price-value">150 000 FC</div><div class="price-desc">Présentation, services, galerie et contacts.</div></label>
+    <label class="price-card"><input type="radio" name="siteType" value="Portfolio professionnel" data-price="100000"><div class="price-name">Portfolio professionnel</div><div class="price-value">100 000 FC</div><div class="price-desc">Profil, compétences, projets et réalisations.</div></label>
+    <label class="price-card"><input type="radio" name="siteType" value="Site d'entreprise" data-price="250000"><div class="price-name">Site d'entreprise</div><div class="price-value">250 000 FC</div><div class="price-desc">Entreprise, équipe, services et présentation.</div></label>
+    <label class="price-card"><input type="radio" name="siteType" value="Site e-commerce" data-price="400000"><div class="price-name">Site e-commerce</div><div class="price-value">400 000 FC</div><div class="price-desc">Boutique, produits, panier et commandes.</div></label>
+    <label class="price-card"><input type="radio" name="siteType" value="Site scolaire" data-price="300000"><div class="price-name">Site scolaire</div><div class="price-value">300 000 FC</div><div class="price-desc">École, inscriptions et actualités.</div></label>
+    <label class="price-card"><input type="radio" name="siteType" value="Site immobilier" data-price="350000"><div class="price-name">Site immobilier</div><div class="price-value">350 000 FC</div><div class="price-desc">Maisons, terrains, annonces et recherches.</div></label>
+    <label class="price-card"><input type="radio" name="siteType" value="Site d'actualités" data-price="250000"><div class="price-name">Site d'actualités</div><div class="price-value">250 000 FC</div><div class="price-desc">Articles, catégories et publications.</div></label>
+    <label class="price-card"><input type="radio" name="siteType" value="Site hôtelier" data-price="300000"><div class="price-name">Site hôtelier</div><div class="price-value">300 000 FC</div><div class="price-desc">Chambres, galerie et réservations.</div></label>
+    <label class="price-card"><input type="radio" name="siteType" value="Plateforme web" data-price="600000"><div class="price-name">Plateforme web</div><div class="price-value">À partir de 600 000 FC</div><div class="price-desc">Comptes, tableaux de bord et base de données.</div></label>
+    <label class="price-card"><input type="radio" name="siteType" value="Application web avancée" data-price="1000000"><div class="price-name">Application web avancée</div><div class="price-value">À partir de 1 000 000 FC</div><div class="price-desc">Backend, gestion des utilisateurs et automatisations.</div></label>
+    <label class="price-card"><input type="radio" name="siteType" value="Autre" data-price="0"><div class="price-name">Autre projet</div><div class="price-value">Sur devis</div><div class="price-desc">Projet personnalisé selon vos besoins.</div></label>
+  </div>
+  <div class="other-box" id="otherBox">
+    <label for="otherName">Quel type de site voulez-vous créer ? *</label>
+    <input id="otherName" type="text" maxlength="120" placeholder="Exemple : site de réservation de billets">
+    <p class="hint">Vous avez choisi <strong style="color:white">Autre</strong> : écrivez votre projet. L'équipe vous enverra le prix depuis l'espace admin, après étude.</p>
+  </div>
+</div>
+
+<!-- INFORMATIONS DU PROJET -->
+<div class="section">
+  <div class="section-title"><span class="number">2</span> Informations du projet</div>
+  <label for="projectName">Nom de votre site ou entreprise *</label>
+  <input id="projectName" required maxlength="120" placeholder="Exemple : Aloma Business">
+  <label for="description">Description complète de votre projet *</label>
+  <textarea id="description" required minlength="20" maxlength="4000" placeholder="Expliquez votre idée, l'objectif de votre site, les utilisateurs concernés et ce que vous souhaitez obtenir..."></textarea>
+  <label for="pages">Nombre de pages souhaitées</label>
+  <select id="pages">
+    <option value="À définir">À définir avec le développeur</option>
+    <option value="1 à 3 pages">1 à 3 pages</option>
+    <option value="4 à 6 pages">4 à 6 pages</option>
+    <option value="7 à 10 pages">7 à 10 pages</option>
+    <option value="Plus de 10 pages">Plus de 10 pages</option>
+  </select>
+  <label for="reference">Lien d'un site que vous aimez (facultatif)</label>
+  <input id="reference" type="url" placeholder="https://exemple.com">
+</div>
+
+<!-- DOMAINE PAYANT -->
+<div class="section">
+  <div class="section-title"><span class="number">3</span> Nom de domaine — Payant</div>
+  <p class="hint">Le domaine c'est l'adresse de votre site, ex : monsite.com. C'est payant, 1 fois par an.</p>
+  <div class="prices" id="domainCards">
+    <label class="price-card"><input type="radio" name="domain" value="Pas de domaine" data-price="0" checked><div class="price-name">Pas de domaine</div><div class="price-value">0 FC</div><div class="price-desc">Je ne veux pas de domaine pour le moment.</div></label>
+    <label class="price-card"><input type="radio" name="domain" value="Domaine .com" data-price="60000"><div class="price-name">Domaine .com</div><div class="price-value">+60 000 FC / an</div><div class="price-desc">Le plus utilisé dans le monde. Ex : monsite.com</div></label>
+    <label class="price-card"><input type="radio" name="domain" value="Domaine .cd" data-price="120000"><div class="price-name">Domaine .cd</div><div class="price-value">+120 000 FC / an</div><div class="price-desc">Domaine du Congo. Ex : monsite.cd</div></label>
+    <label class="price-card"><input type="radio" name="domain" value="Domaine .org" data-price="50000"><div class="price-name">Domaine .org</div><div class="price-value">+50 000 FC / an</div><div class="price-desc">Pour association, école, ONG. Ex : monsite.org</div></label>
+    <label class="price-card"><input type="radio" name="domain" value="J'ai déjà mon domaine" data-price="0"><div class="price-name">J'ai déjà mon domaine</div><div class="price-value">0 FC</div><div class="price-desc">Vous avez déjà acheté votre domaine ailleurs.</div></label>
+  </div>
+  <div class="domain-box" id="domainBox">
+    <label for="domainName">Quel nom de domaine voulez-vous ? *</label>
+    <input id="domainName" type="text" maxlength="120" placeholder="Exemple : alomabusiness">
+    <p class="hint">Écrivez juste le nom, sans .com / .cd. Ex : <strong style="color:white">alomabusiness</strong> → alomabusiness.com</p>
+  </div>
+</div>
+
+<!-- OPTIONS -->
+<div class="section">
+  <div class="section-title"><span class="number">4</span> Fonctionnalités supplémentaires</div>
+  <p class="hint">Cochez ce que vous voulez. Le prix s'ajoute au total en bas, automatiquement.</p>
+  <div class="grid" id="extras">
+    <label class="choice"><input type="checkbox" value="Connexion Google" data-price="35000"><span>Connexion Google<strong>+35 000 FC</strong></span></label>
+    <label class="choice"><input type="checkbox" value="Base de données Firebase" data-price="75000"><span>Base de données Firebase<strong>+75 000 FC</strong></span></label>
+    <label class="choice"><input type="checkbox" value="Espace administrateur" data-price="100000"><span>Espace administrateur<strong>+100 000 FC</strong></span></label>
+    <label class="choice"><input type="checkbox" value="Paiement en ligne" data-price="100000"><span>Paiement en ligne<strong>+100 000 FC</strong></span></label>
+    <label class="choice"><input type="checkbox" value="Messagerie interne" data-price="100000"><span>Messagerie interne<strong>+100 000 FC</strong></span></label>
+    <label class="choice"><input type="checkbox" value="Notifications" data-price="40000"><span>Notifications<strong>+40 000 FC</strong></span></label>
+    <label class="choice"><input type="checkbox" value="Formulaire de contact avancé" data-price="25000"><span>Formulaire avancé<strong>+25 000 FC</strong></span></label>
+    <label class="choice"><input type="checkbox" value="Design personnalisé" data-price="50000"><span>Design personnalisé<strong>+50 000 FC</strong></span></label>
+  </div>
+  <label for="otherFeatures">Autres fonctionnalités (facultatif)</label>
+  <textarea id="otherFeatures" style="min-height:80px" placeholder="Précisez vos autres besoins..."></textarea>
+</div>
+
+<!-- DESIGN -->
+<div class="section">
+  <div class="section-title"><span class="number">5</span> Apparence du site</div>
+  <label for="design">Style souhaité</label>
+  <select id="design">
+    <option value="Professionnel et moderne">Professionnel et moderne</option>
+    <option value="Bleu nuit et cyan">Bleu nuit et cyan</option>
+    <option value="Luxe et élégant">Luxe et élégant</option>
+    <option value="Minimaliste">Minimaliste</option>
+    <option value="Coloré et dynamique">Coloré et dynamique</option>
+    <option value="Choix du développeur">Je laisse le développeur choisir</option>
+  </select>
+  <label for="colors">Couleurs préférées</label>
+  <input id="colors" type="text" placeholder="Exemple : bleu, blanc et or">
+</div>
+
+<!-- BUDGET -->
+<div class="section">
+  <div class="section-title"><span class="number">6</span> Budget et délai</div>
+  <label for="budget">Votre budget disponible</label>
+  <select id="budget">
+    <option value="À discuter">À discuter</option>
+    <option value="100 000 à 250 000 FC">100 000 à 250 000 FC</option>
+    <option value="250 000 à 500 000 FC">250 000 à 500 000 FC</option>
+    <option value="500 000 à 1 000 000 FC">500 000 à 1 000 000 FC</option>
+    <option value="1 000 000 à 2 000 000 FC">1 000 000 à 2 000 000 FC</option>
+    <option value="Plus de 2 000 000 FC">Plus de 2 000 000 FC</option>
+  </select>
+  <label for="deadline">Délai souhaité</label>
+  <select id="deadline">
+    <option value="À confirmer">À confirmer avec le développeur</option>
+    <option value="Urgent">Le plus rapidement possible</option>
+    <option value="1 semaine">1 semaine</option>
+    <option value="2 semaines">2 semaines</option>
+    <option value="1 mois">1 mois</option>
+    <option value="Flexible">Je suis flexible</option>
+  </select>
+</div>
+
+<!-- CONTACT -->
+<div class="section">
+  <div class="section-title"><span class="number">7</span> Vos coordonnées</div>
+  <label for="clientName">Votre nom complet *</label>
+  <input id="clientName" required maxlength="120" placeholder="Nom et prénom">
+  <label for="whatsapp">Votre numéro WhatsApp *</label>
+  <input id="whatsapp" type="tel" required maxlength="25" placeholder="+243 000 000 000">
+  <label for="email">Votre adresse Gmail (facultatif)</label>
+  <input id="email" type="email" placeholder="exemple@gmail.com">
+</div>
+
+<!-- RÉCAPITULATIF -->
+<div class="section">
+  <div class="section-title"><span class="number">8</span> Récapitulatif de votre commande</div>
+  <div class="summary">
+    <div class="summary-line"><span>Type de site</span><strong id="sumType">Non sélectionné</strong></div>
+    <div class="summary-line"><span>Prix de base</span><strong id="sumBase">0 FC</strong></div>
+    <div class="summary-line"><span>Domaine</span><strong id="sumDomain">0 FC</strong></div>
+    <div class="summary-line"><span>Options supplémentaires</span><strong id="sumExtras">0 FC</strong></div>
+    <div class="total"><span>Estimation totale</span><strong id="sumTotal">0 FC</strong></div>
+    <p class="hint" id="quoteHint">Choisissez votre type de site pour voir le prix estimé.</p>
+  </div>
+  <button type="submit" id="submitBtn">Envoyer ma commande</button>
+  <p class="note">Votre commande sera étudiée par DIGITAL INOV. Le prix final et le délai seront confirmés avant tout paiement. L'envoi de la demande ne constitue pas un paiement.</p>
+</div>
+
+</form>
+</main>
+
+<!-- BARRE TOTALE FIXE EN BAS -->
+<div class="sticky-total">
+  <div class="sticky-inner">
+    <div><small id="stickyLabel">TOTAL ESTIMÉ</small><strong id="stickyTotal">0 FC</strong></div>
+    <button type="button" onclick="document.getElementById('submitBtn').click()">Commander →</button>
+  </div>
+</div>
+
+<footer>© 2026 DIGITAL INOV · Créé par <span>Jason Aloma 🇨🇩</span></footer>
+
+<!-- SCRIPT 1 : CALCUL - SANS FIREBASE -->
+<script>
+(function(){
+ var $ = function(id){ return document.getElementById(id); };
+ var money = function(v){ return new Intl.NumberFormat("fr-FR").format(v)+" FC"; };
+ function selectedSite(){ return document.querySelector('input[name="siteType"]:checked'); }
+ function selectedDomain(){ return document.querySelector('input[name="domain"]:checked'); }
+ function selectedExtras(){ return Array.prototype.slice.call(document.querySelectorAll('#extras input:checked')); }
+ function calculate(){
+  var site = selectedSite();
+  var domain = selectedDomain();
+  var extras = selectedExtras();
+  var base = site ? Number(site.dataset.price) : 0;
+  var domainPrice = domain ? Number(domain.dataset.price) : 0;
+  var extraTotal = extras.reduce(function(s,i){ return s + Number(i.dataset.price); },0);
+  var isOther = site && site.value==="Autre";
+  var isDomainPaid = domain && domainPrice>0;
+  $("sumType").textContent = site ? (isOther ? ($("otherName").value.trim()||"Autre projet") : site.value) : "Non sélectionné";
+  $("sumBase").textContent = isOther ? "Sur devis" : money(base);
+  $("sumDomain").textContent = domain ? ((domain.value==="Pas de domaine"||domain.value==="J'ai déjà mon domaine") ? "0 FC" : money(domainPrice)) : "0 FC";
+  if(domain) $("sumDomain").textContent = domain.value + " · " + money(domainPrice);
+  $("sumExtras").textContent = money(extraTotal);
+  var totalText = isOther ? "Sur devis" : money(base+domainPrice+extraTotal);
+  $("sumTotal").textContent = totalText;
+  $("stickyTotal").textContent = totalText;
+  $("stickyLabel").textContent = isOther ? "TOTAL — SUR DEVIS" : "TOTAL ESTIMÉ";
+  $("quoteHint").textContent = isOther
+   ? "Vous avez choisi Autre : écrivez votre projet. L'équipe vous enverra le prix depuis l'espace admin."
+   : site ? "Montant estimatif. Le prix définitif sera confirmé après étude de votre projet."
+   : "Choisissez votre type de site pour voir le prix estimé.";
+  document.querySelectorAll(".price-card").forEach(function(card){
+   var r = card.querySelector("input");
+   if(r) card.classList.toggle("active", r.checked);
+  });
+  window.SITE_CALC = { site:site, domain:domain, extras:extras, base:base, domainPrice:domainPrice, extraTotal:extraTotal, isOther:isOther, total: isOther?null:(base+domainPrice+extraTotal) };
+  return window.SITE_CALC;
+ }
+ window.SITE_CALCULATE = calculate;
+ document.querySelectorAll('input[name="siteType"]').forEach(function(r){
+  r.addEventListener("change",function(){
+   var isOther = r.value==="Autre" && r.checked;
+   $("otherBox").style.display = isOther ? "block" : "none";
+   $("otherName").required = !!isOther;
+   calculate();
+  });
+ });
+ document.querySelectorAll('input[name="domain"]').forEach(function(r){
+  r.addEventListener("change",function(){
+   var needName = r.checked && Number(r.dataset.price)>0;
+   $("domainBox").style.display = needName ? "block" : "none";
+   $("domainName").required = !!needName;
+   calculate();
+  });
+ });
+ document.querySelectorAll("#extras input").forEach(function(i){ i.addEventListener("change",calculate); });
+ $("otherName").addEventListener("input",calculate);
+ $("domainName").addEventListener("input",calculate);
+ calculate();
+})();
+</script>
+
+<!-- SCRIPT 2 : FIREBASE - ENVOI -->
+<script type="module">
+import { firebaseConfig } from "./js/firebase-config.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const form=document.getElementById("orderForm");
+const message=document.getElementById("message");
+const submitBtn=document.getElementById("submitBtn");
+let currentUser=null;
+let sending=false;
+
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+ if(!user){
+  message.textContent="Connectez-vous à votre compte DIGITAL INOV pour envoyer votre commande.";
+  message.className="error";
+  submitBtn.disabled=true;
+  submitBtn.textContent="Connexion obligatoire";
+ }
+});
+function showMessage(text,type){ message.textContent=text; message.className=type; message.scrollIntoView({behavior:"smooth",block:"center"}); }
+
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(sending) return;
+ if(!currentUser){ showMessage("Vous devez vous connecter avant de commander.","error"); return; }
+ const calc = window.SITE_CALCULATE ? window.SITE_CALCULATE() : null;
+ const site = calc ? calc.site : null;
+ if(!site){ showMessage("Veuillez choisir un type de site web.","error"); return; }
+ if(site.value==="Autre" && !document.getElementById("otherName").value.trim()){ showMessage("Veuillez écrire le nom de votre projet personnalisé.","error"); document.getElementById("otherName").focus(); return; }
+ const domain = calc.domain;
+ if(domain && Number(domain.dataset.price)>0 && !document.getElementById("domainName").value.trim()){ showMessage("Veuillez écrire le nom de domaine que vous voulez.","error"); document.getElementById("domainName").focus(); return; }
+ const description=document.getElementById("description").value.trim();
+ if(description.length<20){ showMessage("Votre description doit contenir au moins 20 caractères.","error"); return; }
+ const phone=document.getElementById("whatsapp").value.trim();
+ if(phone.replace(/\D/g,"").length<9){ showMessage("Veuillez saisir un numéro WhatsApp valide.","error"); return; }
+ const email=document.getElementById("email").value.trim();
+ if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showMessage("Veuillez saisir une adresse e-mail valide.","error"); return; }
+ const custom = site.value==="Autre";
+ const order={
+  userId:currentUser.uid, email:currentUser.email||email||"",
+  category:"website_creation", service:"Création de site web",
+  siteType:site.value, customProjectName:custom?document.getElementById("otherName").value.trim():"",
+  projectName:document.getElementById("projectName").value.trim(),
+  description:description, pages:document.getElementById("pages").value,
+  reference:document.getElementById("reference").value.trim(),
+  domain: domain?domain.value:"Pas de domaine",
+  domainPrice: calc.domainPrice,
+  domainName: document.getElementById("domainName").value.trim(),
+  features: calc.extras.map(i=>i.value),
+  featurePrices: calc.extras.map(i=>({name:i.value, price:Number(i.dataset.price)})),
+  otherFeatures:document.getElementById("otherFeatures").value.trim(),
+  design:document.getElementById("design").value,
+  preferredColors:document.getElementById("colors").value.trim(),
+  basePrice: custom?null:calc.base,
+  extrasTotal: calc.extraTotal,
+  domainTotal: calc.domainPrice,
+  estimatedTotal: calc.total,
+  currency:"FC",
+  pricingType: custom?"custom_quote":"fixed_estimate",
+  adminPrice: null,
+  budget:document.getElementById("budget").value,
+  deadline:document.getElementById("deadline").value,
+  clientName:document.getElementById("clientName").value.trim(),
+  whatsapp:phone, status:"pending", paymentStatus:"unpaid", adminMessage:"",
+  createdAt:serverTimestamp()
+ };
+ sending=true; submitBtn.disabled=true; submitBtn.textContent="Envoi de votre commande...";
+ try{
+  const docRef=await addDoc(collection(db,"serviceRequests"),order);
+  showMessage("Votre commande a bien été envoyée ! Référence : "+docRef.id+". Notre équipe étudiera votre projet et vous contactera sur WhatsApp." + (custom ? " Pour votre projet Autre, nous vous enverrons le prix depuis l'espace admin." : ""),"success");
+  form.reset();
+  document.getElementById("otherBox").style.display="none";
+  document.getElementById("domainBox").style.display="none";
+  document.getElementById("otherName").required=false;
+  document.getElementById("domainName").required=false;
+  if(window.SITE_CALCULATE) window.SITE_CALCULATE();
+ }catch(error){
+  console.error("Erreur commande site web :",error);
+  showMessage("Impossible d'envoyer votre commande. Vérifiez votre connexion et réessayez.","error");
+ }finally{
+  sending=false; submitBtn.disabled=!currentUser; submitBtn.textContent="Envoyer ma commande";
+ }
+});
+</script>
+
+</body>
+</html>
