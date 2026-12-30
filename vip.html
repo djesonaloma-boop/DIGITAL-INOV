@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -10,242 +9,123 @@
 
 <style>
 :root{
- --bg:#050914;
- --panel:#0c1729;
- --panel2:#101e33;
- --cyan:#00d4ff;
- --blue:#087bff;
- --gold:#d8ad4c;
- --white:#f4f8ff;
- --muted:#91a0b6;
- --border:rgba(255,255,255,.09);
+ --bg:#050914;--panel:#0c1729;--panel2:#101e33;
+ --cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;
+ --white:#f4f8ff;--muted:#91a0b6;--border:rgba(255,255,255,.09);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
- background:var(--bg);
- color:var(--white);
+ background:var(--bg);color:var(--white);
  font-family:Arial,Helvetica,sans-serif;
- min-height:100vh;
+ min-height:100vh;touch-action:manipulation;
 }
 a{text-decoration:none;color:inherit}
 button,input{font:inherit}
 .header{
- position:sticky;top:0;z-index:20;
+ position:fixed;top:0;left:0;right:0;z-index:100;
  display:flex;justify-content:space-between;align-items:center;
- padding:13px 5%;
- background:rgba(5,9,20,.96);
- backdrop-filter:blur(15px);
+ padding:13px 5%;background:#050914;
  border-bottom:1px solid var(--border);
 }
 .logo{font-size:18px;font-weight:900;display:flex;align-items:center;gap:9px}
 .logo-icon{
  width:36px;height:36px;border-radius:11px;
- display:grid;place-items:center;
- color:#00101d;font-weight:900;
+ display:grid;place-items:center;color:#00101d;font-weight:900;
  background:linear-gradient(135deg,var(--cyan),var(--blue));
 }
 .logo span:last-child b{color:var(--cyan)}
-.back{
- font-size:12px;color:var(--muted);
- border:1px solid var(--border);
- padding:10px 13px;border-radius:10px;
-}
+.back{font-size:12px;color:var(--muted);border:1px solid var(--border);padding:10px 13px;border-radius:10px}
 .hero{
- text-align:center;padding:48px 5% 32px;
+ text-align:center;padding:115px 5% 32px;
  background:radial-gradient(ellipse at top,#19355b80,transparent 70%);
 }
 .tag{
  display:inline-block;color:var(--gold);
- border:1px solid #d8ad4c45;
- background:#d8ad4c10;
+ border:1px solid #d8ad4c45;background:#d8ad4c10;
  padding:8px 13px;border-radius:30px;
  font-size:10px;font-weight:900;letter-spacing:2px;
 }
 .hero h1{font-size:clamp(32px,7vw,49px);margin:17px 0 12px}
-.hero h1 span{
- color:var(--gold);
- text-shadow:0 0 25px #d8ad4c35;
-}
-.hero p{
- max-width:610px;margin:auto;
- font-size:13px;line-height:1.8;color:var(--muted);
-}
+.hero h1 span{color:var(--gold);text-shadow:0 0 25px #d8ad4c35}
+.hero p{max-width:610px;margin:auto;font-size:13px;line-height:1.8;color:var(--muted)}
 .container{width:92%;max-width:1100px;margin:auto}
 .section{padding:26px 0}
 .heading{margin-bottom:20px}
-.heading small{
- color:var(--cyan);font-size:10px;
- font-weight:900;letter-spacing:1.7px;
-}
+.heading small{color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:1.7px}
 .heading h2{font-size:23px;margin-top:8px}
 .heading p{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.7}
-.period{
- display:flex;justify-content:center;gap:8px;margin:20px 0 23px;
-}
+.period{display:flex;justify-content:center;gap:8px;margin:20px 0 23px}
 .period button{
  background:var(--panel);color:var(--muted);
- border:1px solid var(--border);
- padding:11px 18px;border-radius:10px;
+ border:1px solid var(--border);padding:11px 18px;border-radius:10px;
  font-size:12px;font-weight:800;cursor:pointer;
 }
-.period button.active{
- color:var(--cyan);border-color:var(--cyan);
- background:#00d4ff12;
-}
-.saving{
- text-align:center;color:var(--gold);
- font-size:11px;margin-top:-12px;margin-bottom:20px;
-}
-.plans{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
-}
+.period button.active{color:var(--cyan);border-color:var(--cyan);background:#00d4ff12}
+.saving{text-align:center;color:var(--gold);font-size:11px;margin-top:-12px;margin-bottom:20px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .plan{
- position:relative;overflow:hidden;
- padding:19px;border-radius:17px;
+ position:relative;overflow:hidden;padding:19px;border-radius:17px;
  background:linear-gradient(145deg,#122139,#0a1425);
- border:1px solid var(--border);
+ border:1px solid var(--border);cursor:pointer;transition:.2s;display:block;
 }
-.plan.featured{
- border-color:#d8ad4c90;
- box-shadow:0 0 25px #d8ad4c12;
+.plan.active{border-color:var(--cyan);background:linear-gradient(145deg,#123043,#0a1425)}
+.plan.active:after{
+  content:"✓";position:absolute;left:12px;top:12px;
+  width:22px;height:22px;display:grid;place-items:center;
+  background:var(--cyan);color:#04101c;font-weight:900;font-size:13px;border-radius:50%;
 }
+.plan input{position:absolute;opacity:0;width:1px;height:1px}
+.plan.featured{border-color:#d8ad4c90;box-shadow:0 0 25px #d8ad4c12}
+.plan.featured.active{border-color:var(--cyan)}
 .recommended{
- position:absolute;top:12px;right:-27px;
- transform:rotate(35deg);
- background:var(--gold);color:#1a1203;
- font-size:9px;font-weight:900;padding:6px 30px;
+ position:absolute;top:12px;right:-27px;transform:rotate(35deg);
+ background:var(--gold);color:#1a1203;font-size:9px;font-weight:900;padding:6px 30px;
 }
 .plan-icon{font-size:34px;margin-bottom:12px}
 .plan h3{font-size:19px;margin-bottom:5px}
 .plan .subtitle{font-size:11px;color:var(--muted)}
 .price{font-size:25px;font-weight:900;margin-top:19px}
-.price small{font-size:11px;color:var(--muted);font-weight:400}
 .year-price{font-size:11px;color:var(--gold);margin-top:6px;min-height:15px}
-.discount{
- display:inline-block;margin-top:12px;
- background:#00d4ff12;color:var(--cyan);
- border-radius:20px;padding:6px 9px;
- font-size:10px;font-weight:800;
-}
+.discount{display:inline-block;margin-top:12px;background:#00d4ff12;color:var(--cyan);border-radius:20px;padding:6px 9px;font-size:10px;font-weight:800}
 .benefits{list-style:none;display:grid;gap:11px;margin:18px 0}
-.benefits li{
- color:#d6e0ef;font-size:12px;line-height:1.5;
-}
-.benefits li:before{
- content:"✓";color:var(--cyan);font-weight:900;margin-right:8px;
-}
+.benefits li{color:#d6e0ef;font-size:12px;line-height:1.5}
+.benefits li:before{content:"✓";color:var(--cyan);font-weight:900;margin-right:8px}
 .choose{
- width:100%;border:1px solid #00d4ff55;
- background:#00d4ff12;color:var(--cyan);
- padding:12px;border-radius:10px;
- font-size:12px;font-weight:900;cursor:pointer;
+ width:100%;border:1px solid #00d4ff55;background:#00d4ff12;color:var(--cyan);
+ padding:12px;border-radius:10px;font-size:12px;font-weight:900;cursor:pointer;text-align:center;display:block;
 }
-.featured .choose{
- background:linear-gradient(100deg,var(--gold),#f5d88b);
- color:#171005;border:0;
-}
-.choose:active,.submit:active{transform:scale(.98)}
+.choose:active{transform:scale(.98)}
+.featured .choose{background:linear-gradient(100deg,var(--gold),#f5d88b);color:#171005;border:0}
 .vip-status{
- padding:18px;border:1px solid #d8ad4c45;
- border-radius:15px;
- background:linear-gradient(120deg,#302512,#111b2c);
- margin-bottom:25px;
+ padding:18px;border:1px solid #d8ad4c45;border-radius:15px;
+ background:linear-gradient(120deg,#302512,#111b2c);margin-bottom:25px;
 }
-.vip-status-top{
- display:flex;align-items:center;justify-content:space-between;gap:12px;
-}
+.vip-status-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .vip-status h3{font-size:14px}
 .vip-status .level{color:var(--gold);font-size:12px;font-weight:900}
 .vip-status p{color:var(--muted);font-size:11px;margin-top:8px;line-height:1.7}
-.form-box{
- background:var(--panel);border:1px solid var(--border);
- border-radius:17px;padding:20px;
-}
-.form-box label{
- display:block;color:#c7d3e5;font-size:12px;margin:15px 0 8px;
-}
-.form-box input{
- width:100%;padding:13px;border-radius:10px;
- border:1px solid var(--border);
- background:#071122;color:white;outline:none;
-}
-.form-box input:focus{border-color:var(--cyan)}
-.form-box input[readonly]{opacity:.8}
-.summary{
- margin-top:18px;padding:15px;
- border-radius:12px;background:#071122;
- border:1px solid var(--border);
-}
-.summary-line{
- display:flex;justify-content:space-between;gap:10px;
- font-size:12px;color:var(--muted);padding:6px 0;
-}
-.summary-line strong{color:var(--white)}
-.summary-total{
- border-top:1px solid var(--border);
- margin-top:8px;padding-top:13px;
- display:flex;justify-content:space-between;
- font-size:14px;font-weight:900;
-}
-.summary-total strong{color:var(--cyan)}
-.submit{
- width:100%;margin-top:18px;padding:14px;
- border:0;border-radius:10px;
- background:linear-gradient(100deg,var(--cyan),var(--blue));
- color:#00101d;font-weight:900;cursor:pointer;
-}
-.submit:disabled{opacity:.5;cursor:not-allowed}
-.notice{
- color:var(--muted);font-size:11px;
- line-height:1.8;margin-top:13px;
-}
-.message{font-size:12px;line-height:1.6;margin-top:13px}
-.history-item{
- padding:14px 0;border-bottom:1px solid var(--border);
- display:flex;justify-content:space-between;gap:10px;
-}
+.form-box{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:20px}
+.message{font-size:12px;line-height:1.6;margin-top:13px;text-align:center}
+.notice{color:var(--muted);font-size:11px;line-height:1.8;margin-top:13px;text-align:center}
+.history-item{padding:14px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px}
 .history-item:last-child{border:0}
 .history-item h4{font-size:13px;margin-bottom:6px}
 .history-item p{font-size:11px;color:var(--muted);line-height:1.6}
-.pending{
- font-size:10px;color:var(--gold);
- background:#d8ad4c15;padding:6px 9px;
- border-radius:20px;height:max-content;white-space:nowrap;
-}
+.pending{font-size:10px;color:var(--gold);background:#d8ad4c15;padding:6px 9px;border-radius:20px;height:max-content;white-space:nowrap}
 .approved{color:#30d69a;background:#30d69a15}
 .rejected{color:#ff7777;background:#ff777715}
 .empty{text-align:center;color:var(--muted);padding:20px;font-size:12px;line-height:1.7}
 .faq{display:grid;gap:10px}
-.faq details{
- padding:15px;background:var(--panel);
- border:1px solid var(--border);border-radius:12px;
-}
+.faq details{padding:15px;background:var(--panel);border:1px solid var(--border);border-radius:12px}
 .faq summary{font-size:13px;font-weight:700;cursor:pointer}
 .faq p{font-size:12px;color:var(--muted);line-height:1.7;margin-top:10px}
-.footer{
- text-align:center;padding:25px 15px 95px;
- border-top:1px solid var(--border);
- color:var(--muted);font-size:11px;line-height:1.9;margin-top:35px;
-}
+.footer{text-align:center;padding:25px 15px 30px;border-top:1px solid var(--border);color:var(--muted);font-size:11px;line-height:1.9;margin-top:35px}
 .footer strong{color:var(--cyan)}
-.bottom-nav{
- display:none;position:fixed;bottom:0;left:0;right:0;z-index:30;
- background:rgba(8,16,31,.97);
- border-top:1px solid var(--border);
- padding:10px 4% calc(10px + env(safe-area-inset-bottom));
- justify-content:space-around;backdrop-filter:blur(15px);
-}
-.bottom-nav a{font-size:10px;color:var(--muted);text-align:center}
-.bottom-nav a span{display:block;font-size:19px;margin-bottom:4px}
-.bottom-nav a.active{color:var(--cyan)}
-@media(max-width:750px){
- .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+@media(max-width:750px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){
  .plans{grid-template-columns:1fr}
  .plan{padding:20px}
- .bottom-nav{display:flex}
- .hero{padding-top:38px}
+ .hero{padding-top:105px}
  .header{padding:12px 4%}
 }
 </style>
@@ -264,10 +144,7 @@ button,input{font:inherit}
 <section class="hero">
  <div class="tag">✦ DIGITAL INOV VIP CLUB ✦</div>
  <h1>Rejoins le club <span>VIP</span></h1>
- <p>
-  Débloque des avantages exclusifs, profite de réductions sur nos prestations
-  et bénéficie d'un accompagnement privilégié.
- </p>
+ <p>Débloque des avantages exclusifs, profite de réductions sur nos prestations et bénéficie d'un accompagnement privilégié.</p>
 </section>
 
 <main class="container">
@@ -278,16 +155,13 @@ button,input{font:inherit}
    <h3>Mon espace VIP</h3>
    <span class="level" id="currentLevel">NON VIP</span>
   </div>
-  <p id="currentDescription">
-   Connecte-toi et découvre les niveaux VIP disponibles.
-   Ton niveau sera activé après validation de ton abonnement.
-  </p>
+  <p id="currentDescription">Connecte-toi et découvre les niveaux VIP disponibles. Ton niveau sera activé après validation de ton abonnement.</p>
  </div>
 
  <div class="heading">
   <small>NOS ABONNEMENTS</small>
   <h2>Choisis ton niveau VIP</h2>
-  <p>Plus ton niveau est élevé, plus tu bénéficies d'avantages.</p>
+  <p>Plus ton niveau est élevé, plus tu bénéficies d'avantages. Clique sur la carte que tu veux, le coche ✓ apparaît, puis clique sur Choisir pour envoyer.</p>
  </div>
 
  <div class="period">
@@ -298,196 +172,86 @@ button,input{font:inherit}
 
  <div class="plans" id="plans">
 
-  <article class="plan">
-   <div class="plan-icon">🥉</div>
-   <h3>Bronze VIP</h3>
-   <p class="subtitle">Pour commencer avec des avantages.</p>
+  <label class="plan">
+   <input type="radio" name="planCard" value="Bronze">
+   <div class="plan-icon">🥉</div><h3>Bronze VIP</h3><p class="subtitle">Pour commencer avec des avantages.</p>
    <div class="price" data-month="2000" data-year="20000">2 000 FC</div>
    <div class="year-price">Réduction de 3 %</div>
    <span class="discount">AVANTAGES BRONZE</span>
-   <ul class="benefits">
-    <li>Réduction de 3 % sur les prestations éligibles</li>
-    <li>Assistance prioritaire standard</li>
-    <li>Accès aux offres VIP</li>
-    <li>Suivi de tes demandes</li>
-   </ul>
-   <button class="choose" data-plan="Bronze" type="button">Choisir Bronze</button>
-  </article>
+   <ul class="benefits"><li>Réduction de 3 % sur les prestations éligibles</li><li>Assistance prioritaire standard</li><li>Accès aux offres VIP</li><li>Suivi de tes demandes</li></ul>
+   <button type="button" class="choose" data-plan="Bronze">Choisir Bronze</button>
+  </label>
 
-  <article class="plan">
-   <div class="plan-icon">🥈</div>
-   <h3>Silver VIP</h3>
-   <p class="subtitle">Pour profiter de plus d'avantages.</p>
+  <label class="plan">
+   <input type="radio" name="planCard" value="Silver">
+   <div class="plan-icon">🥈</div><h3>Silver VIP</h3><p class="subtitle">Pour profiter de plus d'avantages.</p>
    <div class="price" data-month="5000" data-year="50000">5 000 FC</div>
    <div class="year-price">Réduction de 5 %</div>
    <span class="discount">AVANTAGES SILVER</span>
-   <ul class="benefits">
-    <li>Réduction de 5 % sur les prestations éligibles</li>
-    <li>Support client prioritaire</li>
-    <li>Accès aux offres spéciales</li>
-    <li>Suivi privilégié des commandes</li>
-   </ul>
-   <button class="choose" data-plan="Silver" type="button">Choisir Silver</button>
-  </article>
+   <ul class="benefits"><li>Réduction de 5 % sur les prestations éligibles</li><li>Support client prioritaire</li><li>Accès aux offres spéciales</li><li>Suivi privilégié des commandes</li></ul>
+   <button type="button" class="choose" data-plan="Silver">Choisir Silver</button>
+  </label>
 
-  <article class="plan featured">
+  <label class="plan featured">
+   <input type="radio" name="planCard" value="Gold">
    <div class="recommended">POPULAIRE</div>
-   <div class="plan-icon">🥇</div>
-   <h3>Gold VIP</h3>
-   <p class="subtitle">Un excellent équilibre d'avantages.</p>
+   <div class="plan-icon">🥇</div><h3>Gold VIP</h3><p class="subtitle">Un excellent équilibre d'avantages.</p>
    <div class="price" data-month="10000" data-year="100000">10 000 FC</div>
    <div class="year-price">Réduction de 8 %</div>
    <span class="discount">AVANTAGES GOLD</span>
-   <ul class="benefits">
-    <li>Réduction de 8 % sur les prestations éligibles</li>
-    <li>Support très prioritaire</li>
-    <li>Accompagnement personnalisé</li>
-    <li>Accès anticipé aux offres sélectionnées</li>
-   </ul>
-   <button class="choose" data-plan="Gold" type="button">Choisir Gold</button>
-  </article>
+   <ul class="benefits"><li>Réduction de 8 % sur les prestations éligibles</li><li>Support très prioritaire</li><li>Accompagnement personnalisé</li><li>Accès anticipé aux offres sélectionnées</li></ul>
+   <button type="button" class="choose" data-plan="Gold">Choisir Gold</button>
+  </label>
 
-  <article class="plan">
-   <div class="plan-icon">💎</div>
-   <h3>Diamond VIP</h3>
-   <p class="subtitle">Pour les clients exigeants.</p>
+  <label class="plan">
+   <input type="radio" name="planCard" value="Diamond">
+   <div class="plan-icon">💎</div><h3>Diamond VIP</h3><p class="subtitle">Pour les clients exigeants.</p>
    <div class="price" data-month="15000" data-year="150000">15 000 FC</div>
    <div class="year-price">Réduction de 10 %</div>
    <span class="discount">AVANTAGES DIAMOND</span>
-   <ul class="benefits">
-    <li>Réduction de 10 % sur les prestations éligibles</li>
-    <li>Assistance VIP prioritaire</li>
-    <li>Accompagnement personnalisé</li>
-    <li>Accès prioritaire aux nouveautés</li>
-   </ul>
-   <button class="choose" data-plan="Diamond" type="button">Choisir Diamond</button>
-  </article>
+   <ul class="benefits"><li>Réduction de 10 % sur les prestations éligibles</li><li>Assistance VIP prioritaire</li><li>Accompagnement personnalisé</li><li>Accès prioritaire aux nouveautés</li></ul>
+   <button type="button" class="choose" data-plan="Diamond">Choisir Diamond</button>
+  </label>
 
-  <article class="plan">
-   <div class="plan-icon">👑</div>
-   <h3>Platinum VIP</h3>
-   <p class="subtitle">Une expérience VIP supérieure.</p>
+  <label class="plan">
+   <input type="radio" name="planCard" value="Platinum">
+   <div class="plan-icon">👑</div><h3>Platinum VIP</h3><p class="subtitle">Une expérience VIP supérieure.</p>
    <div class="price" data-month="25000" data-year="250000">25 000 FC</div>
    <div class="year-price">Réduction de 15 %</div>
    <span class="discount">AVANTAGES PLATINUM</span>
-   <ul class="benefits">
-    <li>Réduction de 15 % sur les prestations éligibles</li>
-    <li>Accompagnement personnalisé renforcé</li>
-    <li>Gestionnaire de suivi dédié selon disponibilité</li>
-    <li>Accès prioritaire aux offres</li>
-   </ul>
-   <button class="choose" data-plan="Platinum" type="button">Choisir Platinum</button>
-  </article>
+   <ul class="benefits"><li>Réduction de 15 % sur les prestations éligibles</li><li>Accompagnement personnalisé renforcé</li><li>Gestionnaire de suivi dédié selon disponibilité</li><li>Accès prioritaire aux offres</li></ul>
+   <button type="button" class="choose" data-plan="Platinum">Choisir Platinum</button>
+  </label>
 
-  <article class="plan">
-   <div class="plan-icon">💠</div>
-   <h3>Elite VIP</h3>
-   <p class="subtitle">Le niveau VIP le plus élevé.</p>
+  <label class="plan">
+   <input type="radio" name="planCard" value="Elite">
+   <div class="plan-icon">💠</div><h3>Elite VIP</h3><p class="subtitle">Le niveau VIP le plus élevé.</p>
    <div class="price" data-month="40000" data-year="400000">40 000 FC</div>
    <div class="year-price">Réduction de 20 %</div>
    <span class="discount">AVANTAGES ELITE</span>
-   <ul class="benefits">
-    <li>Réduction de 20 % sur les prestations éligibles</li>
-    <li>Accompagnement VIP renforcé</li>
-    <li>Assistance prioritaire maximale</li>
-    <li>Accès aux avantages exclusifs Elite</li>
-   </ul>
-   <button class="choose" data-plan="Elite" type="button">Choisir Elite</button>
-  </article>
+   <ul class="benefits"><li>Réduction de 20 % sur les prestations éligibles</li><li>Accompagnement VIP renforcé</li><li>Assistance prioritaire maximale</li><li>Accès aux avantages exclusifs Elite</li></ul>
+   <button type="button" class="choose" data-plan="Elite">Choisir Elite</button>
+  </label>
 
  </div>
-</section>
 
-<section class="section" id="subscription">
- <div class="heading">
-  <small>ADHÉSION VIP</small>
-  <h2>Demander mon abonnement</h2>
-  <p>Sélectionne ton niveau et envoie ta demande à DIGITAL INOV.</p>
- </div>
-
- <div class="form-box">
-  <form id="vipForm">
-
-   <label for="vipName">Nom complet</label>
-   <input id="vipName" type="text" placeholder="Ton nom complet" required maxlength="100">
-
-   <label for="vipPhone">Numéro WhatsApp</label>
-   <input id="vipPhone" type="tel" placeholder="+243..." required maxlength="25">
-
-   <label for="vipPlan">Niveau VIP choisi</label>
-   <input id="vipPlan" type="text" readonly required placeholder="Choisis un niveau ci-dessus">
-
-   <label for="vipPeriod">Durée de l'abonnement</label>
-   <input id="vipPeriod" type="text" readonly value="Mensuel">
-
-   <div class="summary">
-    <div class="summary-line">
-     <span>Niveau</span><strong id="summaryPlan">Non sélectionné</strong>
-    </div>
-    <div class="summary-line">
-     <span>Durée</span><strong id="summaryPeriod">Mensuelle</strong>
-    </div>
-    <div class="summary-line">
-     <span>Réduction VIP</span><strong id="summaryDiscount">0 %</strong>
-    </div>
-    <div class="summary-total">
-     <span>Prix à payer</span>
-     <strong id="summaryPrice">0 FC</strong>
-    </div>
-   </div>
-
-   <button class="submit" id="submitBtn" type="submit">
-    Envoyer ma demande VIP
-   </button>
-
-   <div class="message" id="formMessage"></div>
-
-   <p class="notice">
-    Important : l'envoi de cette demande ne débite pas ton portefeuille.
-    Ton abonnement sera activé uniquement après vérification et confirmation
-    par l'administration DIGITAL INOV.
-   </p>
-  </form>
- </div>
+ <div class="message" id="formMessage"></div>
+ <p class="notice">Important : l'envoi de cette demande ne débite pas ton portefeuille. Ton abonnement sera activé uniquement après vérification et confirmation par l'administration DIGITAL INOV.</p>
 </section>
 
 <section class="section">
- <div class="heading">
-  <small>MON HISTORIQUE</small>
-  <h2>Mes demandes VIP</h2>
-  <p>Consulte les demandes d'abonnement que tu as envoyées.</p>
- </div>
- <div class="form-box" id="vipHistory">
-  <div class="empty">Chargement de ton historique...</div>
- </div>
+ <div class="heading"><small>MON HISTORIQUE</small><h2>Mes demandes VIP</h2><p>Consulte les demandes d'abonnement que tu as envoyées.</p></div>
+ <div class="form-box" id="vipHistory"><div class="empty">Chargement de ton historique...</div></div>
 </section>
 
 <section class="section">
- <div class="heading">
-  <small>INFORMATIONS</small>
-  <h2>Questions fréquentes</h2>
- </div>
+ <div class="heading"><small>INFORMATIONS</small><h2>Questions fréquentes</h2></div>
  <div class="faq">
-  <details>
-   <summary>Comment devenir membre VIP ?</summary>
-   <p>Choisis un niveau, sélectionne la durée et envoie ta demande. L'administration vérifiera ta demande avant activation.</p>
-  </details>
-  <details>
-   <summary>Les abonnements annuels sont-ils moins chers ?</summary>
-   <p>Oui. Le prix annuel correspond à 10 mensualités, soit l'équivalent de deux mois offerts par rapport à 12 mensualités.</p>
-  </details>
-  <details>
-   <summary>Quand mes avantages seront-ils activés ?</summary>
-   <p>Après validation de ton abonnement par l'administration. La date de fin sera calculée à partir de la date réelle d'activation.</p>
-  </details>
-  <details>
-   <summary>Les réductions s'appliquent-elles à tous les services ?</summary>
-   <p>Les réductions concernent les prestations DIGITAL INOV éligibles. Les frais externes, abonnements fournisseurs et consommations API peuvent être exclus.</p>
-  </details>
-  <details>
-   <summary>Puis-je changer de niveau VIP ?</summary>
-   <p>Tu peux envoyer une nouvelle demande pour demander un changement de niveau. Il devra être validé par l'administration.</p>
-  </details>
+  <details><summary>Comment devenir membre VIP ?</summary><p>Choisis un niveau, sélectionne la durée et envoie ta demande. L'administration vérifiera ta demande avant activation.</p></details>
+  <details><summary>Les abonnements annuels sont-ils moins chers ?</summary><p>Oui. Le prix annuel correspond à 10 mensualités, soit l'équivalent de deux mois offerts par rapport à 12 mensualités.</p></details>
+  <details><summary>Quand mes avantages seront-ils activés ?</summary><p>Après validation de ton abonnement par l'administration. La date de fin sera calculée à partir de la date réelle d'activation.</p></details>
+  <details><summary>Les réductions s'appliquent-elles à tous les services ?</summary><p>Les réductions concernent les prestations DIGITAL INOV éligibles. Les frais externes, abonnements fournisseurs et consommations API peuvent être exclus.</p></details>
+  <details><summary>Puis-je changer de niveau VIP ?</summary><p>Tu peux envoyer une nouvelle demande pour demander un changement de niveau. Il devra être validé par l'administration.</p></details>
  </div>
 </section>
 
@@ -500,269 +264,171 @@ button,input{font:inherit}
  © 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩
 </footer>
 
-<nav class="bottom-nav">
- <a href="dashboard.html"><span>⌂</span>Accueil</a>
- <a href="service.html"><span>▦</span>Services</a>
- <a href="projets.html"><span>▣</span>Projets</a>
- <a href="vip.html" class="active"><span>♛</span>VIP</a>
- <a href="profil.html"><span>♙</span>Profil</a>
-</nav>
-
-<script type="module">
-import { auth, db } from "./js/firebase-config.js";
-
-import {
- collection,
- addDoc,
- getDocs,
- query,
- where,
- serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-import {
- onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-const plans = {
- Bronze:{monthly:2000,yearly:20000,discount:3},
- Silver:{monthly:5000,yearly:50000,discount:5},
- Gold:{monthly:10000,yearly:100000,discount:8},
- Diamond:{monthly:15000,yearly:150000,discount:10},
- Platinum:{monthly:25000,yearly:250000,discount:15},
- Elite:{monthly:40000,yearly:400000,discount:20}
-};
-
-let currentUser=null;
-let selectedPlan="";
-let selectedPeriod="monthly";
-
-const $=id=>document.getElementById(id);
-
-function money(value){
- return Number(value).toLocaleString("fr-FR")+" FC";
-}
-
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
- })[c]);
-}
-
-function currentPrice(){
- if(!selectedPlan || !plans[selectedPlan]) return 0;
- return plans[selectedPlan][selectedPeriod];
-}
-
-function updatePrices(){
- document.querySelectorAll(".price").forEach(element=>{
-  const value=Number(element.dataset[selectedPeriod]);
-  element.textContent=money(value);
+<!-- SCRIPT 1 : CALCUL + COCHE - SANS FIREBASE -->
+<script>
+(function(){
+ var $ = function(id){ return document.getElementById(id); };
+ var plans = {
+  Bronze:{monthly:2000,yearly:20000,discount:3},
+  Silver:{monthly:5000,yearly:50000,discount:5},
+  Gold:{monthly:10000,yearly:100000,discount:8},
+  Diamond:{monthly:15000,yearly:150000,discount:10},
+  Platinum:{monthly:25000,yearly:250000,discount:15},
+  Elite:{monthly:40000,yearly:400000,discount:20}
+ };
+ var selectedPlan = "";
+ var selectedPeriod = "monthly";
+ function money(v){ return Number(v).toLocaleString("fr-FR")+" FC"; }
+ function currentPrice(){ if(!selectedPlan || !plans[selectedPlan]) return 0; return plans[selectedPlan][selectedPeriod]; }
+ function refreshCoche(){
+  document.querySelectorAll(".plan").forEach(function(card){
+    var r = card.querySelector("input");
+    if(r) card.classList.toggle("active", r.checked);
+  });
+  window.VIP_STATE = { plan:selectedPlan, period:selectedPeriod, price:currentPrice(), discount: plans[selectedPlan] ? plans[selectedPlan].discount : 0 };
+ }
+ function updatePrices(){
+  // CORRECTION NaN : monthly -> data-month, yearly -> data-year
+  var key = selectedPeriod === "monthly" ? "month" : "year";
+  document.querySelectorAll(".price").forEach(function(el){
+    el.textContent = money(Number(el.dataset[key]));
+  });
+  $("savingText").textContent = selectedPeriod==="yearly" ? "✦ Abonnement annuel : tu paies 10 mois au lieu de 12." : "Choisis ton abonnement mensuel.";
+  refreshCoche();
+ }
+ window.VIP_GET = function(){ return window.VIP_STATE || {plan:"",period:"monthly",price:0,discount:0}; };
+ window.VIP_SET_PERIOD = function(p){ selectedPeriod = p; updatePrices(); };
+ document.querySelectorAll('input[name="planCard"]').forEach(function(radio){
+  radio.addEventListener("change",function(){
+    if(radio.checked){ selectedPlan = radio.value; refreshCoche(); }
+  });
  });
-
- $("vipPeriod").value=selectedPeriod==="monthly"?"Mensuel":"Annuel";
- $("summaryPeriod").textContent=selectedPeriod==="monthly"?"Mensuelle":"Annuelle";
-
- $("savingText").textContent=selectedPeriod==="yearly"
- ? "✦ Abonnement annuel : tu paies 10 mois au lieu de 12."
- : "Choisis ton abonnement mensuel.";
-
- updateSummary();
-}
-
-function updateSummary(){
- const plan=plans[selectedPlan];
-
- $("summaryPlan").textContent=selectedPlan||"Non sélectionné";
- $("summaryDiscount").textContent=plan?plan.discount+" %":"0 %";
- $("summaryPrice").textContent=money(currentPrice());
- $("vipPlan").value=selectedPlan?selectedPlan+" VIP":"";
-}
-
-function choosePlan(name){
- if(!plans[name]) return;
- selectedPlan=name;
- updateSummary();
-
- $("subscription").scrollIntoView({behavior:"smooth"});
- $("formMessage").textContent="";
-}
-
-document.querySelectorAll(".choose").forEach(button=>{
- button.addEventListener("click",()=>choosePlan(button.dataset.plan));
-});
-
-$("monthlyBtn").addEventListener("click",()=>{
- selectedPeriod="monthly";
- $("monthlyBtn").classList.add("active");
- $("yearlyBtn").classList.remove("active");
+ $("monthlyBtn").addEventListener("click",function(){
+  selectedPeriod="monthly";
+  $("monthlyBtn").classList.add("active");
+  $("yearlyBtn").classList.remove("active");
+  updatePrices();
+ });
+ $("yearlyBtn").addEventListener("click",function(){
+  selectedPeriod="yearly";
+  $("yearlyBtn").classList.add("active");
+  $("monthlyBtn").classList.remove("active");
+  updatePrices();
+ });
+ document.addEventListener("gesturestart",function(e){ e.preventDefault(); });
+ document.addEventListener("touchmove",function(e){ if(e.touches && e.touches.length>1) e.preventDefault(); },{passive:false});
+ var lastTouch=0;
+ document.addEventListener("touchend",function(e){ var now=Date.now(); if(now-lastTouch<=300) e.preventDefault(); lastTouch=now; },{passive:false});
  updatePrices();
-});
+})();
+</script>
 
-$("yearlyBtn").addEventListener("click",()=>{
- selectedPeriod="yearly";
- $("yearlyBtn").classList.add("active");
- $("monthlyBtn").classList.remove("active");
- updatePrices();
-});
+<!-- SCRIPT 2 : FIREBASE - ENVOI + HISTORIQUE -->
+<script type="module">
+import { firebaseConfig } from "./js/firebase-config.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-function formatDate(timestamp){
- if(!timestamp) return "Date inconnue";
- const date=timestamp.toDate?timestamp.toDate():new Date(timestamp);
- if(Number.isNaN(date.getTime())) return "Date inconnue";
- return date.toLocaleDateString("fr-FR");
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = function(id){ return document.getElementById(id); };
+let currentUser = null;
+
+function money(v){ return Number(v).toLocaleString("fr-FR")+" FC"; }
+function escapeHTML(v){ return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[c]); }
+function formatDate(ts){
+  if(!ts) return "Date inconnue";
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  if(isNaN(d.getTime())) return "Date inconnue";
+  return d.toLocaleDateString("fr-FR");
 }
-
 function statusInfo(status){
- const value=String(status||"pending").toLowerCase();
-
- if(["approved","active","confirmed"].includes(value))
-  return {label:"Approuvé",css:"approved"};
-
- if(["rejected","cancelled"].includes(value))
-  return {label:"Refusé",css:"rejected"};
-
- return {label:"En attente",css:"pending"};
+  const v = String(status || "pending").toLowerCase();
+  if(["approved","active","confirmed"].includes(v)) return {label:"Approuvé",css:"approved"};
+  if(["rejected","cancelled"].includes(v)) return {label:"Refusé",css:"rejected"};
+  return {label:"En attente",css:"pending"};
 }
-
 async function loadHistory(user){
- const box=$("vipHistory");
-
- try{
-  const q=query(
-   collection(db,"inov_vip_requests"),
-   where("userId","==",user.uid)
-  );
-
-  const snap=await getDocs(q);
-
-  if(snap.empty){
-   box.innerHTML='<div class="empty">Tu n’as encore envoyé aucune demande VIP.</div>';
-   return;
+  const box = $("vipHistory");
+  try{
+    const q = query(collection(db,"inov_vip_requests"), where("userId","==",user.uid));
+    const snap = await getDocs(q);
+    if(snap.empty){ box.innerHTML = '<div class="empty">Tu n’as encore envoyé aucune demande VIP.</div>'; return; }
+    const items = snap.docs.map(doc => ({ id:doc.id, ...doc.data() }));
+    items.sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+    box.innerHTML = items.map(item => {
+      const s = statusInfo(item.status);
+      return `<div class="history-item"><div><h4>${escapeHTML(item.plan || "VIP")} VIP</h4><p>${escapeHTML(item.periodLabel || "Abonnement")} · ${escapeHTML(money(item.amount || 0))}<br>${escapeHTML(formatDate(item.createdAt))}</p></div><span class="${s.css} pending">${s.label}</span></div>`;
+    }).join("");
+  }catch(e){
+    console.error(e);
+    box.innerHTML = '<div class="empty">Impossible de charger ton historique. Réessaie plus tard.</div>';
   }
-
-  const items=snap.docs.map(doc=>({
-   id:doc.id,...doc.data()
-  }));
-
-  items.sort((a,b)=>{
-   const ta=a.createdAt?.seconds||0;
-   const tb=b.createdAt?.seconds||0;
-   return tb-ta;
-  });
-
-  box.innerHTML=items.map(item=>{
-   const status=statusInfo(item.status);
-   return `
-    <div class="history-item">
-     <div>
-      <h4>${escapeHTML(item.plan||"VIP")} VIP</h4>
-      <p>${escapeHTML(item.periodLabel||"Abonnement")} · ${escapeHTML(money(item.amount||0))}<br>
-      ${escapeHTML(formatDate(item.createdAt))}</p>
-     </div>
-     <span class="${status.css} pending">${status.label}</span>
-    </div>
-   `;
-  }).join("");
-
- }catch(error){
-  console.error(error);
-  box.innerHTML='<div class="empty">Impossible de charger ton historique. Réessaie plus tard.</div>';
- }
 }
 
-onAuthStateChanged(auth,async user=>{
- if(!user){
-  window.location.href="login.html";
-  return;
- }
-
- currentUser=user;
-
- $("vipName").value=user.displayName||user.email?.split("@")[0]||"";
- $("vipPhone").value=user.phoneNumber||"";
-
- $("currentLevel").textContent="NON VIP";
- $("currentDescription").textContent=
- "Ton abonnement sera activé après validation par l'administration.";
-
- await loadHistory(user);
+onAuthStateChanged(auth, async user => {
+  if(!user){ location.replace("login.html"); return; }
+  currentUser = user;
+  $("currentLevel").textContent = "NON VIP";
+  $("currentDescription").textContent = "Ton abonnement sera activé après validation par l'administration.";
+  await loadHistory(user);
 });
 
-$("vipForm").addEventListener("submit",async event=>{
- event.preventDefault();
+async function sendVip(planName, btn){
+  const message = $("formMessage");
+  const state = window.VIP_GET ? window.VIP_GET() : {plan:"",period:"monthly",price:0,discount:0};
+  // Si on clique sur Choisir Silver, on envoie Silver, pas l'ancien choix
+  if(planName){
+    const plansPrice = { Bronze:2000, Silver:5000, Gold:10000, Diamond:15000, Platinum:25000, Elite:40000 };
+    const plansYear = { Bronze:20000, Silver:50000, Gold:100000, Diamond:150000, Platinum:250000, Elite:400000 };
+    const plansDisc = { Bronze:3, Silver:5, Gold:8, Diamond:10, Platinum:15, Elite:20 };
+    const period = state.period || "monthly";
+    state.plan = planName;
+    state.price = period === "monthly" ? plansPrice[planName] : plansYear[planName];
+    state.discount = plansDisc[planName];
+    // Coche aussi la carte
+    document.querySelectorAll('input[name="planCard"]').forEach(r => { r.checked = (r.value === planName); });
+    document.querySelectorAll(".plan").forEach(c => { var r=c.querySelector("input"); if(r) c.classList.toggle("active", r.checked); });
+  }
+  if(!currentUser){ message.style.color="#ff7777"; message.textContent="Connecte-toi pour continuer."; return; }
+  if(!state.plan){ message.style.color="#ff7777"; message.textContent="Choisis d'abord un niveau VIP."; return; }
+  const clientName = currentUser.displayName || currentUser.email?.split("@")[0] || "Client DIGITAL INOV";
+  const phone = currentUser.phoneNumber || "";
+  if(btn){ btn.disabled = true; btn.textContent = "Envoi..."; }
+  message.textContent = "";
+  try{
+    await addDoc(collection(db,"inov_vip_requests"),{
+      userId:currentUser.uid, email:currentUser.email || "",
+      clientName, phone, plan:state.plan, period:state.period,
+      periodLabel: state.period==="monthly" ? "Mensuel" : "Annuel",
+      amount:state.price, currency:"FC", discountPercent:state.discount,
+      status:"pending", activationStatus:"not_activated", paymentStatus:"unpaid",
+      adminMessage:"", createdAt:serverTimestamp()
+    });
+    message.style.color="#30d69a";
+    message.textContent="Ta demande VIP "+state.plan+" ("+money(state.price)+") a été envoyée. Elle attend la validation de l'administration.";
+    message.scrollIntoView({behavior:"smooth",block:"center"});
+    document.querySelectorAll('input[name="planCard"]').forEach(r => r.checked=false);
+    document.querySelectorAll(".plan").forEach(c => c.classList.remove("active"));
+    await loadHistory(currentUser);
+  }catch(e){
+    console.error(e);
+    message.style.color="#ff7777";
+    message.textContent="Erreur lors de l'envoi. Vérifie ta connexion et réessaie.";
+  }finally{
+    if(btn){ btn.disabled=false; btn.textContent = "Choisir "+planName; }
+  }
+}
 
- const message=$("formMessage");
- const button=$("submitBtn");
-
- if(!currentUser){
-  message.style.color="#ff7777";
-  message.textContent="Connecte-toi pour continuer.";
-  return;
- }
-
- if(!selectedPlan || !plans[selectedPlan]){
-  message.style.color="#ff7777";
-  message.textContent="Choisis d'abord un niveau VIP.";
-  return;
- }
-
- const clientName=$("vipName").value.trim();
- const phone=$("vipPhone").value.trim();
-
- if(!clientName || !phone){
-  message.style.color="#ff7777";
-  message.textContent="Complète ton nom et ton numéro WhatsApp.";
-  return;
- }
-
- const amount=currentPrice();
- const plan=plans[selectedPlan];
-
- button.disabled=true;
- button.textContent="Envoi en cours...";
- message.textContent="";
-
- try{
-  await addDoc(collection(db,"inov_vip_requests"),{
-   userId:currentUser.uid,
-   email:currentUser.email||"",
-   clientName,
-   phone,
-   plan:selectedPlan,
-   period:selectedPeriod,
-   periodLabel:selectedPeriod==="monthly"?"Mensuel":"Annuel",
-   amount,
-   currency:"FC",
-   discountPercent:plan.discount,
-   status:"pending",
-   activationStatus:"not_activated",
-   paymentStatus:"unpaid",
-   adminMessage:"",
-   createdAt:serverTimestamp()
+document.querySelectorAll(".choose").forEach(function(btn){
+  btn.addEventListener("click", function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    sendVip(btn.dataset.plan, btn);
   });
-
-  message.style.color="#30d69a";
-  message.textContent="Ta demande VIP a été envoyée. Elle attend la validation de l'administration.";
-
-  $("vipForm").reset();
-  $("vipPlan").value="";
-  selectedPlan="";
-  updateSummary();
-
-  await loadHistory(currentUser);
-
- }catch(error){
-  console.error(error);
-  message.style.color="#ff7777";
-  message.textContent="Erreur lors de l'envoi. Vérifie ta connexion et réessaie.";
- }finally{
-  button.disabled=false;
-  button.textContent="Envoyer ma demande VIP";
- }
 });
-
-updatePrices();
 </script>
 
 </body>
