@@ -1,6 +1,330 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Intégration IA — DIGITAL INOV</title>
-<style>body{margin:0;background:#050914;color:#f4f8ff;font-family:Arial,sans-serif;padding:24px}main{max-width:600px;margin:auto}svg{color:#00d4ff}a.b{display:inline-block;padding:13px 18px;border-radius:11px;background:#087bff;color:#fff;text-decoration:none}</style></head>
-<body><main><h1>Intégration IA</h1><p>Cette page est en préparation.</p><a class="b" href="service.html">Voir les services</a></main><script src="js/icones.js" defer></script>
-</body></html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<meta name="description" content="Commandez une intégration d'intelligence artificielle avec DIGITAL INOV.">
+<title>Intégration IA | DIGITAL INOV</title>
+<style>
+:root{
+  --bg:#050914;--panel:#0c1729;--panel2:#101e33;
+  --cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;
+  --white:#f5f8ff;--muted:#9aabc2;--line:#1c304b;
+  --green:#22c98b;--red:#ff6575;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:radial-gradient(circle at top,#10284a 0,#050914 48%);
+ color:var(--white);font-family:Arial,sans-serif;
+ padding:20px 14px 120px;touch-action:manipulation;
+}
+.container{max-width:850px;margin:auto}
+/* HEADER FIXE */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:#050914;border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:850px;margin:auto;padding:13px 14px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.brand{font-size:16px;font-weight:900;letter-spacing:1px}
+.brand span{color:var(--cyan)}
+.back{color:white;text-decoration:none;background:#14243b;padding:10px 13px;border-radius:10px;font-size:12px;border:1px solid var(--line)}
+header{text-align:center;padding:95px 0 25px}
+.logo{
+ width:65px;height:65px;margin:auto auto 12px;border-radius:20px;
+ display:grid;place-items:center;font-size:27px;font-weight:900;
+ color:#00131c;background:linear-gradient(135deg,var(--cyan),var(--blue));
+ box-shadow:0 0 30px #00d4ff35;
+}
+.brand2{font-size:12px;letter-spacing:4px;color:var(--cyan);font-weight:bold}
+h1{font-size:29px;margin:12px 0 8px}
+.subtitle{font-size:13px;color:var(--muted);line-height:1.7;max-width:570px;margin:auto}
+.hero{
+ padding:20px;border:1px solid #00d4ff30;border-radius:20px;
+ background:linear-gradient(135deg,#102846,#0b172a);
+ margin-bottom:20px;
+}
+.hero strong{color:var(--cyan)}
+.hero p{font-size:13px;color:#c2d2e7;line-height:1.7;margin-bottom:0}
+.section{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:18px;padding:19px;margin:17px 0;
+}
+.section h2{font-size:16px;margin:0 0 15px}
+.section h2 span{color:var(--cyan);margin-right:8px}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.service{
+ position:relative;
+ background:var(--panel2);border:1px solid var(--line);
+ border-radius:13px;padding:13px;cursor:pointer;
+ transition:.2s;min-height:95px;
+}
+.service.selected{border-color:var(--cyan);background:#10314b}
+.service.selected:after{
+  content:"✓";position:absolute;right:10px;top:9px;
+  width:22px;height:22px;display:grid;place-items:center;
+  background:var(--cyan);color:#04101c;font-weight:900;font-size:13px;border-radius:50%;
+}
+.service input{accent-color:var(--cyan)}
+.service-title{font-size:13px;font-weight:bold;line-height:1.5}
+.price{font-size:13px;color:var(--gold);font-weight:bold;margin-top:9px}
+small{color:var(--muted);font-size:11px}
+.field{margin:13px 0}
+label{display:block;font-size:12px;color:#c8d6e8;margin-bottom:8px}
+input,select,textarea{
+ width:100%;background:#071120;border:1px solid #263c57;
+ color:white;padding:13px;border-radius:11px;
+ font-size:13px;outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+textarea{min-height:105px;resize:vertical}
+select option{background:#071120}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.extra{
+ display:flex;align-items:flex-start;gap:9px;
+ padding:11px;background:var(--panel2);
+ border:1px solid var(--line);border-radius:11px;
+ font-size:12px;line-height:1.5;cursor:pointer;
+}
+.extra input{width:auto;margin-top:2px;accent-color:var(--cyan)}
+.extra b{color:var(--gold)}
+.total{
+ padding:17px;border-radius:15px;background:#071b2b;
+ border:1px solid #00d4ff55;margin-top:15px;
+}
+.total-line{display:flex;justify-content:space-between;gap:10px;margin:7px 0;font-size:13px}
+.total-value{font-size:26px;color:var(--cyan);font-weight:900}
+.notice{font-size:11px;line-height:1.7;color:var(--muted);margin-top:12px}
+button{
+ width:100%;border:0;border-radius:12px;padding:16px;
+ background:linear-gradient(100deg,var(--cyan),var(--blue));
+ color:#00121d;font-weight:900;font-size:14px;cursor:pointer;
+ margin-top:16px;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.status{display:none;padding:13px;border-radius:10px;font-size:12px;line-height:1.6;margin-top:13px}
+.status.error{display:block;background:#471a26;color:#ffb8c2}
+.status.success{display:block;background:#103b30;color:#9fffd7}
+footer{text-align:center;color:#7588a2;font-size:11px;padding:25px 0}
+.sticky-total{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#081222;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.sticky-inner{max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sticky-inner small{display:block;color:var(--muted);font-size:10px}
+.sticky-inner strong{font-size:20px;color:var(--cyan)}
+.sticky-inner button{width:auto;padding:12px 18px;font-size:12px;flex-shrink:0;margin-top:0}
+@media(max-width:480px){
+ body{padding:12px 10px 120px}
+ h1{font-size:24px}
+ .section{padding:15px}
+ .services,.extras{grid-template-columns:1fr}
+ .sticky-inner strong{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">DIGITAL <span>INOV</span></div>
+    <a href="service.html" class="back">← Services</a>
+  </div>
+</div>
+
+<div class="container">
+
+<header>
+ <div class="logo">IA</div>
+ <div class="brand2">DIGITAL INOV</div>
+ <h1>Intégration Intelligence Artificielle</h1>
+ <p class="subtitle">Rendez votre site web, application ou entreprise plus intelligente grâce aux technologies d'intelligence artificielle.</p>
+</header>
+
+<div class="hero">
+ <strong>Votre projet IA commence ici.</strong>
+ <p>Choisissez le service que vous souhaitez intégrer, décrivez votre projet et ajoutez les fonctionnalités nécessaires. Notre équipe étudiera votre demande et vous contactera.</p>
+</div>
+
+<form id="orderForm">
+
+<div class="section">
+ <h2><span>01</span> Choisir votre intégration IA</h2>
+ <p style="color:var(--muted);font-size:12px;line-height:1.6;margin-bottom:12px">Cliquez sur le service que vous voulez. Le coche ✓ apparaît.</p>
+ <div class="services" id="services">
+  <label class="service"><input type="radio" name="service" value="ChatGPT dans un site web" data-price="75000" required><div class="service-title">ChatGPT dans un site web</div><div class="price">75 000 FC</div></label>
+  <label class="service"><input type="radio" name="service" value="IA dans une application Android" data-price="100000"><div class="service-title">IA dans une application Android</div><div class="price">100 000 FC</div></label>
+  <label class="service"><input type="radio" name="service" value="Assistant IA personnalisé" data-price="150000"><div class="service-title">Assistant IA personnalisé</div><div class="price">150 000 FC</div></label>
+  <label class="service"><input type="radio" name="service" value="Génération d'images IA" data-price="100000"><div class="service-title">Génération d'images IA</div><div class="price">100 000 FC</div></label>
+  <label class="service"><input type="radio" name="service" value="Génération de vidéos IA" data-price="180000"><div class="service-title">Génération de vidéos IA</div><div class="price">180 000 FC</div></label>
+  <label class="service"><input type="radio" name="service" value="Reconnaissance vocale et audio" data-price="100000"><div class="service-title">Reconnaissance vocale et audio</div><div class="price">100 000 FC</div></label>
+  <label class="service"><input type="radio" name="service" value="Analyse de documents PDF" data-price="75000"><div class="service-title">Analyse de documents PDF</div><div class="price">75 000 FC</div></label>
+  <label class="service"><input type="radio" name="service" value="IA pour service client" data-price="120000"><div class="service-title">IA pour service client</div><div class="price">120 000 FC</div></label>
+  <label class="service"><input type="radio" name="service" value="IA pour entreprise" data-price="200000"><div class="service-title">IA pour entreprise</div><div class="price">200 000 FC</div></label>
+  <label class="service"><input type="radio" name="service" value="Automatisation intelligente" data-price="150000"><div class="service-title">Automatisation intelligente</div><div class="price">150 000 FC</div></label>
+  <label class="service"><input type="radio" name="service" value="Intégration IA complète" data-price="300000"><div class="service-title">Intégration IA complète</div><div class="price">300 000 FC</div></label>
+  <label class="service"><input type="radio" name="service" value="Projet personnalisé" data-price="0"><div class="service-title">Projet personnalisé</div><div class="price">Sur devis</div></label>
+ </div>
+ <p id="customHint" style="display:none;color:var(--muted);font-size:11px;line-height:1.6;margin-top:10px">Vous avez choisi <strong style="color:white">Projet personnalisé</strong> : décrivez bien votre projet en bas. L'équipe vous enverra le prix depuis l'espace admin.</p>
+</div>
+
+<div class="section">
+ <h2><span>02</span> Informations sur le projet</h2>
+ <div class="field"><label>Où voulez-vous intégrer l'IA ?</label><select id="platform" required><option value="">Sélectionner une plateforme</option><option>Site web</option><option>Application Android</option><option>Application iOS</option><option>Logiciel informatique</option><option>WhatsApp</option><option>Facebook / Instagram</option><option>Telegram</option><option>Plusieurs plateformes</option><option>Autre</option></select></div>
+ <div class="field"><label>Nom du projet ou de l'entreprise</label><input id="projectName" maxlength="100" placeholder="Ex : Mon entreprise" required></div>
+ <div class="field"><label>Adresse du site ou lien de l'application (facultatif)</label><input id="projectLink" type="url" placeholder="https://..."></div>
+ <div class="field"><label>Quel fournisseur IA préférez-vous ?</label><select id="provider"><option value="Je laisse DIGITAL INOV choisir">Je laisse DIGITAL INOV choisir</option><option>OpenAI</option><option>Google Gemini</option><option>Anthropic Claude</option><option>Modèle open source</option><option>Autre</option></select></div>
+ <div class="field"><label>Décrivez précisément ce que vous voulez construire</label><textarea id="description" minlength="10" maxlength="5000" placeholder="Expliquez le fonctionnement attendu de votre intelligence artificielle..." required></textarea></div>
+ <div class="field"><label>Langue de votre intelligence artificielle</label><select id="language"><option>Français</option><option>Français et anglais</option><option>Multilingue</option><option>Autre</option></select></div>
+ <div class="field"><label>Délai souhaité</label><select id="deadline"><option>Flexible</option><option>Urgent</option><option>Dans 7 jours</option><option>Dans 15 jours</option><option>Dans 30 jours</option></select></div>
+</div>
+
+<div class="section">
+ <h2><span>03</span> Fonctionnalités supplémentaires</h2>
+ <p style="color:var(--muted);font-size:12px;line-height:1.6;margin-bottom:10px">Cochez ce que vous voulez. Le prix s'ajoute au total en bas, automatiquement.</p>
+ <div class="extras" id="extras">
+  <label class="extra"><input type="checkbox" value="Tableau de bord administrateur" data-price="50000"><span>Tableau de bord admin<br><b>+50 000 FC</b></span></label>
+  <label class="extra"><input type="checkbox" value="Historique des conversations" data-price="25000"><span>Historique des conversations<br><b>+25 000 FC</b></span></label>
+  <label class="extra"><input type="checkbox" value="Connexion Google" data-price="25000"><span>Connexion Google<br><b>+25 000 FC</b></span></label>
+  <label class="extra"><input type="checkbox" value="Reconnaissance vocale" data-price="40000"><span>Reconnaissance vocale<br><b>+40 000 FC</b></span></label>
+  <label class="extra"><input type="checkbox" value="Réponses vocales" data-price="40000"><span>Réponses vocales<br><b>+40 000 FC</b></span></label>
+  <label class="extra"><input type="checkbox" value="Gestion des utilisateurs" data-price="35000"><span>Gestion des utilisateurs<br><b>+35 000 FC</b></span></label>
+  <label class="extra"><input type="checkbox" value="Multilingue" data-price="30000"><span>Multilingue<br><b>+30 000 FC</b></span></label>
+  <label class="extra"><input type="checkbox" value="Firebase" data-price="30000"><span>Connexion Firebase<br><b>+30 000 FC</b></span></label>
+  <label class="extra"><input type="checkbox" value="Sécurité backend" data-price="50000"><span>Sécurité backend<br><b>+50 000 FC</b></span></label>
+ </div>
+</div>
+
+<div class="section">
+ <h2><span>04</span> Vos coordonnées</h2>
+ <div class="field"><label>Nom complet</label><input id="clientName" maxlength="100" placeholder="Votre nom complet" required></div>
+ <div class="field"><label>Numéro WhatsApp</label><input id="whatsapp" type="tel" maxlength="25" placeholder="+243..." required></div>
+ <div class="field"><label>Adresse Gmail</label><input id="email" type="email" maxlength="150" placeholder="exemple@gmail.com"></div>
+</div>
+
+<div class="section">
+ <h2><span>05</span> Résumé de votre commande</h2>
+ <div class="total">
+  <div class="total-line"><span>Service principal</span><strong id="basePrice">0 FC</strong></div>
+  <div class="total-line"><span>Options supplémentaires</span><strong id="extrasPrice">0 FC</strong></div>
+  <div class="total-line"><strong>Total estimatif</strong></div>
+  <div class="total-value" id="totalPrice">0 FC</div>
+  <p class="notice">Le prix affiché est une estimation initiale. Les coûts d'utilisation des API, abonnements fournisseurs, crédits IA et services externes peuvent être facturés séparément après validation du projet.</p>
+ </div>
+ <button id="submitBtn" type="submit">Envoyer ma demande</button>
+ <div id="status" class="status"></div>
+ <p class="notice">L'envoi de cette demande ne déclenche aucun paiement ni activation automatique. DIGITAL INOV doit d'abord étudier et confirmer votre projet.</p>
+</div>
+
+</form>
+
+<footer>© 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩</footer>
+</div>
+
+<div class="sticky-total">
+  <div class="sticky-inner">
+    <div><small id="stickyLabel">TOTAL ESTIMÉ</small><strong id="stickyTotal">0 FC</strong></div>
+    <button type="button" onclick="document.getElementById('submitBtn').click()">Envoyer →</button>
+  </div>
+</div>
+
+<!-- SCRIPT 1 : CALCUL + COCHE - SANS FIREBASE -->
+<script>
+(function(){
+ var $ = function(id){ return document.getElementById(id); };
+ var format = function(n){ return new Intl.NumberFormat("fr-FR").format(n)+" FC"; };
+ function selectedService(){ return document.querySelector('input[name="service"]:checked'); }
+ function calculate(){
+  var service = selectedService();
+  var base = service ? Number(service.dataset.price) : 0;
+  var custom = service ? base===0 : false;
+  var extras = 0;
+  document.querySelectorAll('#extras input:checked').forEach(function(item){ extras += Number(item.dataset.price || 0); });
+  $("basePrice").textContent = (service && custom) ? "Sur devis" : format(base);
+  $("extrasPrice").textContent = format(extras);
+  var totalText = (service && custom) ? "Sur devis" : format(base+extras);
+  $("totalPrice").textContent = totalText;
+  $("stickyTotal").textContent = totalText;
+  $("stickyLabel").textContent = custom ? "TOTAL — SUR DEVIS" : "TOTAL ESTIMÉ";
+  var hint = $("customHint");
+  if(hint) hint.style.display = custom ? "block" : "none";
+  document.querySelectorAll(".service").forEach(function(card){
+    var r = card.querySelector("input");
+    if(r) card.classList.toggle("selected", r.checked);
+  });
+  window.IA_CALC = { service:service, base:base, extras:extras, total: custom ? null : (base+extras), custom:custom };
+  return window.IA_CALC;
+ }
+ window.IA_CALCULATE = calculate;
+ document.querySelectorAll('input[name="service"], #extras input').forEach(function(i){ i.addEventListener("change",calculate); });
+ document.addEventListener("gesturestart",function(e){ e.preventDefault(); });
+ document.addEventListener("touchmove",function(e){ if(e.touches && e.touches.length>1) e.preventDefault(); },{passive:false});
+ var lastTouch=0;
+ document.addEventListener("touchend",function(e){ var now=Date.now(); if(now-lastTouch<=300) e.preventDefault(); lastTouch=now; },{passive:false});
+ calculate();
+})();
+</script>
+
+<!-- SCRIPT 2 : FIREBASE - ENVOI -->
+<script type="module">
+import { firebaseConfig } from "./js/firebase-config.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = function(id){ return document.getElementById(id); };
+const form = $("orderForm");
+const statusBox = $("status");
+const submitBtn = $("submitBtn");
+let currentUser = null;
+
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+ if(!user) location.replace("login.html");
+});
+
+form.addEventListener("submit",async function(event){
+ event.preventDefault();
+ if(!currentUser){ statusBox.className="status error"; statusBox.textContent="Veuillez vous connecter pour envoyer votre demande."; return; }
+ var calc = window.IA_CALCULATE ? window.IA_CALCULATE() : null;
+ var service = calc ? calc.service : null;
+ if(!service){ statusBox.className="status error"; statusBox.textContent="Veuillez choisir un service d'intégration IA."; return; }
+ var description = $("description").value.trim();
+ if(description.length < 10){ statusBox.className="status error"; statusBox.textContent="Veuillez décrire votre projet plus précisément."; return; }
+ var extras = Array.prototype.slice.call(document.querySelectorAll("#extras input:checked")).map(function(item){ return { name:item.value, price:Number(item.dataset.price) }; });
+ var data = {
+  userId:currentUser.uid, email:currentUser.email || $("email").value.trim(),
+  category:"ai_integration", service:service.value,
+  platform:$("platform").value, projectName:$("projectName").value.trim(),
+  projectLink:$("projectLink").value.trim(), provider:$("provider").value,
+  description, language:$("language").value, deadline:$("deadline").value,
+  extras, clientName:$("clientName").value.trim(), whatsapp:$("whatsapp").value.trim(),
+  basePrice:calc.base, extrasPrice:calc.extras, totalPrice:calc.total,
+  priceStatus: calc.custom ? "quote_required" : "estimated",
+  pricingType: calc.custom ? "custom_quote" : "fixed_estimate",
+  adminPrice: null,
+  currency:"FC", status:"pending", paymentStatus:"unpaid",
+  adminMessage:"", createdAt:serverTimestamp()
+ };
+ submitBtn.disabled=true; submitBtn.textContent="Envoi en cours...";
+ statusBox.className="status"; statusBox.textContent="";
+ try{
+  await addDoc(collection(db,"serviceRequests"),data);
+  statusBox.className="status success";
+  statusBox.textContent="Votre demande a été envoyée avec succès. DIGITAL INOV étudiera votre projet et vous contactera." + (calc.custom ? " Pour votre projet personnalisé, nous vous enverrons le prix depuis l'espace admin." : "");
+  form.reset();
+  if(window.IA_CALCULATE) window.IA_CALCULATE();
+ }catch(error){
+  console.error(error);
+  statusBox.className="status error";
+  statusBox.textContent="Impossible d'envoyer votre demande. Vérifiez votre connexion et réessayez.";
+ }finally{
+  submitBtn.disabled=false; submitBtn.textContent="Envoyer ma demande";
+ }
+});
+</script>
+</body>
+</html>
