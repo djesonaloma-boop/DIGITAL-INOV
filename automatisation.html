@@ -1,6 +1,358 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
 <title>Automatisation — DIGITAL INOV</title>
-<style>body{margin:0;background:#050914;color:#f4f8ff;font-family:Arial,sans-serif;padding:24px}main{max-width:600px;margin:auto}svg{color:#00d4ff}a.b{display:inline-block;padding:13px 18px;border-radius:11px;background:#087bff;color:#fff;text-decoration:none}</style></head>
-<body><main><h1>Automatisation</h1><p>Cette page est en préparation.</p><a class="b" href="service.html">Voir les services</a></main><script src="js/icones.js" defer></script>
-</body></html>
+
+<style>
+:root{
+  --bg:#050914;--panel:#0c1729;--panel2:#101e33;
+  --cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;
+  --text:#f4f8ff;--muted:#91a2ba;--border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;padding-bottom:35px;touch-action:manipulation}
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:#050914;border-bottom:1px solid var(--border);padding:15px}
+.top{max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-size:19px;font-weight:900}.brand span{color:var(--cyan)}
+.back{text-decoration:none;color:white;background:#14243b;padding:10px 14px;border-radius:10px;font-size:12px;border:1px solid var(--border)}
+.container{max-width:850px;margin:auto;padding:95px 18px 120px}
+.hero{padding:25px 20px;border:1px solid rgba(0,212,255,.2);border-radius:20px;background:linear-gradient(135deg,#102844,#071321 65%,#14213a);margin-bottom:22px}
+.tag{color:var(--cyan);font-size:11px;font-weight:bold;letter-spacing:2px}
+.hero-icon{font-size:40px;margin-bottom:10px}
+.hero h1{font-size:27px;margin:12px 0}
+.hero p{color:#b3c4d9;font-size:14px;line-height:1.7;margin:0}
+.section-title{font-size:17px;margin:25px 0 13px}
+.section-title small{display:block;font-size:11px;color:var(--muted);font-weight:normal;margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.service-card{
+  position:relative;display:block;
+  background:var(--panel);border:1px solid var(--border);
+  padding:14px;border-radius:15px;cursor:pointer;transition:.2s;
+}
+.service-card.active{border-color:var(--cyan);background:rgba(0,212,255,.08)}
+.service-card.active:after{
+  content:"✓";position:absolute;right:10px;top:9px;
+  width:22px;height:22px;display:grid;place-items:center;
+  background:var(--cyan);color:#04101c;font-weight:900;font-size:13px;border-radius:50%;
+}
+.service-card input{position:absolute;opacity:0;width:1px;height:1px}
+.emoji{font-size:26px}
+.service-card h3{font-size:13px;margin:10px 0 6px}
+.service-card p{color:var(--muted);font-size:11px;line-height:1.5;margin:0 0 9px}
+.price{color:var(--cyan);font-weight:bold;font-size:13px}
+.form-box{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:17px;margin-top:14px}
+label{display:block;font-size:12px;font-weight:bold;margin:15px 0 7px}
+input,select,textarea{width:100%;background:#071222;border:1px solid #263850;color:white;border-radius:10px;padding:13px;font-size:13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+textarea{min-height:100px;resize:vertical}
+select option{background:#0c1729}
+.check-list{display:grid;gap:9px}
+.check-item{display:flex;align-items:flex-start;gap:10px;background:#091426;border:1px solid var(--border);border-radius:10px;padding:11px;font-size:12px;cursor:pointer}
+.check-item input{width:17px;height:17px;margin:0;accent-color:var(--cyan);flex-shrink:0}
+.check-item strong{display:block;margin-bottom:4px}
+.check-item small{color:var(--muted)}
+.total{background:linear-gradient(120deg,#0c2940,#10213a);border:1px solid rgba(0,212,255,.3);border-radius:15px;padding:17px;margin-top:18px}
+.total small{color:var(--muted)}
+.total strong{display:block;font-size:27px;color:var(--cyan);margin-top:7px}
+.notice{color:#a9bad0;background:#101c2d;border-left:3px solid var(--gold);padding:12px;border-radius:8px;font-size:11px;line-height:1.6;margin-top:15px}
+.submit{width:100%;border:0;background:linear-gradient(100deg,#087bff,#00bde9);color:white;font-weight:bold;font-size:14px;padding:16px;border-radius:12px;margin-top:18px;cursor:pointer}
+.submit:disabled{opacity:.5}
+footer{text-align:center;color:#64758c;font-size:11px;padding:25px 10px}
+.sticky-total{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#081222;border-top:1px solid var(--border);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.sticky-inner{max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sticky-inner small{display:block;color:var(--muted);font-size:10px}
+.sticky-inner strong{font-size:20px;color:var(--cyan)}
+.sticky-inner button{width:auto;padding:12px 18px;font-size:12px;flex-shrink:0;border:0;border-radius:12px;background:linear-gradient(100deg,#087bff,#00bde9);color:white;font-weight:900;cursor:pointer}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.container{padding:85px 13px 120px}.hero h1{font-size:23px}.sticky-inner strong{font-size:17px}}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <div class="brand">DIGITAL <span>INOV</span></div>
+    <a class="back" href="service.html">← Services</a>
+  </div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <div class="hero-icon">⚙️</div>
+  <div class="tag">AUTOMATISATION & INTELLIGENCE ARTIFICIELLE</div>
+  <h1>Automatisez votre travail et gagnez du temps</h1>
+  <p>Automatisez les tâches répétitives de votre entreprise, vos messages, vos commandes, vos factures et vos processus professionnels. Nous étudions votre projet pour concevoir une solution adaptée.</p>
+</section>
+
+<h2 class="section-title">Nos solutions d'automatisation<small>Cliquez sur la solution que vous voulez. Le coche ✓ apparaît.</small></h2>
+
+<div class="grid">
+  <label class="service-card"><input type="radio" name="serviceCard" value="100000"><div class="emoji">💬</div><h3>WhatsApp automatique</h3><p>Réponses automatiques et gestion des demandes clients.</p><div class="price">100 000 FC</div></label>
+  <label class="service-card"><input type="radio" name="serviceCard" value="150000"><div class="emoji">🤖</div><h3>Assistant IA automatique</h3><p>Assistant intelligent pour répondre aux questions.</p><div class="price">150 000 FC</div></label>
+  <label class="service-card"><input type="radio" name="serviceCard" value="60000"><div class="emoji">📧</div><h3>Automatisation emails</h3><p>Envoi de confirmations, notifications et rappels.</p><div class="price">60 000 FC</div></label>
+  <label class="service-card"><input type="radio" name="serviceCard" value="120000"><div class="emoji">🛒</div><h3>Gestion automatique commandes</h3><p>Organisation et suivi des commandes clients.</p><div class="price">120 000 FC</div></label>
+  <label class="service-card"><input type="radio" name="serviceCard" value="80000"><div class="emoji">🧾</div><h3>Facturation automatique</h3><p>Création et suivi de factures.</p><div class="price">80 000 FC</div></label>
+  <label class="service-card"><input type="radio" name="serviceCard" value="90000"><div class="emoji">📊</div><h3>Rapports automatiques</h3><p>Génération de rapports et tableaux de bord.</p><div class="price">90 000 FC</div></label>
+  <label class="service-card"><input type="radio" name="serviceCard" value="75000"><div class="emoji">🔗</div><h3>Intégration API</h3><p>Connexion entre vos applications et services.</p><div class="price">75 000 FC</div></label>
+  <label class="service-card"><input type="radio" name="serviceCard" value="85000"><div class="emoji">📱</div><h3>Automatisation réseaux sociaux</h3><p>Organisation et programmation de publications autorisées.</p><div class="price">85 000 FC</div></label>
+  <label class="service-card"><input type="radio" name="serviceCard" value="100000"><div class="emoji">👥</div><h3>Gestion clients CRM</h3><p>Suivi des prospects, clients et contacts.</p><div class="price">100 000 FC</div></label>
+  <label class="service-card"><input type="radio" name="serviceCard" value="90000"><div class="emoji">📦</div><h3>Gestion automatique stocks</h3><p>Suivi des entrées, sorties et alertes de stock.</p><div class="price">90 000 FC</div></label>
+  <label class="service-card"><input type="radio" name="serviceCard" value="50000"><div class="emoji">🔔</div><h3>Notifications automatiques</h3><p>Alertes et rappels selon vos événements.</p><div class="price">50 000 FC</div></label>
+  <label class="service-card"><input type="radio" name="serviceCard" value="250000"><div class="emoji">👑</div><h3>Automatisation complète</h3><p>Solution personnalisée pour votre entreprise.</p><div class="price">À partir de 250 000 FC</div></label>
+</div>
+
+<h2 class="section-title">Commander votre automatisation<small>Décrivez le fonctionnement que vous souhaitez obtenir.</small></h2>
+
+<form id="orderForm" class="form-box">
+
+  <label>1. Type d'automatisation *</label>
+  <select id="service" required>
+    <option value="">Sélectionner une solution</option>
+    <option value="100000">WhatsApp automatique — 100 000 FC</option>
+    <option value="150000">Assistant IA automatique — 150 000 FC</option>
+    <option value="60000">Automatisation emails — 60 000 FC</option>
+    <option value="120000">Gestion automatique commandes — 120 000 FC</option>
+    <option value="80000">Facturation automatique — 80 000 FC</option>
+    <option value="90000">Rapports automatiques — 90 000 FC</option>
+    <option value="75000">Intégration API — 75 000 FC</option>
+    <option value="85000">Automatisation réseaux sociaux — 85 000 FC</option>
+    <option value="100000">Gestion clients CRM — 100 000 FC</option>
+    <option value="90000">Gestion automatique stocks — 90 000 FC</option>
+    <option value="50000">Notifications automatiques — 50 000 FC</option>
+    <option value="250000">Automatisation complète — à partir de 250 000 FC</option>
+    <option value="0">Autre automatisation — Sur devis</option>
+  </select>
+
+  <div id="otherBox" style="display:none">
+    <label>Précisez votre automatisation *</label>
+    <input id="otherService" placeholder="Ex : automatiser les réservations">
+    <p style="color:var(--muted);font-size:11px;line-height:1.6;margin-top:7px">Vous avez choisi <strong style="color:white">Autre</strong> : écrivez votre besoin. L'équipe vous enverra le prix depuis l'espace admin.</p>
+  </div>
+
+  <label>2. Où souhaitez-vous utiliser l'automatisation ? *</label>
+  <select id="platform" required>
+    <option value="">Choisir une plateforme</option>
+    <option>WhatsApp</option>
+    <option>Facebook Messenger</option>
+    <option>Instagram</option>
+    <option>Telegram</option>
+    <option>Site web</option>
+    <option>Application Android</option>
+    <option>Gmail / Email</option>
+    <option>Google Sheets</option>
+    <option>Plusieurs plateformes</option>
+    <option>Autre</option>
+  </select>
+
+  <label>3. Nom de votre entreprise ou projet *</label>
+  <input id="businessName" required placeholder="Nom de votre entreprise">
+
+  <label>4. Site web ou lien de votre projet</label>
+  <input id="website" type="url" placeholder="https://exemple.com">
+
+  <label>5. Que voulez-vous automatiser exactement ? *</label>
+  <textarea id="description" required placeholder="Expliquez les tâches que vous faites actuellement et ce que vous voulez automatiser..."></textarea>
+
+  <label>6. Comment le système doit-il fonctionner ? *</label>
+  <textarea id="workflow" required placeholder="Ex : lorsqu'un client envoie un message, le système répond, enregistre sa commande et m'envoie une notification..."></textarea>
+
+  <label>7. Volume estimé d'utilisation</label>
+  <select id="volume">
+    <option>Moins de 50 opérations par jour</option>
+    <option>50 à 200 opérations par jour</option>
+    <option>200 à 1 000 opérations par jour</option>
+    <option>Plus de 1 000 opérations par jour</option>
+    <option>Je ne sais pas encore</option>
+  </select>
+
+  <label>8. Fonctionnalités supplémentaires</label>
+  <div class="check-list">
+    <label class="check-item"><input type="checkbox" class="extra" value="50000"><span><strong>Dashboard administrateur</strong><small>Contrôle et suivi — 50 000 FC</small></span></label>
+    <label class="check-item"><input type="checkbox" class="extra" value="30000"><span><strong>Base de données Firebase</strong><small>Enregistrement des données — 30 000 FC</small></span></label>
+    <label class="check-item"><input type="checkbox" class="extra" value="40000"><span><strong>Intégration intelligence artificielle</strong><small>Fonctions IA supplémentaires — 40 000 FC</small></span></label>
+    <label class="check-item"><input type="checkbox" class="extra" value="25000"><span><strong>Notifications en temps réel</strong><small>Alertes instantanées — 25 000 FC</small></span></label>
+    <label class="check-item"><input type="checkbox" class="extra" value="30000"><span><strong>Statistiques et graphiques</strong><small>Analyse des activités — 30 000 FC</small></span></label>
+    <label class="check-item"><input type="checkbox" class="extra" value="35000"><span><strong>Connexion Google</strong><small>Authentification Google — 35 000 FC</small></span></label>
+    <label class="check-item"><input type="checkbox" class="extra" value="50000"><span><strong>Interface multilingue</strong><small>Plusieurs langues — 50 000 FC</small></span></label>
+    <label class="check-item"><input type="checkbox" class="extra" value="40000"><span><strong>Gestion des utilisateurs</strong><small>Comptes et rôles — 40 000 FC</small></span></label>
+  </div>
+
+  <label>9. Fréquence de l'automatisation</label>
+  <select id="frequency">
+    <option>En continu</option>
+    <option>À chaque nouvelle commande</option>
+    <option>Chaque heure</option>
+    <option>Chaque jour</option>
+    <option>Chaque semaine</option>
+    <option>À la demande</option>
+    <option>À définir ensemble</option>
+  </select>
+
+  <label>10. Délai souhaité</label>
+  <select id="deadline">
+    <option>Normal</option>
+    <option>Urgent</option>
+    <option>À discuter</option>
+  </select>
+
+  <label>11. Informations complémentaires</label>
+  <textarea id="details" placeholder="Autres fonctionnalités, contraintes ou instructions..."></textarea>
+
+  <h3 class="section-title">Vos coordonnées</h3>
+
+  <label>Nom complet *</label>
+  <input id="clientName" required placeholder="Votre nom complet">
+
+  <label>Numéro WhatsApp *</label>
+  <input id="whatsapp" type="tel" required placeholder="+243...">
+
+  <label>Adresse Gmail</label>
+  <input id="email" type="email" placeholder="exemple@gmail.com">
+
+  <div class="total">
+    <small>Prix estimatif de votre commande</small>
+    <strong id="totalPrice">0 FC</strong>
+    <small id="priceInfo">Sélectionnez une solution pour calculer le prix.</small>
+  </div>
+
+  <div class="notice">
+    Les prix affichés sont des estimations. Les abonnements aux API,
+    les frais des plateformes externes et les coûts d'utilisation de
+    services d'intelligence artificielle ne sont pas inclus.
+    Certaines automatisations nécessitent des API officielles et des
+    autorisations spécifiques. Ne communiquez jamais vos mots de passe
+    ou clés secrètes dans ce formulaire.
+  </div>
+
+  <button type="submit" class="submit" id="submitBtn">Envoyer ma commande →</button>
+
+</form>
+
+</main>
+
+<div class="sticky-total">
+  <div class="sticky-inner">
+    <div><small id="stickyLabel">TOTAL ESTIMÉ</small><strong id="stickyTotal">0 FC</strong></div>
+    <button type="button" onclick="document.getElementById('submitBtn').click()">Commander →</button>
+  </div>
+</div>
+
+<footer>© 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩</footer>
+
+<!-- SCRIPT 1 : CALCUL + COCHE - SANS FIREBASE -->
+<script>
+(function(){
+ var $ = function(id){ return document.getElementById(id); };
+ var money = function(v){ return new Intl.NumberFormat("fr-FR").format(v)+" FC"; };
+ function calculatePrice(){
+  var service = $("service");
+  var base = Number(service.value || 0);
+  var isOther = service.value === "0";
+  $("otherBox").style.display = isOther ? "block" : "none";
+  var extras = 0;
+  document.querySelectorAll(".extra:checked").forEach(function(item){ extras += Number(item.value); });
+  var total = base + extras;
+  var totalText = isOther ? "Sur devis" : money(total);
+  $("totalPrice").textContent = totalText;
+  $("stickyTotal").textContent = totalText;
+  $("stickyLabel").textContent = isOther ? "TOTAL — SUR DEVIS" : "TOTAL ESTIMÉ";
+  $("priceInfo").textContent = isOther ? "Prix à déterminer après étude de votre projet. L'équipe vous enverra le prix depuis l'espace admin." : "Prestation : " + money(base) + " · Options : " + money(extras);
+  document.querySelectorAll(".service-card").forEach(function(card){
+    var r = card.querySelector("input");
+    if(r) card.classList.toggle("active", r.checked);
+  });
+  window.AUTO_CALC = { base:base, extras:extras, total: isOther ? null : total, isOther:isOther };
+  return window.AUTO_CALC;
+ }
+ window.AUTO_CALCULATE = calculatePrice;
+ document.querySelectorAll('input[name="serviceCard"]').forEach(function(radio){
+  radio.addEventListener("change",function(){
+    if(radio.checked){ $("service").value = radio.value; calculatePrice(); }
+  });
+ });
+ $("service").addEventListener("change",function(){
+  var v = $("service").value;
+  document.querySelectorAll('input[name="serviceCard"]').forEach(function(radio){
+    radio.checked = (v !== "" && v !== "0" && radio.value === v);
+  });
+  calculatePrice();
+ });
+ document.querySelectorAll(".extra").forEach(function(item){ item.addEventListener("change",calculatePrice); });
+ document.addEventListener("gesturestart",function(e){ e.preventDefault(); });
+ document.addEventListener("touchmove",function(e){ if(e.touches && e.touches.length>1) e.preventDefault(); },{passive:false});
+ var lastTouch=0;
+ document.addEventListener("touchend",function(e){ var now=Date.now(); if(now-lastTouch<=300) e.preventDefault(); lastTouch=now; },{passive:false});
+ calculatePrice();
+})();
+</script>
+
+<!-- SCRIPT 2 : FIREBASE - ENVOI -->
+<script type="module">
+import { firebaseConfig } from "./js/firebase-config.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = function(id){ return document.getElementById(id); };
+let currentUser = null;
+
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+ if(!user){ location.replace("login.html"); }
+ else{ $("email").value = user.email || ""; }
+});
+
+$("orderForm").addEventListener("submit",async function(event){
+ event.preventDefault();
+ if(!currentUser){ alert("Veuillez vous connecter pour continuer."); location.replace("login.html"); return; }
+ var service = $("service");
+ if(!service.value){ alert("Veuillez choisir une solution."); return; }
+ var pricing = window.AUTO_CALCULATE ? window.AUTO_CALCULATE() : {base:0,extras:0,total:0,isOther:false};
+ if(pricing.isOther && !$("otherService").value.trim()){ alert("Veuillez préciser votre automatisation."); return; }
+ var extras = [];
+ document.querySelectorAll(".extra:checked").forEach(function(item){
+  extras.push({ name:item.parentElement.querySelector("strong").textContent, price:Number(item.value) });
+ });
+ var submitBtn = $("submitBtn");
+ var order = {
+  userId:currentUser.uid, email:currentUser.email || $("email").value.trim(),
+  category:"automation_service",
+  service: pricing.isOther ? $("otherService").value.trim() : service.options[service.selectedIndex].text,
+  platform:$("platform").value,
+  businessName:$("businessName").value.trim(),
+  website:$("website").value.trim(),
+  description:$("description").value.trim(),
+  workflow:$("workflow").value.trim(),
+  volume:$("volume").value,
+  extras, frequency:$("frequency").value,
+  deadline:$("deadline").value, details:$("details").value.trim(),
+  clientName:$("clientName").value.trim(), whatsapp:$("whatsapp").value.trim(),
+  basePrice:pricing.base, extrasPrice:pricing.extras, totalPrice:pricing.total,
+  currency:"FC", priceStatus: pricing.isOther ? "quote_required" : "estimated",
+  pricingType: pricing.isOther ? "custom_quote" : "fixed_estimate",
+  adminPrice: null,
+  status:"pending", paymentStatus:"unpaid",
+  adminMessage:"", createdAt:serverTimestamp()
+ };
+ submitBtn.disabled=true; submitBtn.textContent="Envoi de votre commande...";
+ try{
+  await addDoc(collection(db,"serviceRequests"),order);
+  alert("Votre commande d'automatisation a été envoyée avec succès !\n\nNotre équipe DIGITAL INOV va étudier votre projet." + (pricing.isOther ? "\n\nPour votre projet Autre, nous vous enverrons le prix depuis l'espace admin." : ""));
+  location.replace("commandes.html");
+ }catch(error){
+  console.error("Erreur commande :",error);
+  alert("Impossible d'envoyer votre commande. Vérifiez votre connexion et réessayez.");
+  submitBtn.disabled=false; submitBtn.textContent="Envoyer ma commande →";
+ }
+});
+</script>
+
+</body>
+</html>
