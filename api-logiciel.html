@@ -1,6 +1,308 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>API et logiciels — DIGITAL INOV</title>
-<style>body{margin:0;background:#050914;color:#f4f8ff;font-family:Arial,sans-serif;padding:24px}main{max-width:600px;margin:auto}svg{color:#00d4ff}a.b{display:inline-block;padding:13px 18px;border-radius:11px;background:#087bff;color:#fff;text-decoration:none}</style></head>
-<body><main><h1>API et logiciels</h1><p>Cette page est en préparation.</p><a class="b" href="service.html">Voir les services</a></main><script src="js/icones.js" defer></script>
-</body></html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<meta name="description" content="Achetez vos abonnements API et logiciels chez DIGITAL INOV.">
+<title>API & Logiciels | DIGITAL INOV</title>
+
+<style>
+:root{
+--bg:#050914;--panel:#0c1729;--panel2:#101e33;
+--cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;
+--white:#f4f7ff;--muted:#91a2bb;
+--border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+header{
+position:fixed;top:0;left:0;right:0;z-index:100;
+display:flex;justify-content:space-between;align-items:center;
+padding:15px;background:#050914;
+border-bottom:1px solid var(--border);
+}
+.brand{font-size:16px;font-weight:900;letter-spacing:1px}
+.brand span{color:var(--cyan)}
+.back{color:white;text-decoration:none;background:var(--panel2);padding:10px 13px;border-radius:10px;font-size:13px}
+.container{max-width:850px;margin:auto;padding:95px 14px 120px}
+.hero{padding:24px 20px;border-radius:20px;margin-bottom:18px;background:linear-gradient(135deg,#102746,#071323);border:1px solid rgba(0,212,255,.2)}
+.hero small{color:var(--cyan);font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:27px;margin:12px 0}
+.hero p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+.hero-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tag{font-size:11px;padding:7px 10px;border-radius:20px;background:rgba(0,212,255,.1);color:var(--cyan);border:1px solid rgba(0,212,255,.16)}
+.section{background:var(--panel);border:1px solid var(--border);padding:18px;border-radius:17px;margin-bottom:15px}
+.section h2{font-size:16px;margin:0 0 15px}
+.section h2 span{color:var(--cyan)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.api-card{display:block;position:relative;padding:14px;background:var(--panel2);border:1px solid var(--border);border-radius:14px;cursor:pointer;min-height:145px;transition:.2s}
+.api-card.active{border-color:var(--cyan);background:rgba(0,212,255,.08)}
+.api-card input{width:17px;height:17px;accent-color:var(--cyan)}
+.api-icon{width:39px;height:39px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;background:#092b49;margin:9px 0}
+.api-card strong{font-size:13px;display:block;margin-bottom:6px}
+.api-card small{font-size:11px;color:var(--muted);line-height:1.5}
+.api-price{font-size:12px;color:var(--gold);font-weight:bold;display:block;margin-top:9px}
+label.field{display:block;font-size:13px;font-weight:bold;margin:14px 0 8px}
+input,select,textarea{width:100%;padding:14px;border-radius:11px;border:1px solid var(--border);background:#071222;color:white;outline:none;font-size:14px}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+input::placeholder,textarea::placeholder{color:#71839d}
+select option{background:#0c1729;color:white}
+textarea{min-height:100px;resize:vertical;line-height:1.5}
+.info{background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.16);padding:13px;border-radius:12px;color:var(--muted);font-size:12px;line-height:1.6;margin-top:12px}
+.info strong{color:var(--cyan)}
+.duration-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.duration{display:block;background:var(--panel2);border:1px solid var(--border);padding:12px;border-radius:11px;cursor:pointer}
+.duration.active{border-color:var(--cyan);background:rgba(0,212,255,.08)}
+.duration input{width:16px;height:16px;accent-color:var(--cyan)}
+.duration strong{display:block;font-size:13px;margin:8px 0 4px}
+.duration small{color:var(--muted);font-size:11px}
+.total{background:linear-gradient(135deg,#092b49,#10213b);border:1px solid rgba(0,212,255,.25);border-radius:17px;padding:19px;margin-bottom:16px}
+.total small{color:var(--muted)}
+.total strong{display:block;font-size:29px;color:var(--cyan);margin-top:8px}
+.total .detail{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+.submit{width:100%;border:0;border-radius:12px;padding:16px;background:linear-gradient(100deg,#087bff,#00bde9);color:white;font-size:15px;font-weight:900;cursor:pointer}
+.submit:disabled{opacity:.55}
+.message{display:none;margin-top:14px;padding:13px;border-radius:10px;font-size:13px;line-height:1.5}
+.message.error{display:block;background:#421b25;color:#ffb8c1}
+.message.success{display:block;background:#123c32;color:#a8f5d8}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+.sticky-total{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#081222;border-top:1px solid var(--border);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.sticky-inner{max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sticky-inner small{display:block;color:var(--muted);font-size:10px}
+.sticky-inner strong{font-size:20px;color:var(--cyan)}
+.sticky-inner button{width:auto;padding:12px 18px;font-size:12px;flex-shrink:0;border:0;border-radius:12px;background:linear-gradient(100deg,#087bff,#00bde9);color:white;font-weight:900;cursor:pointer}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}.api-card{padding:11px;min-height:150px}.hero h1{font-size:23px}.sticky-inner strong{font-size:17px}}
+@media(max-width:350px){.grid,.duration-grid{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">DIGITAL <span>INOV</span></div>
+  <a href="service.html" class="back">← Services</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <small>INOV API CENTER</small>
+  <h1>API & Logiciels intelligents 🚀</h1>
+  <p>Achetez vos clés API et abonnements logiciels pour intégrer l'intelligence artificielle, la musique, la vidéo, les chatbots et l'automatisation dans vos propres applications.</p>
+  <div class="hero-tags">
+    <span class="tag">API professionnelles</span>
+    <span class="tag">Clés sécurisées</span>
+    <span class="tag">Abonnements</span>
+    <span class="tag">Renouvellement</span>
+  </div>
+</section>
+
+<form id="orderForm">
+
+<section class="section">
+  <h2><span>01.</span> Choisissez votre API ou logiciel</h2>
+  <p style="color:var(--muted);font-size:12px;line-height:1.6;margin-bottom:12px">Cliquez sur l'API que vous voulez. Elle devient bleue.</p>
+  <div class="grid" id="apiList">
+    <label class="api-card"><input type="radio" name="api" value="API musicale" data-price="15000"><div class="api-icon">🎵</div><strong>API musicale IA</strong><small>Génération de chansons, paroles, instrumentales et musiques.</small><span class="api-price">15 000 FC / mois</span></label>
+    <label class="api-card"><input type="radio" name="api" value="API génération vidéo" data-price="30000"><div class="api-icon">🎬</div><strong>API vidéo IA</strong><small>Génération de vidéos à partir de textes et d'images.</small><span class="api-price">30 000 FC / mois</span></label>
+    <label class="api-card"><input type="radio" name="api" value="API Chatbot IA" data-price="20000"><div class="api-icon">🤖</div><strong>API Chatbot IA</strong><small>Assistants intelligents et conversations automatiques.</small><span class="api-price">20 000 FC / mois</span></label>
+    <label class="api-card"><input type="radio" name="api" value="API génération images" data-price="20000"><div class="api-icon">🖼️</div><strong>API images IA</strong><small>Création d'images, illustrations et visuels numériques.</small><span class="api-price">20 000 FC / mois</span></label>
+    <label class="api-card"><input type="radio" name="api" value="API vocale" data-price="15000"><div class="api-icon">🎙️</div><strong>API vocale IA</strong><small>Voix artificielle, transcription et reconnaissance vocale.</small><span class="api-price">15 000 FC / mois</span></label>
+    <label class="api-card"><input type="radio" name="api" value="API WhatsApp" data-price="25000"><div class="api-icon">💬</div><strong>API WhatsApp</strong><small>Intégration et automatisation avec les API officielles.</small><span class="api-price">25 000 FC / mois</span></label>
+    <label class="api-card"><input type="radio" name="api" value="API Facebook Instagram" data-price="20000"><div class="api-icon">📱</div><strong>API Facebook & Instagram</strong><small>Intégrations, messages et automatisations autorisées.</small><span class="api-price">20 000 FC / mois</span></label>
+    <label class="api-card"><input type="radio" name="api" value="API Telegram" data-price="12000"><div class="api-icon">✈️</div><strong>API Telegram</strong><small>Création et connexion de bots Telegram.</small><span class="api-price">12 000 FC / mois</span></label>
+    <label class="api-card"><input type="radio" name="api" value="API traduction" data-price="10000"><div class="api-icon">🌍</div><strong>API traduction</strong><small>Traduction automatique de textes multilingues.</small><span class="api-price">10 000 FC / mois</span></label>
+    <label class="api-card"><input type="radio" name="api" value="API génération de code" data-price="20000"><div class="api-icon">💻</div><strong>API génération de code</strong><small>Assistance de programmation et génération de code.</small><span class="api-price">20 000 FC / mois</span></label>
+    <label class="api-card"><input type="radio" name="api" value="API documents PDF" data-price="12000"><div class="api-icon">📄</div><strong>API documents PDF</strong><small>Lecture, analyse et traitement de documents.</small><span class="api-price">12 000 FC / mois</span></label>
+    <label class="api-card"><input type="radio" name="api" value="API recherche intelligente" data-price="25000"><div class="api-icon">🔎</div><strong>API recherche IA</strong><small>Recherche intelligente et analyse d'informations.</small><span class="api-price">25 000 FC / mois</span></label>
+    <label class="api-card"><input type="radio" name="api" value="API sous-titrage" data-price="15000"><div class="api-icon">📝</div><strong>API sous-titrage</strong><small>Transcription et génération de sous-titres vidéo.</small><span class="api-price">15 000 FC / mois</span></label>
+    <label class="api-card"><input type="radio" name="api" value="API reconnaissance images" data-price="15000"><div class="api-icon">👁️</div><strong>API reconnaissance images</strong><small>Détection et analyse de contenus visuels.</small><span class="api-price">15 000 FC / mois</span></label>
+    <label class="api-card"><input type="radio" name="api" value="API mult services" data-price="50000"><div class="api-icon">⚡</div><strong>API Multiservices IA</strong><small>Accès à plusieurs fonctionnalités IA selon le forfait.</small><span class="api-price">50 000 FC / mois</span></label>
+    <label class="api-card"><input type="radio" name="api" value="Autre API ou logiciel" data-price="0"><div class="api-icon">➕</div><strong>Autre API / logiciel</strong><small>Présentez votre besoin pour recevoir un devis.</small><span class="api-price">Sur devis</span></label>
+  </div>
+  <div id="otherBox" style="display:none">
+    <label class="field" for="otherApi">Quelle API souhaitez-vous ? *</label>
+    <input id="otherApi" maxlength="150" placeholder="Nom ou type de votre API">
+    <p style="color:var(--muted);font-size:11px;line-height:1.6;margin-top:7px">Vous avez choisi <strong style="color:white">Autre</strong> : écrivez votre besoin. L'équipe vous enverra le prix depuis l'espace admin.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2><span>02.</span> Choisissez votre abonnement</h2>
+  <div class="duration-grid">
+    <label class="duration"><input type="radio" name="duration" value="1" checked><strong>1 mois</strong><small>Abonnement mensuel</small></label>
+    <label class="duration"><input type="radio" name="duration" value="3"><strong>3 mois</strong><small>Abonnement trimestriel</small></label>
+    <label class="duration"><input type="radio" name="duration" value="6"><strong>6 mois</strong><small>Abonnement semestriel</small></label>
+    <label class="duration"><input type="radio" name="duration" value="12"><strong>1 an</strong><small>Abonnement annuel</small></label>
+    <label class="duration"><input type="radio" name="duration" value="24"><strong>2 ans</strong><small>Abonnement longue durée</small></label>
+    <label class="duration"><input type="radio" name="duration" value="36"><strong>3 ans</strong><small>Abonnement longue durée</small></label>
+    <label class="duration"><input type="radio" name="duration" value="60"><strong>5 ans</strong><small>Abonnement longue durée</small></label>
+  </div>
+  <div class="info"><strong>À savoir :</strong> le prix est calculé selon le tarif mensuel du service multiplié par la durée sélectionnée. Les éventuelles réductions de longue durée et les limites d'utilisation seront confirmées par DIGITAL INOV.</div>
+</section>
+
+<section class="section">
+  <h2><span>03.</span> Configuration de votre API</h2>
+  <label class="field" for="usage">Comment allez-vous utiliser cette API ?</label>
+  <select id="usage">
+    <option value="Application Android">Application Android</option>
+    <option value="Site web">Site web</option>
+    <option value="Application web">Application web</option>
+    <option value="Bot WhatsApp">Bot WhatsApp</option>
+    <option value="Bot Telegram">Bot Telegram</option>
+    <option value="Logiciel personnel">Logiciel personnel</option>
+    <option value="Projet client">Projet client</option>
+    <option value="Autre">Autre utilisation</option>
+  </select>
+  <label class="field" for="projectName">Nom de votre application ou projet</label>
+  <input id="projectName" maxlength="120" placeholder="Exemple : Mon application IA">
+  <label class="field" for="requests">Utilisation estimée</label>
+  <select id="requests">
+    <option value="Faible">Faible utilisation</option>
+    <option value="Moyenne">Utilisation moyenne</option>
+    <option value="Élevée">Utilisation élevée</option>
+    <option value="Professionnelle">Utilisation professionnelle</option>
+    <option value="À déterminer">Je ne sais pas encore</option>
+  </select>
+  <label class="field" for="features">Décrivez ce que vous souhaitez réaliser</label>
+  <textarea id="features" maxlength="2000" placeholder="Expliquez votre projet, les fonctionnalités souhaitées et comment vous comptez utiliser l'API..."></textarea>
+  <label class="field" for="callback">URL de votre application (facultatif)</label>
+  <input id="callback" type="url" maxlength="500" placeholder="https://monsite.com">
+</section>
+
+<section class="section">
+  <h2><span>04.</span> Vos coordonnées</h2>
+  <label class="field" for="customerName">Nom complet</label>
+  <input id="customerName" maxlength="120" required placeholder="Votre nom complet">
+  <label class="field" for="whatsapp">Numéro WhatsApp</label>
+  <input id="whatsapp" type="tel" maxlength="25" required placeholder="+243...">
+  <label class="field" for="customerEmail">Adresse Gmail</label>
+  <input id="customerEmail" type="email" maxlength="150" placeholder="exemple@gmail.com">
+</section>
+
+<div class="total">
+  <small>PRIX ESTIMÉ DE VOTRE ABONNEMENT</small>
+  <strong id="totalPrice">0 FC</strong>
+  <div class="detail" id="priceDetail">Choisissez une API.</div>
+</div>
+
+<button type="submit" class="submit" id="submitBtn">Commander mon API →</button>
+<div id="message" class="message"></div>
+
+<div class="info">
+  <strong>Sécurité et activation :</strong> votre commande sera étudiée par DIGITAL INOV. Après confirmation du paiement, l'administrateur pourra activer votre abonnement et vous transmettre une clé API sécurisée. Ne partagez jamais votre clé secrète publiquement.
+  <br><br>
+  Les tarifs affichés sont des tarifs de catalogue indicatifs. Les quotas, frais d'utilisation des fournisseurs, limites et fonctionnalités exactes seront confirmés avant activation.
+</div>
+
+</form>
+</main>
+
+<div class="sticky-total">
+  <div class="sticky-inner">
+    <div><small id="stickyLabel">TOTAL ESTIMÉ</small><strong id="stickyTotal">0 FC</strong></div>
+    <button type="button" onclick="document.getElementById('submitBtn').click()">Commander →</button>
+  </div>
+</div>
+
+<footer>© 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩<br>Kinshasa · RDC</footer>
+
+<!-- SCRIPT 1 : CALCUL - SANS FIREBASE -->
+<script>
+(function(){
+ var $ = function(id){ return document.getElementById(id); };
+ var money = function(v){ return new Intl.NumberFormat("fr-FR").format(v)+" FC"; };
+ function getSelectedApi(){ return document.querySelector('input[name="api"]:checked'); }
+ function getDuration(){ var r=document.querySelector('input[name="duration"]:checked'); return r ? Number(r.value) : 1; }
+ function calculate(){
+  var selected = getSelectedApi();
+  var duration = getDuration();
+  document.querySelectorAll(".api-card").forEach(function(c){ var i=c.querySelector("input"); if(i) c.classList.toggle("active", i.checked); });
+  document.querySelectorAll(".duration").forEach(function(c){ var i=c.querySelector("input"); if(i) c.classList.toggle("active", i.checked); });
+  $("otherBox").style.display = (selected && selected.value==="Autre API ou logiciel") ? "block" : "none";
+  if(!selected){ $("totalPrice").textContent="0 FC"; $("priceDetail").textContent="Choisissez une API."; $("stickyTotal").textContent="0 FC"; $("stickyLabel").textContent="TOTAL ESTIMÉ"; window.API_CALC={api:null,duration:duration,monthly:0,total:null,custom:false}; return window.API_CALC; }
+  var monthly = Number(selected.dataset.price);
+  var custom = monthly===0;
+  var total = custom ? null : monthly*duration;
+  var totalText = custom ? "Sur devis" : money(total);
+  $("totalPrice").textContent = totalText;
+  $("stickyTotal").textContent = totalText;
+  $("stickyLabel").textContent = custom ? "TOTAL — SUR DEVIS" : "TOTAL ESTIMÉ";
+  $("priceDetail").textContent = custom ? "Vous avez choisi Autre : écrivez votre besoin. L'équipe vous enverra le prix depuis l'espace admin." : money(monthly)+" par mois × "+duration+" mois = "+money(total);
+  window.API_CALC = { api:selected, duration:duration, monthly:monthly, total:total, custom:custom };
+  return window.API_CALC;
+ }
+ window.API_CALCULATE = calculate;
+ document.querySelectorAll(".api-card input, .duration input").forEach(function(i){ i.addEventListener("change",calculate); });
+ calculate();
+})();
+</script>
+
+<!-- SCRIPT 2 : FIREBASE - ENVOI -->
+<script type="module">
+import { firebaseConfig } from "./js/firebase-config.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const form=document.getElementById("orderForm");
+const submitBtn=document.getElementById("submitBtn");
+const message=document.getElementById("message");
+const otherApi=document.getElementById("otherApi");
+let currentUser=null;
+let submitting=false;
+
+onAuthStateChanged(auth,user=>{ currentUser=user; if(!user) location.replace("login.html"); });
+function showMsg(t,type){ message.textContent=t; message.className="message "+type; message.scrollIntoView({behavior:"smooth",block:"center"}); }
+
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(submitting) return;
+ if(!currentUser){ location.replace("login.html"); return; }
+ const calc = window.API_CALCULATE ? window.API_CALCULATE() : null;
+ const selected = calc ? calc.api : null;
+ if(!selected){ showMsg("Veuillez sélectionner une API.","error"); return; }
+ if(selected.value==="Autre API ou logiciel" && !otherApi.value.trim()){ showMsg("Veuillez préciser l'API souhaitée.","error"); otherApi.focus(); return; }
+ const customerName=document.getElementById("customerName").value.trim();
+ const whatsapp=document.getElementById("whatsapp").value.trim();
+ if(!customerName || !whatsapp){ showMsg("Veuillez remplir vos coordonnées.","error"); return; }
+ const apiName = selected.value==="Autre API ou logiciel" ? otherApi.value.trim() : selected.value;
+ const order={
+  userId:currentUser.uid, email:currentUser.email||"",
+  category:"api_software_subscription", service:"Abonnement API / Logiciel",
+  apiName, durationMonths:calc.duration, monthlyPrice:calc.monthly,
+  totalPrice:calc.total, quotedPrice:calc.custom, currency:"FC",
+  pricingType: calc.custom ? "custom_quote" : "fixed_estimate",
+  adminPrice: null,
+  usage:document.getElementById("usage").value,
+  projectName:document.getElementById("projectName").value.trim(),
+  estimatedUsage:document.getElementById("requests").value,
+  features:document.getElementById("features").value.trim(),
+  applicationUrl:document.getElementById("callback").value.trim(),
+  customerName, whatsapp,
+  customerEmail:document.getElementById("customerEmail").value.trim(),
+  status:"pending", paymentStatus:"unpaid",
+  activationStatus:"not_activated", apiKeyStatus:"not_generated",
+  adminMessage:"", createdAt:serverTimestamp()
+ };
+ submitting=true; submitBtn.disabled=true; submitBtn.textContent="Envoi de votre commande...";
+ try{
+  const result=await addDoc(collection(db,"serviceRequests"),order);
+  showMsg("Votre commande a été envoyée avec succès. Référence : "+result.id+". Vous pourrez suivre son traitement depuis votre espace." + (calc.custom ? " Pour votre projet Autre, nous vous enverrons le prix depuis l'espace admin." : ""),"success");
+  form.reset();
+  if(window.API_CALCULATE) window.API_CALCULATE();
+ }catch(err){
+  console.error("Erreur commande API :",err);
+  showMsg("Erreur lors de l'envoi. Vérifiez votre connexion et réessayez.","error");
+ }finally{
+  submitting=false; submitBtn.disabled=false; submitBtn.textContent="Commander mon API →";
+ }
+});
+</script>
+
+</body>
+</html>
