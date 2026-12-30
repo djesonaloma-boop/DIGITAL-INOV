@@ -37,6 +37,11 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
  padding:22px 25px 100px;
 }
 .header{
+ position: sticky;
+ top: 0;
+ z-index: 50;
+ background: #050914;
+ padding: 12px 0;
  display:flex;
  justify-content:space-between;
  align-items:center;
@@ -360,7 +365,6 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 
 <body>
 
-<!-- Bibliothèque d'icônes SVG -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-globe" viewBox="0 0 24 24">
  <circle cx="12" cy="12" r="9"/>
@@ -728,7 +732,6 @@ svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
    </div>
   </article>
 
-  <!-- Serveur futur : aucune commande réelle n'est activée -->
   <div class="server-card">
    <div class="server-left">
     <div class="server-icon"><svg><use href="#i-server"/></svg></div>
