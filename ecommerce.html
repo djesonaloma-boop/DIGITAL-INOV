@@ -1,6 +1,355 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>E-commerce — DIGITAL INOV</title>
-<style>body{margin:0;background:#050914;color:#f4f8ff;font-family:Arial,sans-serif;padding:24px}main{max-width:600px;margin:auto}svg{color:#00d4ff}a.b{display:inline-block;padding:13px 18px;border-radius:11px;background:#087bff;color:#fff;text-decoration:none}</style></head>
-<body><main><h1>E-commerce</h1><p>Cette page est en préparation.</p><a class="b" href="service.html">Voir les services</a></main><script src="js/icones.js" defer></script>
-</body></html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<meta name="description" content="Commandez votre boutique e-commerce professionnelle avec DIGITAL INOV.">
+<title>Création E-commerce | DIGITAL INOV</title>
+
+<style>
+:root{
+--bg:#050914;--panel:#0c1729;--panel2:#101e33;
+--cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;
+--white:#f4f7ff;--muted:#91a2bb;
+--border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+header{
+position:fixed;top:0;left:0;right:0;z-index:100;
+display:flex;justify-content:space-between;align-items:center;
+padding:15px;background:#050914;
+border-bottom:1px solid var(--border);
+}
+.brand{font-size:16px;font-weight:900;letter-spacing:1px}
+.brand span{color:var(--cyan)}
+.back{color:white;text-decoration:none;background:var(--panel2);padding:10px 13px;border-radius:10px;font-size:13px}
+.container{max-width:780px;margin:auto;padding:95px 14px 120px}
+.hero{padding:25px 20px;border-radius:20px;margin-bottom:18px;background:linear-gradient(135deg,#102746,#071323);border:1px solid rgba(0,212,255,.2)}
+.hero small{color:var(--cyan);font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:27px;margin:13px 0}
+.hero p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.tag{font-size:11px;padding:7px 10px;border-radius:20px;background:rgba(0,212,255,.1);color:var(--cyan);border:1px solid rgba(0,212,255,.16)}
+.section{background:var(--panel);border:1px solid var(--border);padding:18px;border-radius:17px;margin-bottom:15px}
+.section h2{font-size:16px;margin:0 0 15px}
+.section h2 span{color:var(--cyan)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.package{display:block;padding:14px;background:var(--panel2);border:1px solid var(--border);border-radius:14px;cursor:pointer;min-height:145px;transition:.2s}
+.package.active{border-color:var(--cyan);background:rgba(0,212,255,.08)}
+.package input{width:17px;height:17px;accent-color:var(--cyan)}
+.package strong{display:block;font-size:14px;margin:12px 0 7px}
+.package small{display:block;color:var(--muted);font-size:11px;line-height:1.5}
+.package b{display:block;color:var(--gold);font-size:13px;margin-top:10px}
+.recommended{display:inline-block;background:rgba(216,173,76,.12);color:var(--gold);font-size:10px;padding:5px 8px;border-radius:20px}
+label.field{display:block;font-size:13px;font-weight:bold;margin:14px 0 8px}
+input,select,textarea{width:100%;padding:14px;border-radius:11px;border:1px solid var(--border);background:#071222;color:white;outline:none;font-size:14px}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
+input::placeholder,textarea::placeholder{color:#71839d}
+select option{background:#0c1729;color:white}
+textarea{min-height:105px;resize:vertical;line-height:1.5}
+.check{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);font-size:13px}
+.check:last-child{border:0}
+.check input{width:18px;height:18px;accent-color:var(--cyan);flex-shrink:0}
+.check span{flex:1}
+.check b{color:var(--gold);font-size:12px;white-space:nowrap}
+.info{background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.16);padding:13px;border-radius:12px;color:var(--muted);font-size:12px;line-height:1.6;margin-top:13px}
+.info strong{color:var(--cyan)}
+.total{background:linear-gradient(135deg,#092b49,#10213b);border:1px solid rgba(0,212,255,.25);border-radius:17px;padding:19px;margin-bottom:16px}
+.total small{color:var(--muted)}
+.total strong{display:block;font-size:29px;color:var(--cyan);margin-top:8px}
+.total .detail{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+.submit{width:100%;border:0;border-radius:12px;padding:16px;background:linear-gradient(100deg,#087bff,#00bde9);color:white;font-size:15px;font-weight:900;cursor:pointer}
+.submit:disabled{opacity:.55}
+.message{display:none;margin-top:14px;padding:13px;border-radius:10px;font-size:13px;line-height:1.5}
+.message.error{display:block;background:#421b25;color:#ffb8c1}
+.message.success{display:block;background:#123c32;color:#a8f5d8}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+.sticky-total{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#081222;border-top:1px solid var(--border);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.sticky-inner{max-width:780px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sticky-inner small{display:block;color:var(--muted);font-size:10px}
+.sticky-inner strong{font-size:20px;color:var(--cyan)}
+.sticky-inner button{width:auto;padding:12px 18px;font-size:12px;flex-shrink:0;border:0;border-radius:12px;background:linear-gradient(100deg,#087bff,#00bde9);color:white;font-weight:900;cursor:pointer}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}.package{padding:11px;min-height:160px}.hero h1{font-size:23px}.sticky-inner strong{font-size:17px}}
+@media(max-width:350px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">DIGITAL <span>INOV</span></div>
+<a href="service.html" class="back">← Services</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+<small>DIGITAL INOV · E-COMMERCE</small>
+<h1>Créez votre boutique en ligne 🛒</h1>
+<p>Vendez vos produits sur Internet avec votre propre boutique. Recevez des commandes, gérez vos clients, vos produits et vos ventes depuis un espace professionnel.</p>
+<div class="tags">
+<span class="tag">Boutique 24h/24</span>
+<span class="tag">Gestion des commandes</span>
+<span class="tag">Design professionnel</span>
+<span class="tag">Mobile responsive</span>
+</div>
+</section>
+
+<form id="orderForm">
+
+<section class="section">
+<h2><span>01.</span> Choisissez votre formule</h2>
+<p style="color:var(--muted);font-size:12px;line-height:1.6;margin-bottom:12px">Cliquez sur la formule que vous voulez. Elle devient bleue.</p>
+<div class="grid">
+<label class="package"><input type="radio" name="package" value="Boutique simple" data-price="50000"><strong>Boutique simple</strong><small>Pour commencer à vendre en ligne avec les fonctionnalités essentielles.</small><b>50 000 FC</b></label>
+<label class="package"><input type="radio" name="package" value="Boutique professionnelle" data-price="100000"><span class="recommended">POPULAIRE</span><strong>Boutique professionnelle</strong><small>Catalogue, espace de gestion, commandes et design personnalisé.</small><b>100 000 FC</b></label>
+<label class="package"><input type="radio" name="package" value="Boutique premium" data-price="180000"><strong>Boutique premium</strong><small>Expérience avancée, fonctionnalités professionnelles et gestion complète.</small><b>180 000 FC</b></label>
+<label class="package"><input type="radio" name="package" value="Marketplace multi-vendeurs" data-price="300000"><strong>Marketplace</strong><small>Une plateforme avec plusieurs vendeurs et leurs propres boutiques.</small><b>300 000 FC</b></label>
+<label class="package"><input type="radio" name="package" value="E-commerce personnalisé" data-price="0"><strong>Projet personnalisé</strong><small>Une plateforme spéciale selon vos besoins et votre cahier des charges.</small><b>Sur devis</b></label>
+</div>
+<p id="customHint" style="display:none;color:var(--muted);font-size:11px;line-height:1.6;margin-top:10px">Vous avez choisi <strong style="color:white">Projet personnalisé</strong> : décrivez bien votre projet en bas. L'équipe vous enverra le prix depuis l'espace admin.</p>
+</section>
+
+<section class="section">
+<h2><span>02.</span> Identité de votre boutique</h2>
+<label class="field" for="storeName">Nom de votre boutique</label>
+<input id="storeName" maxlength="120" required placeholder="Exemple : Jason Shop">
+<label class="field" for="category">Secteur d'activité</label>
+<select id="category">
+<option value="Mode et vêtements">Mode et vêtements</option>
+<option value="Téléphones et électronique">Téléphones et électronique</option>
+<option value="Alimentation et boissons">Alimentation et boissons</option>
+<option value="Cosmétiques et beauté">Cosmétiques et beauté</option>
+<option value="Meubles et décoration">Meubles et décoration</option>
+<option value="Informatique">Informatique</option>
+<option value="Services">Services</option>
+<option value="Produits numériques">Produits numériques</option>
+<option value="Commerce général">Commerce général</option>
+<option value="Autre">Autre</option>
+</select>
+<label class="field" for="otherCategory">Autre secteur (si nécessaire)</label>
+<input id="otherCategory" maxlength="120" placeholder="Précisez votre secteur">
+<label class="field" for="description">Description de votre boutique</label>
+<textarea id="description" maxlength="2000" required placeholder="Présentez votre boutique, les produits que vous allez vendre et vos objectifs..."></textarea>
+<label class="field" for="products">Quels produits allez-vous vendre ?</label>
+<textarea id="products" maxlength="1500" placeholder="Exemple : chaussures, téléphones, vêtements, accessoires..."></textarea>
+<label class="field" for="productCount">Nombre approximatif de produits</label>
+<select id="productCount">
+<option value="Moins de 20 produits">Moins de 20 produits</option>
+<option value="20 à 50 produits">20 à 50 produits</option>
+<option value="50 à 100 produits">50 à 100 produits</option>
+<option value="100 à 500 produits">100 à 500 produits</option>
+<option value="Plus de 500 produits">Plus de 500 produits</option>
+</select>
+</section>
+
+<section class="section">
+<h2><span>03.</span> Fonctionnalités supplémentaires</h2>
+<p style="color:var(--muted);font-size:12px;line-height:1.6;margin-bottom:8px">Cochez ce que vous voulez. Le prix s'ajoute au total en bas, automatiquement.</p>
+<div class="check"><input type="checkbox" class="extra" data-name="Paiement mobile" value="25000"><span>Paiement mobile (Orange Money, Airtel Money...)</span><b>+25 000 FC</b></div>
+<div class="check"><input type="checkbox" class="extra" data-name="Paiement carte bancaire" value="20000"><span>Paiement par carte bancaire</span><b>+20 000 FC</b></div>
+<div class="check"><input type="checkbox" class="extra" data-name="Dashboard administrateur" value="30000"><span>Dashboard administrateur avancé</span><b>+30 000 FC</b></div>
+<div class="check"><input type="checkbox" class="extra" data-name="Gestion des stocks" value="15000"><span>Gestion automatique des stocks</span><b>+15 000 FC</b></div>
+<div class="check"><input type="checkbox" class="extra" data-name="Gestion des livraisons" value="20000"><span>Gestion des livraisons</span><b>+20 000 FC</b></div>
+<div class="check"><input type="checkbox" class="extra" data-name="Notifications" value="15000"><span>Notifications des commandes</span><b>+15 000 FC</b></div>
+<div class="check"><input type="checkbox" class="extra" data-name="Connexion Google" value="10000"><span>Connexion avec Google</span><b>+10 000 FC</b></div>
+<div class="check"><input type="checkbox" class="extra" data-name="Application mobile" value="50000"><span>Version application mobile complémentaire</span><b>+50 000 FC</b></div>
+<div class="check"><input type="checkbox" class="extra" data-name="Chat client" value="15000"><span>Chat entre clients et boutique</span><b>+15 000 FC</b></div>
+<div class="check"><input type="checkbox" class="extra" data-name="Statistiques commerciales" value="20000"><span>Statistiques et rapports commerciaux</span><b>+20 000 FC</b></div>
+<div class="check"><input type="checkbox" class="extra" data-name="Multi-vendeurs" value="75000"><span>Gestion multi-vendeurs</span><b>+75 000 FC</b></div>
+<div class="info"><strong>Attention :</strong> les paiements électroniques nécessitent un fournisseur compatible et des autorisations. Les frais des prestataires externes peuvent être facturés séparément.</div>
+</section>
+
+<section class="section">
+<h2><span>04.</span> Design et apparence</h2>
+<label class="field" for="design">Style de votre boutique</label>
+<select id="design">
+<option value="Moderne et professionnel">Moderne et professionnel</option>
+<option value="Luxe et premium">Luxe et premium</option>
+<option value="Minimaliste">Minimaliste</option>
+<option value="Coloré et créatif">Coloré et créatif</option>
+<option value="Classique">Classique</option>
+<option value="Je laisse le designer choisir">Je laisse le designer choisir</option>
+</select>
+<label class="field" for="colors">Couleurs souhaitées</label>
+<input id="colors" maxlength="150" placeholder="Exemple : noir, blanc et or">
+<label class="field" for="logo">Possédez-vous déjà un logo ?</label>
+<select id="logo">
+<option value="Oui">Oui, j'ai déjà un logo</option>
+<option value="Non">Non, je n'ai pas de logo</option>
+<option value="À créer">Je souhaite en commander un</option>
+</select>
+<label class="field" for="domain">Nom de domaine souhaité (facultatif)</label>
+<input id="domain" maxlength="150" placeholder="Exemple : www.maboutique.com">
+<label class="field" for="reference">Exemple de site que vous aimez (facultatif)</label>
+<input id="reference" type="url" maxlength="500" placeholder="https://exemple.com">
+</section>
+
+<section class="section">
+<h2><span>05.</span> Livraison et hébergement</h2>
+<label class="field" for="hosting">Hébergement souhaité</label>
+<select id="hosting">
+<option value="À proposer par DIGITAL INOV">Je souhaite une proposition de DIGITAL INOV</option>
+<option value="J'ai déjà un hébergement">J'ai déjà un hébergement</option>
+<option value="Vercel">Vercel</option>
+<option value="Autre">Autre solution</option>
+</select>
+<label class="field" for="deadline">Délai souhaité</label>
+<select id="deadline">
+<option value="Normal">Délai normal</option>
+<option value="Urgent">Le plus rapidement possible</option>
+<option value="Flexible">Je suis flexible</option>
+<option value="À convenir">À convenir avec l'équipe</option>
+</select>
+<label class="field" for="extraInfo">Informations complémentaires</label>
+<textarea id="extraInfo" maxlength="1500" placeholder="Ajoutez toute autre information utile à votre projet..."></textarea>
+</section>
+
+<section class="section">
+<h2><span>06.</span> Vos coordonnées</h2>
+<label class="field" for="customerName">Nom complet</label>
+<input id="customerName" maxlength="120" required placeholder="Votre nom complet">
+<label class="field" for="whatsapp">Numéro WhatsApp</label>
+<input id="whatsapp" type="tel" maxlength="25" required placeholder="+243...">
+<label class="field" for="email">Adresse Gmail (facultatif)</label>
+<input id="email" type="email" maxlength="150" placeholder="exemple@gmail.com">
+</section>
+
+<div class="total">
+<small>ESTIMATION DE VOTRE PROJET E-COMMERCE</small>
+<strong id="totalPrice">0 FC</strong>
+<div class="detail" id="priceDetail">Sélectionnez votre formule pour calculer le prix.</div>
+</div>
+
+<button type="submit" class="submit" id="submitBtn">Commander ma boutique en ligne →</button>
+<div id="message" class="message"></div>
+
+<div class="info">
+<strong>Comment ça fonctionne ?</strong><br>
+1. Vous remplissez votre commande.<br>
+2. DIGITAL INOV étudie votre projet.<br>
+3. Nous confirmons le prix et les délais.<br>
+4. Après accord et paiement, la réalisation commence.<br>
+5. Votre boutique vous est livrée après les tests.
+<br><br>
+L'hébergement, le nom de domaine, les frais de paiement et les services externes peuvent nécessiter des frais séparés.
+</div>
+
+</form>
+</main>
+
+<div class="sticky-total">
+  <div class="sticky-inner">
+    <div><small id="stickyLabel">TOTAL ESTIMÉ</small><strong id="stickyTotal">0 FC</strong></div>
+    <button type="button" onclick="document.getElementById('submitBtn').click()">Commander →</button>
+  </div>
+</div>
+
+<footer>© 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩<br>Kinshasa · RDC</footer>
+
+<!-- SCRIPT 1 : CALCUL - SANS FIREBASE -->
+<script>
+(function(){
+ var $ = function(id){ return document.getElementById(id); };
+ var money = function(v){ return new Intl.NumberFormat("fr-FR").format(v)+" FC"; };
+ function getSelectedPackage(){ return document.querySelector('input[name="package"]:checked'); }
+ function getExtras(){ return Array.prototype.slice.call(document.querySelectorAll(".extra:checked")).map(function(x){ return {name:x.dataset.name, price:Number(x.value)}; }); }
+ function calculate(){
+  var selected = getSelectedPackage();
+  document.querySelectorAll(".package").forEach(function(c){ var i=c.querySelector("input"); if(i) c.classList.toggle("active", i.checked); });
+  if(!selected){ $("totalPrice").textContent="0 FC"; $("priceDetail").textContent="Sélectionnez une formule."; $("stickyTotal").textContent="0 FC"; $("stickyLabel").textContent="TOTAL ESTIMÉ"; $("customHint").style.display="none"; window.ECO_CALC={pkg:null,extras:getExtras(),base:0,extraTotal:0,total:null,custom:false}; return window.ECO_CALC; }
+  var base = Number(selected.dataset.price);
+  var extras = getExtras();
+  var extraTotal = extras.reduce(function(s,x){ return s+x.price; },0);
+  var custom = base===0;
+  $("customHint").style.display = custom ? "block" : "none";
+  var totalText = custom ? "Sur devis" : money(base+extraTotal);
+  $("totalPrice").textContent = totalText;
+  $("stickyTotal").textContent = totalText;
+  $("stickyLabel").textContent = custom ? "TOTAL — SUR DEVIS" : "TOTAL ESTIMÉ";
+  $("priceDetail").textContent = custom ? "Votre projet sera étudié. Options sélectionnées : "+money(extraTotal)+". L'équipe vous enverra le prix depuis l'espace admin." : "Formule : "+money(base)+" · Options : "+money(extraTotal)+" · Total : "+money(base+extraTotal);
+  window.ECO_CALC = { pkg:selected, extras:extras, base:base, extraTotal:extraTotal, total: custom?null:(base+extraTotal), custom:custom };
+  return window.ECO_CALC;
+ }
+ window.ECO_CALCULATE = calculate;
+ document.querySelectorAll(".package input, .extra").forEach(function(i){ i.addEventListener("change",calculate); });
+ calculate();
+})();
+</script>
+
+<!-- SCRIPT 2 : FIREBASE - ENVOI -->
+<script type="module">
+import { firebaseConfig } from "./js/firebase-config.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const form=document.getElementById("orderForm");
+const submitBtn=document.getElementById("submitBtn");
+const message=document.getElementById("message");
+let currentUser=null;
+let submitting=false;
+
+onAuthStateChanged(auth,user=>{ currentUser=user; if(!user) location.replace("login.html"); });
+function showMsg(t,type){ message.textContent=t; message.className="message "+type; message.scrollIntoView({behavior:"smooth",block:"center"}); }
+
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(submitting) return;
+ if(!currentUser){ location.replace("login.html"); return; }
+ const calc = window.ECO_CALCULATE ? window.ECO_CALCULATE() : null;
+ const selected = calc ? calc.pkg : null;
+ if(!selected){ showMsg("Veuillez choisir une formule e-commerce.","error"); return; }
+ const customerName=document.getElementById("customerName").value.trim();
+ const whatsapp=document.getElementById("whatsapp").value.trim();
+ const storeName=document.getElementById("storeName").value.trim();
+ const description=document.getElementById("description").value.trim();
+ if(!customerName||!whatsapp||!storeName||!description){ showMsg("Veuillez remplir les champs obligatoires.","error"); return; }
+ const order={
+  userId:currentUser.uid, email:currentUser.email||"",
+  category:"ecommerce_creation", service:"Création de boutique e-commerce",
+  package:selected.value, storeName,
+  businessCategory:document.getElementById("category").value,
+  otherCategory:document.getElementById("otherCategory").value.trim(),
+  description,
+  products:document.getElementById("products").value.trim(),
+  productCount:document.getElementById("productCount").value,
+  extras:calc.extras, basePrice:calc.base, extraTotal:calc.extraTotal,
+  totalPrice:calc.total, quotedPrice:calc.custom, currency:"FC",
+  pricingType: calc.custom ? "custom_quote" : "fixed_estimate",
+  adminPrice: null,
+  design:document.getElementById("design").value,
+  colors:document.getElementById("colors").value.trim(),
+  logo:document.getElementById("logo").value,
+  domain:document.getElementById("domain").value.trim(),
+  reference:document.getElementById("reference").value.trim(),
+  hosting:document.getElementById("hosting").value,
+  deadline:document.getElementById("deadline").value,
+  extraInfo:document.getElementById("extraInfo").value.trim(),
+  customerName, whatsapp,
+  customerEmail:document.getElementById("email").value.trim(),
+  status:"pending", paymentStatus:"unpaid", adminMessage:"",
+  createdAt:serverTimestamp()
+ };
+ submitting=true; submitBtn.disabled=true; submitBtn.textContent="Envoi de votre commande...";
+ try{
+  const result=await addDoc(collection(db,"serviceRequests"),order);
+  showMsg("Votre commande a été envoyée avec succès ! Référence : "+result.id+". Notre équipe étudiera votre projet." + (calc.custom ? " Pour votre projet personnalisé, nous vous enverrons le prix depuis l'espace admin." : ""),"success");
+  form.reset();
+  if(window.ECO_CALCULATE) window.ECO_CALCULATE();
+ }catch(err){
+  console.error("Erreur commande e-commerce :",err);
+  showMsg("Impossible d'envoyer votre commande. Vérifiez votre connexion et réessayez.","error");
+ }finally{
+  submitting=false; submitBtn.disabled=false; submitBtn.textContent="Commander ma boutique en ligne →";
+ }
+});
+</script>
+
+</body>
+</html>
