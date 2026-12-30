@@ -1310,7 +1310,7 @@ requestForm.addEventListener("submit",async event=>{
 
   const request={
    userId:currentUser.uid,
-   userEmail:currentUser.email||"",
+   userEmail:currentUser.email?.endsWith("@tel.digital-inov.vercel.app")?"":(currentUser.email||""),
    userName:currentUser.displayName||"",
    serviceId:serviceKey,
    serviceName:service.title,

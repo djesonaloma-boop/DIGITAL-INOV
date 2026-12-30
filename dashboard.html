@@ -694,6 +694,7 @@ a{text-decoration:none;color:inherit}
 
 <script type="module">
 import { firebaseConfig } from "./js/firebase-config.js";
+import { estAdresseTel } from "./js/phone.js";
 
 import {initializeApp,getApps}
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -802,7 +803,8 @@ async function loadProfile(user){
  $("welcomeName").textContent=prenom;
  $("sideName").textContent=fullName;
  $("accountName").textContent=fullName;
- $("accountEmail").textContent=user.email||"Non renseigné";
+ $("accountEmail").textContent=
+  estAdresseTel(user.email)?"Compte par numéro":(user.email||"Non renseigné");
  $("accountCountry").textContent=
   countries[profile.pays]||"Non renseigné";
 

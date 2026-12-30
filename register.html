@@ -306,6 +306,7 @@ select option{background:#0c1729;color:white}
 
 <script type="module">
 import { firebaseConfig } from "./js/firebase-config.js";
+import { normaliserNumero, adresseDuNumero, estAdresseTel } from "./js/phone.js";
 import { initializeApp, getApps } from
 "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
@@ -520,7 +521,7 @@ $("country").addEventListener("change",()=>{
    SAUVEGARDE PROFIL
 ================================================== */
 
-async function saveProfile(user,provider){
+async function saveProfile(user,provider,numero){
   const profile = {
     prenom: $("prenom").value.trim(),
     nom: $("nom").value.trim(),
@@ -528,8 +529,8 @@ async function saveProfile(user,provider){
     dateNaissance: $("birthdate").value,
     age: ageValue,
     pays: $("country").value,
-    telephone: user.phoneNumber || "",
-    email: user.email || "",
+    telephone: numero || user.phoneNumber || "",
+    email: estAdresseTel(user.email) ? "" : (user.email || ""),
     photoURL: user.photoURL || "",
     codeParrainage: $("referral").value.trim(),
     role: "client",
@@ -572,12 +573,16 @@ $("registerForm").addEventListener("submit",async(event)=>{
   const identifier = $("identifier").value.trim();
   const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier);
 
-  if(!isEmail){
-    showNotice(
-      "L'inscription par téléphone nécessite le service backend de vérification SMS. Cette fonctionnalité doit être configurée avant de pouvoir créer un compte avec un numéro."
-    );
+  const code = $("country").selectedOptions[0]?.dataset.code || "";
+  const numero = isEmail ? null : normaliserNumero(identifier,code);
+  const dejaGoogle = auth.currentUser?.providerData[0]?.providerId === "google.com";
+
+  if(!isEmail && !numero && !dejaGoogle){
+    showNotice("Numéro invalide. Écrivez-le avec l'indicatif, ex : +243...");
     return;
   }
+
+  const adresse = isEmail ? identifier.toLowerCase() : (numero && adresseDuNumero(numero));
 
   const button = $("submitBtn");
   button.disabled = true;
@@ -586,9 +591,9 @@ $("registerForm").addEventListener("submit",async(event)=>{
   try{
     /* Compte déjà ouvert (Google, ou essai précédent) : on complète seulement le profil. */
     let user = auth.currentUser;
-    if(!user || user.email !== identifier.toLowerCase()){
+    if(!dejaGoogle && (!user || user.email !== adresse)){
       const credential = await createUserWithEmailAndPassword(
-        auth,identifier,$("password").value
+        auth,adresse,$("password").value
       );
       user = credential.user;
     }
@@ -597,15 +602,15 @@ $("registerForm").addEventListener("submit",async(event)=>{
       displayName: ($("prenom").value.trim()+" "+$("nom").value.trim()).trim()
     });
 
-    await saveProfile(user,user.providerData[0]?.providerId === "google.com" ? "google" : "password");
+    await saveProfile(user,dejaGoogle ? "google" : "password",numero);
 
     try{
-      await sendEmailVerification(user);
+      if(!estAdresseTel(user.email)) await sendEmailVerification(user);
     }catch(error){
       console.warn("Envoi de vérification email :",error);
     }
 
-    showNotice("Compte créé avec succès. Vérifiez votre adresse Gmail si possible.","success");
+    showNotice(isEmail ? "Compte créé avec succès. Vérifiez votre adresse Gmail si possible." : "Compte créé avec succès.","success");
 
     setTimeout(()=>{
       window.location.href="dashboard.html";
@@ -615,7 +620,7 @@ $("registerForm").addEventListener("submit",async(event)=>{
     console.error(error);
 
     const messages = {
-      "auth/email-already-in-use":"Cette adresse Gmail possède déjà un compte.",
+      "auth/email-already-in-use":"Ce numéro ou cette adresse possède déjà un compte.",
       "auth/weak-password":"Choisissez un mot de passe plus sécurisé.",
       "auth/invalid-email":"Adresse Gmail invalide.",
       "auth/network-request-failed":"Problème de connexion Internet."

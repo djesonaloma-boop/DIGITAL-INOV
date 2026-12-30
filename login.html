@@ -340,6 +340,7 @@ button{font-family:inherit}
 
 <script type="module">
 import { firebaseConfig } from "./js/firebase-config.js";
+import { normaliserNumero, adresseDuNumero } from "./js/phone.js";
 
 import {initializeApp,getApps}
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -351,8 +352,7 @@ import {
  signInWithPopup,
  setPersistence,
  browserLocalPersistence,
- browserSessionPersistence,
- signInWithCustomToken
+ browserSessionPersistence
 }
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
@@ -453,65 +453,13 @@ async function loginEmail(email,password){
 }
 
 /* =========================================
-   CONNEXION TELEPHONE
+   CONNEXION TELEPHONE (sans SMS)
 ========================================= */
 
-/*
- IMPORTANT :
- Le backend doit être développé et déployé sur Vercel.
-
- Contrat attendu :
- POST /api/auth/login-phone
-
- Entrée :
- {
-   "phone": "+243...",
-   "password": "..."
- }
-
- Réponse en cas de succès :
- {
-   "customToken": "FIREBASE_CUSTOM_TOKEN"
- }
-
- Le backend doit vérifier le mot de passe et le numéro,
- sans jamais révéler l'adresse Gmail associée au numéro.
-*/
-
 async function loginPhone(phone,password){
-
- await configurePersistence();
-
- const response = await fetch("/api/auth/login-phone",{
-  method:"POST",
-  headers:{
-   "Content-Type":"application/json"
-  },
-  credentials:"same-origin",
-  body:JSON.stringify({
-   phone:phone,
-   password:password
-  })
- });
-
- const result = await response.json().catch(()=>({}));
-
- if(!response.ok){
-  throw new Error(
-   result.message || "Numéro ou mot de passe incorrect."
-  );
- }
-
- if(!result.customToken){
-  throw new Error("Réponse du serveur invalide.");
- }
-
- const credential = await signInWithCustomToken(
-  auth,
-  result.customToken
- );
-
- return credential.user;
+ const numero = normaliserNumero(phone);
+ if(!numero) throw new Error("Numéro invalide. Ex : +243...");
+ return loginEmail(adresseDuNumero(numero),password);
 }
 
 /* =========================================
