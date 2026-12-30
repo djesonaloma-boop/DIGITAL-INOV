@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050914">
+<title>Dépôt | DIGITAL INOV</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --bg:#050914;
+ --panel:#0c1729;
+ --panel2:#101e33;
+ --border:rgba(255,255,255,.09);
+ --text:#f4f8ff;
+ --muted:#91a3bb;
+ --cyan:#00d4ff;
+ --blue:#087bff;
+ --gold:#d8ad4c;
+ --green:#40dda0;
+}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ min-height:100vh;
+}
+button,input{font:inherit}
+.topbar{
+ height:68px;padding:0 17px;
+ display:flex;align-items:center;justify-content:space-between;
+ background:#080f1d;border-bottom:1px solid var(--border);
+ position:sticky;top:0;z-index:10;
+}
+.brand{font-size:17px;font-weight:900}
+.brand span{color:var(--cyan)}
+.back{
+ color:white;text-decoration:none;
+ background:var(--panel2);border:1px solid var(--border);
+ padding:10px 13px;border-radius:10px;font-size:12px;
+}
+.container{width:min(700px,100%);margin:auto;padding:23px 15px 40px}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:800;margin-bottom:10px}
+h1{font-size:26px;margin-bottom:9px}
+.subtitle{font-size:13px;line-height:1.7;color:var(--muted);margin-bottom:22px}
+.balance{
+ padding:21px;border-radius:19px;
+ background:linear-gradient(125deg,#10345a,#0b192d);
+ border:1px solid rgba(0,212,255,.22);
+ margin-bottom:22px;
+}
+.balance small{font-size:12px;color:#b5c8df}
+.balance h2{font-size:30px;color:var(--cyan);margin:10px 0}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:18px;padding:18px;margin-bottom:17px;
+}
+.card h3{font-size:16px;margin-bottom:8px}
+.description{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:17px}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.method{
+ position:relative;min-height:83px;
+ display:flex;align-items:center;gap:11px;
+ padding:12px;background:#091426;
+ border:1px solid var(--border);border-radius:13px;
+ color:white;text-align:left;
+}
+.method.active{border-color:var(--cyan);background:rgba(0,212,255,.07)}
+.method.disabled{opacity:.48;cursor:not-allowed}
+.method img{
+ width:45px;height:43px;object-fit:contain;
+ background:white;padding:5px;border-radius:8px;
+}
+.method .bank-logo{
+ width:45px;height:43px;display:grid;place-items:center;
+ background:white;color:#1746a2;border-radius:8px;font-weight:900;
+}
+.method strong{display:block;font-size:12px}
+.method small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.coming{position:absolute;right:8px;bottom:7px;color:var(--gold);font-size:8px;font-weight:900}
+.check{display:none;color:var(--cyan);position:absolute;right:9px;top:7px}
+.method.active .check{display:block}
+.payment{
+ margin-top:17px;padding:18px;border-radius:16px;
+ background:linear-gradient(140deg,#14253b,#0a1729);
+ border:1px solid rgba(255,121,0,.25);
+}
+.payment-head{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.payment-head img{width:49px;height:46px;object-fit:contain;background:white;padding:5px;border-radius:8px}
+.payment-head strong{font-size:14px}
+.payment-head small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.number{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;background:#071222;border:1px solid rgba(255,121,0,.25);
+ border-radius:12px;padding:14px;
+}
+.number small{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}
+.number strong{font-size:18px}
+.copy{
+ border:0;border-radius:9px;background:#ff7900;
+ color:white;padding:11px;font-size:10px;font-weight:900;
+}
+.steps{display:grid;gap:13px;margin-top:17px}
+.step{display:flex;gap:11px;align-items:flex-start}
+.step b{
+ width:25px;height:25px;flex-shrink:0;border-radius:50%;
+ display:grid;place-items:center;background:rgba(0,212,255,.12);
+ color:var(--cyan);font-size:11px;
+}
+.step p{font-size:11px;color:#c2d0e0;line-height:1.6}
+label{display:block;font-size:12px;color:#c3d0e1;margin:16px 0 8px}
+input{
+ width:100%;height:49px;background:#071222;
+ border:1px solid var(--border);border-radius:11px;
+ color:white;padding:0 14px;outline:none;font-size:14px;
+}
+input:focus{border-color:var(--cyan)}
+input::placeholder{color:#687b94}
+.hint{font-size:10px;color:var(--muted);margin-top:7px;line-height:1.6}
+.primary{
+ width:100%;padding:16px;margin-top:18px;
+ border:0;border-radius:12px;
+ background:linear-gradient(100deg,var(--blue),var(--cyan));
+ color:#00111c;font-weight:900;font-size:13px;
+}
+.primary:disabled{opacity:.5}
+.notice{
+ padding:13px;border-radius:11px;margin-top:15px;
+ background:rgba(216,173,76,.07);
+ border:1px solid rgba(216,173,76,.2);
+ color:#e0c991;font-size:11px;line-height:1.7;
+}
+.message{font-size:12px;line-height:1.6;margin-top:12px}
+.success{color:var(--green)}.error{color:#ff8795}
+.history-item{padding:14px 0;border-bottom:1px solid var(--border)}
+.history-item:last-child{border:0}
+.history-top{display:flex;justify-content:space-between;gap:10px}
+.history-top strong{font-size:13px}
+.history-item small{display:block;color:var(--muted);font-size:10px;margin-top:7px}
+.status{font-size:9px;padding:6px 9px;border-radius:20px;background:rgba(216,173,76,.12);color:var(--gold);height:max-content}
+.status.approved{background:rgba(64,221,160,.12);color:var(--green)}
+.status.rejected{background:rgba(255,99,119,.12);color:#ff8795}
+.empty{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:430px){
+ .container{padding:19px 12px 35px}
+ .methods{gap:8px}
+ .method{padding:9px;gap:8px}
+ .method img,.method .bank-logo{width:39px;height:39px}
+ .method strong{font-size:11px}
+ .number strong{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <div class="brand">DIGITAL <span>INOV</span></div>
+ <a href="dashboard.html" class="back">← Dashboard</a>
+</header>
+
+<main class="container">
+
+ <div class="eyebrow">ESPACE FINANCIER</div>
+ <h1>Recharger mon portefeuille</h1>
+ <p class="subtitle">Effectuez votre transfert Mobile Money et soumettez votre ID de transaction pour validation.</p>
+
+ <div class="balance">
+  <small>Mon solde disponible</small>
+  <h2 id="balance">Chargement...</h2>
+  <small>Votre portefeuille est crédité après confirmation de l'administrateur.</small>
+ </div>
+
+ <section class="card">
+  <h3>Choisir le moyen de paiement</h3>
+  <p class="description">Sélectionnez votre méthode de paiement.</p>
+
+  <div class="methods">
+
+   <button type="button" class="method active">
+    <img src="https://cdn.jsdelivr.net/gh/terravidhal/logoforge@main/logos/orange-money/icon.svg" alt="Orange Money">
+    <span><strong>Orange Money</strong><small>Disponible</small></span>
+    <span class="check">✓</span>
+   </button>
+
+   <button type="button" class="method disabled" disabled>
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Airtel_logo.svg" alt="Airtel Money">
+    <span><strong>Airtel Money</strong><small>Indisponible</small></span>
+    <span class="coming">BIENTÔT</span>
+   </button>
+
+   <button type="button" class="method disabled" disabled>
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/M-PESA_LOGO-01.svg" alt="M-Pesa">
+    <span><strong>M-Pesa</strong><small>Indisponible</small></span>
+    <span class="coming">BIENTÔT</span>
+   </button>
+
+   <button type="button" class="method disabled" disabled>
+    <span class="bank-logo">VISA</span>
+    <span><strong>Carte bancaire</strong><small>Visa / Mastercard</small></span>
+    <span class="coming">BIENTÔT</span>
+   </button>
+
+  </div>
+
+  <div class="payment">
+   <div class="payment-head">
+    <img src="https://cdn.jsdelivr.net/gh/terravidhal/logoforge@main/logos/orange-money/icon.svg" alt="Orange Money">
+    <div>
+     <strong>Orange Money</strong>
+     <small>Numéro officiel de réception</small>
+    </div>
+   </div>
+
+   <div class="number">
+    <div>
+     <small>ENVOYER VOTRE ARGENT AU</small>
+     <strong>+243 847 500 590</strong>
+    </div>
+    <button class="copy" id="copyNumber" type="button">COPIER</button>
+   </div>
+
+   <div class="steps">
+    <div class="step"><b>1</b><p>Envoyez le montant souhaité au numéro Orange Money ci-dessus.</p></div>
+    <div class="step"><b>2</b><p>Après le transfert, récupérez l'ID de transaction dans le message de confirmation.</p></div>
+    <div class="step"><b>3</b><p>Entrez le montant envoyé et collez uniquement votre ID dans le formulaire.</p></div>
+    <div class="step"><b>4</b><p>Envoyez la demande. L'administrateur vérifiera votre paiement et confirmera votre dépôt.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="card">
+  <h3>Confirmer mon dépôt</h3>
+  <p class="description">Deux informations seulement sont nécessaires.</p>
+
+  <form id="depositForm">
+
+   <label for="amount">Montant envoyé (FC)</label>
+   <input id="amount" type="number" min="1" step="1" placeholder="Exemple : 10000" required>
+   <div class="hint">Indiquez le montant exact que vous avez envoyé.</div>
+
+   <label for="transactionId">ID de transaction</label>
+   <input id="transactionId" type="text" maxlength="120" placeholder="Collez votre ID ici" required>
+   <div class="hint">Copiez l'ID reçu dans votre message Orange Money et collez-le ici.</div>
+
+   <div class="notice">
+    <strong>Attention :</strong> votre portefeuille ne sera pas crédité immédiatement. Le dépôt sera ajouté après vérification et confirmation par l'administrateur.
+   </div>
+
+   <button type="submit" class="primary" id="submitBtn">Envoyer ma demande de dépôt →</button>
+   <div id="message" class="message" aria-live="polite"></div>
+  </form>
+ </section>
+
+ <section class="card">
+  <h3>Mes demandes de dépôt</h3>
+  <p class="description">Consultez le suivi de vos dépôts.</p>
+  <div id="history"><div class="empty">Chargement...</div></div>
+ </section>
+
+</main>
+
+<footer>© 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩</footer>
+
+<script type="module">
+import {auth,db} from "./js/firebase-config.js";
+
+import {
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+ collection,addDoc,query,where,orderBy,onSnapshot,
+ doc,getDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const $=id=>document.getElementById(id);
+const PAYMENT_NUMBER="+243847500590";
+let currentUser=null;
+let unsubscribeHistory=null;
+
+function showMessage(text,type="success"){
+ $("message").textContent=text;
+ $("message").className="message "+type;
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function formatMoney(value){
+ return Number(value||0).toLocaleString("fr-FR")+" FC";
+}
+
+function statusInfo(status){
+ const s=String(status||"pending").toLowerCase();
+ if(["approved","validated","accepted"].includes(s))return ["Confirmé","approved"];
+ if(["rejected","refused"].includes(s))return ["Refusé","rejected"];
+ if(s==="cancelled")return ["Annulé","rejected"];
+ return ["En attente de confirmation",""];
+}
+
+function formatDate(value){
+ if(!value)return "Date non disponible";
+ const date=value.toDate?value.toDate():new Date(value);
+ return date.toLocaleString("fr-FR");
+}
+
+async function copyNumber(){
+ try{
+  await navigator.clipboard.writeText(PAYMENT_NUMBER);
+  $("copyNumber").textContent="COPIÉ ✓";
+ }catch(error){
+  $("copyNumber").textContent="Copie impossible";
+ }
+ setTimeout(()=>$("copyNumber").textContent="COPIER",1800);
+}
+$("copyNumber").addEventListener("click",copyNumber);
+
+async function loadBalance(uid){
+ try{
+  const snap=await getDoc(doc(db,"inov_users",uid));
+  if(!snap.exists()){
+   $("balance").textContent="0 FC";
+   return;
+  }
+  const data=snap.data();
+  $("balance").textContent=formatMoney(data.balance??data.walletBalance??0);
+ }catch(error){
+  console.error(error);
+  $("balance").textContent="Indisponible";
+ }
+}
+
+function renderHistory(rows){
+ if(!rows.length){
+  $("history").innerHTML='<div class="empty">Aucun dépôt effectué pour le moment.</div>';
+  return;
+ }
+
+ $("history").innerHTML=rows.map(d=>{
+  const [label,cls]=statusInfo(d.status);
+  return `
+   <div class="history-item">
+    <div class="history-top">
+     <strong>${formatMoney(d.amount)}</strong>
+     <span class="status ${cls}">${label}</span>
+    </div>
+    <small>Orange Money</small>
+    <small>ID : ${escapeHTML(d.transactionId)}</small>
+    <small>${formatDate(d.createdAt)}</small>
+    ${d.adminMessage?`<small>Message admin : ${escapeHTML(d.adminMessage)}</small>`:""}
+   </div>
+  `;
+ }).join("");
+}
+
+function listenHistory(uid){
+ if(unsubscribeHistory)unsubscribeHistory();
+
+ const q=query(
+  collection(db,"inov_deposit_requests"),
+  where("userId","==",uid),
+  orderBy("createdAt","desc")
+ );
+
+ unsubscribeHistory=onSnapshot(q,snapshot=>{
+  renderHistory(snapshot.docs.map(d=>({id:d.id,...d.data()})));
+ },error=>{
+  console.error(error);
+  $("history").innerHTML='<div class="empty">Impossible de charger votre historique.</div>';
+ });
+}
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  location.replace("login.html");
+  return;
+ }
+ currentUser=user;
+ await loadBalance(user.uid);
+ listenHistory(user.uid);
+});
+
+$("depositForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!currentUser)return;
+
+ const amount=Number($("amount").value);
+ const transactionId=$("transactionId").value.trim();
+
+ if(!Number.isSafeInteger(amount)||amount<=0){
+  showMessage("Veuillez entrer un montant valide.","error");
+  return;
+ }
+ if(transactionId.length<3){
+  showMessage("Veuillez entrer un ID de transaction valide.","error");
+  return;
+ }
+
+ const btn=$("submitBtn");
+ btn.disabled=true;
+ btn.textContent="Envoi en cours...";
+
+ try{
+  await addDoc(collection(db,"inov_deposit_requests"),{
+   userId:currentUser.uid,
+   email:currentUser.email||"",
+   amount:amount,
+   currency:"FC",
+   method:"Orange Money",
+   receiverPhone:PAYMENT_NUMBER,
+   transactionId:transactionId,
+   reference:transactionId,
+   status:"pending",
+   adminMessage:"",
+   createdAt:serverTimestamp()
+  });
+
+  $("depositForm").reset();
+
+  showMessage("Demande envoyée avec succès ! Votre dépôt est maintenant en attente de confirmation par l'administration.");
+ }catch(error){
+  console.error(error);
+  showMessage("Erreur lors de l'envoi. Vérifiez votre connexion ou les règles Firestore.","error");
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Envoyer ma demande de dépôt →";
+ }
+});
+</script>
+
+</body>
+</html>
