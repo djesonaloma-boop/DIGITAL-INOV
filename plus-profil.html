@@ -190,8 +190,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
    <form id="profileForm">
     <div class="grid">
      <div class="field">
-      <label for="nom">Nom</label>
-      <input id="nom" type="text" maxlength="60" required placeholder="Votre nom">
+      <label for="nom">Prénom</label>
+      <input id="nom" type="text" maxlength="60" required placeholder="Votre prénom">
      </div>
      <div class="field">
       <label for="postnom">Post-nom</label>
@@ -345,9 +345,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
     <span style="color:#5ce3a2;font-size:11px">Connectée</span>
    </div>
 
-   <div class="notice">
-    Pour modifier votre adresse e-mail, une procédure sécurisée avec nouvelle authentification et vérification de la nouvelle adresse doit être mise en place.
-   </div>
    <div id="securityMessage" class="message" aria-live="polite"></div>
   </section>
 
@@ -516,7 +513,7 @@ $("profileForm").addEventListener("submit",async event=>{
  const pays = $("pays").value;
  const dateNaissance = $("naissance").value;
  if(!nom || !postnom){
-  message("profileMessage","Le nom et le post-nom sont obligatoires.","error");
+  message("profileMessage","Le prénom et le post-nom sont obligatoires.","error");
   button.disabled = false;
   button.textContent = "Enregistrer les modifications";
   return;
