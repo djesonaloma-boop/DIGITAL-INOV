@@ -2,35 +2,25 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050914">
 <meta name="description" content="Espace client DIGITAL INOV">
 <title>Tableau de bord — DIGITAL INOV</title>
-
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='56 56 400 400'%3E%3Crect x='56' y='56' width='400' height='400' rx='100' fill='%23087bff'/%3E%3Cpath fill='%23fff' d='M150 134h92c80 0 136 50 136 122s-56 122-136 122h-92zM208 188v136h34c46 0 76-28 76-68s-30-68-76-68z'/%3E%3Ccircle cx='272' cy='256' r='22' fill='%23d8ad4c'/%3E%3C/svg%3E">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{
---bg:#050914;--surface:#0c1729;--surface2:#101e33;
---cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;
---white:#f4f8ff;--muted:#91a2bb;
---border:rgba(255,255,255,.08)
-}
+:root{--bg:#050914;--surface:#0c1729;--surface2:#101e33;--cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;--white:#f4f8ff;--muted:#91a2bb;--border:rgba(255,255,255,.08)}
 body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;min-height:100vh}
 button,input{font-family:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
 .app{min-height:100vh;display:flex}
-
-.sidebar{
-width:245px;position:fixed;top:0;bottom:0;left:0;
-background:#081323;border-right:1px solid var(--border);
-padding:25px 16px;display:flex;flex-direction:column;z-index:20
-}
+.sidebar{width:245px;position:fixed;top:0;bottom:0;left:0;background:#081323;border-right:1px solid var(--border);padding:25px 16px;display:flex;flex-direction:column;z-index:20}
 .brand{display:flex;align-items:center;gap:11px;padding:0 8px 25px;border-bottom:1px solid var(--border)}
-.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-size:22px;font-weight:900}
-.brand-name{font-size:16px;font-weight:bold}
+.app-icon{display:block;width:48px;height:48px;flex-shrink:0}
+.brand-name{font-size:17px;font-weight:900;letter-spacing:.5px;white-space:nowrap}
 .brand-name span{color:var(--cyan)}
-.brand small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.brand small{display:block;color:var(--muted);font-size:9px;margin-top:4px;letter-spacing:1px}
 .nav-title{color:#65758d;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin:25px 10px 12px}
 .nav-item{display:flex;align-items:center;gap:12px;width:100%;padding:13px 12px;border-radius:11px;margin-bottom:5px;color:#a7b8ce;font-size:13px;background:transparent;border:0;text-align:left}
 .nav-item:hover,.nav-item.active{background:#00d4ff12;color:var(--cyan)}
@@ -42,15 +32,11 @@ padding:25px 16px;display:flex;flex-direction:column;z-index:20
 .profile-info{min-width:0;flex:1}
 .profile-info strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .profile-info small{font-size:10px;color:var(--muted)}
-
 .main{width:calc(100% - 245px);margin-left:245px;padding:25px 30px 45px;max-width:1600px}
-
-.page-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;min-height:52px}
-.head-logo{width:48px;height:48px;object-fit:contain;border-radius:14px;display:block}
-.menu-plus{width:48px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:14px}
+.page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;min-height:52px}
+.menu-plus{width:48px;height:48px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:14px}
 .menu-plus span{display:block;width:21px;height:2px;border-radius:5px;background:var(--white)}
 .menu-plus:active{transform:scale(.95);border-color:var(--cyan)}
-
 .welcome{position:relative;overflow:hidden;padding:28px;border:1px solid #00d4ff30;border-radius:20px;background:radial-gradient(circle at 90% 20%,#00d4ff30,transparent 35%),linear-gradient(110deg,#0b1b32,#0b2842);margin-bottom:24px}
 .welcome:after{content:"D";position:absolute;right:35px;top:50%;transform:translateY(-50%);font-size:140px;font-weight:900;color:#00d4ff0c;pointer-events:none}
 .welcome-content{position:relative;z-index:1}
@@ -62,11 +48,9 @@ padding:25px 16px;display:flex;flex-direction:column;z-index:20
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 17px;font-size:11px;font-weight:bold}
 .btn-primary{background:linear-gradient(100deg,var(--blue),var(--cyan));color:white}
 .btn-outline{background:#ffffff0d;color:white;border:1px solid #ffffff25}
-
 .section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 15px}
 .section-heading h2{font-size:17px}
 .section-heading a{font-size:11px;color:var(--cyan)}
-
 .wallet{position:relative;overflow:hidden;background:linear-gradient(125deg,#0b2340,#102e4b 65%,#0a3a51);border:1px solid #00d4ff40;border-radius:19px;padding:23px;margin-bottom:20px}
 .wallet:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;border:1px solid #00d4ff22;right:-50px;top:-80px;box-shadow:0 0 0 22px #00d4ff08,0 0 0 45px #00d4ff05}
 .wallet-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
@@ -82,14 +66,12 @@ padding:25px 16px;display:flex;flex-direction:column;z-index:20
 .wallet-info{display:flex;gap:25px;flex-wrap:wrap;margin-top:18px;padding-top:15px;border-top:1px solid #ffffff19;position:relative;z-index:1}
 .wallet-info div{font-size:10px;color:#a8bed2}
 .wallet-info strong{display:block;color:white;font-size:13px;margin-top:5px}
-
 .quick-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .quick-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:17px;min-width:0}
 .quick-icon{font-size:21px;margin-bottom:12px}
 .quick-label{font-size:10px;color:var(--muted)}
 .quick-value{font-size:22px;font-weight:bold;margin-top:7px}
 .quick-note{font-size:9px;color:#71859e;margin-top:5px}
-
 .portfolio-intro{color:var(--muted);font-size:11px;line-height:1.7;margin-top:-7px;margin-bottom:15px}
 .portfolio-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
 .search-box{flex:1;min-width:180px;position:relative}
@@ -113,7 +95,6 @@ padding:25px 16px;display:flex;flex-direction:column;z-index:20
 .work-footer a{color:var(--cyan);font-size:10px}
 .work-footer small{color:#7588a0;font-size:9px}
 .no-results{grid-column:1/-1;text-align:center;background:var(--surface);border:1px dashed #29405b;border-radius:15px;padding:30px;color:var(--muted);font-size:12px;line-height:1.8}
-
 .project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .project-card{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:17px;min-width:0}
 .project-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
@@ -128,7 +109,6 @@ padding:25px 16px;display:flex;flex-direction:column;z-index:20
 .project-empty h3{font-size:13px;margin-bottom:8px}
 .project-empty p{font-size:11px;color:var(--muted);line-height:1.7}
 .primary-link{display:inline-block;background:linear-gradient(100deg,var(--blue),var(--cyan));padding:11px 16px;border-radius:9px;font-size:11px;font-weight:bold;margin-top:15px}
-
 .bottom-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:23px}
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:19px;min-width:0}
 .panel h3{font-size:14px;margin-bottom:15px}
@@ -145,21 +125,16 @@ padding:25px 16px;display:flex;flex-direction:column;z-index:20
 .account-row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);font-size:11px}
 .account-row span{color:var(--muted)}
 .status-active{color:#69dfb3}
-
 .support{margin-top:22px;padding:21px;border-radius:16px;background:linear-gradient(110deg,#10233c,#0b3145);border:1px solid #00d4ff25;display:flex;align-items:center;justify-content:space-between;gap:15px}
 .support h3{font-size:15px;margin-bottom:7px}
 .support p{font-size:11px;color:#a8bfd4;line-height:1.6}
 .support a{flex-shrink:0;background:#00d4ff;color:#06111e;padding:12px 15px;border-radius:9px;font-size:11px;font-weight:bold}
 .footer{text-align:center;color:#65758d;font-size:10px;margin-top:30px;line-height:1.8}
 .mobile-nav{display:none}
-.overlay{display:none;position:fixed;inset:0;background:#000a;z-index:15}
-.overlay.show{display:block}
 .loading{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px}
-.loading-logo{width:55px;height:55px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--cyan));font-size:25px;font-weight:bold}
 .spinner{width:24px;height:24px;border-radius:50%;border:2px solid #26364d;border-top-color:var(--cyan);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .toast{position:fixed;bottom:85px;right:20px;max-width:calc(100% - 40px);background:#12243b;border:1px solid var(--border);border-radius:12px;padding:14px 18px;color:white;font-size:12px;display:none;z-index:200}
-
 @media(max-width:1150px){.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:750px){
 .sidebar{display:none}
@@ -171,7 +146,7 @@ padding:25px 16px;display:flex;flex-direction:column;z-index:20
 .quick-stats{gap:8px}
 .quick-card{padding:12px 9px}
 .quick-value{font-size:18px}
-.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.portfolio-grid{gap:10px}
 .work-image{height:120px}
 .work-body{padding:11px}
 .project-list{grid-template-columns:1fr}
@@ -192,11 +167,21 @@ padding:25px 16px;display:flex;flex-direction:column;z-index:20
 }
 </style>
 </head>
-
 <body>
 
+<!-- Icône DIGITAL INOV, dessinée une seule fois -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs><linearGradient id="inovGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#087bff"/><stop offset="1" stop-color="#00d4ff"/></linearGradient></defs>
+ <symbol id="inov-icon" viewBox="56 56 400 400">
+  <rect x="56" y="56" width="400" height="400" rx="100" fill="url(#inovGradient)"/>
+  <path fill="#fff" d="M150 134h92c80 0 136 50 136 122s-56 122-136 122h-92zM208 188v136h34c46 0 76-28 76-68s-30-68-76-68z"/>
+  <path d="M208 256h50" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="272" cy="256" r="22" fill="#d8ad4c"/>
+ </symbol>
+</svg>
+
 <div class="loading" id="loading">
- <div class="loading-logo">D</div>
+ <svg class="app-icon"><use href="#inov-icon"/></svg>
  <div class="spinner"></div>
  <p style="font-size:12px;color:#91a2bb">Chargement de votre espace...</p>
 </div>
@@ -204,7 +189,7 @@ padding:25px 16px;display:flex;flex-direction:column;z-index:20
 <div class="app">
 <aside class="sidebar">
  <div class="brand">
-  <div class="logo">D</div>
+  <svg class="app-icon" aria-hidden="true"><use href="#inov-icon"/></svg>
   <div><div class="brand-name">DIGITAL <span>INOV</span></div><small>ESPACE CLIENT</small></div>
  </div>
 
@@ -231,7 +216,10 @@ padding:25px 16px;display:flex;flex-direction:column;z-index:20
 <main class="main">
 
 <div class="page-head">
- <img class="head-logo" src="assets/images/icon.png" alt="DIGITAL INOV">
+ <div class="brand" style="border:0;padding:0">
+  <svg class="app-icon" aria-hidden="true"><use href="#inov-icon"/></svg>
+  <div><div class="brand-name">DIGITAL <span>INOV</span></div><small>ESPACE CLIENT</small></div>
+ </div>
  <button type="button" class="menu-plus" onclick="window.location.href='plus.html'" aria-label="Ouvrir le menu Plus">
   <span></span><span></span><span></span>
  </button>
@@ -274,7 +262,7 @@ padding:25px 16px;display:flex;flex-direction:column;z-index:20
 </section>
 
 <section id="portfolioSection">
- <div class="section-heading"><h2>Nos réalisations</h2><a href="projects.html">Voir tout →</a></div>
+ <div class="section-heading"><h2>Nos réalisations</h2><a href="projets.html">Voir tout →</a></div>
  <p class="portfolio-intro">Découvrez quelques réalisations, créations numériques et solutions développées par DIGITAL INOV.</p>
  <div class="portfolio-tools">
   <div class="search-box"><span>⌕</span><input type="search" id="projectSearch" placeholder="Rechercher une réalisation..."></div>
@@ -305,7 +293,7 @@ padding:25px 16px;display:flex;flex-direction:column;z-index:20
   <h3>Dernières transactions</h3>
   <div id="transactionList"><div class="empty"><div class="empty-icon">💳</div>Aucune transaction pour le moment.</div></div>
  </div>
- <div class="panel">
+ <div class="panel" id="accountPanel">
   <h3>Informations du compte</h3>
   <div class="account-row"><span>Nom complet</span><strong id="accountName">Chargement...</strong></div>
   <div class="account-row"><span>E-mail</span><strong id="accountEmail">Non renseigné</strong></div>
@@ -394,8 +382,8 @@ async function loadProfile(user){
  $("welcomeName").textContent=first;
  $("sideName").textContent=full;
  $("accountName").textContent=full;
- $("accountEmail").textContent=user.email||"Non renseigné";
- $("accountCountry").textContent=countries[profile.pays]||"Non renseigné";
+ $("accountEmail").textContent=user.email?.endsWith("@tel.digital-inov.vercel.app")?"Compte par numéro":(user.email||"Non renseigné");
+ $("accountCountry").textContent=countries[profile.pays]||profile.pays||"Non renseigné";
  setAvatar($("sideAvatar"),user,profile);
 }
 
@@ -461,7 +449,7 @@ async function loadProjects(user){
 }
 
 function safeImage(url){
- if(typeof url!=="string")return "";
+ if(typeof url!=="string"||!url)return "";
  try{
   const parsed=new URL(url,window.location.origin);
   if(!["https:","http:"].includes(parsed.protocol))return "";
@@ -489,8 +477,8 @@ function renderPortfolio(){
   const card=document.createElement("article");card.className="work-card";
   const imageWrap=document.createElement("div");imageWrap.className="work-image";
   const img=document.createElement("img");img.loading="lazy";img.alt=item.title||"Réalisation DIGITAL INOV";
-  img.src=safeImage(item.imageURL||item.imageUrl||item.image)||"assets/images/project-placeholder.png";
   img.onerror=()=>{img.style.display="none"};
+  img.src=safeImage(item.imageURL||item.imageUrl||item.image)||"assets/images/project-placeholder.png";
   const category=document.createElement("span");category.className="work-category";
   category.textContent=item.categoryLabel||item.category||"Projet";
   imageWrap.append(img,category);
@@ -587,7 +575,7 @@ function handleAction(action){
   case "services":window.location.href="service.html";break;
   case "projects":$("projectsSection").scrollIntoView({behavior:"smooth"});break;
   case "orders":window.location.href="commandes.html";break;
-  case "profile":window.location.href="profile.html";break;
+  case "profile":window.location.href="profil.html";break;
   case "notifications":window.location.href="notifications.html";break;
   case "settings":window.location.href="plus.html";break;
  }
