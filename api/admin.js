@@ -37,6 +37,13 @@ async function tousLesComptes() {
 async function agir(db, site, b) {
   const { action, id } = b;
   const maintenant = FieldValue.serverTimestamp();
+  // Autorisation d'envoi vers Cloudinary : la clé secrète reste sur le serveur.
+  if (action === "sign_upload") {
+    const { CLOUDINARY_CLOUD_NAME: cloud, CLOUDINARY_API_KEY: apiKey, CLOUDINARY_API_SECRET: secret } = process.env;
+    if (!cloud || !apiKey || !secret) throw new Refus("Stockage non configuré : ajoute les 3 variables CLOUDINARY dans Vercel, puis redéploie.");
+    const timestamp = Math.floor(Date.now() / 1000);
+    return { cloud, apiKey, timestamp, signature: createHash("sha1").update("timestamp=" + timestamp + secret).digest("hex") };
+  }
   if (action === "save_service") {
     const s = b.service || {};
     if (!texte(s.name, 100) || !(Number(s.price) >= 0) || (s.id && !bonId(s.id))) throw new Refus("Service invalide.");
@@ -230,7 +237,7 @@ export default async function handler(req, res) {
     }
     const fait = await agir(db, site, req.body);
     if (fait) {
-      if (action !== "user_details") await journal();
+      if (action !== "user_details" && action !== "sign_upload") await journal();
       return res.json(fait);
     }
     if (action && action !== "list") throw new Refus("Cette fonction n'est pas encore disponible.");
