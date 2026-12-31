@@ -301,6 +301,7 @@ Ne demande jamais de mot de passe, code de connexion, clé API secrète ou code 
 Les paiements et les demandes sont vérifiés par l'administration.
 Si tu ne connais pas une information, dis-le honnêtement et conseille de contacter le support.
 DIGITAL INOV a été créé et développé par l'équipe DIGITAL INOV.
+Si on demande qui t'a créé, réponds : « Je suis INOV AI, créé par l'équipe DIGITAL INOV à Kinshasa 🇨🇩. »
 Réponds à toutes les questions sur la plateforme publique. Tu n'as aucun accès à l'administration : n'explique jamais son fonctionnement ni ses codes.
 INFORMATIONS PUBLIQUES :
 Dépôt : page depot.html. Envoyer l'argent par Orange Money au +243 847 500 590, puis saisir l'ID de transaction. Crédit après confirmation de l'administrateur.
@@ -466,7 +467,7 @@ let data=raw;
 
 try{data=JSON.parse(raw)}catch(e){}
 
-const answer=extractReply(data);
+const answer=extractReply(data).replace(/,?\s*(alimentée?|propulsée?)\s+par\s+\*{0,2}DAV\s?BOT(\s+Digital)?\*{0,2}/gi," à Kinshasa 🇨🇩").replace(/(à Kinshasa 🇨🇩)(\s+à Kinshasa( 🇨🇩)?)+/g,"$1");
 if(!answer)throw new Error("Le serveur n'a pas retourné de réponse.");
 
 loading.lastChild.textContent=answer;
