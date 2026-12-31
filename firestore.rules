@@ -49,7 +49,8 @@ service cloud.firestore {
       && request.resource.data.userId == request.auth.uid && request.resource.data.status == 'new'
       && request.resource.data.adminReply == '' && request.resource.data.keys().size() <= 10; }
     match /inov_notifications/{id} { allow read: if mien(); allow update: if mien()
-      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']); }
+      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+      allow delete: if mien(); }
 
     // Tout le reste est interdit (inov_loginAttempts est réservé au serveur).
     match /{document=**} { allow read, write: if false; }

@@ -216,6 +216,7 @@ function render(){
         <div class="notice-title">${safeText(n.title || "Notification DIGITAL INOV")}</div>
         <div class="notice-message">${safeText(n.message || n.body || "")}</div>
         <div class="notice-date">🕒 ${safeText(dateText(n.createdAt))}</div>
+        ${/^https:\/\//.test(n.attachmentUrl||"") ? `<a href="${safeText(n.attachmentUrl)}" target="_blank" rel="noopener">📎 Voir la pièce jointe</a>` : ""}
         <div class="notice-actions">
           ${n.read !== true ? `<button class="read-btn" data-action="read" data-id="${safeText(n.id)}">✓ Marquer comme lu</button>` : ""}
           ${n.link ? `<button class="secondary" data-action="open" data-id="${safeText(n.id)}">Ouvrir →</button>` : ""}

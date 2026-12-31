@@ -595,5 +595,21 @@ document.querySelectorAll("[data-action]").forEach(button=>{
 </script>
 <script src="js/icones.js" defer></script>
 <script src="js/prefs.js" defer></script>
+<script type="module">
+import {auth,db} from "./js/firebase-config.js";
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {collection,query,where,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+onAuthStateChanged(auth,u=>{
+ if(!u)return;
+ onSnapshot(query(collection(db,"inov_notifications"),where("userId","==",u.uid)),s=>{
+  const n=s.docs.filter(d=>d.data().read!==true).length;
+  document.querySelectorAll('[data-action="notifications"]').forEach(el=>{
+   let b=el.querySelector(".nb");
+   if(!b){b=document.createElement("span");b.className="nb";b.style.cssText="background:#ff5c70;color:#fff;border-radius:20px;padding:1px 6px;font-size:11px;margin-left:5px";el.append(b)}
+   b.textContent=n;b.hidden=!n;
+  });
+ },console.error);
+});
+</script>
 </body>
 </html>

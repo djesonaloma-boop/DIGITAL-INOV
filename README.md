@@ -11,3 +11,8 @@ La clé privée ne va que dans les variables Vercel. Jamais dans un fichier du s
 
 Pas encore fait : vérification SMS (donc connexion par téléphone inactive),
 vrai anti-robot, espace admin, paiements.
+
+## Notifications : déploiement
+1. Vercel > Settings > Environment Variables : remplir les noms listés dans .env.example, puis redéployer.
+2. Firebase > Firestore > Règles : coller firestore.rules, puis Publier.
+3. Test : faire un dépôt, le confirmer dans admin.html, ouvrir Notifications avec le compte client.

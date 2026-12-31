@@ -371,10 +371,14 @@ main{padding:13px}
    <label>Destinataire</label>
    <select id="notificationTarget">
     <option value="all">Tous les utilisateurs</option>
-    <option value="specific">Un utilisateur</option>
+    <option value="specific">Un ou plusieurs utilisateurs</option>
    </select>
    <label>UID ou email de l'utilisateur</label>
-   <input id="notificationUser" placeholder="Identifiant du compte">
+   <input id="notificationUser" placeholder="Emails ou UID, séparés par des virgules">
+   <label>Page à ouvrir (facultatif)</label>
+   <input id="notificationLink" placeholder="dashboard.html">
+   <label>Adresse https d'une image, vidéo ou PDF (facultatif)</label>
+   <input id="notificationUrl" type="url" placeholder="https://...">
    <label>Titre de notification</label>
    <input id="notificationTitle" required>
    <label>Contenu</label>
@@ -581,7 +585,7 @@ function renderItem(section,x){
  else if(section==="api")details=`Service : ${esc(x.service||x.product)}<br>Durée : ${esc(x.duration)}<br>Utilisateur : ${esc(x.email)}`;
  else if(section==="training")details=`Catégorie : ${esc(x.category)}<br>${esc(x.description)}<br>Document : ${esc(x.fileUrl)}`;
  else if(section==="messages"||section==="complaints")details=`Email : ${esc(x.email)}<br>${esc(x.subject)}<br>${esc(x.message)}<br>Réponse : ${esc(x.adminReply)}`;
- else if(section==="notifications")details=`${esc(x.message||x.body)}<br>Destinataire : ${esc(x.userId||"Tous")}`;
+ else if(section==="notifications")details=`${esc(x.message||x.body)}<br>Destinataire : ${esc(x.userId||"Tous")}<br>${x.read?"👁️ Lue":"📩 Non lue"}`;
  else if(section==="transactions")details=`Type : ${esc(x.type)}<br>Montant : ${money(x.amount)}<br>Utilisateur : ${esc(x.userId)}`;
  else if(section==="projects")details=esc(x.description);
  else if(section==="security")details=`${esc(x.action||x.event)}<br>${esc(x.admin||x.userId)}<br>${date(x.createdAt)}`;
@@ -762,7 +766,9 @@ async function sendCommunication(type){
  }
  const payload={
   target,userId,title,message:body,
-  fileUrl,fileType,fileName:file?.name||null
+  fileUrl,fileType,fileName:file?.name||null,
+  link:type==="notification"?$("notificationLink").value.trim():"notifications.html",
+  attachmentUrl:type==="notification"?$("notificationUrl").value.trim():""
  };
  return appel({
   action:type==="message"?"send_message":"send_notification",
