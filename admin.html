@@ -85,6 +85,7 @@ h2{font-size:17px;margin:20px 0 12px}
 .full{grid-column:1/-1}
 .filebox{border:1px dashed #41617f;padding:15px;border-radius:10px;margin:10px 0}
 .filebox input{border:0;padding:8px 0}
+.filebox,.nofile{display:none}
 .preview{max-width:100%;max-height:200px;border-radius:10px;margin-top:10px}
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 table{width:100%;border-collapse:collapse;min-width:600px}
@@ -315,12 +316,12 @@ main{padding:13px}
    <textarea id="trainingDescription"></textarea>
    <label>Numéro ou nom de la leçon</label>
    <input id="trainingLesson">
-   <label>Fichier de formation PDF ou vidéo</label>
+   <label class="nofile">Fichier de formation PDF ou vidéo</label>
    <div class="filebox">
     <input id="trainingFile" type="file" accept=".pdf,video/*">
     <small>Le fichier sera transmis au serveur de stockage.</small>
    </div>
-   <label>Ou URL d'un document déjà hébergé</label>
+   <label>Adresse https du PDF ou de la vidéo</label>
    <input id="trainingUrl" type="url" placeholder="https://...">
    <label>Publication</label>
    <select id="trainingPublished">
@@ -350,11 +351,13 @@ main{padding:13px}
    <input id="messageTitle" required placeholder="Titre du message">
    <label>Message</label>
    <textarea id="messageBody" required placeholder="Écris ton message..."></textarea>
-   <label>Ajouter une photo, une vidéo ou un document</label>
+   <label class="nofile">Ajouter une photo, une vidéo ou un document</label>
    <div class="filebox">
     <input type="file" id="messageFile" accept="image/*,video/*,.pdf,.doc,.docx">
     <div id="messagePreview"></div>
    </div>
+   <label>Lien https d'une image, vidéo ou PDF (facultatif)</label>
+   <input id="messageAttach" type="url" placeholder="https://...">
    <button>📨 Envoyer le message</button>
   </form>
  </div>
@@ -383,7 +386,7 @@ main{padding:13px}
    <input id="notificationTitle" required>
    <label>Contenu</label>
    <textarea id="notificationBody" required></textarea>
-   <label>Photo, vidéo ou fichier PDF</label>
+   <label class="nofile">Photo, vidéo ou fichier PDF</label>
    <div class="filebox">
     <input type="file" id="notificationFile" accept="image/*,video/*,.pdf,.doc,.docx">
     <div id="notificationPreview"></div>
@@ -529,6 +532,8 @@ $("loginForm").onsubmit=async e=>{
   cache.users=d.users;
   $("annonce").value=d.annonce||"";
   $("taux").value=d.taux||2300;
+  if(d.nom)$("settingName").value=d.nom;
+  if(d.whatsapp)$("settingPhone").value=d.whatsapp;
   await refreshAll();
  }catch(err){
   $("loginMsg").textContent=err.message;
@@ -582,11 +587,11 @@ function renderItem(section,x){
  else if(section==="orders")details=`Service : ${esc(x.serviceName||x.service||x.category)}<br>Client : ${esc(x.clientName||x.userName||x.userEmail||x.email)}<br>Téléphone : ${esc(x.whatsapp||x.contactPhone||x.phone)}<br>${esc(x.description)}<br>Prix : ${money(x.totalPrice||x.basePrice||x.budget)}<br>Paiement : ${esc(x.paymentStatus)}`;
  else if(section==="services")details=`Catégorie : ${esc(x.category)}<br>Prix : ${money(x.price)}<br>${esc(x.description)}`;
  else if(section==="vip")details=`Formule : ${esc(x.plan||x.tier)}<br>Paiement : ${esc(x.paymentStatus)}<br>Durée : ${esc(x.duration)}`;
- else if(section==="api")details=`Service : ${esc(x.service||x.product)}<br>Durée : ${esc(x.duration)}<br>Utilisateur : ${esc(x.email)}`;
+ else if(section==="api")details=`API : ${esc(x.apiName)}<br>Durée : ${esc(x.durationMonths)} mois<br>Prix : ${money(x.totalPrice)}<br>Utilisateur : ${esc(x.email)}`;
  else if(section==="training")details=`Catégorie : ${esc(x.category)}<br>${esc(x.description)}<br>Document : ${esc(x.fileUrl)}`;
  else if(section==="messages"||section==="complaints")details=`Email : ${esc(x.email)}<br>${esc(x.subject)}<br>${esc(x.message)}<br>Réponse : ${esc(x.adminReply)}`;
  else if(section==="notifications")details=`${esc(x.message||x.body)}<br>Destinataire : ${esc(x.userId||"Tous")}<br>${x.read?"👁️ Lue":"📩 Non lue"}`;
- else if(section==="transactions")details=`Type : ${esc(x.type)}<br>Montant : ${money(x.amount)}<br>Utilisateur : ${esc(x.userId)}`;
+ else if(section==="transactions"||section==="finance")details=`Type : ${esc(x.type)}<br>Montant : ${money(x.amount)}<br>Utilisateur : ${esc(x.userId)}`;
  else if(section==="projects")details=esc(x.description);
  else if(section==="security")details=`${esc(x.action||x.event)}<br>${esc(x.admin||x.userId)}<br>${date(x.createdAt)}`;
  else details=esc(JSON.stringify(x));
@@ -596,7 +601,7 @@ function renderItem(section,x){
  const btn=(cls,statut,texte)=>`<button class="${cls}" onclick="changeStatus('${section}','${id}','${statut}')">${texte}</button>`;
  if(["deposits","withdrawals","vip"].includes(section)&&id&&st==="pending")
   actions+=btn("success","approved","✅ Confirmer")+btn("danger","rejected","❌ Annuler");
- if(section==="orders"&&id&&["pending","accepted","processing"].includes(st)){
+ if((section==="orders"||section==="api")&&id&&["pending","accepted","processing"].includes(st)){
   if(st!=="processing")actions+=btn("success","processing","✅ Confirmer");
   actions+=btn("","completed","🏁 Terminer")+btn("danger","cancelled","❌ Annuler");
  }
@@ -654,6 +659,7 @@ async function userAction(id,action){
  try{
   const d=await appel({action:"user_"+action,userId:id});
   alert(d.message||"Opération traitée.");
+  if(d.link)prompt("Copie ce lien et envoie-le au client :",d.link);
   if(action==="details"&&d.user)alert(JSON.stringify(d.user,null,2));
   await loadSection("users");
  }catch(e){alert(e.message)}
@@ -768,7 +774,7 @@ async function sendCommunication(type){
   target,userId,title,message:body,
   fileUrl,fileType,fileName:file?.name||null,
   link:type==="notification"?$("notificationLink").value.trim():"notifications.html",
-  attachmentUrl:type==="notification"?$("notificationUrl").value.trim():""
+  attachmentUrl:type==="notification"?$("notificationUrl").value.trim():$("messageAttach").value.trim()
  };
  return appel({
   action:type==="message"?"send_message":"send_notification",
