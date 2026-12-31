@@ -115,8 +115,8 @@ main{padding:13px}
   <div>DIGITAL INOV<small>ESPACE SUPER ADMINISTRATEUR</small></div>
  </div>
  <div class="top-actions">
-  <button class="secondary" id="mobileMenu">☰</button>
-  <button class="danger" id="logout" hidden>Quitter</button>
+  <button class="secondary" id="mobileMenu">☰ Menu</button>
+  <button class="danger" id="logout" hidden>🚪 Quitter</button>
  </div>
 </header>
 
@@ -126,7 +126,7 @@ main{padding:13px}
  <form id="loginForm">
   <label>Code secret</label>
   <input id="code" type="password" placeholder="Code administrateur" required autocomplete="current-password">
-  <button style="width:100%">Ouvrir mon administration</button>
+  <button style="width:100%">🔓 Ouvrir mon administration</button>
  </form>
  <p id="loginMsg"></p>
 </section>
@@ -136,29 +136,29 @@ main{padding:13px}
 
 <aside class="sidebar" id="sidebar">
  <div class="navtitle">TABLEAU DE BORD</div>
- <button class="nav active" data-page="dashboard">▦ Vue générale</button>
+ <button class="nav active" data-page="dashboard">📊 Vue générale</button>
  <div class="navtitle">UTILISATEURS</div>
- <button class="nav" data-page="users">♙ Tous les utilisateurs</button>
- <button class="nav" data-page="messages">✉ Messages privés</button>
- <button class="nav" data-page="notifications">♧ Notifications</button>
+ <button class="nav" data-page="users">👥 Tous les utilisateurs</button>
+ <button class="nav" data-page="messages">✉️ Messages privés</button>
+ <button class="nav" data-page="notifications">🔔 Notifications</button>
  <div class="navtitle">FINANCES</div>
- <button class="nav" data-page="finance">◈ Finances</button>
- <button class="nav" data-page="deposits">↓ Dépôts</button>
- <button class="nav" data-page="withdrawals">↑ Retraits</button>
- <button class="nav" data-page="transactions">▤ Transactions</button>
+ <button class="nav" data-page="finance">💰 Finances</button>
+ <button class="nav" data-page="deposits">📥 Dépôts</button>
+ <button class="nav" data-page="withdrawals">📤 Retraits</button>
+ <button class="nav" data-page="transactions">🧾 Transactions</button>
  <div class="navtitle">ACTIVITÉS</div>
- <button class="nav" data-page="orders">▣ Commandes</button>
- <button class="nav" data-page="projects">◫ Projets</button>
- <button class="nav" data-page="services">✦ Services et tarifs</button>
- <button class="nav" data-page="api">⌘ API et logiciels</button>
- <button class="nav" data-page="vip">♛ VIP</button>
+ <button class="nav" data-page="orders">🛒 Commandes</button>
+ <button class="nav" data-page="projects">📁 Projets</button>
+ <button class="nav" data-page="services">🛠️ Services et tarifs</button>
+ <button class="nav" data-page="api">🔌 API et logiciels</button>
+ <button class="nav" data-page="vip">👑 VIP</button>
  <button class="nav" data-page="training">📚 Formations</button>
  <div class="navtitle">COMMUNICATION</div>
  <button class="nav" data-page="announcement">📢 Annonces</button>
- <button class="nav" data-page="complaints">⚑ Réclamations</button>
+ <button class="nav" data-page="complaints">🚩 Réclamations</button>
  <div class="navtitle">SYSTÈME</div>
- <button class="nav" data-page="security">🛡 Sécurité</button>
- <button class="nav" data-page="settings">⚙ Paramètres</button>
+ <button class="nav" data-page="security">🛡️ Sécurité</button>
+ <button class="nav" data-page="settings">⚙️ Paramètres</button>
 </aside>
 
 <main>
@@ -180,7 +180,7 @@ main{padding:13px}
  </div>
  <h2>Activités récentes</h2>
  <div id="recent" class="empty">Aucune activité chargée.</div>
- <button onclick="refreshAll()">↻ Actualiser</button>
+ <button onclick="refreshAll()">🔄 Actualiser</button>
 </section>
 
 <!-- USERS -->
@@ -198,7 +198,7 @@ main{padding:13px}
    <option value="active">Actifs</option>
    <option value="suspended">Suspendus</option>
   </select>
-  <button onclick="loadSection('users')">Actualiser</button>
+  <button onclick="loadSection('users')">🔄 Actualiser</button>
  </div>
  <div id="usersList"></div>
 </section>
@@ -225,7 +225,7 @@ main{padding:13px}
    <option value="approved">Approuvés</option>
    <option value="rejected">Refusés</option>
   </select>
-  <button onclick="loadSection('deposits')">Actualiser</button>
+  <button onclick="loadSection('deposits')">🔄 Actualiser</button>
  </div>
  <div id="depositsList"></div>
 </section>
@@ -239,7 +239,7 @@ main{padding:13px}
    <option value="approved">Approuvés</option>
    <option value="rejected">Refusés</option>
   </select>
-  <button onclick="loadSection('withdrawals')">Actualiser</button>
+  <button onclick="loadSection('withdrawals')">🔄 Actualiser</button>
  </div>
  <div id="withdrawalsList"></div>
 </section>
@@ -259,7 +259,7 @@ main{padding:13px}
    <option value="completed">Terminées</option>
    <option value="cancelled">Annulées</option>
   </select>
-  <button onclick="loadSection('orders')">Actualiser</button>
+  <button onclick="loadSection('orders')">🔄 Actualiser</button>
  </div>
  <div id="ordersList"></div>
 </section>
@@ -283,8 +283,8 @@ main{padding:13px}
    <label>Description</label><textarea id="serviceDescription"></textarea>
    <label>Disponibilité</label>
    <select id="serviceActive"><option value="true">Actif</option><option value="false">Désactivé</option></select>
-   <button>Enregistrer</button>
-   <button type="button" class="secondary" onclick="resetService()">Nouveau</button>
+   <button>💾 Enregistrer</button>
+   <button type="button" class="secondary" onclick="resetService()">➕ Nouveau</button>
   </form>
  </div>
  <div id="servicesList"></div>
@@ -327,7 +327,7 @@ main{padding:13px}
     <option value="true">Publier immédiatement</option>
     <option value="false">Enregistrer comme brouillon</option>
    </select>
-   <button>Enregistrer la formation</button>
+   <button>💾 Enregistrer la formation</button>
   </form>
  </div>
  <div id="trainingList"></div>
@@ -355,7 +355,7 @@ main{padding:13px}
     <input type="file" id="messageFile" accept="image/*,video/*,.pdf,.doc,.docx">
     <div id="messagePreview"></div>
    </div>
-   <button>Envoyer le message</button>
+   <button>📨 Envoyer le message</button>
   </form>
  </div>
  <h2>Messages reçus</h2>
@@ -384,7 +384,7 @@ main{padding:13px}
     <input type="file" id="notificationFile" accept="image/*,video/*,.pdf,.doc,.docx">
     <div id="notificationPreview"></div>
    </div>
-   <button>Publier la notification</button>
+   <button>🔔 Publier la notification</button>
   </form>
  </div>
  <h2>Historique des notifications</h2>
@@ -405,7 +405,7 @@ main{padding:13px}
   <textarea id="annonce" placeholder="Écris ton annonce..."></textarea>
   <label>Taux de change : 1 USD en FC</label>
   <input id="taux" type="number" min="1">
-  <button id="publier">Publier</button>
+  <button id="publier">📢 Publier</button>
  </div>
 </section>
 
@@ -427,7 +427,7 @@ main{padding:13px}
   <input id="settingPhone" value="+243847500590">
   <label>Devise</label>
   <input value="FC" disabled>
-  <button id="saveSettings">Enregistrer</button>
+  <button id="saveSettings">💾 Enregistrer</button>
  </div>
 </section>
 
@@ -564,18 +564,18 @@ function renderSection(section,items){
   const f=section==="deposits"?$("depositFilter").value:
   section==="withdrawals"?$("withdrawFilter").value:
   section==="orders"?$("orderFilter").value:"";
-  return !f||x.status===f;
+  return !f||(x.status||"pending")===f;
  });
  el.innerHTML=filtered.map(x=>renderItem(section,x)).join("")||
  '<div class="empty">Aucun résultat.</div>';
 }
 function renderItem(section,x){
  const id=esc(x.id||x.uid||x.requestId||"");
- const title=esc(x.name||x.title||x.service||x.clientName||x.email||"Élément");
+ const title=esc(x.name||x.title||x.projectTitle||x.serviceName||x.service||x.clientName||x.email||"Élément");
  let details="";
  if(section==="deposits")details=`Montant : ${money(x.amount)}<br>Transaction : ${esc(x.transactionId||x.reference)}<br>Méthode : ${esc(x.method)}<br>Email : ${esc(x.email)}`;
  else if(section==="withdrawals")details=`Montant : ${money(x.amount)}<br>Téléphone : ${esc(x.phone)}<br>Email : ${esc(x.email)}`;
- else if(section==="orders")details=`Service : ${esc(x.service)}<br>Client : ${esc(x.clientName)}<br>WhatsApp : ${esc(x.whatsapp)}<br>Prix : ${money(x.totalPrice||x.basePrice)}<br>Paiement : ${esc(x.paymentStatus)}`;
+ else if(section==="orders")details=`Service : ${esc(x.serviceName||x.service||x.category)}<br>Client : ${esc(x.clientName||x.userName||x.userEmail||x.email)}<br>Téléphone : ${esc(x.whatsapp||x.contactPhone||x.phone)}<br>${esc(x.description)}<br>Prix : ${money(x.totalPrice||x.basePrice||x.budget)}<br>Paiement : ${esc(x.paymentStatus)}`;
  else if(section==="services")details=`Catégorie : ${esc(x.category)}<br>Prix : ${money(x.price)}<br>${esc(x.description)}`;
  else if(section==="vip")details=`Formule : ${esc(x.plan||x.tier)}<br>Paiement : ${esc(x.paymentStatus)}<br>Durée : ${esc(x.duration)}`;
  else if(section==="api")details=`Service : ${esc(x.service||x.product)}<br>Durée : ${esc(x.duration)}<br>Utilisateur : ${esc(x.email)}`;
@@ -588,15 +588,19 @@ function renderItem(section,x){
  else details=esc(JSON.stringify(x));
 
  let actions="";
- if(["deposits","withdrawals","orders","vip","api"].includes(section)&&id){
-  if(x.status==="pending")actions+=`<button class="success" onclick="changeStatus('${section}','${id}','approved')">Approuver</button><button class="danger" onclick="changeStatus('${section}','${id}','rejected')">Refuser</button>`;
-  if(section==="orders")actions+=`<button onclick="changeStatus('orders','${id}','processing')">En cours</button><button class="success" onclick="changeStatus('orders','${id}','completed')">Terminer</button>`;
+ const st=x.status||"pending";
+ const btn=(cls,statut,texte)=>`<button class="${cls}" onclick="changeStatus('${section}','${id}','${statut}')">${texte}</button>`;
+ if(["deposits","withdrawals","vip"].includes(section)&&id&&st==="pending")
+  actions+=btn("success","approved","✅ Confirmer")+btn("danger","rejected","❌ Annuler");
+ if(section==="orders"&&id&&["pending","accepted","processing"].includes(st)){
+  if(st!=="processing")actions+=btn("success","processing","✅ Confirmer");
+  actions+=btn("","completed","🏁 Terminer")+btn("danger","cancelled","❌ Annuler");
  }
- if(section==="messages"&&id)actions+=`<button onclick="replyMessage('${id}')">Répondre</button>`;
- if(section==="training"&&id)actions+=`<button onclick="toggleTraining('${id}',${!x.published})">${x.published?"Dépublier":"Publier"}</button><button class="danger" onclick="deleteItem('training','${id}')">Supprimer</button>`;
- if(section==="services"&&id)actions+=`<button onclick="editService('${id}')">Modifier</button><button class="danger" onclick="deleteItem('services','${id}')">Supprimer</button>`;
- if(section==="notifications"&&id)actions+=`<button class="danger" onclick="deleteItem('notifications','${id}')">Supprimer</button>`;
- return `<article class="item"><strong>${title}</strong> ${badge(x.status)}
+ if(section==="messages"&&id)actions+=`<button onclick="replyMessage('${id}')">↩️ Répondre</button>`;
+ if(section==="training"&&id)actions+=`<button onclick="toggleTraining('${id}',${!x.published})">${x.published?"🙈 Dépublier":"📢 Publier"}</button><button class="danger" onclick="deleteItem('training','${id}')">🗑️ Supprimer</button>`;
+ if(section==="services"&&id)actions+=`<button onclick="editService('${id}')">✏️ Modifier</button><button class="danger" onclick="deleteItem('services','${id}')">🗑️ Supprimer</button>`;
+ if(section==="notifications"&&id)actions+=`<button class="danger" onclick="deleteItem('notifications','${id}')">🗑️ Supprimer</button>`;
+ return `<article class="item"><strong>${title}</strong> ${badge(x.status||"pending")}
  <p>${details}</p><small>${date(x.createdAt)}</small><div class="actions">${actions}</div></article>`;
 }
 
@@ -623,12 +627,12 @@ function renderUsers(items){
   Dernière activité : ${date(u.vu||u.lastSeen)}
   </p>
   <div class="actions">
-   <button onclick="userAction('${id}','details')">Profil complet</button>
-   <button class="gold" onclick="userAction('${id}','reset_password')">Réinitialiser mot de passe</button>
-   <button class="secondary" onclick="userAction('${id}','suspend')">Suspendre</button>
-   <button class="success" onclick="userAction('${id}','activate')">Réactiver</button>
-   <button class="danger" onclick="userAction('${id}','delete')">Supprimer le compte</button>
-   <button onclick="openPrivateMessage('${id}','${esc(u.email||"")}')">Envoyer message</button>
+   <button onclick="userAction('${id}','details')">👤 Profil complet</button>
+   <button class="gold" onclick="userAction('${id}','reset_password')">🔑 Réinitialiser mot de passe</button>
+   <button class="secondary" onclick="userAction('${id}','suspend')">⏸️ Suspendre</button>
+   <button class="success" onclick="userAction('${id}','activate')">▶️ Réactiver</button>
+   <button class="danger" onclick="userAction('${id}','delete')">🗑️ Supprimer le compte</button>
+   <button onclick="openPrivateMessage('${id}','${esc(u.email||"")}')">📨 Envoyer message</button>
   </div>
   </article>`;
  }).join("")||'<div class="empty">Aucun utilisateur trouvé.</div>';
