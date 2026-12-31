@@ -487,6 +487,7 @@ function getSettings(){
 
 function readSettings(){
  return {
+  ...getSettings(), // garde la devise et la couleur
   theme:document.documentElement.dataset.theme||"dark",
   fontSize:$("fontSize").value,
   language:$("language").value,
