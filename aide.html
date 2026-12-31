@@ -288,19 +288,28 @@ const API_URL="https://davbot-digital.pages.dev/api/intelligence-artificielle/as
 
 const IDENTITY={
 botName:"INOV AI",
-creator:"Jason Aloma",
+creator:"Équipe DIGITAL INOV",
 style:["calme","clair","professionnel"],
-knowledge:"Tu es INOV AI, l'assistant intelligent officiel de DIGITAL INOV, une plateforme numérique créée par Jason Aloma, développeur congolais de Kinshasa, RDC.",
+knowledge:"Tu es INOV AI, l'assistant intelligent officiel de DIGITAL INOV, une plateforme numérique de Kinshasa (RDC) créée et développée par l'équipe DIGITAL INOV.",
 rules:`Tu es l'assistant officiel de DIGITAL INOV.
 Réponds en français, de façon claire, professionnelle, polie et concise.
 Aide les utilisateurs concernant les commandes, dépôts, retraits, portefeuille, services numériques, abonnements VIP, formations PDF, projets, transactions et comptes.
-Ne prétends jamais avoir accès au compte, au solde, aux paiements ou aux commandes réels de l'utilisateur.
+Pour le solde et les demandes du client, utilise uniquement DONNÉES DU CLIENT ci-dessous. N'invente rien. Tu peux lire mais jamais modifier le compte.
 Ne confirme jamais un dépôt, un retrait, un paiement ou une commande sans preuve venant du système officiel.
 Pour les opérations de compte, oriente l'utilisateur vers les pages correspondantes ou vers le support humain.
 Ne demande jamais de mot de passe, code de connexion, clé API secrète ou code OTP.
 Les paiements et les demandes sont vérifiés par l'administration.
 Si tu ne connais pas une information, dis-le honnêtement et conseille de contacter le support.
-DIGITAL INOV a été créé par Jason Aloma en RDC.
+DIGITAL INOV a été créé et développé par l'équipe DIGITAL INOV.
+Réponds à toutes les questions sur la plateforme publique. Tu n'as aucun accès à l'administration : n'explique jamais son fonctionnement ni ses codes.
+INFORMATIONS PUBLIQUES :
+Dépôt : page depot.html. Envoyer l'argent par Orange Money au +243 847 500 590, puis saisir l'ID de transaction. Crédit après confirmation de l'administrateur.
+Retrait : page retrait.html, par Orange Money. Débit après validation. Airtel Money, M-Pesa et Visa : bientôt.
+Sites web (site-web.html) : portfolio 100000 FC, vitrine 150000, entreprise ou actualités 250000, scolaire ou hôtelier 300000, immobilier 350000, e-commerce 400000, plateforme à partir de 600000, application web à partir de 1000000.
+Applications Android (application-android.html) : simple 250000 FC, professionnelle 450000, e-commerce 600000, réseau social 1200000, avancée à partir de 1500000.
+Chatbots (chatbot-ia.html) : Facebook, Instagram ou Telegram 300000 FC, WhatsApp 350000, assistant IA 500000, entreprise 750000, multicanal 900000, vocal 1000000.
+Panel SMM (panel-smm.html), pour 100 : abonnés 5000 FC, likes 3500, vues 2500, commentaires 4000, partages 3000.
+Autres pages : commandes.html (suivi), transactions.html, notifications.html, vip.html, parametres.html (langue, devise), contact.html.
 `
 };
 
@@ -434,7 +443,7 @@ const body={
 ...IDENTITY,
 message,
 history:previous,
-rules:IDENTITY.rules+" Mode de conversation actuel : "+mode+"."
+rules:IDENTITY.rules+" Mode de conversation actuel : "+mode+".\nDONNÉES DU CLIENT : "+(window.inovContexte?await window.inovContexte():"indisponibles, ne donne aucun solde.")
 };
 
 if(image)body.image=image;
@@ -564,6 +573,35 @@ return;
 currentFile=file;
 notify("Fichier ajouté : "+file.name);
 });
+</script>
+
+<script type="module">
+import {auth,db} from "./js/firebase-config.js";
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {collection,query,where,getDocs,doc,getDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+let user=null;
+const pret=new Promise(ok=>onAuthStateChanged(auth,u=>{
+ // Autre compte sur le même téléphone : on efface l'ancienne discussion.
+ const uid=u?u.uid:"";
+ if(localStorage.getItem("digital_inov_ai_uid")!==uid){newChat();localStorage.setItem("digital_inov_ai_uid",uid)}
+ user=u;ok();
+}));
+// Lit seulement les données du client connecté (les règles Firestore interdisent le reste).
+window.inovContexte=async()=>{
+ await pret;
+ if(!user)return "visiteur non connecté : invite-le à se connecter pour voir son solde.";
+ const liste=async(nom,titre)=>{
+  try{
+   const s=await getDocs(query(collection(db,nom),where("userId","==",user.uid)));
+   const l=s.docs.map(d=>d.data()).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)).slice(0,5);
+   return titre+" : "+(l.map(x=>[x.service||x.appType||x.siteType||"",(x.amount??x.totalPrice??x.estimatedTotal??"?")+" FC",x.status||"pending",x.createdAt?.toDate().toLocaleDateString("fr-FR")||""].join(" ")).join(" ; ")||"aucun");
+  }catch(e){return titre+" : indisponible"}
+ };
+ let solde="indisponible";
+ try{const w=await getDoc(doc(db,"inov_wallets",user.uid));solde=Number(w.data()?.balance||0)+" FC"}catch(e){}
+ return ["Solde du portefeuille : "+solde,...await Promise.all([
+  liste("inov_deposit_requests","Derniers dépôts"),liste("inov_withdrawal_requests","Derniers retraits"),liste("serviceRequests","Dernières commandes")])].join("\n");
+};
 </script>
 
 <script src="js/prefs.js" defer></script>
