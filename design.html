@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#050914">
 <meta name="description" content="Commandez vos créations graphiques chez DIGITAL INOV.">
 <title>Conception graphique | DIGITAL INOV</title>
-
 <style>
 :root{
 --bg:#050914;
@@ -24,6 +23,9 @@ body{
 margin:0;background:var(--bg);color:var(--white);
 font-family:Arial,sans-serif;
 }
+/* CACHE LA BARRE DU BAS */
+.bottom-nav,.bottom-bar,.mobile-nav,.tab-bar,nav.bottom{display:none!important}
+body{padding-bottom:0!important}
 header{
 position:sticky;top:0;z-index:10;
 display:flex;align-items:center;justify-content:space-between;
@@ -120,131 +122,46 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 </head>
-
 <body>
-
 <header>
   <div class="brand"><img src="/icon.png" alt="" style="width:30px;height:30px;border-radius:6px;vertical-align:middle;margin-right:8px">DIGITAL <span>INOV</span></div>
   <a href="service.html" class="back">← Services</a>
 </header>
-
 <main class="container">
-
   <section class="hero">
     <small>STUDIO CRÉATIF DIGITAL INOV</small>
     <h1>Conception graphique 🎨</h1>
-    <p>
-      Donnez une identité professionnelle à votre entreprise.
-      Commandez vos logos, flyers, affiches, cartes de visite,
-      bannières et autres créations graphiques.
-    </p>
+    <p>Donnez une identité professionnelle à votre entreprise. Commandez vos logos, flyers, affiches, cartes de visite, bannières et autres créations graphiques.</p>
   </section>
-
   <form id="orderForm">
-
     <section class="section">
       <h2><span>01.</span> Choisissez votre création</h2>
-
       <div class="grid" id="services">
-
-        <label class="service-card">
-          <input type="radio" name="service" value="Logo simple" data-price="10000">
-          <strong>Logo simple</strong>
-          <span class="price">10 000 FC</span>
-        </label>
-
-        <label class="service-card">
-          <input type="radio" name="service" value="Logo professionnel" data-price="20000">
-          <strong>Logo professionnel</strong>
-          <span class="price">20 000 FC</span>
-        </label>
-
-        <label class="service-card">
-          <input type="radio" name="service" value="Logo premium" data-price="35000">
-          <strong>Logo premium</strong>
-          <span class="price">35 000 FC</span>
-        </label>
-
-        <label class="service-card">
-          <input type="radio" name="service" value="Flyer publicitaire" data-price="8000">
-          <strong>Flyer publicitaire</strong>
-          <span class="price">8 000 FC</span>
-        </label>
-
-        <label class="service-card">
-          <input type="radio" name="service" value="Affiche publicitaire" data-price="10000">
-          <strong>Affiche publicitaire</strong>
-          <span class="price">10 000 FC</span>
-        </label>
-
-        <label class="service-card">
-          <input type="radio" name="service" value="Carte de visite" data-price="5000">
-          <strong>Carte de visite</strong>
-          <span class="price">5 000 FC</span>
-        </label>
-
-        <label class="service-card">
-          <input type="radio" name="service" value="Bannière publicitaire" data-price="8000">
-          <strong>Bannière publicitaire</strong>
-          <span class="price">8 000 FC</span>
-        </label>
-
-        <label class="service-card">
-          <input type="radio" name="service" value="Couverture Facebook / YouTube" data-price="7000">
-          <strong>Couverture Facebook / YouTube</strong>
-          <span class="price">7 000 FC</span>
-        </label>
-
-        <label class="service-card">
-          <input type="radio" name="service" value="Catalogue de produits" data-price="25000">
-          <strong>Catalogue de produits</strong>
-          <span class="price">25 000 FC</span>
-        </label>
-
-        <label class="service-card">
-          <input type="radio" name="service" value="Menu restaurant" data-price="10000">
-          <strong>Menu restaurant</strong>
-          <span class="price">10 000 FC</span>
-        </label>
-
-        <label class="service-card">
-          <input type="radio" name="service" value="Publication réseaux sociaux" data-price="5000">
-          <strong>Publication réseaux sociaux</strong>
-          <span class="price">5 000 FC</span>
-        </label>
-
-        <label class="service-card">
-          <input type="radio" name="service" value="Pack branding entreprise" data-price="60000">
-          <strong>Pack branding entreprise</strong>
-          <span class="price">60 000 FC</span>
-        </label>
-
-        <label class="service-card">
-          <input type="radio" name="service" value="Autre création graphique" data-price="0">
-          <strong>Autre création graphique</strong>
-          <span class="price">Sur devis</span>
-        </label>
-
+        <label class="service-card"><input type="radio" name="service" value="Logo simple" data-price="10000"><strong>Logo simple</strong><span class="price">10 000 FC</span></label>
+        <label class="service-card"><input type="radio" name="service" value="Logo professionnel" data-price="20000"><strong>Logo professionnel</strong><span class="price">20 000 FC</span></label>
+        <label class="service-card"><input type="radio" name="service" value="Logo premium" data-price="35000"><strong>Logo premium</strong><span class="price">35 000 FC</span></label>
+        <label class="service-card"><input type="radio" name="service" value="Flyer publicitaire" data-price="8000"><strong>Flyer publicitaire</strong><span class="price">8 000 FC</span></label>
+        <label class="service-card"><input type="radio" name="service" value="Affiche publicitaire" data-price="10000"><strong>Affiche publicitaire</strong><span class="price">10 000 FC</span></label>
+        <label class="service-card"><input type="radio" name="service" value="Carte de visite" data-price="5000"><strong>Carte de visite</strong><span class="price">5 000 FC</span></label>
+        <label class="service-card"><input type="radio" name="service" value="Bannière publicitaire" data-price="8000"><strong>Bannière publicitaire</strong><span class="price">8 000 FC</span></label>
+        <label class="service-card"><input type="radio" name="service" value="Couverture Facebook / YouTube" data-price="7000"><strong>Couverture Facebook / YouTube</strong><span class="price">7 000 FC</span></label>
+        <label class="service-card"><input type="radio" name="service" value="Catalogue de produits" data-price="25000"><strong>Catalogue de produits</strong><span class="price">25 000 FC</span></label>
+        <label class="service-card"><input type="radio" name="service" value="Menu restaurant" data-price="10000"><strong>Menu restaurant</strong><span class="price">10 000 FC</span></label>
+        <label class="service-card"><input type="radio" name="service" value="Publication réseaux sociaux" data-price="5000"><strong>Publication réseaux sociaux</strong><span class="price">5 000 FC</span></label>
+        <label class="service-card"><input type="radio" name="service" value="Pack branding entreprise" data-price="60000"><strong>Pack branding entreprise</strong><span class="price">60 000 FC</span></label>
+        <label class="service-card"><input type="radio" name="service" value="Autre création graphique" data-price="0"><strong>Autre création graphique</strong><span class="price">Sur devis</span></label>
       </div>
-
       <div id="otherBox" class="hidden">
         <label class="field" for="otherService">Précisez votre création</label>
-        <input id="otherService" type="text" maxlength="120"
-          placeholder="Exemple : maquette, invitation, illustration...">
+        <input id="otherService" type="text" maxlength="120" placeholder="Exemple : maquette, invitation, illustration...">
       </div>
     </section>
-
     <section class="section">
       <h2><span>02.</span> Informations sur votre projet</h2>
-
       <label class="field" for="projectName">Nom de votre entreprise ou projet</label>
-      <input id="projectName" type="text" maxlength="120"
-        placeholder="Exemple : Jason Business">
-
+      <input id="projectName" type="text" maxlength="120" placeholder="Exemple : Jason Business">
       <label class="field" for="description">Décrivez votre création</label>
-      <textarea id="description" maxlength="2000" required
-        placeholder="Expliquez précisément ce que vous voulez : texte à afficher, activité, style souhaité, éléments à intégrer..."></textarea>
-
+      <textarea id="description" maxlength="2000" required placeholder="Expliquez précisément ce que vous voulez : texte à afficher, activité, style souhaité, éléments à intégrer..."></textarea>
       <label class="field" for="style">Style graphique souhaité</label>
       <select id="style">
         <option value="Moderne">Moderne</option>
@@ -255,61 +172,26 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
         <option value="Élégant">Élégant</option>
         <option value="Je laisse le designer choisir">Je laisse le designer choisir</option>
       </select>
-
       <label class="field" for="colors">Couleurs souhaitées</label>
-      <input id="colors" type="text" maxlength="150"
-        placeholder="Exemple : bleu nuit, blanc et or">
-
+      <input id="colors" type="text" maxlength="150" placeholder="Exemple : bleu nuit, blanc et or">
       <label class="field" for="textToInclude">Texte à mettre sur le design</label>
-      <textarea id="textToInclude" maxlength="1000"
-        placeholder="Nom, slogan, numéro de téléphone, adresse, réseaux sociaux..."></textarea>
-
+      <textarea id="textToInclude" maxlength="1000" placeholder="Nom, slogan, numéro de téléphone, adresse, réseaux sociaux..."></textarea>
       <label class="field" for="reference">Lien d'une image ou d'un exemple (facultatif)</label>
-      <input id="reference" type="url" maxlength="500"
-        placeholder="https://...">
-
-      <p class="hint">
-        Tu peux fournir les images, le logo ou les documents nécessaires
-        directement à notre équipe après la commande.
-      </p>
+      <input id="reference" type="url" maxlength="500" placeholder="https://...">
+      <p class="hint">Tu peux fournir les images, le logo ou les documents nécessaires directement à notre équipe après la commande.</p>
     </section>
-
     <section class="section">
       <h2><span>03.</span> Options supplémentaires</h2>
-
       <div class="check-list">
-
-        <label class="check">
-          <input type="checkbox" class="extra" value="5000" data-name="Livraison express">
-          <span>Livraison express</span><b>+5 000 FC</b>
-        </label>
-
-        <label class="check">
-          <input type="checkbox" class="extra" value="3000" data-name="Deuxième proposition">
-          <span>Deuxième proposition de design</span><b>+3 000 FC</b>
-        </label>
-
-        <label class="check">
-          <input type="checkbox" class="extra" value="2000" data-name="Modification supplémentaire">
-          <span>Modification supplémentaire</span><b>+2 000 FC</b>
-        </label>
-
-        <label class="check">
-          <input type="checkbox" class="extra" value="5000" data-name="Fichier source modifiable">
-          <span>Fichier source modifiable</span><b>+5 000 FC</b>
-        </label>
-
-        <label class="check">
-          <input type="checkbox" class="extra" value="2000" data-name="Format supplémentaire">
-          <span>Format supplémentaire</span><b>+2 000 FC</b>
-        </label>
-
+        <label class="check"><input type="checkbox" class="extra" value="5000" data-name="Livraison express"><span>Livraison express</span><b>+5 000 FC</b></label>
+        <label class="check"><input type="checkbox" class="extra" value="3000" data-name="Deuxième proposition"><span>Deuxième proposition de design</span><b>+3 000 FC</b></label>
+        <label class="check"><input type="checkbox" class="extra" value="2000" data-name="Modification supplémentaire"><span>Modification supplémentaire</span><b>+2 000 FC</b></label>
+        <label class="check"><input type="checkbox" class="extra" value="5000" data-name="Fichier source modifiable"><span>Fichier source modifiable</span><b>+5 000 FC</b></label>
+        <label class="check"><input type="checkbox" class="extra" value="2000" data-name="Format supplémentaire"><span>Format supplémentaire</span><b>+2 000 FC</b></label>
       </div>
     </section>
-
     <section class="section">
       <h2><span>04.</span> Délai souhaité</h2>
-
       <label class="field" for="deadline">Quand souhaitez-vous recevoir votre création ?</label>
       <select id="deadline">
         <option value="Normal">Délai normal</option>
@@ -317,7 +199,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
         <option value="Flexible">Je suis flexible</option>
         <option value="À convenir">À convenir avec le designer</option>
       </select>
-
       <label class="field" for="budget">Votre budget (facultatif)</label>
       <select id="budget">
         <option value="Non précisé">Je n'ai pas de budget précis</option>
@@ -328,59 +209,30 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
         <option value="Plus de 100 000 FC">Plus de 100 000 FC</option>
       </select>
     </section>
-
     <section class="section">
       <h2><span>05.</span> Vos coordonnées</h2>
-
       <label class="field" for="customerName">Votre nom complet</label>
-      <input id="customerName" type="text" maxlength="120"
-        placeholder="Votre nom complet" required>
-
+      <input id="customerName" type="text" maxlength="120" placeholder="Votre nom complet" required>
       <label class="field" for="whatsapp">Votre numéro WhatsApp</label>
-      <input id="whatsapp" type="tel" maxlength="25"
-        placeholder="+243..." required>
-
+      <input id="whatsapp" type="tel" maxlength="25" placeholder="+243..." required>
       <label class="field" for="email">Votre adresse Gmail (facultatif)</label>
-      <input id="email" type="email" maxlength="150"
-        placeholder="exemple@gmail.com">
+      <input id="email" type="email" maxlength="150" placeholder="exemple@gmail.com">
     </section>
-
     <div class="total">
       <small>ESTIMATION DE VOTRE COMMANDE</small>
       <strong id="totalPrice">0 FC</strong>
       <div class="detail" id="priceDetail">Choisissez une création graphique.</div>
     </div>
-
-    <button type="submit" class="submit" id="submitBtn">
-      Commander ma création graphique →
-    </button>
-
+    <button type="submit" class="submit" id="submitBtn">Commander ma création graphique →</button>
     <div id="message" class="message"></div>
-
-    <p class="hint">
-      Votre demande sera envoyée à DIGITAL INOV pour étude.
-      La commande ne signifie pas que le travail est déjà commencé.
-      Le prix définitif et le délai seront confirmés avant la réalisation.
-    </p>
-
+    <p class="hint">Votre demande sera envoyée à DIGITAL INOV pour étude. La commande ne signifie pas que le travail est déjà commencé. Le prix définitif et le délai seront confirmés avant la réalisation.</p>
   </form>
 </main>
-
-<footer>
-  © 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩
-  <br>Kinshasa · RDC
-</footer>
-
+<footer>© 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩<br>Kinshasa · RDC</footer>
 <script type="module">
 import { auth, db } from "./js/firebase-config.js";
-import {
-  addDoc,
-  collection,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { onAuthStateChanged } from
-  "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
+import { addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 const form = document.getElementById("orderForm");
 const serviceCards = document.querySelectorAll(".service-card");
 const otherBox = document.getElementById("otherBox");
@@ -389,192 +241,64 @@ const totalPrice = document.getElementById("totalPrice");
 const priceDetail = document.getElementById("priceDetail");
 const submitBtn = document.getElementById("submitBtn");
 const message = document.getElementById("message");
-
 let currentUser = null;
 let submitting = false;
-
 onAuthStateChanged(auth, user => {
   currentUser = user;
-
-  if (!user) {
-    window.location.href = "login.html";
-  }
+  if (!user) { window.location.href = "login.html"; }
 });
-
-function money(value) {
-  return new Intl.NumberFormat("fr-FR").format(value) + " FC";
-}
-
-function selectedService() {
-  return document.querySelector('input[name="service"]:checked');
-}
-
-function getExtras() {
-  return [...document.querySelectorAll(".extra:checked")].map(item => ({
-    name: item.dataset.name,
-    price: Number(item.value)
-  }));
-}
-
+function money(value) { return new Intl.NumberFormat("fr-FR").format(value) + " FC"; }
+function selectedService() { return document.querySelector('input[name="service"]:checked'); }
+function getExtras() { return [...document.querySelectorAll(".extra:checked")].map(item => ({ name: item.dataset.name, price: Number(item.value) })); }
 function calculate() {
   const selected = selectedService();
-
-  serviceCards.forEach(card => {
-    card.classList.toggle(
-      "active",
-      card.querySelector("input").checked
-    );
-  });
-
-  otherBox.classList.toggle(
-    "hidden",
-    !selected || selected.value !== "Autre création graphique"
-  );
-
+  serviceCards.forEach(card => { card.classList.toggle("active", card.querySelector("input").checked); });
+  otherBox.classList.toggle("hidden", !selected || selected.value !== "Autre création graphique");
   const extras = getExtras();
   const extraTotal = extras.reduce((sum, item) => sum + item.price, 0);
-
-  if (!selected) {
-    totalPrice.textContent = "0 FC";
-    priceDetail.textContent = "Choisissez une création graphique.";
-    return;
-  }
-
+  if (!selected) { totalPrice.textContent = "0 FC"; priceDetail.textContent = "Choisissez une création graphique."; return; }
   const basePrice = Number(selected.dataset.price);
-
-  if (basePrice === 0) {
-    totalPrice.textContent = "Sur devis";
-    priceDetail.textContent =
-      "Le prix sera proposé après étude de votre projet. Options choisies : " +
-      money(extraTotal) + ".";
-    return;
-  }
-
+  if (basePrice === 0) { totalPrice.textContent = "Sur devis"; priceDetail.textContent = "Le prix sera proposé après étude de votre projet. Options choisies : " + money(extraTotal) + "."; return; }
   const total = basePrice + extraTotal;
   totalPrice.textContent = money(total);
-  priceDetail.textContent =
-    "Création : " + money(basePrice) +
-    " · Options : " + money(extraTotal);
+  priceDetail.textContent = "Création : " + money(basePrice) + " · Options : " + money(extraTotal);
 }
-
-serviceCards.forEach(card => {
-  card.addEventListener("change", calculate);
-});
-
-document.querySelectorAll(".extra").forEach(input => {
-  input.addEventListener("change", calculate);
-});
-
+serviceCards.forEach(card => { card.addEventListener("change", calculate); });
+document.querySelectorAll(".extra").forEach(input => { input.addEventListener("change", calculate); });
 form.addEventListener("submit", async event => {
   event.preventDefault();
-
   if (submitting) return;
-
-  message.className = "message";
-  message.textContent = "";
-
-  if (!currentUser) {
-    window.location.href = "login.html";
-    return;
-  }
-
+  message.className = "message"; message.textContent = "";
+  if (!currentUser) { window.location.href = "login.html"; return; }
   const selected = selectedService();
-
-  if (!selected) {
-    message.textContent = "Veuillez choisir une création graphique.";
-    message.className = "message error";
-    return;
-  }
-
+  if (!selected) { message.textContent = "Veuillez choisir une création graphique."; message.className = "message error"; return; }
   const otherName = otherService.value.trim();
-
-  if (selected.value === "Autre création graphique" && !otherName) {
-    message.textContent = "Veuillez préciser le type de création souhaité.";
-    message.className = "message error";
-    otherService.focus();
-    return;
-  }
-
+  if (selected.value === "Autre création graphique" && !otherName) { message.textContent = "Veuillez préciser le type de création souhaité."; message.className = "message error"; otherService.focus(); return; }
   const description = document.getElementById("description").value.trim();
   const customerName = document.getElementById("customerName").value.trim();
   const whatsapp = document.getElementById("whatsapp").value.trim();
-
-  if (!description || !customerName || !whatsapp) {
-    message.textContent = "Veuillez remplir les champs obligatoires.";
-    message.className = "message error";
-    return;
-  }
-
+  if (!description || !customerName || !whatsapp) { message.textContent = "Veuillez remplir les champs obligatoires."; message.className = "message error"; return; }
   const basePrice = Number(selected.dataset.price);
   const extras = getExtras();
   const extraTotal = extras.reduce((sum, item) => sum + item.price, 0);
   const total = basePrice + extraTotal;
-
   const order = {
-    userId: currentUser.uid,
-    email: currentUser.email || "",
-    category: "graphic_design",
-    service: "Conception graphique",
-    designType: selected.value,
-    customDesignType: selected.value === "Autre création graphique" ? otherName : "",
-    projectName: document.getElementById("projectName").value.trim(),
-    description,
-    style: document.getElementById("style").value,
-    colors: document.getElementById("colors").value.trim(),
-    textToInclude: document.getElementById("textToInclude").value.trim(),
-    reference: document.getElementById("reference").value.trim(),
-    extras,
-    basePrice,
-    extraTotal,
-    totalPrice: basePrice === 0 ? null : total,
-    quotedPrice: basePrice === 0,
-    currency: "FC",
-    deadline: document.getElementById("deadline").value,
-    budget: document.getElementById("budget").value,
-    customerName,
-    whatsapp,
-    customerEmail: document.getElementById("email").value.trim(),
-    status: "pending",
-    paymentStatus: "unpaid",
-    adminMessage: "",
-    createdAt: serverTimestamp()
+    userId: currentUser.uid, email: currentUser.email || "", category: "graphic_design", service: "Conception graphique", designType: selected.value, customDesignType: selected.value === "Autre création graphique" ? otherName : "", projectName: document.getElementById("projectName").value.trim(), description, style: document.getElementById("style").value, colors: document.getElementById("colors").value.trim(), textToInclude: document.getElementById("textToInclude").value.trim(), reference: document.getElementById("reference").value.trim(), extras, basePrice, extraTotal, totalPrice: basePrice === 0 ? null : total, quotedPrice: basePrice === 0, currency: "FC", deadline: document.getElementById("deadline").value, budget: document.getElementById("budget").value, customerName, whatsapp, customerEmail: document.getElementById("email").value.trim(), status: "pending", paymentStatus: "unpaid", adminMessage: "", createdAt: serverTimestamp()
   };
-
-  submitting = true;
-  submitBtn.disabled = true;
-  submitBtn.textContent = "Envoi de votre commande...";
-
+  submitting = true; submitBtn.disabled = true; submitBtn.textContent = "Envoi de votre commande...";
   try {
-    const docRef = await addDoc(
-      collection(db, "serviceRequests"),
-      order
-    );
-
-    message.textContent =
-      "Votre commande a été envoyée avec succès ! Référence : " +
-      docRef.id + ". Consultez votre espace pour suivre son évolution.";
+    const docRef = await addDoc(collection(db, "serviceRequests"), order);
+    message.textContent = "Votre commande a été envoyée avec succès ! Référence : " + docRef.id + ". Consultez votre espace pour suivre son évolution.";
     message.className = "message success";
-
-    form.reset();
-    calculate();
-
+    form.reset(); calculate();
   } catch (error) {
     console.error("Erreur commande graphique :", error);
-    message.textContent =
-      "Impossible d'envoyer votre commande. Vérifiez votre connexion et réessayez.";
+    message.textContent = "Impossible d'envoyer votre commande. Vérifiez votre connexion et réessayez.";
     message.className = "message error";
-
-  } finally {
-    submitting = false;
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Commander ma création graphique →";
-  }
+  } finally { submitting = false; submitBtn.disabled = false; submitBtn.textContent = "Commander ma création graphique →"; }
 });
-
 calculate();
 </script>
-
-<script src="js/icones.js" defer></script>
 <script src="js/prefs.js" defer></script>
 </body>
 </html>
