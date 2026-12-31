@@ -80,12 +80,12 @@ h2{font-size:17px;margin:20px 0 12px}
 .notice{padding:12px;background:#10243b;border:1px solid #1d4265;border-radius:10px;color:#b9dfff;margin:12px 0;line-height:1.5}
 .warn{background:#382b16;border-color:#735322;color:#ffe0a1}
 .empty{padding:25px;text-align:center;color:var(--muted)}
-#msg{padding:10px;border-radius:8px;color:var(--cyan);white-space:pre-wrap}
+#msg:empty{display:none}
+#msg{position:sticky;top:70px;z-index:30;background:var(--bg);padding:10px;border-radius:8px;color:var(--cyan);white-space:pre-wrap}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .full{grid-column:1/-1}
 .filebox{border:1px dashed #41617f;padding:15px;border-radius:10px;margin:10px 0}
 .filebox input{border:0;padding:8px 0}
-.filebox,.nofile{display:none}
 .preview{max-width:100%;max-height:200px;border-radius:10px;margin-top:10px}
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 table{width:100%;border-collapse:collapse;min-width:600px}
@@ -316,12 +316,12 @@ main{padding:13px}
    <textarea id="trainingDescription"></textarea>
    <label>Numéro ou nom de la leçon</label>
    <input id="trainingLesson">
-   <label class="nofile">Fichier de formation PDF ou vidéo</label>
+   <label>Fichier de formation PDF ou vidéo</label>
    <div class="filebox">
     <input id="trainingFile" type="file" accept=".pdf,video/*">
-    <small>Le fichier sera transmis au serveur de stockage.</small>
+    <small>PDF : 10 Mo maximum. Vidéo : 100 Mo maximum.</small>
    </div>
-   <label>Adresse https du PDF ou de la vidéo</label>
+   <label>Ou un lien https (seulement si tu ne choisis pas de fichier)</label>
    <input id="trainingUrl" type="url" placeholder="https://...">
    <label>Publication</label>
    <select id="trainingPublished">
@@ -351,9 +351,9 @@ main{padding:13px}
    <input id="messageTitle" required placeholder="Titre du message">
    <label>Message</label>
    <textarea id="messageBody" required placeholder="Écris ton message..."></textarea>
-   <label class="nofile">Ajouter une photo, une vidéo ou un document</label>
+   <label>Ajouter une photo, une vidéo ou un document</label>
    <div class="filebox">
-    <input type="file" id="messageFile" accept="image/*,video/*,.pdf,.doc,.docx">
+    <input type="file" id="messageFile" accept="image/*,video/*,.pdf">
     <div id="messagePreview"></div>
    </div>
    <label>Lien https d'une image, vidéo ou PDF (facultatif)</label>
@@ -386,9 +386,9 @@ main{padding:13px}
    <input id="notificationTitle" required>
    <label>Contenu</label>
    <textarea id="notificationBody" required></textarea>
-   <label class="nofile">Photo, vidéo ou fichier PDF</label>
+   <label>Photo, vidéo ou fichier PDF</label>
    <div class="filebox">
-    <input type="file" id="notificationFile" accept="image/*,video/*,.pdf,.doc,.docx">
+    <input type="file" id="notificationFile" accept="image/*,video/*,.pdf">
     <div id="notificationPreview"></div>
    </div>
    <button>🔔 Publier la notification</button>
@@ -489,21 +489,29 @@ async function appel(data={}){
  return d;
 }
 
-/* Upload fichier vers le backend */
-async function uploadFile(file,category){
+/* Envoi du fichier directement vers Cloudinary */
+async function uploadFile(file){
  if(!file)return null;
- const max=100*1024*1024;
- if(file.size>max)throw Error("Fichier trop volumineux (maximum 100 Mo).");
+ const video=file.type.startsWith("video/");
+ const max=video?100:10;
+ if(file.size>max*1024*1024)throw Error("Fichier trop volumineux (maximum "+max+" Mo pour "+(video?"une vidéo":"un PDF ou une image")+").");
+ const a=await appel({action:"sign_upload"});
  const fd=new FormData();
  fd.append("file",file);
- fd.append("category",category);
- fd.append("code",code);
- const r=await fetch("/api/admin/upload",{method:"POST",body:fd});
- let d;
- try{d=await r.json()}catch{throw Error("Réponse upload invalide")}
- if(!r.ok||d.error)throw Error(d.message||"Échec du téléversement");
- if(!d.url)throw Error("Le serveur n'a pas retourné l'URL du fichier.");
- return d.url;
+ fd.append("api_key",a.apiKey);
+ fd.append("timestamp",a.timestamp);
+ fd.append("signature",a.signature);
+ return new Promise((ok,ko)=>{
+  const x=new XMLHttpRequest();
+  x.open("POST","https://api.cloudinary.com/v1_1/"+encodeURIComponent(a.cloud)+"/auto/upload");
+  x.upload.onprogress=e=>{if(e.lengthComputable)say("Envoi du fichier : "+Math.round(e.loaded*100/e.total)+" %. Ne ferme pas la page.")};
+  x.onload=()=>{
+   let d={};try{d=JSON.parse(x.responseText)}catch{}
+   d.secure_url?ok(d.secure_url):ko(Error(d.error?.message||"Échec de l'envoi"));
+  };
+  x.onerror=()=>ko(Error("Connexion coupée pendant l'envoi"));
+  x.send(fd);
+ });
 }
 
 function openPage(name){
@@ -737,6 +745,7 @@ $("serviceForm").onsubmit=async e=>{
 /* Formations */
 $("trainingForm").onsubmit=async e=>{
  e.preventDefault();
+ const bouton=e.submitter; if(bouton)bouton.disabled=true;
  try{
   let fileUrl=$("trainingUrl").value.trim();
   const file=$("trainingFile").files[0];
@@ -753,8 +762,10 @@ $("trainingForm").onsubmit=async e=>{
   const d=await appel({action:"create_training",training});
   say(d.message||"Formation enregistrée.");
   $("trainingForm").reset();
-  loadSection("training");
+  await loadSection("training");
+  say("Formation enregistrée.");
  }catch(e){say(e.message,true)}
+ finally{if(bouton)bouton.disabled=false}
 };
 
 /* Notifications avec fichier */
@@ -774,7 +785,7 @@ async function sendCommunication(type){
   target,userId,title,message:body,
   fileUrl,fileType,fileName:file?.name||null,
   link:type==="notification"?$("notificationLink").value.trim():"notifications.html",
-  attachmentUrl:type==="notification"?$("notificationUrl").value.trim():$("messageAttach").value.trim()
+  attachmentUrl:fileUrl||(type==="notification"?$("notificationUrl").value.trim():$("messageAttach").value.trim())
  };
  return appel({
   action:type==="message"?"send_message":"send_notification",
