@@ -1,16 +1,590 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin DIGITAL INOV</title>
-<style>body{background:#050914;color:#f5f8ff;font:15px Arial;margin:0;padding:16px}input,textarea,button{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #345;background:#101e33;color:inherit}button{background:#1463ff}article{border:1px solid #345;border-radius:8px;padding:10px;margin:8px 0;overflow-wrap:anywhere}</style><link rel="icon" type="image/png" href="/icon.png">
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<title>Administration — DIGITAL INOV</title>
+<link rel="icon" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
-</head><body>
-<h1><img src="/icon.png" alt="" style="width:30px;height:30px;border-radius:6px;vertical-align:middle;margin-right:8px">Administration</h1>
-<div id="porte"><input id="code" type="password" placeholder="Code secret"><button id="entrer">Entrer</button></div>
-<div id="panneau" hidden><textarea id="annonce" placeholder="Annonce visible par tous"></textarea><label>1 USD en FC<input id="taux" type="number"></label><button id="publier">Publier</button><h2 id="total"></h2><div id="liste"></div></div>
-<p id="msg"></p>
+<style>
+:root{
+--bg:#050914;--surface:#0c1729;--surface2:#101e33;
+--line:#233650;--cyan:#00d4ff;--blue:#087bff;
+--gold:#d8ad4c;--text:#f5f8ff;--muted:#91a3bc;
+--green:#20c997;--red:#ff5c70;--orange:#ffb454
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:#071020ee;
+backdrop-filter:blur(15px);border-bottom:1px solid var(--line);
+padding:13px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:bold}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.top button{width:auto;margin:0;padding:9px 12px}
+button,.btn{border:0;border-radius:9px;background:linear-gradient(120deg,#087bff,#0754cb);color:white;padding:11px 14px;font-weight:bold}
+button.secondary{background:#182a42;border:1px solid var(--line)}
+button.danger{background:#9d2639}
+button.success{background:#087e63}
+button.gold{background:#8d6820}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,textarea,select{width:100%;background:#081426;border:1px solid var(--line);color:var(--text);padding:12px;border-radius:9px;margin:6px 0 12px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
+textarea{min-height:90px;resize:vertical}
+label{display:block;color:#b7c7dc;font-size:12px;margin-top:9px}
+small,.muted{color:var(--muted)}
+#porte{max-width:430px;margin:100px auto;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+#porte h2{margin-top:0}
+#panneau{display:none}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:calc(100vh - 60px)}
+.sidebar{background:#081323;border-right:1px solid var(--line);padding:14px;position:sticky;top:61px;height:calc(100vh - 61px);overflow:auto}
+.navtitle{font-size:10px;color:var(--muted);letter-spacing:1px;margin:20px 8px 8px}
+.nav{width:100%;text-align:left;background:transparent;border:1px solid transparent;color:#c3d1e4;margin:3px 0;padding:11px;border-radius:9px;font-weight:normal}
+.nav.active,.nav:hover{background:#102b48;border-color:#17446b;color:var(--cyan)}
+main{padding:20px;min-width:0;max-width:1500px;width:100%;margin:auto}
+.page{display:none}.page.active{display:block}
+h1{font-size:23px;margin:5px 0 7px}
+h2{font-size:17px;margin:20px 0 12px}
+.subtitle{color:var(--muted);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}
+.stat strong{display:block;font-size:24px;margin:10px 0 4px}
+.stat span{color:var(--muted);font-size:12px}
+.stat .ico{font-size:20px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1;min-width:130px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.actions button{width:auto;padding:8px 10px;font-size:11px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.toolbar input,.toolbar select{flex:1;min-width:150px;margin:0}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line);font-size:12px;vertical-align:top}
+th{background:#101e33;color:var(--cyan);position:sticky;top:0}
+td{overflow-wrap:anywhere}
+tr:last-child td{border-bottom:0}
+article.item{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:13px;margin:8px 0;overflow-wrap:anywhere}
+.badge{display:inline-block;border-radius:20px;padding:4px 8px;font-size:10px;background:#24334b;color:#dceaff}
+.pending{background:#554019;color:#ffd58b}
+.approved,.activebadge{background:#104638;color:#8ff0c9}
+.rejected,.blocked{background:#54202b;color:#ff9aaa}
+#msg{padding:10px;border-radius:8px;color:var(--cyan);white-space:pre-wrap}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+.notice{padding:12px;background:#10243b;border:1px solid #1d4265;border-radius:10px;color:#b9dfff;margin:12px 0;line-height:1.5}
+.warn{background:#382b16;border-color:#735322;color:#ffe0a1}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.formgrid .full{grid-column:1/-1}
+#mobileMenu{display:none}
+@media(max-width:850px){
+.layout{display:block}
+.sidebar{position:fixed;z-index:30;top:60px;left:0;width:260px;height:calc(100vh - 60px);transform:translateX(-110%);transition:.25s;box-shadow:20px 0 40px #0008}
+.sidebar.open{transform:translateX(0)}
+#mobileMenu{display:inline-block}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+main{padding:14px}
+}
+@media(max-width:480px){
+.grid{grid-template-columns:1fr 1fr;gap:8px}
+.card{padding:11px}
+.stat strong{font-size:19px}
+.formgrid{grid-template-columns:1fr}
+.formgrid .full{grid-column:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="brand">
+  <img src="/icon.png" alt="DIGITAL INOV">
+  <div>DIGITAL INOV<small>ESPACE ADMINISTRATEUR</small></div>
+ </div>
+ <div class="row" style="flex:0;min-width:0">
+  <button class="secondary" id="mobileMenu">☰</button>
+  <button class="danger" id="logout" hidden>Déconnexion</button>
+ </div>
+</header>
+
+<section id="porte">
+ <h2>🔐 Accès administrateur</h2>
+ <p class="muted">Connecte-toi avec ton code secret d'administration.</p>
+ <form id="loginForm">
+  <label>Code secret</label>
+  <input id="code" type="password" placeholder="Entrer le code secret" required autocomplete="current-password">
+  <button style="width:100%">Accéder au panneau</button>
+ </form>
+ <p id="loginMsg"></p>
+</section>
+
+<div id="panneau">
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <div class="navtitle">PRINCIPAL</div>
+ <button class="nav active" data-page="dashboard">▦ Tableau de bord</button>
+ <button class="nav" data-page="users">♙ Utilisateurs</button>
+ <button class="nav" data-page="finance">◈ Finances</button>
+ <div class="navtitle">OPÉRATIONS</div>
+ <button class="nav" data-page="deposits">↓ Dépôts</button>
+ <button class="nav" data-page="withdrawals">↑ Retraits</button>
+ <button class="nav" data-page="orders">▤ Commandes</button>
+ <button class="nav" data-page="projects">◫ Projets</button>
+ <div class="navtitle">SERVICES</div>
+ <button class="nav" data-page="services">✦ Services et tarifs</button>
+ <button class="nav" data-page="api">⌘ API et logiciels</button>
+ <button class="nav" data-page="vip">♛ Abonnements VIP</button>
+ <button class="nav" data-page="training">▣ Formations</button>
+ <div class="navtitle">COMMUNICATION</div>
+ <button class="nav" data-page="notifications">♧ Notifications</button>
+ <button class="nav" data-page="messages">✉ Messages</button>
+ <button class="nav" data-page="complaints">⚑ Réclamations</button>
+ <button class="nav" data-page="announcement">📢 Annonces</button>
+ <div class="navtitle">CONFIGURATION</div>
+ <button class="nav" data-page="security">♧ Sécurité</button>
+ <button class="nav" data-page="settings">⚙ Paramètres</button>
+</aside>
+
+<main>
+<div id="msg"></div>
+
+<section class="page active" id="page-dashboard">
+ <h1>Tableau de bord</h1>
+ <p class="subtitle">Vue générale de DIGITAL INOV.</p>
+ <div class="grid">
+  <div class="card stat"><span class="ico">👥</span><strong id="sUsers">—</strong><span>Utilisateurs</span></div>
+  <div class="card stat"><span class="ico">💰</span><strong id="sBalance">—</strong><span>Finances / FC</span></div>
+  <div class="card stat"><span class="ico">📥</span><strong id="sDeposits">—</strong><span>Dépôts en attente</span></div>
+  <div class="card stat"><span class="ico">📤</span><strong id="sWithdrawals">—</strong><span>Retraits en attente</span></div>
+  <div class="card stat"><span class="ico">📋</span><strong id="sOrders">—</strong><span>Commandes</span></div>
+  <div class="card stat"><span class="ico">♛</span><strong id="sVip">—</strong><span>Demandes VIP</span></div>
+  <div class="card stat"><span class="ico">✉</span><strong id="sMessages">—</strong><span>Messages</span></div>
+  <div class="card stat"><span class="ico">▣</span><strong id="sTraining">—</strong><span>Formations</span></div>
+ </div>
+ <h2>Activités récentes</h2>
+ <div id="recent" class="empty">Chargement des activités...</div>
+ <div class="notice">Les statistiques affichées dépendent des données renvoyées par ton backend.</div>
+ <button onclick="refreshAll()">↻ Actualiser les données</button>
+</section>
+
+<section class="page" id="page-users">
+ <h1>Gestion des utilisateurs</h1><p class="subtitle">Comptes inscrits sur la plateforme.</p>
+ <div class="toolbar"><input id="userSearch" placeholder="Rechercher nom, email, téléphone..."><button onclick="loadUsers()">Actualiser</button></div>
+ <div id="usersList"></div>
+</section>
+
+<section class="page" id="page-finance">
+ <h1>Gestion financière</h1><p class="subtitle">Vue globale des opérations financières.</p>
+ <div class="grid">
+  <div class="card stat"><span>Solde total</span><strong id="fBalance">—</strong><span>FC</span></div>
+  <div class="card stat"><span>Dépôts</span><strong id="fDeposits">—</strong><span>FC</span></div>
+  <div class="card stat"><span>Retraits</span><strong id="fWithdrawals">—</strong><span>FC</span></div>
+  <div class="card stat"><span>Revenus</span><strong id="fRevenue">—</strong><span>FC</span></div>
+ </div>
+ <div class="notice warn">Les opérations de portefeuille doivent être vérifiées et exécutées côté serveur. Ne crédite ou ne débite jamais un compte uniquement depuis cette page.</div>
+ <button onclick="loadSection('finance')">Actualiser les finances</button>
+ <div id="financeList"></div>
+</section>
+
+<section class="page" id="page-deposits">
+ <h1>Dépôts</h1><p class="subtitle">Demandes de dépôt Orange Money et autres moyens disponibles.</p>
+ <div class="toolbar"><select id="depositFilter"><option value="">Tous les statuts</option><option value="pending">En attente</option><option value="approved">Approuvés</option><option value="rejected">Refusés</option></select><button onclick="loadSection('deposits')">Actualiser</button></div>
+ <div id="depositsList"></div>
+</section>
+
+<section class="page" id="page-withdrawals">
+ <h1>Retraits</h1><p class="subtitle">Demandes de retrait des utilisateurs.</p>
+ <div class="toolbar"><select id="withdrawFilter"><option value="">Tous les statuts</option><option value="pending">En attente</option><option value="approved">Approuvés</option><option value="rejected">Refusés</option></select><button onclick="loadSection('withdrawals')">Actualiser</button></div>
+ <div id="withdrawalsList"></div>
+</section>
+
+<section class="page" id="page-orders">
+ <h1>Commandes</h1><p class="subtitle">Suivi des commandes de services.</p>
+ <div class="toolbar"><select id="orderFilter"><option value="">Tous les statuts</option><option value="pending">En attente</option><option value="processing">En cours</option><option value="completed">Terminées</option><option value="cancelled">Annulées</option></select><button onclick="loadSection('orders')">Actualiser</button></div>
+ <div id="ordersList"></div>
+</section>
+
+<section class="page" id="page-projects">
+ <h1>Projets</h1><p class="subtitle">Projets et réalisations de la plateforme.</p>
+ <div class="row"><input id="projectSearch" placeholder="Rechercher un projet"><button onclick="loadSection('projects')">Actualiser</button></div>
+ <div id="projectsList"></div>
+</section>
+
+<section class="page" id="page-services">
+ <h1>Services et tarifs</h1><p class="subtitle">Gestion du catalogue commercial.</p>
+ <div class="card">
+  <h2>Ajouter ou modifier un service</h2>
+  <form id="serviceForm">
+   <input type="hidden" id="serviceId">
+   <label>Nom du service</label><input id="serviceName" required>
+   <label>Catégorie</label><input id="serviceCategory" required>
+   <label>Prix en FC</label><input id="servicePrice" type="number" min="0" required>
+   <label>Description</label><textarea id="serviceDescription"></textarea>
+   <label>État</label><select id="serviceActive"><option value="true">Actif</option><option value="false">Désactivé</option></select>
+   <button>Enregistrer le service</button>
+   <button type="button" class="secondary" onclick="resetService()">Nouveau</button>
+  </form>
+ </div>
+ <div id="servicesList"></div>
+</section>
+
+<section class="page" id="page-api">
+ <h1>API et logiciels</h1><p class="subtitle">Demandes et abonnements API.</p>
+ <div class="notice warn">Les clés API doivent être créées, stockées et révoquées exclusivement par le backend. Ne jamais afficher les secrets complets dans cette interface.</div>
+ <div class="toolbar"><button onclick="loadSection('api')">Actualiser les demandes</button></div>
+ <div id="apiList"></div>
+</section>
+
+<section class="page" id="page-vip">
+ <h1>Abonnements VIP</h1><p class="subtitle">Demandes, paiements et abonnements.</p>
+ <div id="vipList"></div>
+</section>
+
+<section class="page" id="page-training">
+ <h1>Formations</h1><p class="subtitle">Publication des cours et documents PDF.</p>
+ <div class="card">
+  <h2>Ajouter une formation</h2>
+  <form id="trainingForm">
+   <label>Titre</label><input id="trainingTitle" required>
+   <label>Catégorie</label><input id="trainingCategory">
+   <label>Description</label><textarea id="trainingDescription"></textarea>
+   <label>Leçon</label><input id="trainingLesson">
+   <label>URL du PDF ou document</label><input id="trainingUrl" type="url" placeholder="https://..." required>
+   <label>Publication</label><select id="trainingPublished"><option value="true">Publier immédiatement</option><option value="false">Garder en brouillon</option></select>
+   <button>Enregistrer la formation</button>
+  </form>
+ </div>
+ <div id="trainingList"></div>
+</section>
+
+<section class="page" id="page-notifications">
+ <h1>Notifications</h1><p class="subtitle">Informer les utilisateurs.</p>
+ <div class="card">
+  <form id="notificationForm">
+   <label>Titre</label><input id="notificationTitle" required>
+   <label>Message</label><textarea id="notificationBody" required></textarea>
+   <label>Destinataires</label><select id="notificationTarget"><option value="all">Tous les utilisateurs</option><option value="specific">Utilisateur spécifique</option></select>
+   <label>ID utilisateur si nécessaire</label><input id="notificationUser" placeholder="UID">
+   <button>Envoyer la notification</button>
+  </form>
+ </div>
+ <div id="notificationsList"></div>
+</section>
+
+<section class="page" id="page-messages">
+ <h1>Messages des utilisateurs</h1><p class="subtitle">Lire et répondre aux demandes reçues.</p>
+ <div id="messagesList"></div>
+</section>
+
+<section class="page" id="page-complaints">
+ <h1>Réclamations</h1><p class="subtitle">Suivi des problèmes signalés.</p>
+ <div id="complaintsList"></div>
+</section>
+
+<section class="page" id="page-announcement">
+ <h1>Annonces générales</h1><p class="subtitle">Annonce affichée aux utilisateurs de DIGITAL INOV.</p>
+ <div class="card">
+  <label>Annonce</label><textarea id="annonce" placeholder="Écris ton annonce ici..."></textarea>
+  <label>1 USD en FC</label><input id="taux" type="number" min="1" step="1">
+  <button id="publier">Publier les paramètres</button>
+ </div>
+</section>
+
+<section class="page" id="page-security">
+ <h1>Sécurité</h1><p class="subtitle">Contrôle et surveillance de la plateforme.</p>
+ <div class="notice warn">La sécurité réelle dépend du backend, de la vérification du code secret, des autorisations et des règles d'accès à la base de données.</div>
+ <div id="securityList"></div>
+ <button onclick="loadSection('security')">Actualiser le journal</button>
+</section>
+
+<section class="page" id="page-settings">
+ <h1>Paramètres administrateur</h1><p class="subtitle">Configuration générale.</p>
+ <div class="card">
+  <label>Nom de la plateforme</label><input id="settingName" value="DIGITAL INOV">
+  <label>Numéro de contact</label><input id="settingPhone" value="+243847500590">
+  <label>Devise</label><input value="FC" disabled>
+  <button id="saveSettings">Enregistrer les paramètres</button>
+ </div>
+ <div class="notice">Les changements de configuration doivent être enregistrés et validés côté serveur.</div>
+</section>
+</main>
+</div>
+</div>
+
 <script>
-const $=i=>document.getElementById(i);let code="";
-async function appel(o){const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...o,code})});const d=await r.json();if(!r.ok)throw Error(d.message);return d}
-$("entrer").onclick=async()=>{try{code=$("code").value;const {users}=await appel({});const s=await(await fetch("/api/admin")).json();$("annonce").value=s.annonce||"";$("taux").value=s.taux||2300;$("porte").hidden=true;$("panneau").hidden=false;$("total").textContent=users.length+" utilisateurs";
-for(const u of users){const a=document.createElement("article");a.style.whiteSpace="pre-line";const actif=Date.now()-new Date(u.vu)<3600000;a.textContent=`${actif?"🟢 ":""}${u.nom||"Sans nom"} (${u.methode})\n${u.email}\n${u.tel} ${u.pays} ${u.age}\nInscrit : ${new Date(u.inscrit).toLocaleString("fr-FR")}\nVu : ${new Date(u.vu).toLocaleString("fr-FR")}`;$("liste").append(a)}}catch(e){$("msg").textContent=e.message}};
-$("publier").onclick=async()=>{try{$("msg").textContent=(await appel({action:"publier",annonce:$("annonce").value,taux:$("taux").value})).message}catch(e){$("msg").textContent=e.message}};
-</script><script src="js/prefs.js" defer></script>
-</body></html>
+const $=id=>document.getElementById(id);
+let code="";
+let cache={};
+let currentPage="dashboard";
+
+function message(t,error=false){
+ $("msg").textContent=t||"";
+ $("msg").style.color=error?"#ff7182":"#00d4ff";
+}
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function money(v){return Number(v||0).toLocaleString("fr-FR")+" FC"}
+function date(v){
+ if(!v)return "Non renseigné";
+ let d=v?.seconds?new Date(v.seconds*1000):new Date(v);
+ return isNaN(d)? "Non renseigné":d.toLocaleString("fr-FR");
+}
+function statusLabel(s){
+ const labels={pending:"En attente",approved:"Approuvé",rejected:"Refusé",processing:"En cours",completed:"Terminé",cancelled:"Annulé",active:"Actif",inactive:"Inactif"};
+ return labels[s]||s||"Non défini";
+}
+function badge(s){
+ let cls=["approved","completed","active"].includes(s)?"approved":["rejected","cancelled","inactive"].includes(s)?"rejected":"pending";
+ return `<span class="badge ${cls}">${esc(statusLabel(s))}</span>`;
+}
+async function appel(o={}){
+ const r=await fetch("/api/admin",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({...o,code})
+ });
+ let d;
+ try{d=await r.json()}catch{throw Error("Réponse du serveur invalide")}
+ if(!r.ok||d.error)throw Error(d.message||"Erreur serveur");
+ return d;
+}
+function showPage(name){
+ currentPage=name;
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $("page-"+name)?.classList.add("active");
+ document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ $("sidebar").classList.remove("open");
+ message("");
+ if(name!=="dashboard"&&name!=="announcement"&&name!=="settings")loadSection(name);
+}
+document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$("mobileMenu").onclick=()=>$("sidebar").classList.toggle("open");
+
+$("loginForm").onsubmit=async e=>{
+ e.preventDefault();
+ code=$("code").value.trim();
+ if(!code)return;
+ $("loginMsg").textContent="Vérification...";
+ try{
+  const d=await appel({});
+  if(!Array.isArray(d.users))throw Error("Réponse utilisateurs invalide.");
+  $("porte").style.display="none";
+  $("panneau").style.display="block";
+  $("logout").hidden=false;
+  cache.users=d.users;
+  $("annonce").value=d.annonce||"";
+  $("taux").value=d.taux||2300;
+  await refreshAll();
+ }catch(err){
+  $("loginMsg").textContent=err.message;
+  code="";
+ }
+};
+$("logout").onclick=()=>{
+ code="";
+ cache={};
+ $("panneau").style.display="none";
+ $("porte").style.display="block";
+ $("logout").hidden=true;
+ $("code").value="";
+ $("loginMsg").textContent="Déconnecté.";
+};
+
+async function loadSection(section){
+ message("Chargement...");
+ const target={
+ users:"usersList",deposits:"depositsList",withdrawals:"withdrawalsList",
+ orders:"ordersList",projects:"projectsList",services:"servicesList",
+ api:"apiList",vip:"vipList",training:"trainingList",
+ notifications:"notificationsList",messages:"messagesList",
+ complaints:"complaintsList",security:"securityList",finance:"financeList"
+ }[section];
+ if(!target)return;
+ try{
+  const d=await appel({action:"list",section});
+  let data=d.items||d[section]||[];
+  if(section==="users")data=d.users||data;
+  cache[section]=data;
+  renderSection(section,data);
+  message("");
+ }catch(e){message("Erreur "+section+" : "+e.message,true)}
+}
+function renderSection(section,data){
+ const el=$({
+ users:"usersList",deposits:"depositsList",withdrawals:"withdrawalsList",
+ orders:"ordersList",projects:"projectsList",services:"servicesList",
+ api:"apiList",vip:"vipList",training:"trainingList",
+ notifications:"notificationsList",messages:"messagesList",
+ complaints:"complaintsList",security:"securityList",finance:"financeList"
+ }[section]);
+ if(!el)return;
+ if(!Array.isArray(data)){el.innerHTML='<div class="empty">Format de données non reconnu.</div>';return}
+ if(!data.length){el.innerHTML='<div class="empty">Aucune donnée disponible.</div>';return}
+ if(section==="users"){
+  renderUsers(data);return;
+ }
+ if(section==="deposits"||section==="withdrawals"){
+  const filter=$(section==="deposits"?"depositFilter":"withdrawFilter").value;
+  data=data.filter(x=>!filter||x.status===filter);
+ }
+ if(section==="orders"){
+  const filter=$("orderFilter").value;
+  data=data.filter(x=>!filter||x.status===filter);
+ }
+ el.innerHTML=data.map((x,i)=>{
+  const id=esc(x.id||x.uid||x.requestId||"");
+  const name=esc(x.name||x.nom||x.clientName||x.email||"Élément");
+  const email=esc(x.email||"");
+  const status=badge(x.status);
+  let details="";
+  if(section==="deposits")details=`Montant : ${money(x.amount)}<br>Transaction : ${esc(x.transactionId||x.reference)}<br>Méthode : ${esc(x.method)}<br>Utilisateur : ${email}`;
+  else if(section==="withdrawals")details=`Montant : ${money(x.amount)}<br>Téléphone : ${esc(x.phone)}<br>Utilisateur : ${email}`;
+  else if(section==="orders")details=`Service : ${esc(x.service)}<br>Client : ${esc(x.clientName)}<br>WhatsApp : ${esc(x.whatsapp)}<br>Prix : ${money(x.totalPrice||x.basePrice)}<br>Paiement : ${esc(x.paymentStatus)}`;
+  else if(section==="services")details=`Catégorie : ${esc(x.category)}<br>Prix : ${money(x.price)}<br>${esc(x.description)}`;
+  else if(section==="api")details=`Service : ${esc(x.service||x.product)}<br>Durée : ${esc(x.duration)}<br>Utilisateur : ${email}`;
+  else if(section==="vip")details=`Formule : ${esc(x.plan||x.tier)}<br>Durée : ${esc(x.duration)}<br>Paiement : ${esc(x.paymentStatus)}`;
+  else if(section==="training")details=`Catégorie : ${esc(x.category)}<br>${esc(x.description)}<br>Document : ${esc(x.fileUrl)}`;
+  else if(section==="messages"||section==="complaints")details=`Email : ${email}<br>Message : ${esc(x.message||x.subject)}<br>Réponse : ${esc(x.adminReply)}`;
+  else if(section==="notifications")details=`${esc(x.message||x.body)}`;
+  else if(section==="projects")details=`${esc(x.description)}`;
+  else if(section==="security")details=`${esc(x.action||x.event)}<br>${esc(x.admin||x.userId)}<br>${date(x.createdAt)}`;
+  else details=esc(JSON.stringify(x));
+  let actions="";
+  if(["deposits","withdrawals","orders","vip","api"].includes(section)&&id){
+   if(x.status==="pending")actions+=`<button class="success" onclick="changeStatus('${section}','${id}','approved')">Approuver</button><button class="danger" onclick="changeStatus('${section}','${id}','rejected')">Refuser</button>`;
+   if(section==="orders")actions+=`<button onclick="changeStatus('orders','${id}','processing')">En cours</button><button class="success" onclick="changeStatus('orders','${id}','completed')">Terminer</button>`;
+  }
+  if(section==="messages"&&id)actions+=`<button onclick="replyMessage('${id}')">Répondre</button>`;
+  if(section==="training"&&id)actions+=`<button onclick="toggleTraining('${id}',${!x.published})">${x.published?"Dépublier":"Publier"}</button><button class="danger" onclick="deleteItem('training','${id}')">Supprimer</button>`;
+  if(section==="services"&&id)actions+=`<button onclick="editService('${id}')">Modifier</button><button class="danger" onclick="deleteItem('services','${id}')">Supprimer</button>`;
+  if(section==="notifications"&&id)actions+=`<button class="danger" onclick="deleteItem('notifications','${id}')">Supprimer</button>`;
+  return `<article class="item"><strong>${name}</strong> ${status}<p>${details}</p><small>${date(x.createdAt||x.inscrit)}</small><div class="actions">${actions}</div></article>`;
+ }).join("");
+}
+function renderUsers(data){
+ const q=($("userSearch").value||"").toLowerCase();
+ data=data.filter(u=>[u.nom,u.name,u.email,u.tel,u.pays].join(" ").toLowerCase().includes(q));
+ $("usersList").innerHTML=data.map(u=>{
+  const id=esc(u.id||u.uid||"");
+  const actif=Date.now()-new Date(u.vu).getTime()<3600000;
+  return `<article class="item"><strong>${actif?"🟢 ":"⚪ "}${esc(u.nom||u.name||"Sans nom")}</strong>
+  <p>${esc(u.email)}<br>${esc(u.tel)} · ${esc(u.pays)}<br>Inscrit : ${date(u.inscrit)}<br>Vu : ${date(u.vu)}</p>
+  <div class="actions"><button onclick="userAction('${id}','details')">Détails</button><button class="danger" onclick="userAction('${id}','suspend')">Suspendre</button><button class="success" onclick="userAction('${id}','activate')">Réactiver</button></div></article>`;
+ }).join("")||'<div class="empty">Aucun utilisateur trouvé.</div>';
+}
+async function userAction(id,action){
+ if(!id)return alert("Identifiant utilisateur manquant.");
+ if(!confirm("Confirmer cette opération ?"))return;
+ try{const d=await appel({action:"user_"+action,userId:id});alert(d.message||"Opération effectuée.");await loadSection("users")}
+ catch(e){alert(e.message)}
+}
+async function changeStatus(section,id,status){
+ if(!confirm("Confirmer : "+status+" ?"))return;
+ try{
+  const d=await appel({action:"update_status",section,id,status});
+  message(d.message||"Statut mis à jour.");
+  await loadSection(section);
+ }catch(e){message(e.message,true)}
+}
+async function deleteItem(section,id){
+ if(!confirm("Confirmer la suppression ?"))return;
+ try{
+  const d=await appel({action:"delete",section,id});
+  message(d.message||"Supprimé.");
+  await loadSection(section);
+ }catch(e){message(e.message,true)}
+}
+async function replyMessage(id){
+ const reply=prompt("Écris ta réponse :");
+ if(!reply)return;
+ try{
+  const d=await appel({action:"reply_message",id,reply});
+  alert(d.message||"Réponse envoyée.");
+  await loadSection("messages");
+ }catch(e){alert(e.message)}
+}
+async function toggleTraining(id,published){
+ try{
+  const d=await appel({action:"update_training",id,published});
+  message(d.message||"Formation mise à jour.");
+  await loadSection("training");
+ }catch(e){message(e.message,true)}
+}
+function editService(id){
+ const x=(cache.services||[]).find(v=>(v.id||"")===id);
+ if(!x)return;
+ $("serviceId").value=x.id||"";
+ $("serviceName").value=x.name||"";
+ $("serviceCategory").value=x.category||"";
+ $("servicePrice").value=x.price||0;
+ $("serviceDescription").value=x.description||"";
+ $("serviceActive").value=String(x.active!==false);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function resetService(){$("serviceForm").reset();$("serviceId").value=""}
+
+$("serviceForm").onsubmit=async e=>{
+ e.preventDefault();
+ const data={id:$("serviceId").value,name:$("serviceName").value,category:$("serviceCategory").value,price:Number($("servicePrice").value),description:$("serviceDescription").value,active:$("serviceActive").value==="true"};
+ try{const d=await appel({action:"save_service",service:data});message(d.message||"Service enregistré.");resetService();loadSection("services")}
+ catch(e){message(e.message,true)}
+};
+$("trainingForm").onsubmit=async e=>{
+ e.preventDefault();
+ const training={title:$("trainingTitle").value,category:$("trainingCategory").value,description:$("trainingDescription").value,lesson:$("trainingLesson").value,fileUrl:$("trainingUrl").value,published:$("trainingPublished").value==="true"};
+ try{const d=await appel({action:"create_training",training});message(d.message||"Formation enregistrée.");$("trainingForm").reset();loadSection("training")}
+ catch(e){message(e.message,true)}
+};
+$("notificationForm").onsubmit=async e=>{
+ e.preventDefault();
+ const notification={title:$("notificationTitle").value,message:$("notificationBody").value,target:$("notificationTarget").value,userId:$("notificationUser").value};
+ try{const d=await appel({action:"send_notification",notification});message(d.message||"Notification envoyée.");$("notificationForm").reset();loadSection("notifications")}
+ catch(e){message(e.message,true)}
+};
+$("publier").onclick=async()=>{
+ try{
+  const d=await appel({action:"publier",annonce:$("annonce").value,taux:$("taux").value});
+  message(d.message||"Annonce publiée.");
+ }catch(e){message(e.message,true)}
+};
+$("saveSettings").onclick=async()=>{
+ try{
+  const d=await appel({action:"save_settings",settings:{name:$("settingName").value,phone:$("settingPhone").value}});
+  message(d.message||"Paramètres enregistrés.");
+ }catch(e){message(e.message,true)}
+};
+$("userSearch").oninput=()=>renderUsers(cache.users||[]);
+$("depositFilter").onchange=()=>renderSection("deposits",cache.deposits||[]);
+$("withdrawFilter").onchange=()=>renderSection("withdrawals",cache.withdrawals||[]);
+$("orderFilter").onchange=()=>renderSection("orders",cache.orders||[]);
+
+async function refreshAll(){
+ try{
+  const d=await appel({action:"overview"});
+  const counts=d.counts||{};
+  $("sUsers").textContent=counts.users??(cache.users||[]).length;
+  $("sBalance").textContent=Number(d.balance||0).toLocaleString("fr-FR");
+  $("sDeposits").textContent=counts.depositsPending??"—";
+  $("sWithdrawals").textContent=counts.withdrawalsPending??"—";
+  $("sOrders").textContent=counts.orders??"—";
+  $("sVip").textContent=counts.vipPending??"—";
+  $("sMessages").textContent=counts.messages??"—";
+  $("sTraining").textContent=counts.training??"—";
+  $("fBalance").textContent=money(d.balance);
+  $("fDeposits").textContent=money(d.deposits);
+  $("fWithdrawals").textContent=money(d.withdrawals);
+  $("fRevenue").textContent=money(d.revenue);
+  $("recent").innerHTML=(d.recent||[]).map(x=>`<article class="item">${esc(x.message||x.action||"Activité")}<br><small>${date(x.createdAt)}</small></article>`).join("")||"Aucune activité récente.";
+  message("");
+ }catch(e){
+  message("Statistiques : "+e.message,true);
+  $("recent").textContent="Les statistiques ne sont pas encore disponibles.";
+ }
+}
+</script>
+<script src="js/prefs.js" defer></script>
+</body>
+</html>
