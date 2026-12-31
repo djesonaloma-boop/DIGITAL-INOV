@@ -52,6 +52,8 @@ service cloud.firestore {
       && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
       allow delete: if mien(); }
 
+    match /inov_training_pdfs/{id} { allow read: if connecte() && resource.data.published == true; }
+
     // Tout le reste est interdit (inov_loginAttempts est réservé au serveur).
     match /{document=**} { allow read, write: if false; }
   }
