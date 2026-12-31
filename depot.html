@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#050914">
 <title>Dépôt | DIGITAL INOV</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -27,6 +25,9 @@ body{
  font-family:Arial,Helvetica,sans-serif;
  min-height:100vh;
 }
+/* CACHE LA BARRE DU BAS */
+.bottom-nav,.bottom-bar,.mobile-nav,.tab-bar,nav.bottom{display:none!important}
+body{padding-bottom:0!important}
 button,input{font:inherit}
 .topbar{
  height:68px;padding:0 17px;
@@ -156,75 +157,54 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 </head>
-
 <body>
-
 <header class="topbar">
  <div class="brand"><img src="/icon.png" alt="" style="width:30px;height:30px;border-radius:6px;vertical-align:middle;margin-right:8px">DIGITAL <span>INOV</span></div>
  <a href="dashboard.html" class="back">← Dashboard</a>
 </header>
-
 <main class="container">
-
  <div class="eyebrow">ESPACE FINANCIER</div>
  <h1>Recharger mon portefeuille</h1>
  <p class="subtitle">Effectuez votre transfert Mobile Money et soumettez votre ID de transaction pour validation.</p>
-
  <div class="balance">
   <small>Mon solde disponible</small>
   <h2 id="balance">Chargement...</h2>
   <small>Votre portefeuille est crédité après confirmation de l'administrateur.</small>
  </div>
-
  <section class="card">
   <h3>Choisir le moyen de paiement</h3>
   <p class="description">Sélectionnez votre méthode de paiement.</p>
-
   <div class="methods">
-
    <button type="button" class="method active">
     <img src="https://cdn.jsdelivr.net/gh/terravidhal/logoforge@main/logos/orange-money/icon.svg" alt="Orange Money">
     <span><strong>Orange Money</strong><small>Disponible</small></span>
     <span class="check">✓</span>
    </button>
-
    <button type="button" class="method disabled" disabled>
     <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Airtel_logo.svg" alt="Airtel Money">
     <span><strong>Airtel Money</strong><small>Indisponible</small></span>
     <span class="coming">BIENTÔT</span>
    </button>
-
    <button type="button" class="method disabled" disabled>
     <img src="https://commons.wikimedia.org/wiki/Special:FilePath/M-PESA_LOGO-01.svg" alt="M-Pesa">
     <span><strong>M-Pesa</strong><small>Indisponible</small></span>
     <span class="coming">BIENTÔT</span>
    </button>
-
    <button type="button" class="method disabled" disabled>
     <span class="bank-logo">VISA</span>
     <span><strong>Carte bancaire</strong><small>Visa / Mastercard</small></span>
     <span class="coming">BIENTÔT</span>
    </button>
-
   </div>
-
   <div class="payment">
    <div class="payment-head">
     <img src="https://cdn.jsdelivr.net/gh/terravidhal/logoforge@main/logos/orange-money/icon.svg" alt="Orange Money">
-    <div>
-     <strong>Orange Money</strong>
-     <small>Numéro officiel de réception</small>
-    </div>
+    <div><strong>Orange Money</strong><small>Numéro officiel de réception</small></div>
    </div>
-
    <div class="number">
-    <div>
-     <small>ENVOYER VOTRE ARGENT AU</small>
-     <strong>+243 847 500 590</strong>
-    </div>
+    <div><small>ENVOYER VOTRE ARGENT AU</small><strong>+243 847 500 590</strong></div>
     <button class="copy" id="copyNumber" type="button">COPIER</button>
    </div>
-
    <div class="steps">
     <div class="step"><b>1</b><p>Envoyez le montant souhaité au numéro Orange Money ci-dessus.</p></div>
     <div class="step"><b>2</b><p>Après le transfert, récupérez l'ID de transaction dans le message de confirmation.</p></div>
@@ -233,72 +213,39 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
    </div>
   </div>
  </section>
-
  <section class="card">
   <h3>Confirmer mon dépôt</h3>
   <p class="description">Deux informations seulement sont nécessaires.</p>
-
   <form id="depositForm">
-
    <label for="amount">Montant envoyé (FC)</label>
    <input id="amount" type="number" min="1" step="1" placeholder="Exemple : 10000" required>
    <div class="hint">Indiquez le montant exact que vous avez envoyé.</div>
-
    <label for="transactionId">ID de transaction</label>
    <input id="transactionId" type="text" maxlength="120" placeholder="Collez votre ID ici" required>
    <div class="hint">Copiez l'ID reçu dans votre message Orange Money et collez-le ici.</div>
-
-   <div class="notice">
-    <strong>Attention :</strong> votre portefeuille ne sera pas crédité immédiatement. Le dépôt sera ajouté après vérification et confirmation par l'administrateur.
-   </div>
-
+   <div class="notice"><strong>Attention :</strong> votre portefeuille ne sera pas crédité immédiatement. Le dépôt sera ajouté après vérification et confirmation par l'administrateur.</div>
    <button type="submit" class="primary" id="submitBtn">Envoyer ma demande de dépôt →</button>
    <div id="message" class="message" aria-live="polite"></div>
   </form>
  </section>
-
  <section class="card">
   <h3>Mes demandes de dépôt</h3>
   <p class="description">Consultez le suivi de vos dépôts.</p>
   <div id="history"><div class="empty">Chargement...</div></div>
  </section>
-
 </main>
-
 <footer>© 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩</footer>
-
 <script type="module">
 import {auth,db} from "./js/firebase-config.js";
-
-import {
- onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-import {
- collection,addDoc,query,where,orderBy,onSnapshot,
- doc,getDoc,serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {collection,addDoc,query,where,orderBy,onSnapshot,doc,getDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const $=id=>document.getElementById(id);
 const PAYMENT_NUMBER="+243847500590";
 let currentUser=null;
 let unsubscribeHistory=null;
-
-function showMessage(text,type="success"){
- $("message").textContent=text;
- $("message").className="message "+type;
-}
-
-function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function formatMoney(value){
- return Number(value||0).toLocaleString("fr-FR")+" FC";
-}
-
+function showMessage(text,type="success"){ $("message").textContent=text; $("message").className="message "+type; }
+function escapeHTML(value){ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function formatMoney(value){ return Number(value||0).toLocaleString("fr-FR")+" FC"; }
 function statusInfo(status){
  const s=String(status||"pending").toLowerCase();
  if(["approved","validated","accepted"].includes(s))return ["Confirmé","approved"];
@@ -306,138 +253,64 @@ function statusInfo(status){
  if(s==="cancelled")return ["Annulé","rejected"];
  return ["En attente de confirmation",""];
 }
-
 function formatDate(value){
  if(!value)return "Date non disponible";
  const date=value.toDate?value.toDate():new Date(value);
  return date.toLocaleString("fr-FR");
 }
-
 async function copyNumber(){
- try{
-  await navigator.clipboard.writeText(PAYMENT_NUMBER);
-  $("copyNumber").textContent="COPIÉ ✓";
- }catch(error){
-  $("copyNumber").textContent="Copie impossible";
- }
+ try{ await navigator.clipboard.writeText(PAYMENT_NUMBER); $("copyNumber").textContent="COPIÉ ✓"; }
+ catch(error){ $("copyNumber").textContent="Copie impossible"; }
  setTimeout(()=>$("copyNumber").textContent="COPIER",1800);
 }
 $("copyNumber").addEventListener("click",copyNumber);
-
 async function loadBalance(uid){
+ setTimeout(()=>{ if($("balance").textContent.includes("Chargement")) $("balance").textContent="0 FC"; },5000);
  try{
   const snap=await getDoc(doc(db,"inov_users",uid));
-  if(!snap.exists()){
-   $("balance").textContent="0 FC";
-   return;
-  }
+  if(!snap.exists()){ $("balance").textContent="0 FC"; return; }
   const data=snap.data();
   $("balance").textContent=formatMoney(data.balance??data.walletBalance??0);
  }catch(error){
-  console.error(error);
-  $("balance").textContent="Indisponible";
+  console.error("Erreur solde:",error);
+  $("balance").textContent="0 FC";
  }
 }
-
 function renderHistory(rows){
- if(!rows.length){
-  $("history").innerHTML='<div class="empty">Aucun dépôt effectué pour le moment.</div>';
-  return;
- }
-
+ if(!rows.length){ $("history").innerHTML='<div class="empty">Aucun dépôt effectué pour le moment.</div>'; return; }
  $("history").innerHTML=rows.map(d=>{
   const [label,cls]=statusInfo(d.status);
-  return `
-   <div class="history-item">
-    <div class="history-top">
-     <strong>${formatMoney(d.amount)}</strong>
-     <span class="status ${cls}">${label}</span>
-    </div>
-    <small>Orange Money</small>
-    <small>ID : ${escapeHTML(d.transactionId)}</small>
-    <small>${formatDate(d.createdAt)}</small>
-    ${d.adminMessage?`<small>Message admin : ${escapeHTML(d.adminMessage)}</small>`:""}
-   </div>
-  `;
+  return `<div class="history-item"><div class="history-top"><strong>${formatMoney(d.amount)}</strong><span class="status ${cls}">${label}</span></div><small>Orange Money</small><small>ID : ${escapeHTML(d.transactionId)}</small><small>${formatDate(d.createdAt)}</small>${d.adminMessage?`<small>Message admin : ${escapeHTML(d.adminMessage)}</small>`:""}</div>`;
  }).join("");
 }
-
 function listenHistory(uid){
  if(unsubscribeHistory)unsubscribeHistory();
-
- const q=query(
-  collection(db,"inov_deposit_requests"),
-  where("userId","==",uid),
-  orderBy("createdAt","desc")
- );
-
- unsubscribeHistory=onSnapshot(q,snapshot=>{
-  renderHistory(snapshot.docs.map(d=>({id:d.id,...d.data()})));
- },error=>{
-  console.error(error);
-  $("history").innerHTML='<div class="empty">Impossible de charger votre historique.</div>';
- });
+ const q=query(collection(db,"inov_deposit_requests"),where("userId","==",uid),orderBy("createdAt","desc"));
+ unsubscribeHistory=onSnapshot(q,snapshot=>{ renderHistory(snapshot.docs.map(d=>({id:d.id,...d.data()}))); },error=>{ console.error(error); $("history").innerHTML='<div class="empty">Impossible de charger votre historique.</div>'; });
 }
-
 onAuthStateChanged(auth,async user=>{
- if(!user){
-  location.replace("login.html");
-  return;
- }
+ if(!user){ location.replace("login.html"); return; }
  currentUser=user;
  await loadBalance(user.uid);
  listenHistory(user.uid);
 });
-
 $("depositForm").addEventListener("submit",async event=>{
  event.preventDefault();
  if(!currentUser)return;
-
  const amount=Number($("amount").value);
  const transactionId=$("transactionId").value.trim();
-
- if(!Number.isSafeInteger(amount)||amount<=0){
-  showMessage("Veuillez entrer un montant valide.","error");
-  return;
- }
- if(transactionId.length<3){
-  showMessage("Veuillez entrer un ID de transaction valide.","error");
-  return;
- }
-
+ if(!Number.isSafeInteger(amount)||amount<=0){ showMessage("Veuillez entrer un montant valide.","error"); return; }
+ if(transactionId.length<3){ showMessage("Veuillez entrer un ID de transaction valide.","error"); return; }
  const btn=$("submitBtn");
- btn.disabled=true;
- btn.textContent="Envoi en cours...";
-
+ btn.disabled=true; btn.textContent="Envoi en cours...";
  try{
-  await addDoc(collection(db,"inov_deposit_requests"),{
-   userId:currentUser.uid,
-   email:currentUser.email||"",
-   amount:amount,
-   currency:"FC",
-   method:"Orange Money",
-   receiverPhone:PAYMENT_NUMBER,
-   transactionId:transactionId,
-   reference:transactionId,
-   status:"pending",
-   adminMessage:"",
-   createdAt:serverTimestamp()
-  });
-
+  await addDoc(collection(db,"inov_deposit_requests"),{ userId:currentUser.uid, email:currentUser.email||"", amount:amount, currency:"FC", method:"Orange Money", receiverPhone:PAYMENT_NUMBER, transactionId:transactionId, reference:transactionId, status:"pending", adminMessage:"", createdAt:serverTimestamp() });
   $("depositForm").reset();
-
   showMessage("Demande envoyée avec succès ! Votre dépôt est maintenant en attente de confirmation par l'administration.");
- }catch(error){
-  console.error(error);
-  showMessage("Erreur lors de l'envoi. Vérifiez votre connexion ou les règles Firestore.","error");
- }finally{
-  btn.disabled=false;
-  btn.textContent="Envoyer ma demande de dépôt →";
- }
+ }catch(error){ console.error(error); showMessage("Erreur lors de l'envoi. Vérifiez votre connexion ou les règles Firestore.","error"); }
+ finally{ btn.disabled=false; btn.textContent="Envoyer ma demande de dépôt →"; }
 });
 </script>
-
-<script src="js/icones.js" defer></script>
 <script src="js/prefs.js" defer></script>
 </body>
 </html>
