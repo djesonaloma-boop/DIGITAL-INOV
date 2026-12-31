@@ -14,7 +14,7 @@ service cloud.firestore {
         && request.resource.data.age is int
         && request.resource.data.age >= 18;
       allow update: if connecte() && request.auth.uid == uid
-        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role','status']);
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role','status','balance','walletBalance']);
     }
 
     match /inov_serviceRequests/{id} {
@@ -43,6 +43,13 @@ service cloud.firestore {
     match /inov_transactions/{id} { allow read: if mien(); }
     match /inov_projects/{id} { allow read: if mien(); }
     match /inov_portfolio/{id} { allow read: if mien(); }
+
+    match /inov_vip_requests/{id} { allow read: if mien(); allow create: if nouveau(); }
+    match /inov_contact_messages/{id} { allow read: if mien(); allow create: if connecte()
+      && request.resource.data.userId == request.auth.uid && request.resource.data.status == 'new'
+      && request.resource.data.adminReply == '' && request.resource.data.keys().size() <= 10; }
+    match /inov_notifications/{id} { allow read: if mien(); allow update: if mien()
+      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']); }
 
     // Tout le reste est interdit (inov_loginAttempts est réservé au serveur).
     match /{document=**} { allow read, write: if false; }
