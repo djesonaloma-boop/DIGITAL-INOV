@@ -32,5 +32,5 @@ if(zone){zone.insertAdjacentHTML("beforeend",`<div style="padding:15px"><p><labe
 }
 })();
 // Icône visible à côté du nom du site (ou du titre) sur chaque page.
-(()=>{const c=document.querySelector(".logo")||document.querySelector("h1");if(!c||c.querySelector('img[src*="icon.png"]'))return;
+(()=>{const c=document.querySelector(".logo,.brand");if(!c||document.querySelector('img[src*="icon.png"]'))return;
 const i=new Image();i.src="/icon.png";i.alt="";i.style.cssText="width:28px;height:28px;border-radius:6px;vertical-align:middle;margin-right:8px";c.prepend(i)})();
