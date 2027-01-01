@@ -489,6 +489,24 @@ async function appel(data={}){
  return d;
 }
 
+/* PDF des formations : envoyé en morceaux dans Firebase */
+async function envoyerPdf(file){
+ if(file.size>10*1024*1024)throw Error("PDF trop volumineux (maximum 10 Mo).");
+ const fileId=Array.from(crypto.getRandomValues(new Uint8Array(12)),o=>o.toString(16).padStart(2,"0")).join("");
+ const taille=700000,total=Math.ceil(file.size/taille);
+ for(let index=0;index<total;index++){
+  say("Envoi du PDF : "+Math.round(index*100/total)+" %. Ne ferme pas la page.");
+  const data=await new Promise((ok,ko)=>{
+   const r=new FileReader();
+   r.onload=()=>ok(r.result.split(",")[1]);
+   r.onerror=()=>ko(Error("Lecture du fichier impossible"));
+   r.readAsDataURL(file.slice(index*taille,(index+1)*taille));
+  });
+  await appel({action:"pdf_part",fileId,index,data});
+ }
+ return "firestore:"+fileId+":"+total;
+}
+
 /* Envoi du fichier directement vers Cloudinary */
 async function uploadFile(file){
  if(!file)return null;
@@ -749,7 +767,7 @@ $("trainingForm").onsubmit=async e=>{
  try{
   let fileUrl=$("trainingUrl").value.trim();
   const file=$("trainingFile").files[0];
-  if(file)fileUrl=await uploadFile(file,"training");
+  if(file)fileUrl=file.type.startsWith("video/")?await uploadFile(file):await envoyerPdf(file);
   if(!fileUrl)throw Error("Ajoute un PDF, une vidéo ou une URL.");
   const training={
    title:$("trainingTitle").value,
