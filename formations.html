@@ -118,6 +118,7 @@ button,input{font:inherit}
  font-size:9px;color:var(--cyan);
  background:#00d4ff10;padding:5px 8px;border-radius:20px;
 }
+button.download{border:0;font:inherit;font-weight:800;cursor:pointer}
 .download{
  display:inline-flex;align-items:center;justify-content:center;
  flex-shrink:0;gap:6px;padding:11px 13px;
@@ -240,7 +241,7 @@ button,input{font:inherit}
 import { firebaseConfig } from "./js/firebase-config.js";
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, collection, getDocs, query, where, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -264,7 +265,7 @@ function getDate(timestamp){
  return date.toLocaleDateString("fr-FR",{ day:"2-digit",month:"long",year:"numeric" });
 }
 function isValidPdfUrl(url){
- try{ const parsed=new URL(url); return parsed.protocol==="https:"; }catch{ return false; }
+ try{ if(url.startsWith("firestore:"))return true; const parsed=new URL(url); return parsed.protocol==="https:"; }catch{ return false; }
 }
 function renderCourses(){
  const search=searchInput.value.trim().toLowerCase();
@@ -288,7 +289,9 @@ function renderCourses(){
   const lesson=course.lesson?escapeHTML(course.lesson):"Leçon PDF";
   const date=getDate(course.createdAt);
   const fileUrl=course.fileUrl||course.downloadURL||course.downloadUrl||"";
-  const downloadButton=isValidPdfUrl(fileUrl)
+  const downloadButton=fileUrl.startsWith("firestore:")
+   ?`<button type="button" class="download" data-file="${escapeHTML(fileUrl)}" data-name="${title}">↓ Télécharger PDF</button>`
+   :isValidPdfUrl(fileUrl)
    ?`<a class="download" href="${escapeHTML(lienDirect(fileUrl))}" download>↓ Télécharger ${/\/video\/upload\//.test(fileUrl)?"la vidéo":"PDF"}</a>`
    :`<span class="download" style="opacity:.5">Fichier indisponible</span>`;
   return `<article class="course"><div class="pdf-icon">📕</div><div class="course-content"><h3>${title}</h3><p>${description}</p><div class="course-meta"><span>${category}</span><span>${lesson}</span><span>${escapeHTML(date)}</span></div></div>${downloadButton}</article>`;
@@ -304,6 +307,34 @@ document.querySelectorAll("#filters button").forEach(button=>{
  });
 });
 searchInput.addEventListener("input",renderCourses);
+
+// Rassemble les morceaux du PDF puis l'enregistre sur le téléphone.
+courseList.addEventListener("click",async event=>{
+ const b=event.target.closest("button[data-file]");
+ if(!b)return;
+ const texte=b.textContent;
+ b.disabled=true;
+ try{
+  const [,fileId,total]=b.dataset.file.split(":");
+  const morceaux=[];
+  for(let i=0;i<Number(total);i++){
+   b.textContent="Téléchargement "+Math.round(i*100/Number(total))+" %";
+   const s=await getDoc(doc(db,"inov_files",fileId+"_"+i));
+   if(!s.exists())throw Error("Morceau manquant");
+   morceaux.push(s.data().d.toUint8Array());
+  }
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(morceaux,{type:"application/pdf"}));
+  a.download=(b.dataset.name.replace(/[\\/:*?"<>|]/g,"")||"cours")+".pdf";
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+ }catch(e){
+  console.error(e);
+  alert("Téléchargement impossible. Vérifie ta connexion et réessaie.");
+ }
+ b.disabled=false;
+ b.textContent=texte;
+});
 
 async function loadCourses(){
  courseList.innerHTML='<div class="loading">Chargement des cours...</div>';
