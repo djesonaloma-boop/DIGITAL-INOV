@@ -63,7 +63,6 @@ h2{font-size:17px;margin:20px 0 12px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}
 .stat strong{display:block;font-size:24px;margin:10px 0 4px}
 .stat span{color:var(--muted);font-size:12px}
-.stat .ico{font-size:20px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .row>*{flex:1;min-width:130px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
@@ -165,7 +164,6 @@ main{padding:13px}
 <main>
 <div id="msg"></div>
 
-<!-- DASHBOARD -->
 <section class="page active" id="page-dashboard">
  <h1>Tableau de bord</h1>
  <p class="subtitle">Vue complète de ton entreprise DIGITAL INOV.</p>
@@ -184,14 +182,10 @@ main{padding:13px}
  <button onclick="refreshAll()">🔄 Actualiser</button>
 </section>
 
-<!-- USERS -->
 <section class="page" id="page-users">
  <h1>Gestion des utilisateurs</h1>
  <p class="subtitle">Consulter et administrer les comptes.</p>
- <div class="notice warn">
-  Les mots de passe Gmail et les mots de passe existants ne sont jamais visibles.
-  Tu peux demander une réinitialisation sécurisée du mot de passe DIGITAL INOV.
- </div>
+ <div class="notice warn">Les mots de passe existants ne sont jamais visibles. Utilise la réinitialisation sécurisée.</div>
  <div class="toolbar">
   <input id="userSearch" placeholder="Nom, Gmail, téléphone, pays...">
   <select id="userFilter">
@@ -204,7 +198,6 @@ main{padding:13px}
  <div id="usersList"></div>
 </section>
 
-<!-- FINANCE -->
 <section class="page" id="page-finance">
  <h1>Finances</h1>
  <div class="grid">
@@ -213,7 +206,7 @@ main{padding:13px}
   <div class="card stat"><span>Retraits</span><strong id="fWithdrawals">—</strong></div>
   <div class="card stat"><span>Revenus</span><strong id="fRevenue">—</strong></div>
  </div>
- <div class="notice warn">Toute modification de portefeuille doit être exécutée par le backend, avec contrôle du solde et journalisation.</div>
+ <div class="notice warn">Les modifications de portefeuille doivent être exécutées par le backend.</div>
  <div id="financeList"></div>
 </section>
 
@@ -271,7 +264,6 @@ main{padding:13px}
  <div id="projectsList"></div>
 </section>
 
-<!-- SERVICES -->
 <section class="page" id="page-services">
  <h1>Services et tarifs</h1>
  <div class="card">
@@ -293,7 +285,7 @@ main{padding:13px}
 
 <section class="page" id="page-api">
  <h1>API et logiciels</h1>
- <div class="notice warn">Les clés secrètes sont gérées côté serveur. Ne jamais les exposer dans la page administrateur.</div>
+ <div class="notice warn">Les clés secrètes sont gérées côté serveur.</div>
  <div id="apiList"></div>
 </section>
 
@@ -302,7 +294,6 @@ main{padding:13px}
  <div id="vipList"></div>
 </section>
 
-<!-- TRAINING -->
 <section class="page" id="page-training">
  <h1>Formations</h1>
  <p class="subtitle">Publier des cours, documents PDF et vidéos.</p>
@@ -316,25 +307,24 @@ main{padding:13px}
    <textarea id="trainingDescription"></textarea>
    <label>Numéro ou nom de la leçon</label>
    <input id="trainingLesson">
-   <label>Fichier de formation PDF ou vidéo</label>
+   <label>Fichier PDF ou vidéo</label>
    <div class="filebox">
-    <input id="trainingFile" type="file" accept=".pdf,video/*">
+    <input id="trainingFile" type="file" accept=".pdf,application/pdf,video/*">
     <small>PDF : 10 Mo maximum. Vidéo : 100 Mo maximum.</small>
    </div>
-   <label>Ou un lien https (seulement si tu ne choisis pas de fichier)</label>
+   <label>Ou un lien HTTPS (si aucun fichier n'est choisi)</label>
    <input id="trainingUrl" type="url" placeholder="https://...">
    <label>Publication</label>
    <select id="trainingPublished">
     <option value="true">Publier immédiatement</option>
     <option value="false">Enregistrer comme brouillon</option>
    </select>
-   <button>💾 Enregistrer la formation</button>
+   <button type="submit">💾 Enregistrer la formation</button>
   </form>
  </div>
  <div id="trainingList"></div>
 </section>
 
-<!-- MESSAGES -->
 <section class="page" id="page-messages">
  <h1>Messages et communication</h1>
  <p class="subtitle">Envoyer des messages privés aux utilisateurs.</p>
@@ -348,15 +338,15 @@ main{padding:13px}
    <label>UID ou email du destinataire</label>
    <input id="messageUser" placeholder="UID ou adresse email">
    <label>Titre</label>
-   <input id="messageTitle" required placeholder="Titre du message">
+   <input id="messageTitle" required>
    <label>Message</label>
-   <textarea id="messageBody" required placeholder="Écris ton message..."></textarea>
+   <textarea id="messageBody" required></textarea>
    <label>Ajouter une photo, une vidéo ou un document</label>
    <div class="filebox">
     <input type="file" id="messageFile" accept="image/*,video/*,.pdf">
     <div id="messagePreview"></div>
    </div>
-   <label>Lien https d'une image, vidéo ou PDF (facultatif)</label>
+   <label>Lien HTTPS (facultatif)</label>
    <input id="messageAttach" type="url" placeholder="https://...">
    <button>📨 Envoyer le message</button>
   </form>
@@ -365,10 +355,9 @@ main{padding:13px}
  <div id="messagesList"></div>
 </section>
 
-<!-- NOTIFICATIONS -->
 <section class="page" id="page-notifications">
  <h1>Notifications</h1>
- <p class="subtitle">Les messages publiés apparaissent dans les notifications des utilisateurs.</p>
+ <p class="subtitle">Publier des notifications aux utilisateurs.</p>
  <div class="card">
   <form id="notificationForm">
    <label>Destinataire</label>
@@ -376,17 +365,17 @@ main{padding:13px}
     <option value="all">Tous les utilisateurs</option>
     <option value="specific">Un ou plusieurs utilisateurs</option>
    </select>
-   <label>UID ou email de l'utilisateur</label>
-   <input id="notificationUser" placeholder="Emails ou UID, séparés par des virgules">
-   <label>Page à ouvrir (facultatif)</label>
+   <label>UID ou email</label>
+   <input id="notificationUser" placeholder="Emails ou UID séparés par des virgules">
+   <label>Page à ouvrir</label>
    <input id="notificationLink" placeholder="dashboard.html">
-   <label>Adresse https d'une image, vidéo ou PDF (facultatif)</label>
+   <label>Lien HTTPS d'une pièce jointe</label>
    <input id="notificationUrl" type="url" placeholder="https://...">
-   <label>Titre de notification</label>
+   <label>Titre</label>
    <input id="notificationTitle" required>
    <label>Contenu</label>
    <textarea id="notificationBody" required></textarea>
-   <label>Photo, vidéo ou fichier PDF</label>
+   <label>Photo, vidéo ou PDF</label>
    <div class="filebox">
     <input type="file" id="notificationFile" accept="image/*,video/*,.pdf">
     <div id="notificationPreview"></div>
@@ -398,13 +387,11 @@ main{padding:13px}
  <div id="notificationsList"></div>
 </section>
 
-<!-- COMPLAINTS -->
 <section class="page" id="page-complaints">
  <h1>Réclamations</h1>
  <div id="complaintsList"></div>
 </section>
 
-<!-- ANNOUNCEMENTS -->
 <section class="page" id="page-announcement">
  <h1>Annonces générales</h1>
  <div class="card">
@@ -416,12 +403,9 @@ main{padding:13px}
  </div>
 </section>
 
-<!-- SECURITY -->
 <section class="page" id="page-security">
  <h1>Sécurité et historique</h1>
- <div class="notice warn">
-  Chaque action importante doit être vérifiée par le backend. Le code secret ne doit pas être enregistré dans le navigateur.
- </div>
+ <div class="notice warn">Chaque action importante doit être vérifiée par le backend.</div>
  <div id="securityList"></div>
 </section>
 
@@ -477,6 +461,7 @@ function badge(s){
  const cls=good.includes(s)?"approved":bad.includes(s)?"rejected":"pending";
  return `<span class="badge ${cls}">${esc(s||"Non défini")}</span>`;
 }
+
 async function appel(data={}){
  const r=await fetch("/api/admin",{
   method:"POST",
@@ -489,13 +474,13 @@ async function appel(data={}){
  return d;
 }
 
-/* PDF des formations : envoyé en morceaux dans Firebase */
+/* Compatibilité avec les anciens PDF Firestore */
 async function envoyerPdf(file){
- if(file.size>10*1024*1024)throw Error("PDF trop volumineux (maximum 10 Mo).");
+ if(file.size>10*1024*1024)throw Error("PDF trop volumineux.");
  const fileId=Array.from(crypto.getRandomValues(new Uint8Array(12)),o=>o.toString(16).padStart(2,"0")).join("");
  const taille=700000,total=Math.ceil(file.size/taille);
  for(let index=0;index<total;index++){
-  say("Envoi du PDF : "+Math.round(index*100/total)+" %. Ne ferme pas la page.");
+  say("Envoi ancien système PDF : "+Math.round(index*100/total)+" %");
   const data=await new Promise((ok,ko)=>{
    const r=new FileReader();
    r.onload=()=>ok(r.result.split(",")[1]);
@@ -507,27 +492,70 @@ async function envoyerPdf(file){
  return "firestore:"+fileId+":"+total;
 }
 
-/* Envoi du fichier directement vers Cloudinary */
+/* Cloudinary : envoi des PDF, vidéos, images et fichiers audio */
 async function uploadFile(file){
  if(!file)return null;
- const video=file.type.startsWith("video/");
- const max=video?100:10;
- if(file.size>max*1024*1024)throw Error("Fichier trop volumineux (maximum "+max+" Mo pour "+(video?"une vidéo":"un PDF ou une image")+").");
+
+ const type=file.type||"";
+ const name=(file.name||"").toLowerCase();
+ const isVideo=type.startsWith("video/");
+ const isPdf=type==="application/pdf"||name.endsWith(".pdf");
+ const isImage=type.startsWith("image/");
+ const isAudio=type.startsWith("audio/");
+
+ if(!isVideo&&!isPdf&&!isImage&&!isAudio){
+  throw Error("Format non accepté.");
+ }
+
+ const max=isVideo||isAudio?100:10;
+
+ if(file.size>max*1024*1024){
+  throw Error("Fichier trop volumineux. Maximum : "+max+" Mo.");
+ }
+ if(file.size===0)throw Error("Le fichier est vide.");
+
+ say("Préparation de l'envoi Cloudinary...");
+
  const a=await appel({action:"sign_upload"});
+
+ if(!a.cloud||!a.apiKey||!a.timestamp||!a.signature){
+  throw Error("Configuration Cloudinary incomplète. Vérifie sign_upload dans ton backend.");
+ }
+
  const fd=new FormData();
  fd.append("file",file);
  fd.append("api_key",a.apiKey);
  fd.append("timestamp",a.timestamp);
  fd.append("signature",a.signature);
- return new Promise((ok,ko)=>{
+
+ return new Promise((resolve,reject)=>{
   const x=new XMLHttpRequest();
   x.open("POST","https://api.cloudinary.com/v1_1/"+encodeURIComponent(a.cloud)+"/auto/upload");
-  x.upload.onprogress=e=>{if(e.lengthComputable)say("Envoi du fichier : "+Math.round(e.loaded*100/e.total)+" %. Ne ferme pas la page.")};
-  x.onload=()=>{
-   let d={};try{d=JSON.parse(x.responseText)}catch{}
-   d.secure_url?ok(d.secure_url):ko(Error(d.error?.message||"Échec de l'envoi"));
+  x.timeout=15*60*1000;
+
+  x.upload.onprogress=e=>{
+   if(e.lengthComputable){
+    say("Envoi Cloudinary : "+Math.round(e.loaded*100/e.total)+" %. Ne ferme pas la page.");
+   }
   };
-  x.onerror=()=>ko(Error("Connexion coupée pendant l'envoi"));
+
+  x.onload=()=>{
+   let d={};
+   try{d=JSON.parse(x.responseText)}catch(e){
+    reject(Error("Réponse Cloudinary invalide."));
+    return;
+   }
+
+   if(x.status>=200&&x.status<300&&d.secure_url){
+    say("Fichier envoyé avec succès.");
+    resolve(d.secure_url);
+   }else{
+    reject(Error(d.error?.message||"Échec de l'envoi Cloudinary."));
+   }
+  };
+
+  x.onerror=()=>reject(Error("Connexion interrompue pendant l'envoi."));
+  x.ontimeout=()=>reject(Error("Délai d'envoi dépassé. Réessaie."));
   x.send(fd);
  });
 }
@@ -543,15 +571,18 @@ function openPage(name){
 document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>openPage(b.dataset.page));
 $("mobileMenu").onclick=()=>$("sidebar").classList.toggle("open");
 
-/* Connexion */
+/* Connexion administrateur */
 $("loginForm").onsubmit=async e=>{
  e.preventDefault();
  code=$("code").value.trim();
  if(!code)return;
+
  $("loginMsg").textContent="Vérification...";
+
  try{
   const d=await appel({});
   if(!Array.isArray(d.users))throw Error("Réponse utilisateurs invalide.");
+
   $("porte").style.display="none";
   $("panneau").style.display="block";
   $("logout").hidden=false;
@@ -560,12 +591,14 @@ $("loginForm").onsubmit=async e=>{
   $("taux").value=d.taux||2300;
   if(d.nom)$("settingName").value=d.nom;
   if(d.whatsapp)$("settingPhone").value=d.whatsapp;
+
   await refreshAll();
  }catch(err){
   $("loginMsg").textContent=err.message;
   code="";
  }
 };
+
 $("logout").onclick=()=>{
  code="";
  cache={};
@@ -580,7 +613,9 @@ $("logout").onclick=()=>{
 async function loadSection(section){
  const target=sectionTargets[section];
  if(!target)return;
+
  say("Chargement...");
+
  try{
   const d=await appel({action:"list",section});
   let items=d.items||d[section]||[];
@@ -588,33 +623,48 @@ async function loadSection(section){
   cache[section]=items;
   renderSection(section,items);
   say("");
- }catch(e){say("Erreur : "+e.message,true)}
+ }catch(e){
+  say("Erreur : "+e.message,true);
+ }
 }
+
 function renderSection(section,items){
  const el=$(sectionTargets[section]);
  if(!el)return;
- if(!items.length){el.innerHTML='<div class="empty">Aucun élément disponible.</div>';return}
- if(section==="users"){renderUsers(items);return}
+
+ if(!items.length){
+  el.innerHTML='<div class="empty">Aucun élément disponible.</div>';
+  return;
+ }
+
+ if(section==="users"){
+  renderUsers(items);
+  return;
+ }
+
  const filtered=items.filter(x=>{
   const f=section==="deposits"?$("depositFilter").value:
   section==="withdrawals"?$("withdrawFilter").value:
   section==="orders"?$("orderFilter").value:"";
   return !f||(x.status||"pending")===f;
  });
+
  el.innerHTML=filtered.map(x=>renderItem(section,x)).join("")||
  '<div class="empty">Aucun résultat.</div>';
 }
+
 function renderItem(section,x){
  const id=esc(x.id||x.uid||x.requestId||"");
  const title=esc(x.name||x.title||x.projectTitle||x.serviceName||x.service||x.clientName||x.email||"Élément");
  let details="";
+
  if(section==="deposits")details=`Montant : ${money(x.amount)}<br>Transaction : ${esc(x.transactionId||x.reference)}<br>Méthode : ${esc(x.method)}<br>Email : ${esc(x.email)}`;
  else if(section==="withdrawals")details=`Montant : ${money(x.amount)}<br>Téléphone : ${esc(x.phone)}<br>Email : ${esc(x.email)}`;
  else if(section==="orders")details=`Service : ${esc(x.serviceName||x.service||x.category)}<br>Client : ${esc(x.clientName||x.userName||x.userEmail||x.email)}<br>Téléphone : ${esc(x.whatsapp||x.contactPhone||x.phone)}<br>${esc(x.description)}<br>Prix : ${money(x.totalPrice||x.basePrice||x.budget)}<br>Paiement : ${esc(x.paymentStatus)}`;
  else if(section==="services")details=`Catégorie : ${esc(x.category)}<br>Prix : ${money(x.price)}<br>${esc(x.description)}`;
  else if(section==="vip")details=`Formule : ${esc(x.plan||x.tier)}<br>Paiement : ${esc(x.paymentStatus)}<br>Durée : ${esc(x.duration)}`;
  else if(section==="api")details=`API : ${esc(x.apiName)}<br>Durée : ${esc(x.durationMonths)} mois<br>Prix : ${money(x.totalPrice)}<br>Utilisateur : ${esc(x.email)}`;
- else if(section==="training")details=`Catégorie : ${esc(x.category)}<br>${esc(x.description)}<br>Document : ${esc(x.fileUrl)}`;
+ else if(section==="training")details=`Catégorie : ${esc(x.category)}<br>${esc(x.description)}<br>Leçon : ${esc(x.lesson)}<br>Document : ${esc(x.fileUrl)}`;
  else if(section==="messages"||section==="complaints")details=`Email : ${esc(x.email)}<br>${esc(x.subject)}<br>${esc(x.message)}<br>Réponse : ${esc(x.adminReply)}`;
  else if(section==="notifications")details=`${esc(x.message||x.body)}<br>Destinataire : ${esc(x.userId||"Tous")}<br>${x.read?"👁️ Lue":"📩 Non lue"}`;
  else if(section==="transactions"||section==="finance")details=`Type : ${esc(x.type)}<br>Montant : ${money(x.amount)}<br>Utilisateur : ${esc(x.userId)}`;
@@ -625,16 +675,30 @@ function renderItem(section,x){
  let actions="";
  const st=x.status||"pending";
  const btn=(cls,statut,texte)=>`<button class="${cls}" onclick="changeStatus('${section}','${id}','${statut}')">${texte}</button>`;
+
  if(["deposits","withdrawals","vip"].includes(section)&&id&&st==="pending")
   actions+=btn("success","approved","✅ Confirmer")+btn("danger","rejected","❌ Annuler");
+
  if((section==="orders"||section==="api")&&id&&["pending","accepted","processing"].includes(st)){
   if(st!=="processing")actions+=btn("success","processing","✅ Confirmer");
   actions+=btn("","completed","🏁 Terminer")+btn("danger","cancelled","❌ Annuler");
  }
+
  if(section==="messages"&&id)actions+=`<button onclick="replyMessage('${id}')">↩️ Répondre</button>`;
- if(section==="training"&&id)actions+=`<button onclick="toggleTraining('${id}',${!x.published})">${x.published?"🙈 Dépublier":"📢 Publier"}</button><button class="danger" onclick="deleteItem('training','${id}')">🗑️ Supprimer</button>`;
- if(section==="services"&&id)actions+=`<button onclick="editService('${id}')">✏️ Modifier</button><button class="danger" onclick="deleteItem('services','${id}')">🗑️ Supprimer</button>`;
- if(section==="notifications"&&id)actions+=`<button class="danger" onclick="deleteItem('notifications','${id}')">🗑️ Supprimer</button>`;
+
+ if(section==="training"&&id){
+  actions+=`<button onclick="toggleTraining('${id}',${!x.published})">${x.published?"🙈 Dépublier":"📢 Publier"}</button>`;
+  actions+=`<button class="danger" onclick="deleteItem('training','${id}')">🗑️ Supprimer</button>`;
+ }
+
+ if(section==="services"&&id){
+  actions+=`<button onclick="editService('${id}')">✏️ Modifier</button>`;
+  actions+=`<button class="danger" onclick="deleteItem('services','${id}')">🗑️ Supprimer</button>`;
+ }
+
+ if(section==="notifications"&&id)
+  actions+=`<button class="danger" onclick="deleteItem('notifications','${id}')">🗑️ Supprimer</button>`;
+
  return `<article class="item"><strong>${title}</strong> ${badge(x.status||"pending")}
  <p>${details}</p><small>${date(x.createdAt)}</small><div class="actions">${actions}</div></article>`;
 }
@@ -643,11 +707,13 @@ function renderItem(section,x){
 function renderUsers(items){
  const q=($("userSearch").value||"").toLowerCase();
  const filter=$("userFilter").value;
+
  const list=items.filter(u=>{
   const text=[u.nom,u.name,u.email,u.tel,u.pays,u.uid].join(" ").toLowerCase();
   const state=u.status||"active";
   return text.includes(q)&&(!filter||state===filter);
  });
+
  $("usersList").innerHTML=list.map(u=>{
   const id=esc(u.uid||u.id||"");
   return `<article class="item">
@@ -672,24 +738,31 @@ function renderUsers(items){
   </article>`;
  }).join("")||'<div class="empty">Aucun utilisateur trouvé.</div>';
 }
+
 async function userAction(id,action){
  if(!id)return alert("UID manquant.");
- let confirmText={
+
+ const confirmText={
  details:"Consulter le profil ?",
  reset_password:"Envoyer une demande de réinitialisation sécurisée du mot de passe DIGITAL INOV ?",
  suspend:"Suspendre ce compte ?",
  activate:"Réactiver ce compte ?",
  delete:"Supprimer définitivement ce compte ? Cette action peut être irréversible."
  }[action]||"Confirmer ?";
+
  if(!confirm(confirmText))return;
+
  try{
   const d=await appel({action:"user_"+action,userId:id});
   alert(d.message||"Opération traitée.");
   if(d.link)prompt("Copie ce lien et envoie-le au client :",d.link);
   if(action==="details"&&d.user)alert(JSON.stringify(d.user,null,2));
   await loadSection("users");
- }catch(e){alert(e.message)}
+ }catch(e){
+  alert(e.message);
+ }
 }
+
 function openPrivateMessage(uid,email){
  openPage("messages");
  $("messageTarget").value="specific";
@@ -697,23 +770,29 @@ function openPrivateMessage(uid,email){
  $("messageTitle").focus();
 }
 
-/* Statuts */
+/* Statuts et suppressions */
 async function changeStatus(section,id,status){
  if(!confirm("Confirmer cette modification ?"))return;
  try{
   const d=await appel({action:"update_status",section,id,status});
   say(d.message||"Statut mis à jour.");
   await loadSection(section);
- }catch(e){say(e.message,true)}
+ }catch(e){
+  say(e.message,true);
+ }
 }
+
 async function deleteItem(section,id){
  if(!confirm("Confirmer la suppression ?"))return;
  try{
   const d=await appel({action:"delete",section,id});
   say(d.message||"Supprimé.");
   await loadSection(section);
- }catch(e){say(e.message,true)}
+ }catch(e){
+  say(e.message,true);
+ }
 }
+
 async function replyMessage(id){
  const reply=prompt("Écris ta réponse :");
  if(!reply)return;
@@ -721,21 +800,31 @@ async function replyMessage(id){
   const d=await appel({action:"reply_message",id,reply});
   alert(d.message||"Réponse enregistrée.");
   await loadSection("messages");
- }catch(e){alert(e.message)}
+ }catch(e){
+  alert(e.message);
+ }
 }
+
 async function toggleTraining(id,published){
  try{
   const d=await appel({action:"update_training",id,published});
   say(d.message||"Formation modifiée.");
   await loadSection("training");
- }catch(e){say(e.message,true)}
+ }catch(e){
+  say(e.message,true);
+ }
 }
 
 /* Services */
-function resetService(){$("serviceForm").reset();$("serviceId").value=""}
+function resetService(){
+ $("serviceForm").reset();
+ $("serviceId").value="";
+}
+
 function editService(id){
  const x=(cache.services||[]).find(v=>String(v.id)===String(id));
  if(!x)return;
+
  $("serviceId").value=x.id||"";
  $("serviceName").value=x.name||"";
  $("serviceCategory").value=x.category||"";
@@ -744,118 +833,176 @@ function editService(id){
  $("serviceActive").value=String(x.active!==false);
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 $("serviceForm").onsubmit=async e=>{
  e.preventDefault();
+
  const service={
- id:$("serviceId").value,name:$("serviceName").value,
- category:$("serviceCategory").value,price:Number($("servicePrice").value),
- description:$("serviceDescription").value,
- active:$("serviceActive").value==="true"
+  id:$("serviceId").value,
+  name:$("serviceName").value,
+  category:$("serviceCategory").value,
+  price:Number($("servicePrice").value),
+  description:$("serviceDescription").value,
+  active:$("serviceActive").value==="true"
  };
+
  try{
   const d=await appel({action:"save_service",service});
   say(d.message||"Service enregistré.");
   resetService();
   loadSection("services");
- }catch(e){say(e.message,true)}
+ }catch(e){
+  say(e.message,true);
+ }
 };
 
-/* Formations */
+/* Formations : tous les nouveaux fichiers utilisent Cloudinary */
 $("trainingForm").onsubmit=async e=>{
  e.preventDefault();
- const bouton=e.submitter; if(bouton)bouton.disabled=true;
+
+ const bouton=e.submitter;
+ if(bouton)bouton.disabled=true;
+
  try{
-  let fileUrl=$("trainingUrl").value.trim();
+  const title=$("trainingTitle").value.trim();
+  const category=$("trainingCategory").value.trim();
+  const description=$("trainingDescription").value.trim();
+  const lesson=$("trainingLesson").value.trim();
   const file=$("trainingFile").files[0];
-  if(file)fileUrl=file.type.startsWith("video/")?await uploadFile(file):await envoyerPdf(file);
-  if(!fileUrl)throw Error("Ajoute un PDF, une vidéo ou une URL.");
+  let fileUrl=$("trainingUrl").value.trim();
+
+  if(!title)throw Error("Indique le titre de la formation.");
+  if(file&&fileUrl)throw Error("Choisis un fichier OU un lien, pas les deux.");
+
+  if(file){
+   fileUrl=await uploadFile(file);
+  }
+
+  if(!fileUrl)throw Error("Ajoute un PDF, une vidéo ou une URL HTTPS.");
+  if(!file&& !fileUrl.startsWith("https://"))throw Error("Le lien doit commencer par https://");
+
   const training={
-   title:$("trainingTitle").value,
-   category:$("trainingCategory").value,
-   description:$("trainingDescription").value,
-   lesson:$("trainingLesson").value,
+   title,
+   category,
+   description,
+   lesson,
    fileUrl,
    published:$("trainingPublished").value==="true"
   };
+
+  say("Enregistrement de la formation...");
+
   const d=await appel({action:"create_training",training});
-  say(d.message||"Formation enregistrée.");
+
   $("trainingForm").reset();
   await loadSection("training");
-  say("Formation enregistrée.");
- }catch(e){say(e.message,true)}
- finally{if(bouton)bouton.disabled=false}
+  say(d.message||"Formation enregistrée avec succès.");
+
+ }catch(e){
+  say(e.message||"Erreur lors de l'enregistrement.",true);
+ }finally{
+  if(bouton)bouton.disabled=false;
+ }
 };
 
-/* Notifications avec fichier */
+/* Messages et notifications avec pièces jointes */
 async function sendCommunication(type){
  const target=$(type+"Target").value;
  const userId=$(type==="message"?"messageUser":"notificationUser").value.trim();
- if(target==="specific"&&!userId)throw Error("Indique l'UID ou l'email du destinataire.");
+
+ if(target==="specific"&&!userId)
+  throw Error("Indique l'UID ou l'email du destinataire.");
+
  const title=$(type==="message"?"messageTitle":"notificationTitle").value.trim();
  const body=$(type==="message"?"messageBody":"notificationBody").value.trim();
  const file=$(type==="message"?"messageFile":"notificationFile").files[0];
+
  let fileUrl=null,fileType=null;
+
  if(file){
-  fileUrl=await uploadFile(file,type);
+  fileUrl=await uploadFile(file);
   fileType=file.type||"application/octet-stream";
  }
+
  const payload={
   target,userId,title,message:body,
   fileUrl,fileType,fileName:file?.name||null,
   link:type==="notification"?$("notificationLink").value.trim():"notifications.html",
   attachmentUrl:fileUrl||(type==="notification"?$("notificationUrl").value.trim():$("messageAttach").value.trim())
  };
+
  return appel({
   action:type==="message"?"send_message":"send_notification",
   notification:payload,
   message:payload
  });
 }
+
 $("messageForm").onsubmit=async e=>{
  e.preventDefault();
+ const b=e.submitter;
+ if(b)b.disabled=true;
+
  try{
   const d=await sendCommunication("message");
   say(d.message||"Message envoyé.");
   $("messageForm").reset();
   $("messagePreview").innerHTML="";
-  loadSection("messages");
- }catch(e){say(e.message,true)}
+  await loadSection("messages");
+ }catch(e){
+  say(e.message,true);
+ }finally{
+  if(b)b.disabled=false;
+ }
 };
+
 $("notificationForm").onsubmit=async e=>{
  e.preventDefault();
+ const b=e.submitter;
+ if(b)b.disabled=true;
+
  try{
   const d=await sendCommunication("notification");
   say(d.message||"Notification publiée.");
   $("notificationForm").reset();
   $("notificationPreview").innerHTML="";
-  loadSection("notifications");
- }catch(e){say(e.message,true)}
+  await loadSection("notifications");
+ }catch(e){
+  say(e.message,true);
+ }finally{
+  if(b)b.disabled=false;
+ }
 };
 
-/* Prévisualisation fichiers */
+/* Prévisualisation des fichiers */
 function previewFile(inputId,previewId){
  $(inputId).onchange=()=>{
   const f=$(inputId).files[0];
   const out=$(previewId);
   out.innerHTML="";
   if(!f)return;
+
   const info=document.createElement("p");
   info.textContent=f.name+" · "+(f.size/1024/1024).toFixed(2)+" Mo";
   out.append(info);
+
+  const url=URL.createObjectURL(f);
+
   if(f.type.startsWith("image/")){
    const img=document.createElement("img");
    img.className="preview";
-   img.src=URL.createObjectURL(f);
+   img.src=url;
    out.append(img);
   }else if(f.type.startsWith("video/")){
    const video=document.createElement("video");
    video.className="preview";
    video.controls=true;
-   video.src=URL.createObjectURL(f);
+   video.src=url;
    out.append(video);
   }
  };
 }
+
 previewFile("messageFile","messagePreview");
 previewFile("notificationFile","notificationPreview");
 
@@ -868,7 +1015,9 @@ $("publier").onclick=async()=>{
    taux:$("taux").value
   });
   say(d.message||"Annonce publiée.");
- }catch(e){say(e.message,true)}
+ }catch(e){
+  say(e.message,true);
+ }
 };
 
 /* Paramètres */
@@ -882,7 +1031,9 @@ $("saveSettings").onclick=async()=>{
    }
   });
   say(d.message||"Paramètres enregistrés.");
- }catch(e){say(e.message,true)}
+ }catch(e){
+  say(e.message,true);
+ }
 };
 
 /* Filtres */
@@ -892,11 +1043,21 @@ $("depositFilter").onchange=()=>renderSection("deposits",cache.deposits||[]);
 $("withdrawFilter").onchange=()=>renderSection("withdrawals",cache.withdrawals||[]);
 $("orderFilter").onchange=()=>renderSection("orders",cache.orders||[]);
 
-/* Dashboard */
+/* Recherche projets */
+$("projectSearch").oninput=()=>{
+ const q=$("projectSearch").value.toLowerCase();
+ const items=(cache.projects||[]).filter(x=>
+  JSON.stringify(x).toLowerCase().includes(q)
+ );
+ renderSection("projects",items);
+};
+
+/* Tableau de bord */
 async function refreshAll(){
  try{
   const d=await appel({action:"overview"});
   const c=d.counts||{};
+
   $("sUsers").textContent=c.users??(cache.users||[]).length;
   $("sBalance").textContent=money(d.balance);
   $("sDeposits").textContent=c.depositsPending??"—";
@@ -905,13 +1066,16 @@ async function refreshAll(){
   $("sVip").textContent=c.vipPending??"—";
   $("sMessages").textContent=c.messages??"—";
   $("sTraining").textContent=c.training??"—";
+
   $("fBalance").textContent=money(d.balance);
   $("fDeposits").textContent=money(d.deposits);
   $("fWithdrawals").textContent=money(d.withdrawals);
   $("fRevenue").textContent=money(d.revenue);
+
   $("recent").innerHTML=(d.recent||[]).map(x=>
    `<article class="item">${esc(x.message||x.action||"Activité")}<br><small>${date(x.createdAt)}</small></article>`
   ).join("")||"Aucune activité récente.";
+
   say("");
  }catch(e){
   say("Statistiques : "+e.message,true);
@@ -919,6 +1083,7 @@ async function refreshAll(){
  }
 }
 </script>
+
 <script src="js/prefs.js" defer></script>
 </body>
 </html>
