@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -7,8 +8,14 @@
 <title>Administration — DIGITAL INOV</title>
 <link rel="icon" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
+
 <style>
-:root{--bg:#050914;--surface:#0c1729;--surface2:#101e33;--line:#243650;--cyan:#00d4ff;--blue:#087bff;--gold:#d8ad4c;--text:#f5f8ff;--muted:#91a3bc;--green:#20c997;--red:#ff5c70;--orange:#ffb454}
+:root{
+--bg:#050914;--surface:#0c1729;--surface2:#101e33;
+--line:#243650;--cyan:#00d4ff;--blue:#087bff;
+--gold:#d8ad4c;--text:#f5f8ff;--muted:#91a3bc;
+--green:#20c997;--red:#ff5c70;--orange:#ffb454
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:14px Arial,sans-serif}
 button,input,textarea,select{font:inherit}
@@ -18,11 +25,18 @@ button.danger{background:#a52a40}
 button.success{background:#087e63}
 button.gold{background:#87651e}
 button:disabled{opacity:.5;cursor:not-allowed}
-input,textarea,select{width:100%;background:#081426;border:1px solid var(--line);color:var(--text);padding:12px;border-radius:9px;margin:6px 0 12px;outline:none}
+input,textarea,select{
+width:100%;background:#081426;border:1px solid var(--line);
+color:var(--text);padding:12px;border-radius:9px;margin:6px 0 12px;outline:none
+}
 input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
 textarea{min-height:95px;resize:vertical}
 label{display:block;color:#b7c7dc;font-size:12px;margin-top:9px}
-.top{position:sticky;top:0;z-index:50;background:#071020ee;backdrop-filter:blur(15px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.top{
+position:sticky;top:0;z-index:50;background:#071020ee;
+backdrop-filter:blur(15px);border-bottom:1px solid var(--line);
+padding:12px 16px;display:flex;align-items:center;justify-content:space-between
+}
 .brand{display:flex;align-items:center;gap:10px;font-weight:bold}
 .brand img{width:36px;height:36px;border-radius:9px}
 .brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
@@ -30,17 +44,26 @@ label{display:block;color:#b7c7dc;font-size:12px;margin-top:9px}
 #porte{max-width:430px;margin:90px auto;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
 #panneau{display:none}
 .layout{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:calc(100vh - 60px)}
-.sidebar{background:var(--surface);border-right:1px solid var(--line);padding:18px 12px}
-.nav{display:block;width:100%;text-align:left;background:transparent;color:var(--muted);padding:11px;border-radius:9px;margin:2px 0}
-.nav.active{background:#14324d;color:white}
-.navtitle{font-size:10px;color:#5b7392;letter-spacing:1.5px;padding:14px 10px 5px;font-weight:bold}
-main{padding:20px}
+.sidebar{
+background:#081323;border-right:1px solid var(--line);padding:13px;
+position:sticky;top:61px;height:calc(100vh - 61px);overflow:auto
+}
+.navtitle{font-size:10px;color:var(--muted);letter-spacing:1px;margin:19px 8px 8px}
+.nav{
+width:100%;text-align:left;background:transparent;border:1px solid transparent;
+color:#c3d1e4;margin:3px 0;padding:11px;border-radius:9px;font-weight:normal
+}
+.nav.active,.nav:hover{background:#102b48;border-color:#17446b;color:var(--cyan)}
+main{padding:20px;min-width:0;max-width:1500px;width:100%;margin:auto}
 .page{display:none}.page.active{display:block}
+h1{font-size:23px;margin:5px 0 7px}
+h2{font-size:17px;margin:20px 0 12px}
 .subtitle{color:var(--muted);margin-bottom:20px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}
 .stat strong{display:block;font-size:24px;margin:10px 0 4px}
 .stat span{color:var(--muted);font-size:12px}
+.stat .ico{font-size:20px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .row>*{flex:1;min-width:130px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
@@ -84,21 +107,34 @@ main{padding:13px}
 }
 </style>
 </head>
+
 <body>
+
 <header class="top">
- <div class="brand"><img src="/icon.png" alt="DIGITAL INOV"><div>DIGITAL INOV<small>ESPACE SUPER ADMINISTRATEUR</small></div></div>
- <div class="top-actions"><button class="secondary" id="mobileMenu">☰ Menu</button><button class="danger" id="logout" hidden>🚪 Quitter</button></div>
+ <div class="brand">
+  <img src="/icon.png" alt="DIGITAL INOV">
+  <div>DIGITAL INOV<small>ESPACE SUPER ADMINISTRATEUR</small></div>
+ </div>
+ <div class="top-actions">
+  <button class="secondary" id="mobileMenu">☰ Menu</button>
+  <button class="danger" id="logout" hidden>🚪 Quitter</button>
+ </div>
 </header>
 
 <section id="porte">
  <h2>🔐 Administration sécurisée</h2>
  <p class="subtitle">Entre ton code secret administrateur.</p>
- <form id="loginForm"><label>Code secret</label><input id="code" type="password" placeholder="Code administrateur" required autocomplete="current-password"><button style="width:100%">🔓 Ouvrir mon administration</button></form>
+ <form id="loginForm">
+  <label>Code secret</label>
+  <input id="code" type="password" placeholder="Code administrateur" required autocomplete="current-password">
+  <button style="width:100%">🔓 Ouvrir mon administration</button>
+ </form>
  <p id="loginMsg"></p>
 </section>
 
 <div id="panneau">
 <div class="layout">
+
 <aside class="sidebar" id="sidebar">
  <div class="navtitle">TABLEAU DE BORD</div>
  <button class="nav active" data-page="dashboard">📊 Vue générale</button>
@@ -125,11 +161,14 @@ main{padding:13px}
  <button class="nav" data-page="security">🛡️ Sécurité</button>
  <button class="nav" data-page="settings">⚙️ Paramètres</button>
 </aside>
+
 <main>
 <div id="msg"></div>
 
+<!-- DASHBOARD -->
 <section class="page active" id="page-dashboard">
- <h1>Tableau de bord</h1><p class="subtitle">Vue complète de ton entreprise DIGITAL INOV.</p>
+ <h1>Tableau de bord</h1>
+ <p class="subtitle">Vue complète de ton entreprise DIGITAL INOV.</p>
  <div class="grid">
   <div class="card stat"><span>👥 Utilisateurs</span><strong id="sUsers">—</strong></div>
   <div class="card stat"><span>💰 Solde global</span><strong id="sBalance">—</strong></div>
@@ -140,102 +179,335 @@ main{padding:13px}
   <div class="card stat"><span>✉ Messages</span><strong id="sMessages">—</strong></div>
   <div class="card stat"><span>📚 Formations</span><strong id="sTraining">—</strong></div>
  </div>
- <h2>Activités récentes</h2><div id="recent" class="empty">Aucune activité chargée.</div><button onclick="refreshAll()">🔄 Actualiser</button>
+ <h2>Activités récentes</h2>
+ <div id="recent" class="empty">Aucune activité chargée.</div>
+ <button onclick="refreshAll()">🔄 Actualiser</button>
 </section>
 
+<!-- USERS -->
 <section class="page" id="page-users">
- <h1>Gestion des utilisateurs</h1><p class="subtitle">Consulter et administrer les comptes.</p>
- <div class="notice warn">Les mots de passe Gmail et les mots de passe existants ne sont jamais visibles. Tu peux demander une réinitialisation sécurisée du mot de passe DIGITAL INOV.</div>
- <div class="toolbar"><input id="userSearch" placeholder="Nom, Gmail, téléphone, pays..."><select id="userFilter"><option value="">Tous les comptes</option><option value="active">Actifs</option><option value="suspended">Suspendus</option></select><button onclick="loadSection('users')">🔄 Actualiser</button></div>
+ <h1>Gestion des utilisateurs</h1>
+ <p class="subtitle">Consulter et administrer les comptes.</p>
+ <div class="notice warn">
+  Les mots de passe Gmail et les mots de passe existants ne sont jamais visibles.
+  Tu peux demander une réinitialisation sécurisée du mot de passe DIGITAL INOV.
+ </div>
+ <div class="toolbar">
+  <input id="userSearch" placeholder="Nom, Gmail, téléphone, pays...">
+  <select id="userFilter">
+   <option value="">Tous les comptes</option>
+   <option value="active">Actifs</option>
+   <option value="suspended">Suspendus</option>
+  </select>
+  <button onclick="loadSection('users')">🔄 Actualiser</button>
+ </div>
  <div id="usersList"></div>
 </section>
 
+<!-- FINANCE -->
 <section class="page" id="page-finance">
  <h1>Finances</h1>
- <div class="grid"><div class="card stat"><span>Solde total</span><strong id="fBalance">—</strong></div><div class="card stat"><span>Dépôts</span><strong id="fDeposits">—</strong></div><div class="card stat"><span>Retraits</span><strong id="fWithdrawals">—</strong></div><div class="card stat"><span>Revenus</span><strong id="fRevenue">—</strong></div></div>
- <div class="notice warn">Toute modification de portefeuille doit être exécutée par le backend, avec contrôle du solde et journalisation.</div><div id="financeList"></div>
+ <div class="grid">
+  <div class="card stat"><span>Solde total</span><strong id="fBalance">—</strong></div>
+  <div class="card stat"><span>Dépôts</span><strong id="fDeposits">—</strong></div>
+  <div class="card stat"><span>Retraits</span><strong id="fWithdrawals">—</strong></div>
+  <div class="card stat"><span>Revenus</span><strong id="fRevenue">—</strong></div>
+ </div>
+ <div class="notice warn">Toute modification de portefeuille doit être exécutée par le backend, avec contrôle du solde et journalisation.</div>
+ <div id="financeList"></div>
 </section>
 
-<section class="page" id="page-deposits"><h1>Dépôts</h1><div class="toolbar"><select id="depositFilter"><option value="">Tous les statuts</option><option value="pending">En attente</option><option value="approved">Approuvés</option><option value="rejected">Refusés</option></select><button onclick="loadSection('deposits')">🔄 Actualiser</button></div><div id="depositsList"></div></section>
-<section class="page" id="page-withdrawals"><h1>Retraits</h1><div class="toolbar"><select id="withdrawFilter"><option value="">Tous les statuts</option><option value="pending">En attente</option><option value="approved">Approuvés</option><option value="rejected">Refusés</option></select><button onclick="loadSection('withdrawals')">🔄 Actualiser</button></div><div id="withdrawalsList"></div></section>
-<section class="page" id="page-transactions"><h1>Historique des transactions</h1><div id="transactionsList"></div></section>
-<section class="page" id="page-orders"><h1>Commandes</h1><div class="toolbar"><select id="orderFilter"><option value="">Tous les statuts</option><option value="pending">En attente</option><option value="processing">En cours</option><option value="completed">Terminées</option><option value="cancelled">Annulées</option></select><button onclick="loadSection('orders')">🔄 Actualiser</button></div><div id="ordersList"></div></section>
-<section class="page" id="page-projects"><h1>Projets</h1><input id="projectSearch" placeholder="Rechercher un projet"><div id="projectsList"></div></section>
+<section class="page" id="page-deposits">
+ <h1>Dépôts</h1>
+ <div class="toolbar">
+  <select id="depositFilter">
+   <option value="">Tous les statuts</option>
+   <option value="pending">En attente</option>
+   <option value="approved">Approuvés</option>
+   <option value="rejected">Refusés</option>
+  </select>
+  <button onclick="loadSection('deposits')">🔄 Actualiser</button>
+ </div>
+ <div id="depositsList"></div>
+</section>
 
+<section class="page" id="page-withdrawals">
+ <h1>Retraits</h1>
+ <div class="toolbar">
+  <select id="withdrawFilter">
+   <option value="">Tous les statuts</option>
+   <option value="pending">En attente</option>
+   <option value="approved">Approuvés</option>
+   <option value="rejected">Refusés</option>
+  </select>
+  <button onclick="loadSection('withdrawals')">🔄 Actualiser</button>
+ </div>
+ <div id="withdrawalsList"></div>
+</section>
+
+<section class="page" id="page-transactions">
+ <h1>Historique des transactions</h1>
+ <div id="transactionsList"></div>
+</section>
+
+<section class="page" id="page-orders">
+ <h1>Commandes</h1>
+ <div class="toolbar">
+  <select id="orderFilter">
+   <option value="">Tous les statuts</option>
+   <option value="pending">En attente</option>
+   <option value="processing">En cours</option>
+   <option value="completed">Terminées</option>
+   <option value="cancelled">Annulées</option>
+  </select>
+  <button onclick="loadSection('orders')">🔄 Actualiser</button>
+ </div>
+ <div id="ordersList"></div>
+</section>
+
+<section class="page" id="page-projects">
+ <h1>Projets</h1>
+ <input id="projectSearch" placeholder="Rechercher un projet">
+ <div id="projectsList"></div>
+</section>
+
+<!-- SERVICES -->
 <section class="page" id="page-services">
  <h1>Services et tarifs</h1>
- <div class="card"><h2>Ajouter ou modifier un service</h2>
-  <form id="serviceForm"><input type="hidden" id="serviceId"><label>Nom</label><input id="serviceName" required><label>Catégorie</label><input id="serviceCategory" required><label>Prix en FC</label><input id="servicePrice" type="number" min="0" required><label>Description</label><textarea id="serviceDescription"></textarea><label>Disponibilité</label><select id="serviceActive"><option value="true">Actif</option><option value="false">Désactivé</option></select><button>💾 Enregistrer</button><button type="button" class="secondary" onclick="resetService()">➕ Nouveau</button></form>
- </div><div id="servicesList"></div>
+ <div class="card">
+  <h2>Ajouter ou modifier un service</h2>
+  <form id="serviceForm">
+   <input type="hidden" id="serviceId">
+   <label>Nom</label><input id="serviceName" required>
+   <label>Catégorie</label><input id="serviceCategory" required>
+   <label>Prix en FC</label><input id="servicePrice" type="number" min="0" required>
+   <label>Description</label><textarea id="serviceDescription"></textarea>
+   <label>Disponibilité</label>
+   <select id="serviceActive"><option value="true">Actif</option><option value="false">Désactivé</option></select>
+   <button>💾 Enregistrer</button>
+   <button type="button" class="secondary" onclick="resetService()">➕ Nouveau</button>
+  </form>
+ </div>
+ <div id="servicesList"></div>
 </section>
 
-<section class="page" id="page-api"><h1>API et logiciels</h1><div class="notice warn">Les clés secrètes sont gérées côté serveur. Ne jamais les exposer dans la page administrateur.</div><div id="apiList"></div></section>
-<section class="page" id="page-vip"><h1>Abonnements VIP</h1><div id="vipList"></div></section>
+<section class="page" id="page-api">
+ <h1>API et logiciels</h1>
+ <div class="notice warn">Les clés secrètes sont gérées côté serveur. Ne jamais les exposer dans la page administrateur.</div>
+ <div id="apiList"></div>
+</section>
 
+<section class="page" id="page-vip">
+ <h1>Abonnements VIP</h1>
+ <div id="vipList"></div>
+</section>
+
+<!-- TRAINING -->
 <section class="page" id="page-training">
- <h1>Formations</h1><p class="subtitle">Publier des cours, documents PDF et vidéos.</p>
+ <h1>Formations</h1>
+ <p class="subtitle">Publier des cours, documents PDF et vidéos.</p>
  <div class="card">
   <form id="trainingForm">
-   <label>Titre de la formation</label><input id="trainingTitle" required>
-   <label>Catégorie</label><input id="trainingCategory">
-   <label>Description</label><textarea id="trainingDescription"></textarea>
-   <label>Numéro ou nom de la leçon</label><input id="trainingLesson">
+   <label>Titre de la formation</label>
+   <input id="trainingTitle" required>
+   <label>Catégorie</label>
+   <input id="trainingCategory">
+   <label>Description</label>
+   <textarea id="trainingDescription"></textarea>
+   <label>Numéro ou nom de la leçon</label>
+   <input id="trainingLesson">
    <label>Fichier de formation PDF ou vidéo</label>
-   <div class="filebox"><input id="trainingFile" type="file" accept=".pdf,video/*"><small>PDF : 10 Mo maximum. Vidéo : 100 Mo maximum. Envoi via Cloudinary.</small></div>
-   <label>Ou un lien https (seulement si tu ne choisis pas de fichier)</label><input id="trainingUrl" type="url" placeholder="https://...">
-   <label>Publication</label><select id="trainingPublished"><option value="true">Publier immédiatement</option><option value="false">Enregistrer comme brouillon</option></select>
+   <div class="filebox">
+    <input id="trainingFile" type="file" accept=".pdf,video/*">
+    <small>PDF : 10 Mo maximum. Vidéo : 100 Mo maximum.</small>
+   </div>
+   <label>Ou un lien https (seulement si tu ne choisis pas de fichier)</label>
+   <input id="trainingUrl" type="url" placeholder="https://...">
+   <label>Publication</label>
+   <select id="trainingPublished">
+    <option value="true">Publier immédiatement</option>
+    <option value="false">Enregistrer comme brouillon</option>
+   </select>
    <button>💾 Enregistrer la formation</button>
   </form>
- </div><div id="trainingList"></div>
+ </div>
+ <div id="trainingList"></div>
 </section>
 
+<!-- MESSAGES -->
 <section class="page" id="page-messages">
- <h1>Messages et communication</h1><p class="subtitle">Envoyer des messages privés aux utilisateurs.</p>
- <div class="card"><form id="messageForm">
-  <label>Destinataire</label><select id="messageTarget"><option value="all">Tous les utilisateurs</option><option value="specific">Un utilisateur précis</option></select>
-  <label>UID ou email du destinataire</label><input id="messageUser" placeholder="UID ou adresse email">
-  <label>Titre</label><input id="messageTitle" required placeholder="Titre du message">
-  <label>Message</label><textarea id="messageBody" required placeholder="Écris ton message..."></textarea>
-  <label>Ajouter une photo, une vidéo ou un document</label><div class="filebox"><input type="file" id="messageFile" accept="image/*,video/*,.pdf"><div id="messagePreview"></div></div>
-  <label>Lien https d'une image, vidéo ou PDF (facultatif)</label><input id="messageAttach" type="url" placeholder="https://...">
-  <button>📨 Envoyer le message</button></form></div>
- <h2>Messages reçus</h2><div id="messagesList"></div>
+ <h1>Messages et communication</h1>
+ <p class="subtitle">Envoyer des messages privés aux utilisateurs.</p>
+ <div class="card">
+  <form id="messageForm">
+   <label>Destinataire</label>
+   <select id="messageTarget">
+    <option value="all">Tous les utilisateurs</option>
+    <option value="specific">Un utilisateur précis</option>
+   </select>
+   <label>UID ou email du destinataire</label>
+   <input id="messageUser" placeholder="UID ou adresse email">
+   <label>Titre</label>
+   <input id="messageTitle" required placeholder="Titre du message">
+   <label>Message</label>
+   <textarea id="messageBody" required placeholder="Écris ton message..."></textarea>
+   <label>Ajouter une photo, une vidéo ou un document</label>
+   <div class="filebox">
+    <input type="file" id="messageFile" accept="image/*,video/*,.pdf">
+    <div id="messagePreview"></div>
+   </div>
+   <label>Lien https d'une image, vidéo ou PDF (facultatif)</label>
+   <input id="messageAttach" type="url" placeholder="https://...">
+   <button>📨 Envoyer le message</button>
+  </form>
+ </div>
+ <h2>Messages reçus</h2>
+ <div id="messagesList"></div>
 </section>
 
+<!-- NOTIFICATIONS -->
 <section class="page" id="page-notifications">
- <h1>Notifications</h1><p class="subtitle">Les messages publiés apparaissent dans les notifications des utilisateurs.</p>
- <div class="card"><form id="notificationForm">
-  <label>Destinataire</label><select id="notificationTarget"><option value="all">Tous les utilisateurs</option><option value="specific">Un ou plusieurs utilisateurs</option></select>
-  <label>UID ou email de l'utilisateur</label><input id="notificationUser" placeholder="Emails ou UID, séparés par des virgules">
-  <label>Page à ouvrir (facultatif)</label><input id="notificationLink" placeholder="dashboard.html">
-  <label>Adresse https d'une image, vidéo ou PDF (facultatif)</label><input id="notificationUrl" type="url" placeholder="https://...">
-  <label>Titre de notification</label><input id="notificationTitle" required>
-  <label>Contenu</label><textarea id="notificationBody" required></textarea>
-  <label>Photo, vidéo ou fichier PDF</label><div class="filebox"><input type="file" id="notificationFile" accept="image/*,video/*,.pdf"><div id="notificationPreview"></div></div>
-  <button>🔔 Publier la notification</button></form></div>
- <h2>Historique des notifications</h2><div id="notificationsList"></div>
+ <h1>Notifications</h1>
+ <p class="subtitle">Les messages publiés apparaissent dans les notifications des utilisateurs.</p>
+ <div class="card">
+  <form id="notificationForm">
+   <label>Destinataire</label>
+   <select id="notificationTarget">
+    <option value="all">Tous les utilisateurs</option>
+    <option value="specific">Un ou plusieurs utilisateurs</option>
+   </select>
+   <label>UID ou email de l'utilisateur</label>
+   <input id="notificationUser" placeholder="Emails ou UID, séparés par des virgules">
+   <label>Page à ouvrir (facultatif)</label>
+   <input id="notificationLink" placeholder="dashboard.html">
+   <label>Adresse https d'une image, vidéo ou PDF (facultatif)</label>
+   <input id="notificationUrl" type="url" placeholder="https://...">
+   <label>Titre de notification</label>
+   <input id="notificationTitle" required>
+   <label>Contenu</label>
+   <textarea id="notificationBody" required></textarea>
+   <label>Photo, vidéo ou fichier PDF</label>
+   <div class="filebox">
+    <input type="file" id="notificationFile" accept="image/*,video/*,.pdf">
+    <div id="notificationPreview"></div>
+   </div>
+   <button>🔔 Publier la notification</button>
+  </form>
+ </div>
+ <h2>Historique des notifications</h2>
+ <div id="notificationsList"></div>
 </section>
 
-<section class="page" id="page-complaints"><h1>Réclamations</h1><div id="complaintsList"></div></section>
-<section class="page" id="page-announcement"><h1>Annonces générales</h1><div class="card"><label>Annonce visible sur la plateforme</label><textarea id="annonce" placeholder="Écris ton annonce..."></textarea><label>Taux de change : 1 USD en FC</label><input id="taux" type="number" min="1"><button id="publier">📢 Publier</button></div></section>
-<section class="page" id="page-security"><h1>Sécurité et historique</h1><div class="notice warn">Chaque action importante doit être vérifiée par le backend. Le code secret ne doit pas être enregistré dans le navigateur.</div><div id="securityList"></div></section>
-<section class="page" id="page-settings"><h1>Paramètres de la plateforme</h1><div class="card"><label>Nom de la plateforme</label><input id="settingName" value="DIGITAL INOV"><label>WhatsApp officiel</label><input id="settingPhone" value="+243847500590"><label>Devise</label><input value="FC" disabled><button id="saveSettings">💾 Enregistrer</button></div></section>
+<!-- COMPLAINTS -->
+<section class="page" id="page-complaints">
+ <h1>Réclamations</h1>
+ <div id="complaintsList"></div>
+</section>
+
+<!-- ANNOUNCEMENTS -->
+<section class="page" id="page-announcement">
+ <h1>Annonces générales</h1>
+ <div class="card">
+  <label>Annonce visible sur la plateforme</label>
+  <textarea id="annonce" placeholder="Écris ton annonce..."></textarea>
+  <label>Taux de change : 1 USD en FC</label>
+  <input id="taux" type="number" min="1">
+  <button id="publier">📢 Publier</button>
+ </div>
+</section>
+
+<!-- SECURITY -->
+<section class="page" id="page-security">
+ <h1>Sécurité et historique</h1>
+ <div class="notice warn">
+  Chaque action importante doit être vérifiée par le backend. Le code secret ne doit pas être enregistré dans le navigateur.
+ </div>
+ <div id="securityList"></div>
+</section>
+
+<section class="page" id="page-settings">
+ <h1>Paramètres de la plateforme</h1>
+ <div class="card">
+  <label>Nom de la plateforme</label>
+  <input id="settingName" value="DIGITAL INOV">
+  <label>WhatsApp officiel</label>
+  <input id="settingPhone" value="+243847500590">
+  <label>Devise</label>
+  <input value="FC" disabled>
+  <button id="saveSettings">💾 Enregistrer</button>
+ </div>
+</section>
+
 </main>
 </div>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
-let code="";let cache={};
-const sectionTargets={users:"usersList",deposits:"depositsList",withdrawals:"withdrawalsList",orders:"ordersList",projects:"projectsList",services:"servicesList",api:"apiList",vip:"vipList",training:"trainingList",messages:"messagesList",notifications:"notificationsList",complaints:"complaintsList",security:"securityList",transactions:"transactionsList",finance:"financeList"};
-function say(t,error=false){$("msg").textContent=t||"";$("msg").style.color=error?"#ff7182":"#00d4ff"}
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function money(v){return Number(v||0).toLocaleString("fr-FR")+" FC"}
-function date(v){if(!v)return "Non renseigné";const d=v?.seconds?new Date(v.seconds*1000):new Date(v);return isNaN(d)?"Non renseigné":d.toLocaleString("fr-FR")}
-function badge(s){const good=["approved","completed","active"];const bad=["rejected","cancelled","suspended","inactive"];const cls=good.includes(s)?"approved":bad.includes(s)?"rejected":"pending";return `<span class="badge ${cls}">${esc(s||"Non défini")}</span>`}
-async function appel(data={}){const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...data,code})});let d;try{d=await r.json()}catch{throw Error("Réponse serveur invalide")}if(!r.ok||d.error)throw Error(d.message||"Erreur serveur");return d}
+let code="";
+let cache={};
 
-// ✅ CORRIGÉ : PDF + VIDÉO + IMAGE passent TOUS par Cloudinary, plus de firestore:xxxx
+const sectionTargets={
+ users:"usersList",deposits:"depositsList",withdrawals:"withdrawalsList",
+ orders:"ordersList",projects:"projectsList",services:"servicesList",
+ api:"apiList",vip:"vipList",training:"trainingList",
+ messages:"messagesList",notifications:"notificationsList",
+ complaints:"complaintsList",security:"securityList",
+ transactions:"transactionsList",finance:"financeList"
+};
+
+function say(t,error=false){
+ $("msg").textContent=t||"";
+ $("msg").style.color=error?"#ff7182":"#00d4ff";
+}
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function money(v){return Number(v||0).toLocaleString("fr-FR")+" FC"}
+function date(v){
+ if(!v)return "Non renseigné";
+ const d=v?.seconds?new Date(v.seconds*1000):new Date(v);
+ return isNaN(d)?"Non renseigné":d.toLocaleString("fr-FR");
+}
+function badge(s){
+ const good=["approved","completed","active"];
+ const bad=["rejected","cancelled","suspended","inactive"];
+ const cls=good.includes(s)?"approved":bad.includes(s)?"rejected":"pending";
+ return `<span class="badge ${cls}">${esc(s||"Non défini")}</span>`;
+}
+async function appel(data={}){
+ const r=await fetch("/api/admin",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({...data,code})
+ });
+ let d;
+ try{d=await r.json()}catch{throw Error("Réponse serveur invalide")}
+ if(!r.ok||d.error)throw Error(d.message||"Erreur serveur");
+ return d;
+}
+
+/* PDF des formations : envoyé en morceaux dans Firebase */
+async function envoyerPdf(file){
+ if(file.size>10*1024*1024)throw Error("PDF trop volumineux (maximum 10 Mo).");
+ const fileId=Array.from(crypto.getRandomValues(new Uint8Array(12)),o=>o.toString(16).padStart(2,"0")).join("");
+ const taille=700000,total=Math.ceil(file.size/taille);
+ for(let index=0;index<total;index++){
+  say("Envoi du PDF : "+Math.round(index*100/total)+" %. Ne ferme pas la page.");
+  const data=await new Promise((ok,ko)=>{
+   const r=new FileReader();
+   r.onload=()=>ok(r.result.split(",")[1]);
+   r.onerror=()=>ko(Error("Lecture du fichier impossible"));
+   r.readAsDataURL(file.slice(index*taille,(index+1)*taille));
+  });
+  await appel({action:"pdf_part",fileId,index,data});
+ }
+ return "firestore:"+fileId+":"+total;
+}
+
+/* Envoi du fichier directement vers Cloudinary */
 async function uploadFile(file){
  if(!file)return null;
  const video=file.type.startsWith("video/");
@@ -251,41 +523,260 @@ async function uploadFile(file){
   const x=new XMLHttpRequest();
   x.open("POST","https://api.cloudinary.com/v1_1/"+encodeURIComponent(a.cloud)+"/auto/upload");
   x.upload.onprogress=e=>{if(e.lengthComputable)say("Envoi du fichier : "+Math.round(e.loaded*100/e.total)+" %. Ne ferme pas la page.")};
-  x.onload=()=>{let d={};try{d=JSON.parse(x.responseText)}catch{};d.secure_url?ok(d.secure_url):ko(Error(d.error?.message||"Échec de l'envoi"))};
+  x.onload=()=>{
+   let d={};try{d=JSON.parse(x.responseText)}catch{}
+   d.secure_url?ok(d.secure_url):ko(Error(d.error?.message||"Échec de l'envoi"));
+  };
   x.onerror=()=>ko(Error("Connexion coupée pendant l'envoi"));
   x.send(fd);
  });
 }
 
-function openPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("page-"+name)?.classList.add("active");document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===name));$("sidebar").classList.remove("open");say("");if(sectionTargets[name])loadSection(name)}
+function openPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $("page-"+name)?.classList.add("active");
+ document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ $("sidebar").classList.remove("open");
+ say("");
+ if(sectionTargets[name])loadSection(name);
+}
 document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>openPage(b.dataset.page));
 $("mobileMenu").onclick=()=>$("sidebar").classList.toggle("open");
-$("loginForm").onsubmit=async e=>{e.preventDefault();code=$("code").value.trim();if(!code)return;$("loginMsg").textContent="Vérification...";try{const d=await appel({});if(!Array.isArray(d.users))throw Error("Réponse utilisateurs invalide.");$("porte").style.display="none";$("panneau").style.display="block";$("logout").hidden=false;cache.users=d.users;$("annonce").value=d.annonce||"";$("taux").value=d.taux||2300;if(d.nom)$("settingName").value=d.nom;if(d.whatsapp)$("settingPhone").value=d.whatsapp;await refreshAll()}catch(err){$("loginMsg").textContent=err.message;code=""}};
-$("logout").onclick=()=>{code="";cache={};$("panneau").style.display="none";$("porte").style.display="block";$("logout").hidden=true;$("code").value="";$("loginMsg").textContent="Session fermée."};
-async function loadSection(section){const target=sectionTargets[section];if(!target)return;say("Chargement...");try{const d=await appel({action:"list",section});let items=d.items||d[section]||[];if(!Array.isArray(items))items=[];cache[section]=items;renderSection(section,items);say("")}catch(e){say("Erreur : "+e.message,true)}}
-function renderSection(section,items){const el=$(sectionTargets[section]);if(!el)return;if(!items.length){el.innerHTML='<div class="empty">Aucun élément disponible.</div>';return}if(section==="users"){renderUsers(items);return}const filtered=items.filter(x=>{const f=section==="deposits"?$("depositFilter").value:section==="withdrawals"?$("withdrawFilter").value:section==="orders"?$("orderFilter").value:"";return !f||(x.status||"pending")===f});el.innerHTML=filtered.map(x=>renderItem(section,x)).join("")||'<div class="empty">Aucun résultat.</div>'}
-function renderItem(section,x){const id=esc(x.id||x.uid||x.requestId||"");const title=esc(x.name||x.title||x.projectTitle||x.serviceName||x.service||x.clientName||x.email||"Élément");let details="";if(section==="deposits")details=`Montant : ${money(x.amount)}<br>Transaction : ${esc(x.transactionId||x.reference)}<br>Méthode : ${esc(x.method)}<br>Email : ${esc(x.email)}`;else if(section==="withdrawals")details=`Montant : ${money(x.amount)}<br>Téléphone : ${esc(x.phone)}<br>Email : ${esc(x.email)}`;else if(section==="orders")details=`Service : ${esc(x.serviceName||x.service||x.category)}<br>Client : ${esc(x.clientName||x.userName||x.userEmail||x.email)}<br>Téléphone : ${esc(x.whatsapp||x.contactPhone||x.phone)}<br>${esc(x.description)}<br>Prix : ${money(x.totalPrice||x.basePrice||x.budget)}<br>Paiement : ${esc(x.paymentStatus)}`;else if(section==="services")details=`Catégorie : ${esc(x.category)}<br>Prix : ${money(x.price)}<br>${esc(x.description)}`;else if(section==="vip")details=`Formule : ${esc(x.plan||x.tier)}<br>Paiement : ${esc(x.paymentStatus)}<br>Durée : ${esc(x.duration)}`;else if(section==="api")details=`API : ${esc(x.apiName)}<br>Durée : ${esc(x.durationMonths)} mois<br>Prix : ${money(x.totalPrice)}<br>Utilisateur : ${esc(x.email)}`;else if(section==="training")details=`Catégorie : ${esc(x.category)}<br>${esc(x.description)}<br>Document : ${esc(x.fileUrl)}`;else if(section==="messages"||section==="complaints")details=`Email : ${esc(x.email)}<br>${esc(x.subject)}<br>${esc(x.message)}<br>Réponse : ${esc(x.adminReply)}`;else if(section==="notifications")details=`${esc(x.message||x.body)}<br>Destinataire : ${esc(x.userId||"Tous")}<br>${x.read?"👁️ Lue":"📩 Non lue"}`;else if(section==="transactions"||section==="finance")details=`Type : ${esc(x.type)}<br>Montant : ${money(x.amount)}<br>Utilisateur : ${esc(x.userId)}`;else if(section==="projects")details=esc(x.description);else if(section==="security")details=`${esc(x.action||x.event)}<br>${esc(x.admin||x.userId)}<br>${date(x.createdAt)}`;else details=esc(JSON.stringify(x));let actions="";const st=x.status||"pending";const btn=(cls,statut,texte)=>`<button class="${cls}" onclick="changeStatus('${section}','${id}','${statut}')">${texte}</button>`;if(["deposits","withdrawals","vip"].includes(section)&&id&&st==="pending")actions+=btn("success","approved","✅ Confirmer")+btn("danger","rejected","❌ Annuler");if((section==="orders"||section==="api")&&id&&["pending","accepted","processing"].includes(st)){if(st!=="processing")actions+=btn("success","processing","✅ Confirmer");actions+=btn("","completed","🏁 Terminer")+btn("danger","cancelled","❌ Annuler")}if(section==="messages"&&id)actions+=`<button onclick="replyMessage('${id}')">↩️ Répondre</button>`;if(section==="training"&&id)actions+=`<button onclick="toggleTraining('${id}',${!x.published})">${x.published?"🙈 Dépublier":"📢 Publier"}</button><button class="danger" onclick="deleteItem('training','${id}')">🗑️ Supprimer</button>`;if(section==="services"&&id)actions+=`<button onclick="editService('${id}')">✏️ Modifier</button><button class="danger" onclick="deleteItem('services','${id}')">🗑️ Supprimer</button>`;if(section==="notifications"&&id)actions+=`<button class="danger" onclick="deleteItem('notifications','${id}')">🗑️ Supprimer</button>`;return `<article class="item"><strong>${title}</strong> ${badge(x.status||"pending")}<p>${details}</p><small>${date(x.createdAt)}</small><div class="actions">${actions}</div></article>`}
-function renderUsers(items){const q=($("userSearch").value||"").toLowerCase();const filter=$("userFilter").value;const list=items.filter(u=>{const text=[u.nom,u.name,u.email,u.tel,u.pays,u.uid].join(" ").toLowerCase();const state=u.status||"active";return text.includes(q)&&(!filter||state===filter)});$("usersList").innerHTML=list.map(u=>{const id=esc(u.uid||u.id||"");return `<article class="item"><strong>${esc(u.nom||u.name||"Sans nom")}</strong> ${badge(u.status||"active")}<p>UID : ${id}<br>Email / Gmail : ${esc(u.email)}<br>Téléphone : ${esc(u.tel||u.phone)}<br>Pays : ${esc(u.pays||u.country)}<br>Solde : ${money(u.balance??u.walletBalance)}<br>Inscription : ${date(u.inscrit||u.createdAt)}<br>Dernière activité : ${date(u.vu||u.lastSeen)}</p><div class="actions"><button onclick="userAction('${id}','details')">👤 Profil complet</button><button class="gold" onclick="userAction('${id}','reset_password')">🔑 Réinitialiser mot de passe</button><button class="secondary" onclick="userAction('${id}','suspend')">⏸️ Suspendre</button><button class="success" onclick="userAction('${id}','activate')">▶️ Réactiver</button><button class="danger" onclick="userAction('${id}','delete')">🗑️ Supprimer le compte</button><button onclick="openPrivateMessage('${id}','${esc(u.email||"")}')">📨 Envoyer message</button></div></article>`}).join("")||'<div class="empty">Aucun utilisateur trouvé.</div>'}
-async function userAction(id,action){if(!id)return alert("UID manquant.");let confirmText={details:"Consulter le profil ?",reset_password:"Envoyer une demande de réinitialisation sécurisée du mot de passe DIGITAL INOV ?",suspend:"Suspendre ce compte ?",activate:"Réactiver ce compte ?",delete:"Supprimer définitivement ce compte ? Cette action peut être irréversible."}[action]||"Confirmer ?";if(!confirm(confirmText))return;try{const d=await appel({action:"user_"+action,userId:id});alert(d.message||"Opération traitée.");if(d.link)prompt("Copie ce lien et envoie-le au client :",d.link);if(action==="details"&&d.user)alert(JSON.stringify(d.user,null,2));await loadSection("users")}catch(e){alert(e.message)}}
-function openPrivateMessage(uid,email){openPage("messages");$("messageTarget").value="specific";$("messageUser").value=uid||email;$("messageTitle").focus()}
-async function changeStatus(section,id,status){if(!confirm("Confirmer cette modification ?"))return;try{const d=await appel({action:"update_status",section,id,status});say(d.message||"Statut mis à jour.");await loadSection(section)}catch(e){say(e.message,true)}}
-async function deleteItem(section,id){if(!confirm("Confirmer la suppression ?"))return;try{const d=await appel({action:"delete",section,id});say(d.message||"Supprimé.");await loadSection(section)}catch(e){say(e.message,true)}}
-async function replyMessage(id){const reply=prompt("Écris ta réponse :");if(!reply)return;try{const d=await appel({action:"reply_message",id,reply});alert(d.message||"Réponse enregistrée.");await loadSection("messages")}catch(e){alert(e.message)}}
-async function toggleTraining(id,published){try{const d=await appel({action:"update_training",id,published});say(d.message||"Formation modifiée.");await loadSection("training")}catch(e){say(e.message,true)}}
-function resetService(){$("serviceForm").reset();$("serviceId").value=""}
-function editService(id){const x=(cache.services||[]).find(v=>String(v.id)===String(id));if(!x)return;$("serviceId").value=x.id||"";$("serviceName").value=x.name||"";$("serviceCategory").value=x.category||"";$("servicePrice").value=x.price||0;$("serviceDescription").value=x.description||"";$("serviceActive").value=String(x.active!==false);window.scrollTo({top:0,behavior:"smooth"})}
-$("serviceForm").onsubmit=async e=>{e.preventDefault();const service={id:$("serviceId").value,name:$("serviceName").value,category:$("serviceCategory").value,price:Number($("servicePrice").value),description:$("serviceDescription").value,active:$("serviceActive").value==="true"};try{const d=await appel({action:"save_service",service});say(d.message||"Service enregistré.");resetService();loadSection("services")}catch(e){say(e.message,true)}};
 
-// ✅ FORMATION : utilise uploadFile pour PDF aussi
+/* Connexion */
+$("loginForm").onsubmit=async e=>{
+ e.preventDefault();
+ code=$("code").value.trim();
+ if(!code)return;
+ $("loginMsg").textContent="Vérification...";
+ try{
+  const d=await appel({});
+  if(!Array.isArray(d.users))throw Error("Réponse utilisateurs invalide.");
+  $("porte").style.display="none";
+  $("panneau").style.display="block";
+  $("logout").hidden=false;
+  cache.users=d.users;
+  $("annonce").value=d.annonce||"";
+  $("taux").value=d.taux||2300;
+  if(d.nom)$("settingName").value=d.nom;
+  if(d.whatsapp)$("settingPhone").value=d.whatsapp;
+  await refreshAll();
+ }catch(err){
+  $("loginMsg").textContent=err.message;
+  code="";
+ }
+};
+$("logout").onclick=()=>{
+ code="";
+ cache={};
+ $("panneau").style.display="none";
+ $("porte").style.display="block";
+ $("logout").hidden=true;
+ $("code").value="";
+ $("loginMsg").textContent="Session fermée.";
+};
+
+/* Chargement des sections */
+async function loadSection(section){
+ const target=sectionTargets[section];
+ if(!target)return;
+ say("Chargement...");
+ try{
+  const d=await appel({action:"list",section});
+  let items=d.items||d[section]||[];
+  if(!Array.isArray(items))items=[];
+  cache[section]=items;
+  renderSection(section,items);
+  say("");
+ }catch(e){say("Erreur : "+e.message,true)}
+}
+function renderSection(section,items){
+ const el=$(sectionTargets[section]);
+ if(!el)return;
+ if(!items.length){el.innerHTML='<div class="empty">Aucun élément disponible.</div>';return}
+ if(section==="users"){renderUsers(items);return}
+ const filtered=items.filter(x=>{
+  const f=section==="deposits"?$("depositFilter").value:
+  section==="withdrawals"?$("withdrawFilter").value:
+  section==="orders"?$("orderFilter").value:"";
+  return !f||(x.status||"pending")===f;
+ });
+ el.innerHTML=filtered.map(x=>renderItem(section,x)).join("")||
+ '<div class="empty">Aucun résultat.</div>';
+}
+function renderItem(section,x){
+ const id=esc(x.id||x.uid||x.requestId||"");
+ const title=esc(x.name||x.title||x.projectTitle||x.serviceName||x.service||x.clientName||x.email||"Élément");
+ let details="";
+ if(section==="deposits")details=`Montant : ${money(x.amount)}<br>Transaction : ${esc(x.transactionId||x.reference)}<br>Méthode : ${esc(x.method)}<br>Email : ${esc(x.email)}`;
+ else if(section==="withdrawals")details=`Montant : ${money(x.amount)}<br>Téléphone : ${esc(x.phone)}<br>Email : ${esc(x.email)}`;
+ else if(section==="orders")details=`Service : ${esc(x.serviceName||x.service||x.category)}<br>Client : ${esc(x.clientName||x.userName||x.userEmail||x.email)}<br>Téléphone : ${esc(x.whatsapp||x.contactPhone||x.phone)}<br>${esc(x.description)}<br>Prix : ${money(x.totalPrice||x.basePrice||x.budget)}<br>Paiement : ${esc(x.paymentStatus)}`;
+ else if(section==="services")details=`Catégorie : ${esc(x.category)}<br>Prix : ${money(x.price)}<br>${esc(x.description)}`;
+ else if(section==="vip")details=`Formule : ${esc(x.plan||x.tier)}<br>Paiement : ${esc(x.paymentStatus)}<br>Durée : ${esc(x.duration)}`;
+ else if(section==="api")details=`API : ${esc(x.apiName)}<br>Durée : ${esc(x.durationMonths)} mois<br>Prix : ${money(x.totalPrice)}<br>Utilisateur : ${esc(x.email)}`;
+ else if(section==="training")details=`Catégorie : ${esc(x.category)}<br>${esc(x.description)}<br>Document : ${esc(x.fileUrl)}`;
+ else if(section==="messages"||section==="complaints")details=`Email : ${esc(x.email)}<br>${esc(x.subject)}<br>${esc(x.message)}<br>Réponse : ${esc(x.adminReply)}`;
+ else if(section==="notifications")details=`${esc(x.message||x.body)}<br>Destinataire : ${esc(x.userId||"Tous")}<br>${x.read?"👁️ Lue":"📩 Non lue"}`;
+ else if(section==="transactions"||section==="finance")details=`Type : ${esc(x.type)}<br>Montant : ${money(x.amount)}<br>Utilisateur : ${esc(x.userId)}`;
+ else if(section==="projects")details=esc(x.description);
+ else if(section==="security")details=`${esc(x.action||x.event)}<br>${esc(x.admin||x.userId)}<br>${date(x.createdAt)}`;
+ else details=esc(JSON.stringify(x));
+
+ let actions="";
+ const st=x.status||"pending";
+ const btn=(cls,statut,texte)=>`<button class="${cls}" onclick="changeStatus('${section}','${id}','${statut}')">${texte}</button>`;
+ if(["deposits","withdrawals","vip"].includes(section)&&id&&st==="pending")
+  actions+=btn("success","approved","✅ Confirmer")+btn("danger","rejected","❌ Annuler");
+ if((section==="orders"||section==="api")&&id&&["pending","accepted","processing"].includes(st)){
+  if(st!=="processing")actions+=btn("success","processing","✅ Confirmer");
+  actions+=btn("","completed","🏁 Terminer")+btn("danger","cancelled","❌ Annuler");
+ }
+ if(section==="messages"&&id)actions+=`<button onclick="replyMessage('${id}')">↩️ Répondre</button>`;
+ if(section==="training"&&id)actions+=`<button onclick="toggleTraining('${id}',${!x.published})">${x.published?"🙈 Dépublier":"📢 Publier"}</button><button class="danger" onclick="deleteItem('training','${id}')">🗑️ Supprimer</button>`;
+ if(section==="services"&&id)actions+=`<button onclick="editService('${id}')">✏️ Modifier</button><button class="danger" onclick="deleteItem('services','${id}')">🗑️ Supprimer</button>`;
+ if(section==="notifications"&&id)actions+=`<button class="danger" onclick="deleteItem('notifications','${id}')">🗑️ Supprimer</button>`;
+ return `<article class="item"><strong>${title}</strong> ${badge(x.status||"pending")}
+ <p>${details}</p><small>${date(x.createdAt)}</small><div class="actions">${actions}</div></article>`;
+}
+
+/* Utilisateurs */
+function renderUsers(items){
+ const q=($("userSearch").value||"").toLowerCase();
+ const filter=$("userFilter").value;
+ const list=items.filter(u=>{
+  const text=[u.nom,u.name,u.email,u.tel,u.pays,u.uid].join(" ").toLowerCase();
+  const state=u.status||"active";
+  return text.includes(q)&&(!filter||state===filter);
+ });
+ $("usersList").innerHTML=list.map(u=>{
+  const id=esc(u.uid||u.id||"");
+  return `<article class="item">
+  <strong>${esc(u.nom||u.name||"Sans nom")}</strong> ${badge(u.status||"active")}
+  <p>
+  UID : ${id}<br>
+  Email / Gmail : ${esc(u.email)}<br>
+  Téléphone : ${esc(u.tel||u.phone)}<br>
+  Pays : ${esc(u.pays||u.country)}<br>
+  Solde : ${money(u.balance??u.walletBalance)}<br>
+  Inscription : ${date(u.inscrit||u.createdAt)}<br>
+  Dernière activité : ${date(u.vu||u.lastSeen)}
+  </p>
+  <div class="actions">
+   <button onclick="userAction('${id}','details')">👤 Profil complet</button>
+   <button class="gold" onclick="userAction('${id}','reset_password')">🔑 Réinitialiser mot de passe</button>
+   <button class="secondary" onclick="userAction('${id}','suspend')">⏸️ Suspendre</button>
+   <button class="success" onclick="userAction('${id}','activate')">▶️ Réactiver</button>
+   <button class="danger" onclick="userAction('${id}','delete')">🗑️ Supprimer le compte</button>
+   <button onclick="openPrivateMessage('${id}','${esc(u.email||"")}')">📨 Envoyer message</button>
+  </div>
+  </article>`;
+ }).join("")||'<div class="empty">Aucun utilisateur trouvé.</div>';
+}
+async function userAction(id,action){
+ if(!id)return alert("UID manquant.");
+ let confirmText={
+ details:"Consulter le profil ?",
+ reset_password:"Envoyer une demande de réinitialisation sécurisée du mot de passe DIGITAL INOV ?",
+ suspend:"Suspendre ce compte ?",
+ activate:"Réactiver ce compte ?",
+ delete:"Supprimer définitivement ce compte ? Cette action peut être irréversible."
+ }[action]||"Confirmer ?";
+ if(!confirm(confirmText))return;
+ try{
+  const d=await appel({action:"user_"+action,userId:id});
+  alert(d.message||"Opération traitée.");
+  if(d.link)prompt("Copie ce lien et envoie-le au client :",d.link);
+  if(action==="details"&&d.user)alert(JSON.stringify(d.user,null,2));
+  await loadSection("users");
+ }catch(e){alert(e.message)}
+}
+function openPrivateMessage(uid,email){
+ openPage("messages");
+ $("messageTarget").value="specific";
+ $("messageUser").value=uid||email;
+ $("messageTitle").focus();
+}
+
+/* Statuts */
+async function changeStatus(section,id,status){
+ if(!confirm("Confirmer cette modification ?"))return;
+ try{
+  const d=await appel({action:"update_status",section,id,status});
+  say(d.message||"Statut mis à jour.");
+  await loadSection(section);
+ }catch(e){say(e.message,true)}
+}
+async function deleteItem(section,id){
+ if(!confirm("Confirmer la suppression ?"))return;
+ try{
+  const d=await appel({action:"delete",section,id});
+  say(d.message||"Supprimé.");
+  await loadSection(section);
+ }catch(e){say(e.message,true)}
+}
+async function replyMessage(id){
+ const reply=prompt("Écris ta réponse :");
+ if(!reply)return;
+ try{
+  const d=await appel({action:"reply_message",id,reply});
+  alert(d.message||"Réponse enregistrée.");
+  await loadSection("messages");
+ }catch(e){alert(e.message)}
+}
+async function toggleTraining(id,published){
+ try{
+  const d=await appel({action:"update_training",id,published});
+  say(d.message||"Formation modifiée.");
+  await loadSection("training");
+ }catch(e){say(e.message,true)}
+}
+
+/* Services */
+function resetService(){$("serviceForm").reset();$("serviceId").value=""}
+function editService(id){
+ const x=(cache.services||[]).find(v=>String(v.id)===String(id));
+ if(!x)return;
+ $("serviceId").value=x.id||"";
+ $("serviceName").value=x.name||"";
+ $("serviceCategory").value=x.category||"";
+ $("servicePrice").value=x.price||0;
+ $("serviceDescription").value=x.description||"";
+ $("serviceActive").value=String(x.active!==false);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+$("serviceForm").onsubmit=async e=>{
+ e.preventDefault();
+ const service={
+ id:$("serviceId").value,name:$("serviceName").value,
+ category:$("serviceCategory").value,price:Number($("servicePrice").value),
+ description:$("serviceDescription").value,
+ active:$("serviceActive").value==="true"
+ };
+ try{
+  const d=await appel({action:"save_service",service});
+  say(d.message||"Service enregistré.");
+  resetService();
+  loadSection("services");
+ }catch(e){say(e.message,true)}
+};
+
+/* Formations */
 $("trainingForm").onsubmit=async e=>{
  e.preventDefault();
- const bouton=e.submitter;if(bouton)bouton.disabled=true;
+ const bouton=e.submitter; if(bouton)bouton.disabled=true;
  try{
   let fileUrl=$("trainingUrl").value.trim();
   const file=$("trainingFile").files[0];
-  if(file) fileUrl=await uploadFile(file);
+  if(file)fileUrl=file.type.startsWith("video/")?await uploadFile(file):await envoyerPdf(file);
   if(!fileUrl)throw Error("Ajoute un PDF, une vidéo ou une URL.");
-  const training={title:$("trainingTitle").value,category:$("trainingCategory").value,description:$("trainingDescription").value,lesson:$("trainingLesson").value,fileUrl,published:$("trainingPublished").value==="true"};
+  const training={
+   title:$("trainingTitle").value,
+   category:$("trainingCategory").value,
+   description:$("trainingDescription").value,
+   lesson:$("trainingLesson").value,
+   fileUrl,
+   published:$("trainingPublished").value==="true"
+  };
   const d=await appel({action:"create_training",training});
   say(d.message||"Formation enregistrée.");
   $("trainingForm").reset();
@@ -295,6 +786,7 @@ $("trainingForm").onsubmit=async e=>{
  finally{if(bouton)bouton.disabled=false}
 };
 
+/* Notifications avec fichier */
 async function sendCommunication(type){
  const target=$(type+"Target").value;
  const userId=$(type==="message"?"messageUser":"notificationUser").value.trim();
@@ -303,23 +795,129 @@ async function sendCommunication(type){
  const body=$(type==="message"?"messageBody":"notificationBody").value.trim();
  const file=$(type==="message"?"messageFile":"notificationFile").files[0];
  let fileUrl=null,fileType=null;
- if(file){fileUrl=await uploadFile(file);fileType=file.type||"application/octet-stream"}
- const payload={target,userId,title,message:body,fileUrl,fileType,fileName:file?.name||null,link:type==="notification"?$("notificationLink").value.trim():"notifications.html",attachmentUrl:fileUrl||(type==="notification"?$("notificationUrl").value.trim():$("messageAttach").value.trim())};
- return appel({action:type==="message"?"send_message":"send_notification",notification:payload,message:payload});
+ if(file){
+  fileUrl=await uploadFile(file,type);
+  fileType=file.type||"application/octet-stream";
+ }
+ const payload={
+  target,userId,title,message:body,
+  fileUrl,fileType,fileName:file?.name||null,
+  link:type==="notification"?$("notificationLink").value.trim():"notifications.html",
+  attachmentUrl:fileUrl||(type==="notification"?$("notificationUrl").value.trim():$("messageAttach").value.trim())
+ };
+ return appel({
+  action:type==="message"?"send_message":"send_notification",
+  notification:payload,
+  message:payload
+ });
 }
-$("messageForm").onsubmit=async e=>{e.preventDefault();try{const d=await sendCommunication("message");say(d.message||"Message envoyé.");$("messageForm").reset();$("messagePreview").innerHTML="";loadSection("messages")}catch(e){say(e.message,true)}};
-$("notificationForm").onsubmit=async e=>{e.preventDefault();try{const d=await sendCommunication("notification");say(d.message||"Notification publiée.");$("notificationForm").reset();$("notificationPreview").innerHTML="";loadSection("notifications")}catch(e){say(e.message,true)}};
-function previewFile(inputId,previewId){$(inputId).onchange=()=>{const f=$(inputId).files[0];const out=$(previewId);out.innerHTML="";if(!f)return;const info=document.createElement("p");info.textContent=f.name+" · "+(f.size/1024/1024).toFixed(2)+" Mo";out.append(info);if(f.type.startsWith("image/")){const img=document.createElement("img");img.className="preview";img.src=URL.createObjectURL(f);out.append(img)}else if(f.type.startsWith("video/")){const video=document.createElement("video");video.className="preview";video.controls=true;video.src=URL.createObjectURL(f);out.append(video)}}}
+$("messageForm").onsubmit=async e=>{
+ e.preventDefault();
+ try{
+  const d=await sendCommunication("message");
+  say(d.message||"Message envoyé.");
+  $("messageForm").reset();
+  $("messagePreview").innerHTML="";
+  loadSection("messages");
+ }catch(e){say(e.message,true)}
+};
+$("notificationForm").onsubmit=async e=>{
+ e.preventDefault();
+ try{
+  const d=await sendCommunication("notification");
+  say(d.message||"Notification publiée.");
+  $("notificationForm").reset();
+  $("notificationPreview").innerHTML="";
+  loadSection("notifications");
+ }catch(e){say(e.message,true)}
+};
+
+/* Prévisualisation fichiers */
+function previewFile(inputId,previewId){
+ $(inputId).onchange=()=>{
+  const f=$(inputId).files[0];
+  const out=$(previewId);
+  out.innerHTML="";
+  if(!f)return;
+  const info=document.createElement("p");
+  info.textContent=f.name+" · "+(f.size/1024/1024).toFixed(2)+" Mo";
+  out.append(info);
+  if(f.type.startsWith("image/")){
+   const img=document.createElement("img");
+   img.className="preview";
+   img.src=URL.createObjectURL(f);
+   out.append(img);
+  }else if(f.type.startsWith("video/")){
+   const video=document.createElement("video");
+   video.className="preview";
+   video.controls=true;
+   video.src=URL.createObjectURL(f);
+   out.append(video);
+  }
+ };
+}
 previewFile("messageFile","messagePreview");
 previewFile("notificationFile","notificationPreview");
-$("publier").onclick=async()=>{try{const d=await appel({action:"publier",annonce:$("annonce").value,taux:$("taux").value});say(d.message||"Annonce publiée.")}catch(e){say(e.message,true)}};
-$("saveSettings").onclick=async()=>{try{const d=await appel({action:"save_settings",settings:{name:$("settingName").value,phone:$("settingPhone").value}});say(d.message||"Paramètres enregistrés.")}catch(e){say(e.message,true)}};
+
+/* Annonce et taux */
+$("publier").onclick=async()=>{
+ try{
+  const d=await appel({
+   action:"publier",
+   annonce:$("annonce").value,
+   taux:$("taux").value
+  });
+  say(d.message||"Annonce publiée.");
+ }catch(e){say(e.message,true)}
+};
+
+/* Paramètres */
+$("saveSettings").onclick=async()=>{
+ try{
+  const d=await appel({
+   action:"save_settings",
+   settings:{
+    name:$("settingName").value,
+    phone:$("settingPhone").value
+   }
+  });
+  say(d.message||"Paramètres enregistrés.");
+ }catch(e){say(e.message,true)}
+};
+
+/* Filtres */
 $("userSearch").oninput=()=>renderUsers(cache.users||[]);
 $("userFilter").onchange=()=>renderUsers(cache.users||[]);
 $("depositFilter").onchange=()=>renderSection("deposits",cache.deposits||[]);
 $("withdrawFilter").onchange=()=>renderSection("withdrawals",cache.withdrawals||[]);
 $("orderFilter").onchange=()=>renderSection("orders",cache.orders||[]);
-async function refreshAll(){try{const d=await appel({action:"overview"});const c=d.counts||{};$("sUsers").textContent=c.users??(cache.users||[]).length;$("sBalance").textContent=money(d.balance);$("sDeposits").textContent=c.depositsPending??"—";$("sWithdrawals").textContent=c.withdrawalsPending??"—";$("sOrders").textContent=c.orders??"—";$("sVip").textContent=c.vipPending??"—";$("sMessages").textContent=c.messages??"—";$("sTraining").textContent=c.training??"—";$("fBalance").textContent=money(d.balance);$("fDeposits").textContent=money(d.deposits);$("fWithdrawals").textContent=money(d.withdrawals);$("fRevenue").textContent=money(d.revenue);$("recent").innerHTML=(d.recent||[]).map(x=>`<article class="item">${esc(x.message||x.action||"Activité")}<br><small>${date(x.createdAt)}</small></article>`).join("")||"Aucune activité récente.";say("")}catch(e){say("Statistiques : "+e.message,true);$("recent").textContent="Statistiques non disponibles."}}
+
+/* Dashboard */
+async function refreshAll(){
+ try{
+  const d=await appel({action:"overview"});
+  const c=d.counts||{};
+  $("sUsers").textContent=c.users??(cache.users||[]).length;
+  $("sBalance").textContent=money(d.balance);
+  $("sDeposits").textContent=c.depositsPending??"—";
+  $("sWithdrawals").textContent=c.withdrawalsPending??"—";
+  $("sOrders").textContent=c.orders??"—";
+  $("sVip").textContent=c.vipPending??"—";
+  $("sMessages").textContent=c.messages??"—";
+  $("sTraining").textContent=c.training??"—";
+  $("fBalance").textContent=money(d.balance);
+  $("fDeposits").textContent=money(d.deposits);
+  $("fWithdrawals").textContent=money(d.withdrawals);
+  $("fRevenue").textContent=money(d.revenue);
+  $("recent").innerHTML=(d.recent||[]).map(x=>
+   `<article class="item">${esc(x.message||x.action||"Activité")}<br><small>${date(x.createdAt)}</small></article>`
+  ).join("")||"Aucune activité récente.";
+  say("");
+ }catch(e){
+  say("Statistiques : "+e.message,true);
+  $("recent").textContent="Statistiques non disponibles.";
+ }
+}
 </script>
 <script src="js/prefs.js" defer></script>
 </body>
