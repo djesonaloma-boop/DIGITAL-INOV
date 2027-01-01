@@ -1,11 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#050914">
-<meta name="description" content="Télécharge les cours PDF de DIGITAL INOV ACADEMY.">
-<title>Formations PDF - DIGITAL INOV ACADEMY</title>
+<meta name="description" content="Télécharge les cours PDF et vidéos de DIGITAL INOV ACADEMY.">
+<title>Formations - DIGITAL INOV ACADEMY</title>
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
 
 <style>
 :root{
@@ -30,7 +33,7 @@ button,input{font:inherit}
 .logo{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:900}
 .logo-icon{
  width:36px;height:36px;border-radius:11px;
- display:grid;place-items:center;
+ display:grid;place-items:center;overflow:hidden;
  color:#00101d;background:linear-gradient(135deg,var(--cyan),var(--blue));
 }
 .logo b{color:var(--cyan)}
@@ -101,12 +104,13 @@ button,input{font:inherit}
  padding:16px;background:linear-gradient(140deg,var(--panel2),var(--panel));
  border:1px solid var(--border);border-radius:15px;
 }
-.pdf-icon{
+.file-icon{
  width:51px;height:55px;flex-shrink:0;
  border-radius:12px;background:#ff555516;
  border:1px solid #ff555530;
  display:grid;place-items:center;font-size:25px;
 }
+.file-icon.video{background:#087bff20;border-color:#087bff50}
 .course-content{flex:1;min-width:0}
 .course-content h3{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
 .course-content p{
@@ -118,13 +122,14 @@ button,input{font:inherit}
  font-size:9px;color:var(--cyan);
  background:#00d4ff10;padding:5px 8px;border-radius:20px;
 }
-button.download{border:0;font:inherit;font-weight:800;cursor:pointer}
 .download{
  display:inline-flex;align-items:center;justify-content:center;
  flex-shrink:0;gap:6px;padding:11px 13px;
  border-radius:10px;background:linear-gradient(100deg,var(--cyan),var(--blue));
- color:#00101d;font-size:11px;font-weight:900;
+ color:#00101d;font-size:11px;font-weight:900;border:0;
+ cursor:pointer;min-width:125px;
 }
+.download:disabled{opacity:.5;cursor:wait}
 .empty{
  padding:35px 15px;text-align:center;
  border:1px dashed #ffffff20;border-radius:15px;
@@ -135,6 +140,15 @@ button.download{border:0;font:inherit;font-weight:800;cursor:pointer}
 .empty p{font-size:12px;color:var(--muted);line-height:1.7}
 .loading{text-align:center;padding:30px;color:var(--muted);font-size:12px}
 .error{color:#ff8585}
+.progress{
+ height:5px;background:#20324b;border-radius:10px;
+ overflow:hidden;margin-top:10px;display:none;
+}
+.progress span{
+ display:block;height:100%;width:0%;
+ background:linear-gradient(90deg,var(--cyan),var(--blue));
+ transition:width .2s;
+}
 .footer{
  text-align:center;padding:25px 15px 30px;
  border-top:1px solid var(--border);
@@ -151,28 +165,28 @@ button.download{border:0;font:inherit;font-weight:800;cursor:pointer}
  .stat span{font-size:9px}
 }
 </style>
-<link rel="icon" type="image/png" href="/icon.png">
-<link rel="apple-touch-icon" href="/icon.png">
 </head>
 
 <body>
 
 <header class="header">
  <a href="dashboard.html" class="logo">
-  <span class="logo-icon"><img src="/icon.png" alt="DIGITAL INOV" style="width:100%;height:100%;object-fit:cover;border-radius:inherit"></span>
+  <span class="logo-icon">
+   <img src="/icon.png" alt="DIGITAL INOV" style="width:100%;height:100%;object-fit:cover">
+  </span>
   <span>DIGITAL <b>INOV</b></span>
  </a>
 </header>
 
 <section class="hero">
  <div class="tag">🎓 DIGITAL INOV ACADEMY</div>
- <h1>Bibliothèque <span>PDF</span></h1>
+ <h1>Bibliothèque <span>numérique</span></h1>
  <p>Apprends chaque jour avec nos cours numériques. Consulte les nouvelles leçons publiées par ton formateur et télécharge les documents directement sur ton téléphone.</p>
 
  <div class="stats container">
   <div class="stat"><strong id="totalCourses">0</strong><span>Cours disponibles</span></div>
   <div class="stat"><strong id="totalCategories">0</strong><span>Domaines</span></div>
-  <div class="stat"><strong>PDF</strong><span>Format des cours</span></div>
+  <div class="stat"><strong>PDF + VIDÉO</strong><span>Formats disponibles</span></div>
  </div>
 </section>
 
@@ -187,7 +201,7 @@ button.download{border:0;font:inherit;font-weight:800;cursor:pointer}
  <div class="heading">
   <small>MES APPRENTISSAGES</small>
   <h2>Les cours disponibles</h2>
-  <p>Sélectionne une leçon et télécharge son document PDF.</p>
+  <p>Sélectionne une leçon et télécharge son document ou sa vidéo.</p>
  </div>
 
  <div class="search-box">
@@ -218,13 +232,13 @@ button.download{border:0;font:inherit;font-weight:800;cursor:pointer}
  </div>
  <div class="notice">
   <strong>1. Choisis ton cours</strong>
-  <p>Parcours la liste des documents publiés dans la bibliothèque.</p>
+  <p>Parcours la liste des documents et vidéos publiés dans la bibliothèque.</p>
   <br>
   <strong>2. Clique sur Télécharger</strong>
-  <p>Le fichier PDF s'ouvrira ou sera téléchargé sur ton téléphone.</p>
+  <p>Le fichier sera téléchargé sur ton téléphone lorsque le serveur autorise le téléchargement.</p>
   <br>
   <strong>3. Apprends à ton rythme</strong>
-  <p>Tu peux consulter tes documents PDF même hors connexion après les avoir téléchargés.</p>
+  <p>Tu peux consulter tes documents PDF et vidéos après les avoir téléchargés.</p>
  </div>
 </section>
 
@@ -241,120 +255,343 @@ button.download{border:0;font:inherit;font-weight:800;cursor:pointer}
 import { firebaseConfig } from "./js/firebase-config.js";
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, collection, getDocs, query, where, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {
+ getFirestore, collection, getDocs, query, where, doc, getDoc
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
 const courseList=document.getElementById("courseList");
 const searchInput=document.getElementById("searchInput");
 
 let allCourses=[];
 let activeCategory="all";
+let downloadBusy=false;
+
+const categories=[
+ "Développement web","Android","Intelligence artificielle",
+ "Design graphique","Marketing digital","Cybersécurité",
+ "Informatique générale"
+];
 
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
  })[c]);
 }
+
 function getDate(timestamp){
  if(!timestamp)return "Date non disponible";
- const date=timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+ const date=timestamp.toDate?timestamp.toDate():new Date(timestamp);
  if(Number.isNaN(date.getTime()))return "Date non disponible";
- return date.toLocaleDateString("fr-FR",{ day:"2-digit",month:"long",year:"numeric" });
+ return date.toLocaleDateString("fr-FR",{
+  day:"2-digit",month:"long",year:"numeric"
+ });
 }
-function isValidPdfUrl(url){
- try{ if(url.startsWith("firestore:"))return true; const parsed=new URL(url); return parsed.protocol==="https:"; }catch{ return false; }
+
+function validUrl(url){
+ try{
+  const parsed=new URL(url);
+  return parsed.protocol==="https:";
+ }catch{
+  return false;
+ }
 }
+
+function isCloudinary(url){
+ try{
+  return new URL(url).hostname==="res.cloudinary.com";
+ }catch{
+  return false;
+ }
+}
+
+function isVideo(course,url){
+ const type=(course.fileType||course.mimeType||"").toLowerCase();
+ return type.startsWith("video/")||
+        /\.mp4($|\?)/i.test(url)||
+        /\.webm($|\?)/i.test(url)||
+        /\/video\/upload\//i.test(url);
+}
+
+/* Ajoute fl_attachment aux URL Cloudinary pour demander un téléchargement */
+function cloudinaryDownloadUrl(url){
+ if(!isCloudinary(url))return url;
+
+ const parts=url.split("/upload/");
+ if(parts.length!==2)return url;
+
+ let path=parts[1];
+
+ if(!path.startsWith("fl_attachment/")){
+  path="fl_attachment/"+path;
+ }
+
+ return parts[0]+"/upload/"+path;
+}
+
+function getFileUrl(course){
+ return course.fileUrl||
+        course.downloadURL||
+        course.downloadUrl||
+        course.videoUrl||
+        course.pdfUrl||
+        "";
+}
+
 function renderCourses(){
  const search=searchInput.value.trim().toLowerCase();
+
  const filtered=allCourses.filter(course=>{
   const category=course.category||"Autres";
-  const searchable=[ course.title, course.description, category, course.lesson ].join(" ").toLowerCase();
+  const searchable=[
+   course.title,course.description,category,course.lesson
+  ].join(" ").toLowerCase();
+
   const matchesSearch=searchable.includes(search);
-  const matchesCategory=activeCategory==="all" || category===activeCategory || (activeCategory==="Autres"&&![ "Développement web","Android","Intelligence artificielle","Design graphique","Marketing digital","Cybersécurité","Informatique générale" ].includes(category));
+
+  const matchesCategory=
+   activeCategory==="all"||
+   category===activeCategory||
+   (activeCategory==="Autres"&&!categories.includes(category));
+
   return matchesSearch&&matchesCategory;
  });
+
  if(!filtered.length){
-  courseList.innerHTML=`<div class="empty"><div class="icon">📚</div><h3>Aucun cours trouvé</h3><p>Il n'y a pas encore de cours correspondant à ta recherche.<br>Consulte la bibliothèque un peu plus tard.</p></div>`;
+  courseList.innerHTML=`
+   <div class="empty">
+    <div class="icon">📚</div>
+    <h3>Aucun cours trouvé</h3>
+    <p>Il n'y a pas encore de cours correspondant à ta recherche.<br>
+    Consulte la bibliothèque un peu plus tard.</p>
+   </div>`;
   return;
  }
- // Cloudinary : fl_attachment force le téléchargement au lieu de l'affichage.
- const lienDirect=u=>u.startsWith("https://res.cloudinary.com/")?u.replace("/upload/","/upload/fl_attachment/"):u;
+
  courseList.innerHTML=filtered.map(course=>{
   const title=escapeHTML(course.title||"Cours sans titre");
-  const description=escapeHTML(course.description||"Document de formation DIGITAL INOV ACADEMY.");
+  const description=escapeHTML(course.description||"Formation DIGITAL INOV ACADEMY.");
   const category=escapeHTML(course.category||"Autres");
-  const lesson=course.lesson?escapeHTML(course.lesson):"Leçon PDF";
+  const lesson=course.lesson?escapeHTML(course.lesson):"Leçon";
   const date=getDate(course.createdAt);
-  const fileUrl=course.fileUrl||course.downloadURL||course.downloadUrl||"";
-  const downloadButton=fileUrl.startsWith("firestore:")
-   ?`<button type="button" class="download" data-file="${escapeHTML(fileUrl)}" data-name="${title}">↓ Télécharger PDF</button>`
-   :isValidPdfUrl(fileUrl)
-   ?`<a class="download" href="${escapeHTML(lienDirect(fileUrl))}" download>↓ Télécharger ${/\/video\/upload\//.test(fileUrl)?"la vidéo":"PDF"}</a>`
-   :`<span class="download" style="opacity:.5">Fichier indisponible</span>`;
-  return `<article class="course"><div class="pdf-icon">📕</div><div class="course-content"><h3>${title}</h3><p>${description}</p><div class="course-meta"><span>${category}</span><span>${lesson}</span><span>${escapeHTML(date)}</span></div></div>${downloadButton}</article>`;
+  const url=getFileUrl(course);
+  const video=isVideo(course,url);
+  const icon=video?"🎬":"📕";
+  const fileClass=video?"video":"";
+
+  let button="";
+
+  if(url.startsWith("firestore:")){
+   button=`
+    <button type="button" class="download"
+     data-file="${escapeHTML(url)}"
+     data-name="${title}">
+     ↓ Télécharger PDF
+    </button>`;
+  }else if(validUrl(url)){
+   const downloadUrl=isCloudinary(url)?cloudinaryDownloadUrl(url):url;
+   button=`
+    <a class="download"
+     href="${escapeHTML(downloadUrl)}"
+     target="_blank"
+     rel="noopener noreferrer">
+     ↓ Télécharger ${video?"vidéo":"PDF"}
+    </a>`;
+  }else{
+   button=`<span class="download" style="opacity:.5">Fichier indisponible</span>`;
+  }
+
+  return `
+   <article class="course">
+    <div class="file-icon ${fileClass}">${icon}</div>
+    <div class="course-content">
+     <h3>${title}</h3>
+     <p>${description}</p>
+     <div class="course-meta">
+      <span>${category}</span>
+      <span>${lesson}</span>
+      <span>${escapeHTML(date)}</span>
+      <span>${video?"VIDÉO":"PDF"}</span>
+     </div>
+    </div>
+    ${button}
+   </article>`;
  }).join("");
 }
 
+/* Filtres */
 document.querySelectorAll("#filters button").forEach(button=>{
  button.addEventListener("click",()=>{
-  document.querySelectorAll("#filters button").forEach(item=> item.classList.remove("active"));
+  document.querySelectorAll("#filters button").forEach(item=>{
+   item.classList.remove("active");
+  });
+
   button.classList.add("active");
   activeCategory=button.dataset.category;
   renderCourses();
  });
 });
+
 searchInput.addEventListener("input",renderCourses);
 
-// Rassemble les morceaux du PDF puis l'enregistre sur le téléphone.
-courseList.addEventListener("click",async event=>{
- const b=event.target.closest("button[data-file]");
- if(!b)return;
- const texte=b.textContent;
- b.disabled=true;
- try{
-  const [,fileId,total]=b.dataset.file.split(":");
-  const morceaux=[];
-  for(let i=0;i<Number(total);i++){
-   b.textContent="Téléchargement "+Math.round(i*100/Number(total))+" %";
-   const s=await getDoc(doc(db,"inov_files",fileId+"_"+i));
-   if(!s.exists())throw Error("Morceau manquant");
-   morceaux.push(s.data().d.toUint8Array());
+/* Conversion des anciennes données Firestore en octets */
+function decodeChunk(value){
+ if(value instanceof Uint8Array)return value;
+
+ if(value instanceof ArrayBuffer)return new Uint8Array(value);
+
+ if(Array.isArray(value))return new Uint8Array(value);
+
+ if(typeof value==="string"){
+  const base64=value.replace(/^data:.*?;base64,/,"").replace(/\s/g,"");
+  const binary=atob(base64);
+  const bytes=new Uint8Array(binary.length);
+
+  for(let i=0;i<binary.length;i++){
+   bytes[i]=binary.charCodeAt(i);
   }
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob(morceaux,{type:"application/pdf"}));
-  a.download=(b.dataset.name.replace(/[\\/:*?"<>|]/g,"")||"cours")+".pdf";
-  document.body.append(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href),60000);
- }catch(e){
-  console.error(e);
-  alert("Téléchargement impossible. Vérifie ta connexion et réessaie.");
+
+  return bytes;
  }
- b.disabled=false;
- b.textContent=texte;
+
+ if(value&&Array.isArray(value.data)){
+  return new Uint8Array(value.data);
+ }
+
+ if(value&&typeof value==="object"){
+  const keys=Object.keys(value).filter(k=>/^\d+$/.test(k));
+  if(keys.length){
+   const arr=keys.sort((a,b)=>Number(a)-Number(b)).map(k=>value[k]);
+   return new Uint8Array(arr);
+  }
+ }
+
+ throw Error("Format de morceau PDF non reconnu.");
+}
+
+/* Téléchargement des anciens PDF Firestore */
+async function downloadOldPdf(fileRef,fileName,button){
+ const parts=fileRef.split(":");
+ if(parts.length!==3)throw Error("Référence PDF incorrecte.");
+
+ const fileId=parts[1];
+ const total=Number(parts[2]);
+
+ if(!fileId||!Number.isInteger(total)||total<1||total>1000){
+  throw Error("Informations du fichier incorrectes.");
+ }
+
+ const chunks=[];
+
+ for(let i=0;i<total;i++){
+  button.textContent="Téléchargement "+Math.round(i/total*100)+" %";
+
+  const snap=await getDoc(doc(db,"inov_files",fileId+"_"+i));
+
+  if(!snap.exists()){
+   throw Error("Un morceau du PDF est introuvable.");
+  }
+
+  const data=snap.data();
+  if(data.d===undefined)throw Error("Données du PDF manquantes.");
+
+  chunks.push(decodeChunk(data.d));
+ }
+
+ const blob=new Blob(chunks,{type:"application/pdf"});
+ const objectUrl=URL.createObjectURL(blob);
+
+ const a=document.createElement("a");
+ a.href=objectUrl;
+ a.download=fileName+".pdf";
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
+}
+
+/* Clics de téléchargement des anciens PDF */
+courseList.addEventListener("click",async event=>{
+ const button=event.target.closest("button[data-file]");
+ if(!button||downloadBusy)return;
+
+ downloadBusy=true;
+ const original=button.textContent;
+ button.disabled=true;
+
+ try{
+  await downloadOldPdf(
+   button.dataset.file,
+   (button.dataset.name||"cours").replace(/[\\/:*?"<>|]/g,""),
+   button
+  );
+  button.textContent="✓ Téléchargé";
+ }catch(error){
+  console.error("Erreur téléchargement PDF :",error);
+  alert(error.message||"Téléchargement impossible. Réessaie.");
+  button.textContent=original;
+ }finally{
+  button.disabled=false;
+  downloadBusy=false;
+ }
 });
 
+/* Chargement des formations publiées */
 async function loadCourses(){
  courseList.innerHTML='<div class="loading">Chargement des cours...</div>';
+
  try{
-  const coursesQuery=query(collection(db,"inov_training_pdfs"), where("published","==",true));
+  const coursesQuery=query(
+   collection(db,"inov_training_pdfs"),
+   where("published","==",true)
+  );
+
   const snapshot=await getDocs(coursesQuery);
-  allCourses=snapshot.docs.map(document=>({ id:document.id, ...document.data() }));
-  allCourses.sort((a,b)=>{ const dateA=a.createdAt?.seconds||0; const dateB=b.createdAt?.seconds||0; return dateB-dateA; });
+
+  allCourses=snapshot.docs.map(document=>({
+   id:document.id,
+   ...document.data()
+  }));
+
+  allCourses.sort((a,b)=>{
+   const dateA=a.createdAt?.seconds||0;
+   const dateB=b.createdAt?.seconds||0;
+   return dateB-dateA;
+  });
+
   document.getElementById("totalCourses").textContent=allCourses.length;
-  const categories=new Set(allCourses.map(course=>course.category||"Autres"));
-  document.getElementById("totalCategories").textContent=categories.size;
+
+  const categoriesSet=new Set(
+   allCourses.map(course=>course.category||"Autres")
+  );
+
+  document.getElementById("totalCategories").textContent=categoriesSet.size;
+
   renderCourses();
+
  }catch(error){
   console.error("Erreur chargement des cours :",error);
-  courseList.innerHTML=`<div class="empty error"><div class="icon">⚠️</div><h3>Chargement impossible</h3><p>Vérifie ta connexion Internet ou réessaie plus tard.</p></div>`;
+
+  courseList.innerHTML=`
+   <div class="empty error">
+    <div class="icon">⚠️</div>
+    <h3>Chargement impossible</h3>
+    <p>Vérifie ta connexion Internet, les règles Firestore et la configuration Firebase.</p>
+   </div>`;
  }
 }
 
+/* Protection : connexion obligatoire */
 onAuthStateChanged(auth,async user=>{
- if(!user){ location.replace("login.html"); return; }
+ if(!user){
+  location.replace("login.html");
+  return;
+ }
+
  await loadCourses();
 });
 </script>
