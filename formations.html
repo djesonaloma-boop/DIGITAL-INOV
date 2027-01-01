@@ -83,7 +83,7 @@ button,input{font:inherit}
 import { firebaseConfig } from "./js/firebase-config.js";
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, collection, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, collection, getDocs, doc, getDoc, query, where } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig);
 const auth=getAuth(app);
@@ -99,7 +99,6 @@ function validUrl(u){try{return new URL(u).protocol==="https:"}catch{return fals
 function isVideo(c,u){const ty=(c.fileType||c.mimeType||"").toLowerCase();return ty.startsWith("video/")||/\.mp4($|\?)/i.test(u)||/\.webm($|\?)/i.test(u)||/\/video\/upload\//i.test(u)}
 function getFileUrl(c){return c.fileUrl||c.downloadURL||c.downloadUrl||c.videoUrl||c.pdfUrl||""}
 function cleanName(s){return String(s||"cours").replace(/[\\/:*?"<>|]/g,"").trim()||"cours"}
-function isPublished(c){return c.published===true||c.published==="true"||c.published===1||c.published==="1"}
 
 function renderCourses(){
  const search=searchInput.value.trim().toLowerCase();
@@ -108,7 +107,7 @@ function renderCourses(){
   const searchable=[course.title,course.description,category,course.lesson].join(" ").toLowerCase();
   return searchable.includes(search) && (activeCategory==="all"||category===activeCategory||(activeCategory==="Autres"&&!categories.includes(category)));
  });
- if(!filtered.length){courseList.innerHTML=`<div class="empty"><div class="icon">📚</div><h3>Aucun cours trouvé</h3><p>Aucun cours publié pour le moment.<br>Vérifie dans Admin que le cours est bien en "Publier immédiatement".</p></div>`;return}
+ if(!filtered.length){courseList.innerHTML=`<div class="empty"><div class="icon">📚</div><h3>Aucun cours trouvé</h3><p>Aucun cours publié pour le moment.</p></div>`;return}
  courseList.innerHTML=filtered.map(course=>{
   const title=escapeHTML(course.title||"Cours sans titre");
   const description=escapeHTML(course.description||"Formation DIGITAL INOV ACADEMY.");
@@ -117,26 +116,28 @@ function renderCourses(){
   const date=getDate(course.createdAt);
   const url=getFileUrl(course);
   const video=isVideo(course,url);
-  const icon=video?"🎬":"📕";
-  const fileClass=video?"video":"";
   let button="";
   if(url.startsWith("firestore:")){button=`<button type="button" class="download" data-file="${escapeHTML(url)}" data-name="${title}">↓ Télécharger PDF</button>`}
   else if(validUrl(url)){button=`<button type="button" class="download" data-url="${escapeHTML(url)}" data-name="${title}" data-video="${video?1:0}">↓ Télécharger ${video?"vidéo":"PDF"}</button>`}
   else{button=`<span class="download" style="opacity:.5">Fichier indisponible</span>`}
-  return `<article class="course"><div class="file-icon ${fileClass}">${icon}</div><div class="course-content"><h3>${title}</h3><p>${description}</p><div class="course-meta"><span>${category}</span><span>${lesson}</span><span>${escapeHTML(date)}</span><span>${video?"VIDÉO":"PDF"}</span></div></div>${button}</article>`;
+  return `<article class="course"><div class="file-icon ${video?"video":""}">${video?"🎬":"📕"}</div><div class="course-content"><h3>${title}</h3><p>${description}</p><div class="course-meta"><span>${category}</span><span>${lesson}</span><span>${escapeHTML(date)}</span><span>${video?"VIDÉO":"PDF"}</span></div></div>${button}</article>`;
  }).join("");
 }
 document.querySelectorAll("#filters button").forEach(b=>{b.addEventListener("click",()=>{document.querySelectorAll("#filters button").forEach(i=>i.classList.remove("active"));b.classList.add("active");activeCategory=b.dataset.category;renderCourses()})});
 searchInput.addEventListener("input",renderCourses);
 
 function decodeChunk(v){
+ if(v&&v.toUint8Array)return v.toUint8Array();
  if(v instanceof Uint8Array)return v;
  if(v instanceof ArrayBuffer)return new Uint8Array(v);
  if(Array.isArray(v))return new Uint8Array(v);
- if(typeof v==="string"){const b64=v.replace(/^data:.*?;base64,[STRIPPED], "").replace(/\s/g,"");const bin=atob(b64);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return bytes}
+ if(typeof v==="string"){const b64=v.slice(v.indexOf(",")+1).replace(/\s/g,"");const bin=atob(b64);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return bytes}
  if(v&&Array.isArray(v.data))return new Uint8Array(v.data);
- if(v&&typeof v==="object"){const keys=Object.keys(v).filter(k=>/^\d+$/.test(k));if(keys.length){return new Uint8Array(keys.sort((a,b)=>Number(a)-Number(b)).map(k=>v[k]))}}
  throw Error("Format de morceau PDF non reconnu.");
+}
+function saveBlob(blob,name){
+ const o=URL.createObjectURL(blob);const a=document.createElement("a");a.href=o;a.download=name;
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(o),60000);
 }
 async function downloadOldPdf(ref,fileName,button){
  const parts=ref.split(":");if(parts.length!==3)throw Error("Référence PDF incorrecte.");
@@ -144,15 +145,15 @@ async function downloadOldPdf(ref,fileName,button){
  if(!fileId||!Number.isInteger(total)||total<1||total>1000)throw Error("Informations du fichier incorrectes.");
  const chunks=[];
  for(let i=0;i<total;i++){button.textContent="Téléchargement "+Math.round(i/total*100)+" %";const snap=await getDoc(doc(db,"inov_files",fileId+"_"+i));if(!snap.exists())throw Error("Un morceau du PDF est introuvable. Supprime ce cours dans Admin et republie-le.");const data=snap.data();if(data.d===undefined)throw Error("Données du PDF manquantes.");chunks.push(decodeChunk(data.d))}
- const blob=new Blob(chunks,{type:"application/pdf"});const o=URL.createObjectURL(blob);const a=document.createElement("a");a.href=o;a.download=fileName+".pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(o),60000);
+ saveBlob(new Blob(chunks,{type:"application/pdf"}),fileName+".pdf");
 }
-async function downloadUrlFile(url,fileName,isVideo){
+async function downloadUrlFile(url,fileName,video){
  let name=fileName;
- if(isVideo){if(!/\.(mp4|webm|mov)$/i.test(name))name+=".mp4"}else{if(!/\.pdf$/i.test(name))name+=".pdf"}
+ if(video){if(!/\.(mp4|webm|mov)$/i.test(name))name+=".mp4"}else{if(!/\.pdf$/i.test(name))name+=".pdf"}
  try{
   const r=await fetch(url);if(!r.ok)throw Error("fetch");
   const blob=await r.blob();if(blob.size===0)throw Error("vide");
-  const o=URL.createObjectURL(blob);const a=document.createElement("a");a.href=o;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(o),60000);
+  saveBlob(blob,name);
  }catch(e){
   let direct=url;
   if(direct.includes("res.cloudinary.com")&&direct.includes("/upload/")&&!direct.includes("fl_attachment"))direct=direct.replace("/upload/","/upload/fl_attachment/");
@@ -164,38 +165,37 @@ courseList.addEventListener("click",async e=>{
  downloadBusy=true;const original=button.textContent;button.disabled=true;
  try{
   if(button.dataset.file)await downloadOldPdf(button.dataset.file,cleanName(button.dataset.name),button);
-  else if(button.dataset.url){button.textContent="Téléchargement...";await downloadUrlFile(button.dataset.url,cleanName(button.dataset.name),button.dataset.video==="1")}
+  else{button.textContent="Téléchargement...";await downloadUrlFile(button.dataset.url,cleanName(button.dataset.name),button.dataset.video==="1")}
   button.textContent="✓ Téléchargé";setTimeout(()=>{button.textContent=original},3000);
  }catch(err){console.error(err);alert(err.message||"Téléchargement impossible.");button.textContent=original}
  finally{button.disabled=false;downloadBusy=false}
 });
 
+function showError(message){
+ courseList.innerHTML=`<div class="empty error"><div class="icon">⚠️</div><h3>Chargement impossible</h3><p>${escapeHTML(message)}</p><button onclick="location.reload()" style="margin-top:12px;padding:10px 16px;border-radius:9px;border:0;background:#00d4ff;font-weight:900;cursor:pointer">🔄 Réessayer</button></div>`;
+}
 async function loadCourses(){
  if(loaded)return;loaded=true;
- courseList.innerHTML='<div class="loading">Chargement des cours...</div>';
- const timeout=setTimeout(()=>{
-  if(courseList.innerHTML.includes("Chargement")){
-   courseList.innerHTML=`<div class="empty error"><div class="icon">⚠️</div><h3>Chargement bloqué</h3><p>Firestore ne répond pas.<br>Vérifie que tu as bien publié la nouvelle règle :<br><b>match /inov_training_pdfs/{id} { allow read: if connecte(); }</b></p><button onclick="location.reload()" style="margin-top:12px;padding:10px 16px;border-radius:9px;border:0;background:#00d4ff;font-weight:900;cursor:pointer">🔄 Réessayer</button></div>`;
-  }
- },10000);
+ const timeout=setTimeout(()=>showError("Le serveur ne répond pas. Vérifie ta connexion Internet."),15000);
  try{
-  const snap=await getDocs(collection(db,"inov_training_pdfs"));
+  const snap=await getDocs(query(collection(db,"inov_training_pdfs"),where("published","==",true)));
   clearTimeout(timeout);
-  const all=snap.docs.map(d=>({id:d.id,...d.data()}));
-  console.log("Cours trouvés :",all.length,all);
-  allCourses=all.filter(isPublished);
-  allCourses.sort((a,b)=>{const da=a.createdAt?.seconds||a.createdAt?._seconds||0;const db2=b.createdAt?.seconds||b.createdAt?._seconds||0;return db2-da});
+  allCourses=snap.docs.map(d=>({id:d.id,...d.data()}));
+  allCourses.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
   document.getElementById("totalCourses").textContent=allCourses.length;
   document.getElementById("totalCategories").textContent=new Set(allCourses.map(c=>c.category||"Autres")).size;
   renderCourses();
  }catch(err){
   clearTimeout(timeout);
   console.error("Erreur loadCourses :",err);
-  courseList.innerHTML=`<div class="empty error"><div class="icon">⚠️</div><h3>Chargement impossible</h3><p>${escapeHTML(err.message||"Erreur Firestore")}</p><p style="margin-top:8px">Tu n'as pas encore publié la nouvelle règle Firestore.</p><button onclick="location.reload()" style="margin-top:12px;padding:10px 16px;border-radius:9px;border:0;background:#00d4ff;font-weight:900;cursor:pointer">🔄 Réessayer</button></div>`;
+  showError(err.message||"Erreur Firestore");
  }
 }
-loadCourses();
-onAuthStateChanged(auth,(user)=>{if(!user){setTimeout(()=>{if(!auth.currentUser)location.replace("login.html")},2000)}});
+// On charge les cours seulement quand la connexion au compte est confirmée.
+onAuthStateChanged(auth,user=>{
+ if(user)loadCourses();
+ else setTimeout(()=>{if(!auth.currentUser)location.replace("login.html")},2000);
+});
 </script>
 <script src="js/prefs.js" defer></script>
 </body>
