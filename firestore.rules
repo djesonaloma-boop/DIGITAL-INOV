@@ -54,6 +54,8 @@ service cloud.firestore {
 
     match /inov_training_pdfs/{id} { allow read: if connecte() && resource.data.published == true; }
 
+    match /inov_files/{id} { allow read: if connecte(); }
+
     // Tout le reste est interdit (inov_loginAttempts est réservé au serveur).
     match /{document=**} { allow read, write: if false; }
   }
