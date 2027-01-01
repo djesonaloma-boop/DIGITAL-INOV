@@ -190,7 +190,7 @@ function decodeChunk(value){
  if(value instanceof ArrayBuffer)return new Uint8Array(value);
  if(Array.isArray(value))return new Uint8Array(value);
  if(typeof value==="string"){
-  const base64=value.replace(/^data:.*?;base64,/, "").replace(/\s/g,"");
+  const base64=value.replace(/^data:.*?;base64,[STRIPPED], "").replace(/\s/g,"");
   const binary=atob(base64);
   const bytes=new Uint8Array(binary.length);
   for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
@@ -214,7 +214,7 @@ async function downloadOldPdf(fileRef,fileName,button){
  for(let i=0;i<total;i++){
   button.textContent="Téléchargement "+Math.round(i/total*100)+" %";
   const snap=await getDoc(doc(db,"inov_files",fileId+"_"+i));
-  if(!snap.exists())throw Error("Un morceau du PDF est introuvable.");
+  if(!snap.exists())throw Error("Un morceau du PDF est introuvable. Supprime ce cours dans Admin et republie-le.");
   const data=snap.data();
   if(data.d===undefined)throw Error("Données du PDF manquantes.");
   chunks.push(decodeChunk(data.d));
@@ -227,19 +227,31 @@ async function downloadOldPdf(fileRef,fileName,button){
  setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
 }
 
+// ✅ CORRIGÉ : si fetch bloque (CORS), on ouvre le lien direct avec fl_attachment
 async function downloadUrlFile(url,fileName,isVideo,button){
- const r=await fetch(url);
- if(!r.ok)throw Error("Fichier introuvable sur le serveur.");
- const blob=await r.blob();
- const ext=url.split("?")[0].split(".").pop();
  let name=fileName;
  if(isVideo){ if(!/\.(mp4|webm|mov)$/i.test(name)) name+=".mp4"; }
  else{ if(!/\.pdf$/i.test(name)) name+=".pdf"; }
- const objectUrl=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=objectUrl;a.download=name;
- document.body.appendChild(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
+ try{
+  const r=await fetch(url);
+  if(!r.ok) throw Error("fetch");
+  const blob=await r.blob();
+  if(blob.size===0) throw Error("vide");
+  const o=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=o; a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(o),60000);
+ }catch(e){
+  let direct=url;
+  if(direct.includes("res.cloudinary.com") && direct.includes("/upload/") && !direct.includes("fl_attachment")){
+   direct=direct.replace("/upload/","/upload/fl_attachment/");
+  }
+  // Ouvre le fichier direct, ne bloque pas avec une alerte
+  const a=document.createElement("a");
+  a.href=direct; a.download=name; a.target="_blank"; a.rel="noopener";
+  document.body.appendChild(a); a.click(); a.remove();
+ }
 }
 
 courseList.addEventListener("click",async event=>{
