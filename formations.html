@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#050914">
 <meta name="description" content="Télécharge les cours PDF de DIGITAL INOV ACADEMY.">
 <title>Formations PDF - DIGITAL INOV ACADEMY</title>
-
 <style>
 :root{
  --bg:#050914;--panel:#0c1729;--panel2:#101e33;
@@ -153,46 +152,37 @@ button,input{font:inherit}
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 </head>
-
 <body>
-
 <header class="header">
  <a href="dashboard.html" class="logo">
   <span class="logo-icon"><img src="/icon.png" alt="DIGITAL INOV" style="width:100%;height:100%;object-fit:cover;border-radius:inherit"></span>
   <span>DIGITAL <b>INOV</b></span>
  </a>
 </header>
-
 <section class="hero">
  <div class="tag">🎓 DIGITAL INOV ACADEMY</div>
  <h1>Bibliothèque <span>PDF</span></h1>
  <p>Apprends chaque jour avec nos cours numériques. Consulte les nouvelles leçons publiées par ton formateur et télécharge les documents directement sur ton téléphone.</p>
-
  <div class="stats container">
   <div class="stat"><strong id="totalCourses">0</strong><span>Cours disponibles</span></div>
   <div class="stat"><strong id="totalCategories">0</strong><span>Domaines</span></div>
   <div class="stat"><strong>PDF</strong><span>Format des cours</span></div>
  </div>
 </section>
-
 <main class="container">
-
 <section class="section">
  <div class="notice">
   <strong>📚 Apprentissage quotidien</strong>
   <p>De nouveaux cours peuvent être publiés chaque jour depuis l'espace administrateur. Reviens régulièrement pour découvrir les nouvelles leçons.</p>
  </div>
-
  <div class="heading">
   <small>MES APPRENTISSAGES</small>
   <h2>Les cours disponibles</h2>
   <p>Sélectionne une leçon et télécharge son document PDF.</p>
  </div>
-
  <div class="search-box">
   <input id="searchInput" type="search" placeholder="🔎 Rechercher un cours...">
  </div>
-
  <div class="filters" id="filters">
   <button class="active" data-category="all">Tous les cours</button>
   <button data-category="Développement web">Développement web</button>
@@ -204,12 +194,10 @@ button,input{font:inherit}
   <button data-category="Informatique générale">Informatique générale</button>
   <button data-category="Autres">Autres</button>
  </div>
-
  <div id="courseList" class="course-list">
   <div class="loading">Chargement des cours...</div>
  </div>
 </section>
-
 <section class="section">
  <div class="heading">
   <small>INFORMATIONS</small>
@@ -226,36 +214,27 @@ button,input{font:inherit}
   <p>Tu peux consulter tes documents PDF même hors connexion après les avoir téléchargés.</p>
  </div>
 </section>
-
 </main>
-
 <footer class="footer">
  <strong>DIGITAL INOV ACADEMY</strong><br>
  La connaissance est une force.<br>
  Kinshasa · RDC<br>
  © 2026 DIGITAL INOV · Créé par Jason Aloma 🇨🇩
 </footer>
-
 <script type="module">
 import { firebaseConfig } from "./js/firebase-config.js";
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
 const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-
 const courseList=document.getElementById("courseList");
 const searchInput=document.getElementById("searchInput");
-
 let allCourses=[];
 let activeCategory="all";
-
 function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
- })[c]);
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 }
 function getDate(timestamp){
  if(!timestamp)return "Date non disponible";
@@ -265,6 +244,20 @@ function getDate(timestamp){
 }
 function isValidPdfUrl(url){
  try{ const parsed=new URL(url); return parsed.protocol==="https:"; }catch{ return false; }
+}
+// CORRECTION TELECHARGEMENT CLOUDINARY
+function fixDownloadUrl(url){
+ if(!url) return url;
+ let u = String(url).trim();
+ // PDF envoyé comme image -> on le remet en raw
+ if(u.includes("res.cloudinary.com")){
+   u = u.replace("/image/upload/", "/raw/upload/").replace("/video/upload/", "/raw/upload/");
+   // Force le téléchargement au lieu d'ouvrir une page noire
+   if(!u.includes("fl_attachment")){
+     u += (u.includes("?") ? "&" : "?") + "fl_attachment=1";
+   }
+ }
+ return u;
 }
 function renderCourses(){
  const search=searchInput.value.trim().toLowerCase();
@@ -286,13 +279,13 @@ function renderCourses(){
   const lesson=course.lesson?escapeHTML(course.lesson):"Leçon PDF";
   const date=getDate(course.createdAt);
   const fileUrl=course.fileUrl||course.downloadURL||course.downloadUrl||"";
+  const downloadUrl=fixDownloadUrl(fileUrl);
   const downloadButton=isValidPdfUrl(fileUrl)
-   ?`<a class="download" href="${escapeHTML(fileUrl)}" target="_blank" rel="noopener noreferrer">↓ Télécharger PDF</a>`
+   ?`<a class="download" href="${escapeHTML(downloadUrl)}" download="${escapeHTML(title)}.pdf">↓ Télécharger PDF</a>`
    :`<span class="download" style="opacity:.5">Fichier indisponible</span>`;
   return `<article class="course"><div class="pdf-icon">📕</div><div class="course-content"><h3>${title}</h3><p>${description}</p><div class="course-meta"><span>${category}</span><span>${lesson}</span><span>${escapeHTML(date)}</span></div></div>${downloadButton}</article>`;
  }).join("");
 }
-
 document.querySelectorAll("#filters button").forEach(button=>{
  button.addEventListener("click",()=>{
   document.querySelectorAll("#filters button").forEach(item=> item.classList.remove("active"));
@@ -302,7 +295,6 @@ document.querySelectorAll("#filters button").forEach(button=>{
  });
 });
 searchInput.addEventListener("input",renderCourses);
-
 async function loadCourses(){
  courseList.innerHTML='<div class="loading">Chargement des cours...</div>';
  try{
@@ -319,13 +311,11 @@ async function loadCourses(){
   courseList.innerHTML=`<div class="empty error"><div class="icon">⚠️</div><h3>Chargement impossible</h3><p>Vérifie ta connexion Internet ou réessaie plus tard.</p></div>`;
  }
 }
-
 onAuthStateChanged(auth,async user=>{
  if(!user){ location.replace("login.html"); return; }
  await loadCourses();
 });
 </script>
-
 <script src="js/prefs.js" defer></script>
 </body>
 </html>
