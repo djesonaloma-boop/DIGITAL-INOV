@@ -294,6 +294,17 @@ select option{background:#0c1729;color:white}
 
     </form>
 
+    <div id="codeBox" style="display:none">
+      <h3 style="margin-bottom:8px">Vérifiez votre e-mail</h3>
+      <p class="subtitle">Entrez le code à 5 chiffres envoyé à <b id="codeEmail"></b>. Regardez aussi dans les spams.</p>
+      <div class="field"><input id="codeInput" inputmode="numeric" maxlength="5" autocomplete="one-time-code" placeholder="00000" style="text-align:center;font-size:24px;letter-spacing:10px"></div>
+      <div class="actions">
+        <button type="button" class="btn secondary" id="codeCancel">Annuler</button>
+        <button type="button" class="btn primary" id="codeOk">Valider</button>
+      </div>
+      <p style="text-align:center;margin-top:14px"><button type="button" class="skip" id="codeResend">Renvoyer le code</button></p>
+    </div>
+
     <div class="links">
       Vous avez déjà un compte ?<br>
       <a href="login.html">Se connecter</a>
@@ -315,6 +326,8 @@ import { initializeApp, getApps } from
 import {
   getAuth,
   createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
   GoogleAuthProvider,
   signInWithPopup,
   updateProfile,
@@ -553,6 +566,48 @@ async function saveProfile(user,provider,numero){
 }
 
 /* ==================================================
+   CODE À 5 CHIFFRES PAR E-MAIL
+================================================== */
+
+async function serveurCode(data){
+  const r = await fetch("/api/register-code",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+  const d = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(d.message || "Erreur du serveur.");
+  return d;
+}
+
+// Envoie le code puis attend : true = vérifié, false = annulé.
+async function verifierEmail(email,extra){
+  await serveurCode({action:"send",email});
+  $("codeEmail").textContent = email;
+  $("codeInput").value = "";
+  $("registerForm").style.display = "none";
+  $("codeBox").style.display = "block";
+  clearNotice();
+
+  return new Promise(terminer=>{
+    const fin = ok=>{
+      $("codeBox").style.display = "none";
+      $("registerForm").style.display = "";
+      terminer(ok);
+    };
+    $("codeCancel").onclick = ()=>fin(false);
+    $("codeResend").onclick = async()=>{
+      try{ await serveurCode({action:"send",email}); showNotice("Nouveau code envoyé.","success"); }
+      catch(e){ showNotice(e.message); }
+    };
+    $("codeOk").onclick = async()=>{
+      const code = $("codeInput").value.trim();
+      if(!/^[0-9]{5}$/.test(code)){ showNotice("Entrez les 5 chiffres."); return; }
+      $("codeOk").disabled = true;
+      try{ await serveurCode({action:"verify",email,code,...extra}); fin(true); }
+      catch(e){ showNotice(e.message); }
+      finally{ $("codeOk").disabled = false; }
+    };
+  });
+}
+
+/* ==================================================
    INSCRIPTION EMAIL
 ================================================== */
 
@@ -593,7 +648,13 @@ $("registerForm").addEventListener("submit",async(event)=>{
   try{
     /* Compte déjà ouvert (Google, ou essai précédent) : on complète seulement le profil. */
     let user = auth.currentUser;
-    if(!dejaGoogle && (!user || user.email !== adresse)){
+    if(dejaGoogle){
+      if(!(await verifierEmail(user.email.toLowerCase(),{idToken:await user.getIdToken()}))) return;
+    }else if(isEmail && (!user || user.email !== adresse)){
+      // Le serveur crée le compte seulement après le bon code.
+      if(!(await verifierEmail(adresse,{password:$("password").value}))) return;
+      user = (await signInWithEmailAndPassword(auth,adresse,$("password").value)).user;
+    }else if(!user || user.email !== adresse){
       const credential = await createUserWithEmailAndPassword(
         auth,adresse,$("password").value
       );
@@ -607,12 +668,12 @@ $("registerForm").addEventListener("submit",async(event)=>{
     await saveProfile(user,dejaGoogle ? "google" : "password",numero);
 
     try{
-      if(!estAdresseTel(user.email)) await sendEmailVerification(user);
+      if(!user.emailVerified && !estAdresseTel(user.email)) await sendEmailVerification(user);
     }catch(error){
       console.warn("Envoi de vérification email :",error);
     }
 
-    showNotice(isEmail ? "Compte créé avec succès. Vérifiez votre adresse Gmail si possible." : "Compte créé avec succès.","success");
+    showNotice(isEmail ? "Compte créé et adresse vérifiée." : "Compte créé avec succès.","success");
 
     setTimeout(()=>{
       window.location.href="dashboard.html";
@@ -628,7 +689,7 @@ $("registerForm").addEventListener("submit",async(event)=>{
       "auth/network-request-failed":"Problème de connexion Internet."
     };
 
-    showNotice(messages[error.code] || "Impossible de créer le compte ("+(error.code || error.message)+").");
+    showNotice(messages[error.code] || (error.code ? "Impossible de créer le compte ("+error.code+")." : error.message));
 
   }finally{
     button.disabled = false;
@@ -678,6 +739,11 @@ $("googleBtn").addEventListener("click",async()=>{
       button.disabled = false;
       button.textContent = "Continuer avec Google";
       showStep(1);
+      return;
+    }
+
+    if(!(await verifierEmail(user.email.toLowerCase(),{idToken:await user.getIdToken()}))){
+      await signOut(auth);
       return;
     }
 
