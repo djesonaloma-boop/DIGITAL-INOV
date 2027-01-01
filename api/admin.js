@@ -44,6 +44,14 @@ async function agir(db, site, b) {
     const timestamp = Math.floor(Date.now() / 1000);
     return { cloud, apiKey, timestamp, signature: createHash("sha1").update("timestamp=" + timestamp + secret).digest("hex") };
   }
+  // PDF gardé dans Firestore, en morceaux (un document est limité à 1 Mo).
+  if (action === "pdf_part") {
+    const { fileId, index, data } = b;
+    if (!/^[a-z0-9]{10,40}$/.test(fileId) || !Number.isInteger(index) || index < 0 || index > 14
+      || typeof data !== "string" || !data || data.length > 950000) throw new Refus("Morceau de fichier invalide.");
+    await db.collection("inov_files").doc(fileId + "_" + index).set({ d: Buffer.from(data, "base64") });
+    return { message: "ok" };
+  }
   if (action === "save_service") {
     const s = b.service || {};
     if (!texte(s.name, 100) || !(Number(s.price) >= 0) || (s.id && !bonId(s.id))) throw new Refus("Service invalide.");
@@ -55,9 +63,10 @@ async function agir(db, site, b) {
   }
   if (action === "create_training") {
     const f = b.training || {};
-    if (!texte(f.title, 150) || !https(f.fileUrl)) throw new Refus("Titre et adresse https obligatoires.");
+    const pdf = /^firestore:[a-z0-9]{10,40}:([1-9]|1[0-5])$/.test(f.fileUrl);
+    if (!texte(f.title, 150) || !(pdf || https(f.fileUrl))) throw new Refus("Titre et fichier obligatoires.");
     await db.collection(COL.training).doc().set({ title: texte(f.title, 150), category: texte(f.category, 100),
-      description: texte(f.description, 3000), lesson: texte(f.lesson, 100), fileUrl: https(f.fileUrl),
+      description: texte(f.description, 3000), lesson: texte(f.lesson, 100), fileUrl: pdf ? f.fileUrl : https(f.fileUrl),
       published: f.published === true, createdAt: maintenant });
     return { message: "Formation enregistrée." };
   }
@@ -68,7 +77,12 @@ async function agir(db, site, b) {
   }
   if (action === "delete") {
     if (!["services", "training", "notifications"].includes(b.section) || !bonId(id)) throw new Refus("Suppression non autorisée.");
-    await db.collection(COL[b.section]).doc(id).delete();
+    const ref = db.collection(COL[b.section]).doc(id);
+    if (b.section === "training") {
+      const [type, fileId, n] = String((await ref.get()).data()?.fileUrl || "").split(":");
+      if (type === "firestore") for (let i = 0; i < Number(n); i++) await db.collection("inov_files").doc(fileId + "_" + i).delete();
+    }
+    await ref.delete();
     return { message: "Supprimé." };
   }
   if (action === "send_message" || action === "send_notification") {
@@ -237,7 +251,7 @@ export default async function handler(req, res) {
     }
     const fait = await agir(db, site, req.body);
     if (fait) {
-      if (action !== "user_details" && action !== "sign_upload") await journal();
+      if (action !== "user_details" && action !== "sign_upload" && action !== "pdf_part") await journal();
       return res.json(fait);
     }
     if (action && action !== "list") throw new Refus("Cette fonction n'est pas encore disponible.");
